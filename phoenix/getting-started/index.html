@@ -4651,13 +4651,16 @@ leaves Steam out even where the SDK is.</p>
 <p>Install the <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode.cmake-tools">CMake Tools extension</a>, open the repo folder, and select the <code>windows</code> preset when prompted.</p>
 <hr />
 <h2 id="running-the-demo-rtsdemo">Running the demo (RTSDemo)<a class="headerlink" href="#running-the-demo-rtsdemo" title="Permanent link">&para;</a></h2>
-<p>The <code>windows</code> preset enables <code>PHX_BUILD_ENGINE</code>, so <code>RTSDemo</code> builds with the rest of the tree (or alone with <code>-Target RTSDemo</code>). It reads the game's
-data from <code>../Data</code> and its own content from <code>./Data/Content</code>, so it runs from its folder. After a
-successful Release build:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>demos<span class="se">\R</span>TS<span class="se">\P</span>hoenixEngine
-..<span class="se">\.</span>.<span class="se">\.</span>.<span class="se">\.</span>build<span class="se">\w</span>indows<span class="se">\d</span>emos<span class="se">\R</span>TS<span class="se">\P</span>hoenixEngine<span class="se">\R</span>elease<span class="se">\R</span>TSDemo.exe
+<p>The <code>windows</code> preset enables <code>PHX_BUILD_ENGINE</code>, so <code>RTSDemo</code> builds with the rest of the tree (or alone with <code>-Target RTSDemo</code>).</p>
+<div class="admonition warning">
+<p class="admonition-title">Run it from <code>demos\RTS\PhoenixEngine</code></p>
+<p><code>RTSDemo</code> finds its files relative to the working directory, not to the executable. It reads the game's data from <code>../Data</code> (<code>demos/RTS/Data</code>) and its art, fonts and shaders from <code>./Data/Content</code> (<code>demos/RTS/PhoenixEngine/Data/Content</code>). The build does not copy the game's data next to the executable. Started from any other folder, including by double-clicking it in the build output, it does not find that data.</p>
+</div>
+<p>After a successful Release build, from the repository root:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span>
+<span class="p">..\..\..\.</span><span class="n">build</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">RTSDemo</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
-<p>From Visual Studio, set <code>RTSDemo</code> as the startup project and press F5.</p>
+<p>From Visual Studio, set <code>RTSDemo</code> as the startup project and press F5. The project already sets its debugging working directory to <code>demos\RTS\PhoenixEngine</code>.</p>
 <p><code>RTSDemo</code> is a playable RTS sandbox that exercises the full stack: the
 Sim layer (ECS, LDS, abilities, effects, physics, steering, Lua scripting) and the
 <a href="../integration/phoenix-engine/">Phoenix Engine</a> it runs on (the sim/game thread bridge,
