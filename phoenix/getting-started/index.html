@@ -4610,26 +4610,16 @@
 <hr />
 <h2 id="building">Building<a class="headerlink" href="#building" title="Permanent link">&para;</a></h2>
 <h3 id="configure-and-build-command-line">Configure and build (command line)<a class="headerlink" href="#configure-and-build-command-line" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">build_cli</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Preset</span> <span class="n">windows</span> <span class="n">-Config</span> <span class="n">Release</span>
+<span class="c"># or only the demo:</span>
+<span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">build_cli</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Preset</span> <span class="n">windows</span> <span class="n">-Target</span> <span class="n">RTSDemo</span> <span class="n">-Config</span> <span class="n">Release</span>
+</code></pre></div>
+<p><code>build_cli.ps1</code> finds Visual Studio with <code>vswhere</code>, loads its developer environment, then configures and builds, so it works from any terminal. vcpkg fetches and compiles every dependency on the first configure, which takes a while. Later builds are fast.</p>
+<p>To call CMake yourself, run it from a <strong>Developer PowerShell for VS 2022+</strong>:</p>
 <div class="highlight"><pre><span></span><code>cmake<span class="w"> </span>--preset<span class="w"> </span>windows
 cmake<span class="w"> </span>--build<span class="w"> </span>.build/windows<span class="w"> </span>--config<span class="w"> </span>Release
 </code></pre></div>
-<p>Dependencies are fetched and compiled automatically by vcpkg on the first configure, which takes a while. Subsequent builds are fast.</p>
-<blockquote>
-<p><strong>Note:</strong> The <code>windows</code> preset generates Ninja Multi-Config build files. Ninja invokes <code>cl.exe</code>
-directly instead of going through MSBuild, so it does <strong>not</strong> set up the MSVC
-toolchain environment (<code>INCLUDE</code>/<code>LIB</code>/<code>PATH</code>) on its own - unlike a Visual Studio
-generator. Run the command above from a <strong>Developer PowerShell/Command Prompt for
-VS 2022+</strong> (or use <code>build/build_cli.ps1</code>, below). A plain terminal will fail with
-errors like <code>fatal error C1083: Cannot open include file: 'string'</code>.</p>
-</blockquote>
-<p>If you're scripting a build from a plain (non-Developer) shell - e.g. CI runners,
-agents, or a terminal that hasn't sourced <code>vcvars64.bat</code> - use the wrapper script
-instead, which locates Visual Studio via <code>vswhere</code>, imports the dev shell, and runs
-the build in the same process:</p>
-<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">build_cli</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Target</span> <span class="n">RTSDemo</span> <span class="n">-Config</span> <span class="n">Release</span>
-<span class="c"># or, to build everything:</span>
-<span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">build_cli</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Config</span> <span class="n">Release</span>
-</code></pre></div>
+<p>The <code>windows</code> preset generates Ninja Multi-Config build files. Ninja runs <code>cl.exe</code> directly, not through MSBuild, so it does not set up the MSVC environment (<code>INCLUDE</code>/<code>LIB</code>/<code>PATH</code>). From a plain terminal the build fails with errors like <code>fatal error C1083: Cannot open include file: 'string'</code>.</p>
 <h3 id="steam-optional">Steam (optional)<a class="headerlink" href="#steam-optional" title="Permanent link">&para;</a></h3>
 <p>The Steam transport and RTSDemo's Steam games need the Steamworks SDK, which Valve hands out
 only to signed-in Steamworks partners, so no package manager can fetch it and it isn't in the
@@ -4689,7 +4679,7 @@ code-generation build tools) is excluded; the engine's blocking native main
 loop has not been restructured for a browser event loop. <code>emscripten-mt</code> is the
 pthreads variant, and <code>webgl</code> and <code>webgl-mt</code> build the Unity WebGL plugin.</p>
 <ol>
-<li>Install EMSDK. <code>.\build\bootstrap.ps1 -Target emscripten</code> does this, or install manually to <code>$HOME\.emsdk</code>.</li>
+<li>Install EMSDK. <code>.\build\bootstrap.ps1 -Target emscripten</code> installs and activates the latest release at <code>$HOME\.emsdk</code>; CI pins 4.0.18 (<code>build-linux.yml</code>). A different Emscripten version may produce a <code>lua.wasm</code> with different bytes, and its memory is hashed, so every peer must ship the same file (<a href="#running-headless-on-a-server">Server section</a>). To match CI, run <code>emsdk install 4.0.18</code> and <code>emsdk activate 4.0.18</code> in <code>$HOME\.emsdk</code>.</li>
 <li>Activate EMSDK so <code>EMSDK</code> is in your environment (the preset reads it).</li>
 <li>Configure and build:</li>
 </ol>
@@ -4757,18 +4747,21 @@ a directory it cleans. To remove it, use <code>rmdir</code> with no <code>/s</co
 ├── modules/
 │   ├── Phoenix/                Foundation: job system, reflection, DI, fixed-point math
 │   ├── Phoenix.Sim/            Core simulation: Session, World, Feature, BlockBuffer
-│   └── Phoenix.*/              Feature modules (ECS, LDS, Physics, Steering, Nav, RTS, Script, Lua,
-│                               Tasks, Blackboard, Debug, Actor, Mesh, Strings) - each its .Sim
-│                               library plus, where it has them, per-host glue (.Engine, .Unity)
+│   └── Phoenix.*/              Modules (ECS, LDS, Events, Tasks, Blackboard, Expression, Physics,
+│                               Steering, Nav, NavGrid, Actor, Debug, Strings, Mesh, Net, Script,
+│                               Lua, RTS) - each its .Sim library plus, where it has them, glue
+│                               per engine (.Engine, .Unity, .Unreal)
 ├── engine/                     The Phoenix Engine: app framework, editor, SDL3/ImGui backend
-├── src/                        Build-time code generators (Phoenix.Build.*), Unity native host
-│                               and FFI bridges, Tracy/enkiTS backends
+├── src/                        Build-time code generators (Phoenix.Build.*), the native host,
+│                               FFI bridges, the Unreal plugin, lua.wasm's runner, Tracy/enkiTS
 ├── demos/
-│   └── RTS/                    The RTS demo: its shared Data/ and a host per engine
-│                               (PhoenixEngine/) - see "Running the demo" above
+│   └── RTS/                    The RTS demo: its shared Data/, its game module (RTSDemo.Sim,
+│                               RTSDemo.FFI) and a host per engine (PhoenixEngine/, Unity/,
+│                               Unreal/) - see "Running the demo" above
 ├── tests/                      Determinism harness, package-consumer test, script-binding
-│                               tests, C# tests for the Unity glue, benchmarks
-├── triplets/, ports/           vcpkg triplets for Android, iOS, WebAssembly; the enet6 port
+│                               tests, C# tests for the Unity glue, the Unreal test host,
+│                               benchmarks
+├── triplets/, ports/           vcpkg triplets for every platform; the enet6 port
 ├── vcpkg/                      Package manager (submodule)
 ├── build/                      Build scripts (bootstrap.ps1, build_cli.ps1, run_tests.ps1,
 │                               determinism.py, CMake helpers)
@@ -4781,7 +4774,7 @@ a directory it cleans. To remove it, use <code>rmdir</code> with no <code>/s</co
 <p><strong>vcpkg package build fails on first run</strong>
 Make sure Visual Studio 2022+ with the C++ workload is installed - vcpkg uses MSVC to compile dependencies.</p>
 <p><strong><code>cmake --preset windows</code> says preset not found</strong>
-You need CMake 3.25+. Run <code>cmake --version</code> to check; re-run the bootstrap script to install the latest version.</p>
+You need CMake 3.25+. Run <code>cmake --version</code> to check. The bootstrap script installs CMake only when none is on <code>PATH</code>, so it does not upgrade an old one: run <code>winget upgrade Kitware.CMake</code>, or install a newer CMake yourself.</p>
 <p><strong>RTSDemo cannot find its data</strong>
 Run it from <code>demos\RTS\PhoenixEngine</code>: it reads the game's data from <code>../Data</code> and its own content from <code>./Data/Content</code>, relative to the working directory.</p>
 <p><strong><code>cmake --build</code> fails with <code>fatal error C1083: Cannot open include file: 'string'</code> (or other STL headers)</strong>
