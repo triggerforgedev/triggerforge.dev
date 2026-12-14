@@ -671,6 +671,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#one-api-for-the-sim-and-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One API for the sim and the game
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3322,6 +3333,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#one-api-for-the-sim-and-the-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One API for the sim and the game
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3412,6 +3434,16 @@
 <p>Each world tracks two lifecycle flags - <code>Initialized</code> and <code>ShutDown</code> - and is lazily initialized the first time it's stepped (<code>WorldManager::Step</code> calls <code>InitializeWorld</code> if a world hasn't run yet, which fires every feature's <code>OnWorldInitialize</code>). Worlds aren't initialized at creation time; they're initialized in the first step that reaches them.</p>
 <h3 id="dirty-page-sync">Dirty-page sync<a class="headerlink" href="#dirty-page-sync" title="Permanent link">&para;</a></h3>
 <p>A <code>World</code>'s <code>BlockBuffer</code> is the state a render/game thread needs to read every frame. Rather than copy the whole buffer, <code>World::SyncTo</code> replays only the OS pages that were actually written during the last step (<code>BlockBuffer::BeginTracking</code>/<code>EndTracking</code>, backed by Windows' <code>GetWriteWatch</code>; other platforms fall back to <code>FullCopyWriteWatch</code>, which reports the whole buffer as written, and a host can supply its own <code>IWriteWatch</code>; see <a href="../../sim/write-tracking/">Write Tracking</a> and <a href="../../sim/core/#world-worldmanager">Phoenix.Sim Core</a>). This is what makes a <code>World</code> cheap to hand to a separate thread every tick without a full-buffer <code>memcpy</code>.</p>
+<h3 id="one-api-for-the-sim-and-the-game">One API for the sim and the game<a class="headerlink" href="#one-api-for-the-sim-and-the-game" title="Permanent link">&para;</a></h3>
+<p>All of a world's state lives in its <code>BlockBuffer</code>, at offsets every copy shares, and its fixed containers keep their items inside the buffer. <code>SyncTo</code> copies the world's id, type, config and buffer into the view, so the view is a complete <code>World</code>, and every feature API that takes a <code>WorldConstRef</code> works on it unchanged. The renderer, UI, editor and tools read the sim through the same calls the sim's own systems make, at the same cost: a read is a lookup into the buffer, never a copy or a translation.</p>
+<p>The engine glue shows this. <code>EntitySyncSystem</code> mirrors sim entities into the scene by calling <code>FeatureECS::GetEntities</code> and <code>FeatureECS::ForEachComponent</code> on the view, and <code>AnimSyncSystem</code> reads components with <code>FeatureECS::GetComponent</code>, the same functions gameplay code calls during a tick. In Unity, per-entity reads are generated <code>WorldConstRef</code> calls, and bulk reads get raw pointers into archetype storage through <code>ComponentChunks</code> (<a href="../../projects/unity/#reading-and-writing-the-simulation">Unity</a>).</p>
+<p>What a game doesn't need follows from that:</p>
+<ul>
+<li><strong>No presentation copy of the game model.</strong> A unit's health bar reads <code>FeatureVitals</code> and its ability buttons read <code>FeatureAbilities</code>, rather than a parallel set of view classes that must be kept in step with the sim.</li>
+<li><strong>No second API.</strong> A query written for gameplay, such as units in range or a unit's cooldowns, serves the HUD, the minimap and debug tools as well.</li>
+<li><strong>Nothing to keep in step by hand.</strong> A new feature's state is readable from the game as soon as the feature exists, because the view carries every block.</li>
+</ul>
+<p>The one cost is the sync itself, once per step: dirty pages on Windows, the whole buffer elsewhere. Writes never go through the view. The game changes the sim only by sending actions, which keeps the sim deterministic.</p>
 <h2 id="feature-the-primary-extension-point">Feature - the primary extension point<a class="headerlink" href="#feature-the-primary-extension-point" title="Permanent link">&para;</a></h2>
 <p>Everything Phoenix does - ECS, physics, steering, abilities, orders, effects, vitals - is one <a href="../../sim/core/#ifeature-featureset"><code>IFeature</code></a> subclass (<code>Phoenix.Sim/Features.h</code>), registered into the session's <code>FeatureSet</code> through the DI container. A plain <code>ISessionService</code> registered in the container also gets the session and world initialize and shutdown hooks, but only a <code>Feature</code> lays out blocks and joins the per-tick channels: if you want new simulation behavior, you write a <code>Feature</code>.</p>
 <p>A feature declares itself with <code>PHX_DECLARE_FEATURE_TYPE</code> and, in its constructor, opts into the <strong>channels</strong> it wants to run in:</p>

@@ -3319,6 +3319,7 @@
 <li><strong>Scale</strong>: hundreds to thousands of units, each with abilities, buffs, cooldowns, physics, and pathfinding, updating every tick without stalling the frame. The RTS demo's scale and battle maps (300 to 20,000 units) and the headless harness's <code>--timings</code> measure where Phoenix stands; <a href="projects/rts-demo/#scale-maps">the RTS demo</a> lists them.</li>
 <li><strong>Iteration speed</strong>: designers need to tune unit stats, abilities, and balance without waiting on a recompile, and without an engineer in the loop for every number change.</li>
 <li><strong>Safety at the edges</strong>: modding or gameplay scripting that can't corrupt memory, leak the host process, or introduce nondeterminism.</li>
+<li><strong>One API for sim and presentation</strong>: the renderer, UI and tools need the sim's state every frame. Phoenix keeps all of a world's state in one buffer, so a synced copy is a full world, and the game reads it with the same feature APIs the sim uses, at the same cost, with no parallel view model to maintain (<a href="architecture/sessions-worlds-features/#one-api-for-the-sim-and-the-game">Sessions, Worlds &amp; Features</a>).</li>
 </ul>
 <p>Phoenix's answer to each of these is a working subsystem, not a paper design. The rest of this site is the evidence, and each page says what is built and what is not.</p>
 <hr />
