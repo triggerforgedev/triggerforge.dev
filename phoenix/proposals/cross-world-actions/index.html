@@ -1,0 +1,4676 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/cross-world-actions/">
+      
+      
+        <link rel="prev" href="../weapons-and-auto-fire/">
+      
+      
+        <link rel="next" href="../internet-safe-networking/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Cross-World Actions - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cross-world-actions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Cross-World Actions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-interim-in-tower-of-the-dead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The interim in Tower of the Dead
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What uses it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-outbound-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The outbound record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The outbound record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capacity-and-overflow-deterministic-and-visible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity and overflow: deterministic and visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-routing-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Routing modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Routing modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delivery-in-session-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery in session mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordering-guarantees-in-session-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordering guarantees in session mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-host-mode-reading-and-draining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. host mode: reading and draining
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. host mode: reading and draining">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reads-drains-and-serials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reads, drains and serials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing-and-replays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing and replays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Trust
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Trust">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sender-of-a-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sender of a delivery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#across-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Across processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-interaction-with-lockstep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Interaction with lockstep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-c-ffi-and-lua-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The C++, FFI and Lua surface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Alternatives considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-moving-the-interim-onto-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Moving the interim onto it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-open-decisions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Open decisions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-interim-in-tower-of-the-dead" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The interim in Tower of the Dead
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-uses-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What uses it
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-outbound-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The outbound record
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The outbound record">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#capacity-and-overflow-deterministic-and-visible" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity and overflow: deterministic and visible
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#determinism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-routing-modes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Routing modes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Routing modes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#delivery-in-session-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delivery in session mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordering-guarantees-in-session-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordering guarantees in session mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-host-mode-reading-and-draining" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. host mode: reading and draining
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. host mode: reading and draining">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#reads-drains-and-serials" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reads, drains and serials
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing-and-replays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Timing and replays
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-trust" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Trust
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Trust">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-sender-of-a-delivery" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The sender of a delivery
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#across-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Across processes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-interaction-with-lockstep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Interaction with lockstep
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-c-ffi-and-lua-surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The C++, FFI and Lua surface
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Costs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Alternatives considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-moving-the-interim-onto-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Moving the interim onto it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-open-decisions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Open decisions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cross-world-actions">Cross-World Actions<a class="headerlink" href="#cross-world-actions" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: not started</p>
+<p>Deferred. <code>FeatureOutbox</code> and <code>Phoenix.Outbox.Post</code> do not exist. This page is the design on record.</p>
+</div>
+<p>In Tower of the Dead's model,
+each player's world is its own session and the server holds every world, so the need is really
+cross-session, not cross-world within one session. TotD keeps its game-side outbox
+(<code>FeatureMatchLink</code>) through M3 and into M4. Phoenix's version will be designed and built from that
+real use, with this page as the starting point. The CEO's idea of simulating only a subset of a
+session's worlds is parked as
+<a href="https://github.com/triggerforgedev/Phoenix/issues/381">#381</a>, designed in
+<a href="../world-subsets/">Simulating a Subset of Worlds</a>.</p>
+<p>A world posts an action
+addressed to another world. The record goes into a ring in the sender's world buffer. Each session
+picks one of two routing modes. In <code>session</code> mode, the session delivers each record to its target
+world on the tick after it was posted. In <code>host</code> mode, the session never delivers: a host reads the
+ring by serial and routes each record itself, as Tower of the Dead's match server will.</p>
+<p>Researched 2026-10-10 against Phoenix <code>origin/main</code> <code>3e1eab0e</code>, Tower of the Dead <code>main</code>
+<code>1282682</code> (<code>docs/tech/m3-plan.md</code>, <code>docs/design/gdd.md</code> "Multiplayer, expanded"), and the
+interim on <code>totd/m3-two-worlds</code> (<code>sim/TowerOfTheDead.Sim/Match/FeatureMatchLink.{h,cpp}</code>, read
+from the working tree, uncommitted when this was written). Revised after the first review of #232.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>FeatureOutbox</code></strong>, an opt-in feature in <code>Phoenix.Sim</code>, gives each world a Dynamic block: a
+  ring of outbound records and three counters. The ring holds <code>PHX_SIM_OUTBOX</code> records, 16 by
+  default, which is 784 bytes a world. A session that doesn't register the feature pays nothing.</li>
+<li><strong>A record is 48 bytes:</strong> a serial, the session tick it was posted on, the target world, and an
+  ordinary <code>Action</code> (verb and six argument words). The record holds nothing about how it was
+  routed, so its bytes are the same in every process that steps the world.</li>
+<li><strong><code>FeatureOutbox::Post(world, target, action)</code></strong>, from C++ or Lua (<code>Phoenix.Outbox.Post</code>), on the
+  world's simulation thread. It refuses a post that would overwrite a record from the current tick
+  or the one before, returns false, counts the refusal and logs it.</li>
+<li><strong>The routing mode is session config</strong> (<code>"route": "session"</code> or <code>"host"</code>), the same on every peer
+  of a session. One session never uses both: a record with a real <code>Target</code> would otherwise be
+  delivered by the session and submitted by a host as well.</li>
+<li><strong><code>session</code> mode delivers by the tick a record was posted on, not through <code>EnqueueActionAt</code>.</strong> At
+  the start of tick T, the session sends every record posted before T to its target with
+  <code>WorldManager::SendAction</code>. The lead is one tick whether the post came from an action handler or
+  a world update. Each ring's end is fixed before any delivery, so a record posted by a delivery's
+  handler waits for the next tick. Routing reads only buffers, so it survives capture, restore and
+  rollback. A recording doesn't store deliveries, so a replay can't apply one twice.</li>
+<li><strong>In <code>host</code> mode, the host drains by serial.</strong> It keeps the next serial it wants, and after each
+  step reads up to its last confirmed tick with <code>ForEachOutboundSince</code>, as hosts read the cue ring
+  today. TotD's server submits the result to the target world's match seat with
+  <code>LockstepDriver::Submit</code>.</li>
+<li><strong>A delivery has a sender of its own.</strong> <code>Sender</code> is <code>PlayerIndex::World</code>, a new value that is not
+  <code>None</code> (the session), not a player and not a reserved seat. The source world travels in
+  <code>SourceWorld</code>. Session-only gates (<code>Sender.IsNone()</code>) refuse a delivery, and no input path can
+  carry the world sender. Phase 1 audits every handler that reads <code>Sender</code>.</li>
+<li><strong>Across processes, trust comes from where the record is read.</strong> The host reads records from its
+  own copy of the sender's world, so a client can't forge one. The receiver checks the seat the
+  host submits as.</li>
+</ul>
+<h2 id="1-what-exists-today">1. What exists today<a class="headerlink" href="#1-what-exists-today" title="Permanent link">&para;</a></h2>
+<p><strong>Key files:</strong> <code>Phoenix.Sim/Session.{h,cpp}</code>, <code>Worlds.{h,cpp}</code>, <code>Features.h</code>, <code>Actions.h</code>,
+<code>PlayerIndex.h</code>, <code>Players.cpp</code>, <code>Determinism/SessionRecorder.h</code>, <code>Determinism/SessionState.h</code>;
+<code>Phoenix.RTS.Sim/Effects/FxCue.h</code>; <code>Phoenix.Events.Sim/FeatureEvents.h</code>;
+<code>Phoenix.Net.Sim/LockstepDriver.h</code>.</p>
+<ul>
+<li><strong>Actions go to worlds through the session's queue.</strong> <code>Session::EnqueueAction(action, target)</code>
+  queues for the next tick. <code>EnqueueActionAt(tick, action, target)</code> queues for a later tick and
+  refuses a tick already stepped.</li>
+<li><strong>A step, in order</strong> (<code>Session::Step</code>): it increments the session tick to T, then:</li>
+<li><code>TakeDueActions</code> sorts the tick's due actions by sender, stably.</li>
+<li><code>ApplySessionActions</code> checks each one with <code>Players::ApplyAction</code> and hands it to the
+     session's handlers.</li>
+<li><code>InitializeWorlds</code>.</li>
+<li><code>ApplyWorldActions</code> sends each action to the worlds with <code>WorldManager::SendAction</code>, which
+     runs the worlds' <code>HandleWorldAction</code> handlers synchronously.</li>
+<li><code>UpdateSession</code> runs the session's <code>PreUpdate</code>, <code>Update</code> and <code>PostUpdate</code> channels.</li>
+<li><code>WorldManager::Step</code> updates each world.</li>
+<li><strong>A world's clock lags in its action handlers.</strong> <code>UpdateWorld</code> sets the world's time to T
+  (<code>SetSimTime</code>), but the handlers in step 4 run before that, so in a handler <code>World::GetTick</code>
+  still reads T - 1. Only <code>Session::GetSimTime</code> reads T throughout the step.</li>
+<li><strong>The queue is not state.</strong> <code>ActionQueue</code> is a <code>std::vector</code> on the <code>Session</code>, outside every
+  buffer. So:</li>
+<li><code>CaptureSessionState</code> doesn't hold it.</li>
+<li><code>ApplyState</code> clears it.</li>
+<li>The recorder records each action the step applies as an input (<code>SessionRecorder::OnAction</code>).</li>
+</ul>
+<p>That is right for input from outside the session. It is wrong for an action the simulation
+  derives itself. A replay would apply such an action twice, once from the recording and once when
+  the replayed world derives it again, and a restore would drop it.
+- <strong><code>None</code> is the session's authority.</strong> <code>Players::ApplyAction</code> passes a <code>None</code> sender with no
+  check. <code>None</code> is the only sender that may send the roster verbs. Handlers gate session-only verbs
+  on it: <code>set_player_faction</code> is accepted only when <code>Sender.IsNone()</code>
+  (<code>FeatureUnlocks.cpp:1863</code>). A sender that is neither a player present in the roster nor <code>None</code>
+  is refused before it reaches any world (<code>Players.cpp:124-145</code>; <code>Players::Find</code> returns nothing
+  for an index that <code>IsValid</code> rejects).
+- <strong>Handlers that read <code>Sender</code> as a player:</strong>
+  - <code>unlock_upgrade</code> unlocks for <code>Owner::Player(Sender.Value)</code> whenever <code>!Sender.IsNone()</code>
+    (<code>FeatureUnlocks.cpp:1856</code>).
+  - <code>unlock_skill</code> compares the unit's owner with <code>Sender.Value</code> (<code>FeatureUnlocks.cpp:1849</code>).
+  - The selection verbs use <code>Sender.Value</code> as the player whose selection changes
+    (<code>FeatureSelection.cpp:140</code>).
+  - The command verbs route through the sender's selection (<code>FeatureOrders.cpp:474</code>).
+- <strong><code>WorldManager::SendAction</code> is public.</strong> It builds <code>FeatureActionArgs</code> from
+  <code>WorldSendActionArgs</code>, copying <code>SimTime</code>, <code>Action</code> and <code>StepIndex</code> (<code>Worlds.cpp:420-455</code>).
+  <code>StepIndex</code> is <code>NoStepIndex</code> for an action sent to a world directly. Its only caller today is
+  <code>Session::ApplyWorldActions</code>. <code>FeatureTask::SendAction</code> forwards an <code>Action</code> alone, without the
+  args.
+- <strong>An <code>Action</code> is 32 bytes:</strong> <code>Verb</code>, <code>Sender</code> (<code>PlayerIndex</code>, one byte), three padding bytes
+  written as zero, and six 4-byte <code>Data</code> words. A recording checks this size.
+- <strong>The cue ring is the pattern to copy</strong> (<code>FxCueBlock</code>, FR-28): a Dynamic world block of 512
+  48-byte cues, each with a <code>Sequence</code> counted from 0. A host keeps the next sequence it wants and
+  reads from there with <code>ForEachFxCueSince</code>, which skips cues the ring has written over and says
+  how many. A cue the host read before a rollback has already played. That is acceptable for a cue
+  but not for an action (section 6).
+- <strong>Session-scope events (#112) are immediate,</strong> with no block: no posting, no capture, no listener
+  sources (<code>docs/sim/events.md</code>, "Worlds and the session").
+- <strong><code>LockstepDriver::Submit(seat, action, target)</code></strong> puts an action in a seat's open turn, which
+  applies <code>InputLead</code> ticks ahead. Turns are accepted only from their seat's authority.
+- <strong>Worlds step one after another</strong> in <code>WorldManager::Step</code>. Delivering on a later tick makes the
+  lead the same wherever the sender and the target fall in that order.</p>
+<h3 id="the-interim-in-tower-of-the-dead">The interim in Tower of the Dead<a class="headerlink" href="#the-interim-in-tower-of-the-dead" title="Permanent link">&para;</a></h3>
+<p><code>FeatureMatchLink</code> keeps its own outbox in <code>MatchLinkBlock</code> (Dynamic):</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">OutboundRecord</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Serial</span><span class="p">,</span><span class="w"> </span><span class="n">Kind</span><span class="p">,</span><span class="w"> </span><span class="n">Arg0</span><span class="p">,</span><span class="w"> </span><span class="n">Arg1</span><span class="p">,</span><span class="w"> </span><span class="n">Tick</span><span class="p">,</span><span class="w"> </span><span class="n">Padding</span><span class="p">;</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// Serial 1..; 0 empty</span>
+<span class="n">OutboundRecord</span><span class="w"> </span><span class="n">Outbox</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span><span class="w">   </span><span class="c1">// a ring; the newest overwrites the oldest</span>
+<span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">DrainOutbox</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">afterSerial</span><span class="p">,</span><span class="w"> </span><span class="n">OutboundRecord</span><span class="o">*</span><span class="w"> </span><span class="n">out</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">capacity</span><span class="p">);</span>
+</code></pre></div>
+<p><code>DrainOutbox</code> returns the records after <code>afterSerial</code>, the last one read (0 for none). The
+<code>totd_prophecy</code> and <code>totd_bm_buy</code> handlers check the request, spend the Corpses or escrow the gold,
+and post <code>ProphecySend(kind, target slot)</code> or <code>BlackMarketClaim(rotation, card)</code>. They run in
+<code>OnHandleWorldAction</code>. The server drains each world after each step, and the coordinator turns
+each record into match-seat actions (<code>totd_prophecy_arrive</code>, <code>totd_bm_result</code>) for the worlds
+concerned. Section 10 maps it onto this design.</p>
+<h3 id="what-uses-it">What uses it<a class="headerlink" href="#what-uses-it" title="Permanent link">&para;</a></h3>
+<p>The GDD's five channels, and the M3 plan's records:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Leaves a world as</th>
+<th>Routed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Black Market</td>
+<td><code>bm_claim(rotation, card)</code></td>
+<td>The coordinator: the first claim wins; a result goes to every world</td>
+</tr>
+<tr>
+<td>False Prophecy</td>
+<td><code>prophecy_send(kind, target slot)</code></td>
+<td>The coordinator: checks the target and sends an arrival to it</td>
+</tr>
+<tr>
+<td>The Hunted</td>
+<td>Nothing. The coordinator ranks Threat, from records or from its copies</td>
+<td>The coordinator</td>
+</tr>
+<tr>
+<td>The Pilgrimage</td>
+<td>A hand-off as the boss walks out, such as <code>juggernaut_leave(health, damage dealt)</code> (not yet named in the plan)</td>
+<td>The coordinator: hands it to the next world in the Threat ranking</td>
+</tr>
+<tr>
+<td>Wraiths</td>
+<td>A hex or blessing from a fallen world, such as <code>wraith_hex(target slot, kind)</code> (not yet named)</td>
+<td>The coordinator: checks the pledge and charges, applies the hex</td>
+</tr>
+<tr>
+<td>(any)</td>
+<td><code>tower_fallen(tick)</code></td>
+<td>The coordinator: placement</td>
+</tr>
+</tbody>
+</table>
+<p>Every TotD record goes to the coordinator, not straight to a world: the coordinator checks,
+decides and often fans out. TotD is a <code>host</code>-mode game. A game whose worlds share one session (a
+split-screen pair, a lobby world handing players to a match world) sends straight to a world, in
+<code>session</code> mode. The record serves both.</p>
+<h2 id="2-the-outbound-record">2. The outbound record<a class="headerlink" href="#2-the-outbound-record" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// PHX_SIM_OUTBOX: records a world keeps, a power of two, set per build. Default 16. A world</span>
+<span class="c1">// sustains PHX_SIM_OUTBOX / 2 posts a tick, since the ring holds two ticks' records.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PHOENIX_SIM_API</span><span class="w"> </span><span class="n">OutboundAction</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Serial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">       </span><span class="c1">// its place in the world's records, counted from 0</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Tick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">         </span><span class="c1">// the session tick it was posted on (Session::GetSimTime)</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Target</span><span class="p">;</span><span class="w">            </span><span class="c1">// a world id, or None: for a host only</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Reserved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Action</span><span class="w"> </span><span class="n">Value</span><span class="p">;</span><span class="w">            </span><span class="c1">// Verb and Args from the poster; Sender is written None</span>
+<span class="p">};</span>
+<span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">OutboundAction</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">48</span><span class="p">);</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">PHOENIX_SIM_API</span><span class="w"> </span><span class="n">OutboxBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">BlockBufferBlock</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Capacity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PHX_SIM_OUTBOX</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">NextSerial</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// records posted, ever</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">NextToRoute</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// session mode: the first record not yet delivered; 0 in host mode</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Refused</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">       </span><span class="c1">// posts refused for want of room, ever</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Reserved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">OutboundAction</span><span class="w"> </span><span class="n">Records</span><span class="p">[</span><span class="n">Capacity</span><span class="p">];</span><span class="w">   </span><span class="c1">// record n at n % Capacity</span>
+<span class="p">};</span>
+<span class="k">static_assert</span><span class="p">(</span><span class="n">offsetof</span><span class="p">(</span><span class="n">OutboxBlock</span><span class="p">,</span><span class="w"> </span><span class="n">Records</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Target</strong> is a world id (<code>World::GetId</code>). <code>None</code> means the record is for a host only. TotD's
+  records are all <code>None</code>, with the target slot in the arguments, because the coordinator decides
+  what happens.</li>
+<li><strong>The payload is one <code>Action</code>.</strong> The game already writes and handles actions, the FFI already
+  takes them as six raw words, and a delivered record is an action. The poster's <code>Sender</code> is not
+  kept (section 5).</li>
+<li><strong>Tick is the session tick,</strong> read from the session, not from <code>World::GetTick</code>, which lags by
+  one inside action handlers (section 1). In TotD each world is its own session, so this is that
+  world's clock. A game clock of its own, such as TotD's Conclave tick, goes in the arguments.</li>
+<li><strong>No routing results in the record.</strong> Whether a record was delivered, or found no target,
+  depends on which worlds the process hosts. It is kept out of the hashed block. <code>NextToRoute</code>
+  moves only in <code>session</code> mode, which every peer of a session shares (section 3).</li>
+<li><strong>Serials</strong> count from 0, one per post, in post order. Within one timeline a serial is never
+  reused. A rollback takes <code>NextSerial</code> back, and the re-run ticks give the same serials to what
+  they post, which may be different records (section 4).</li>
+<li><strong>Layout.</strong> Written as the cue ring writes a cue: the slot is zeroed, then the fields are set, and
+  every byte is explicit, so the hashed bytes are the same on every compiler
+  (<code>static_assert</code>s and <code>PaddingCheck</code>).</li>
+</ul>
+<h3 id="capacity-and-overflow-deterministic-and-visible">Capacity and overflow: deterministic and visible<a class="headerlink" href="#capacity-and-overflow-deterministic-and-visible" title="Permanent link">&para;</a></h3>
+<p><strong><code>Post</code> refuses a post that would overwrite a record posted on the current tick or the one
+before.</strong> It returns false, counts the refusal in <code>Refused</code>, and logs a warning naming the world
+and the verb. <code>GetRoom(world)</code> says how many more posts fit now. Two ticks share the ring, so a
+burst can take all of it in one tick, but the rate a world can sustain is <code>Capacity / 2</code> posts a
+tick: 8 at the default.</p>
+<p>Why those two ticks:</p>
+<ul>
+<li><strong>In <code>session</code> mode,</strong> a record waiting for delivery was posted on the current tick or, before
+  routing runs, the tick before. Refusing to overwrite those means the session never loses one.</li>
+<li><strong>A <code>host</code>-mode host that reads after every step,</strong> as TotD's server does from
+  <code>OnPostWorldUpdate</code>, has read everything posted before the current tick. Refusing to overwrite
+  the current tick's records means it never loses one either.</li>
+<li><strong>A host that reads less often,</strong> such as a render thread reading a view once a frame, can fall
+  behind. It sees a gap in the serials, and <code>ForEachOutboundSince</code> returns how many it skipped.</li>
+</ul>
+<p>A refusal is decided from world state alone, so every peer refuses the same post, and the poster
+can act on it. It shows in three places: the return value, the <code>Refused</code> counter (hashed, and
+readable by a host or a test) and the log.</p>
+<p><strong>The cost is on the poster.</strong> A poster that spends before posting must call <code>GetRoom</code> first, or
+refund on a false return. A Lua script can ignore <code>Post</code>'s return value. The record is then gone,
+and only the counter and the log show it. The interim's overwrite-oldest has no such burden, and it
+loses a record only when a world posts more than its capacity between two reads. That can't happen
+at TotD's rate of about one interaction a minute a world. Refusal's value is therefore not that
+records are never lost. It is that a loss, if it happens, is deterministic, counted and attached to
+the post that caused it, not to an older record that was written over. Section 12 leaves the choice
+open.</p>
+<p><strong>Capacity is per build</strong> (<code>PHX_SIM_OUTBOX</code>, a power of two). It sustains <code>PHX_SIM_OUTBOX / 2</code>
+posts a tick. Every peer of a game runs the same
+build, which the lobby's fingerprint enforces. A host reads the capacity with <code>GetCapacity</code>, and
+mirrors its offsets from the <code>static_assert</code>s.</p>
+<h3 id="determinism">Determinism<a class="headerlink" href="#determinism" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Dynamic:</strong> hashed every tick, captured by <code>CaptureSessionState</code>, restored by <code>ApplyState</code>,
+  written to keyframes and deltas, and rolled back with the rest of the world.</li>
+<li><strong>Written by the world's own simulation, on its simulation thread.</strong> A post from a parallel job
+  is not allowed: collect the posts and post after the job joins, as with events. Each world writes
+  only its own block.</li>
+<li><strong>Routing reads only buffers and session config,</strong> so every peer of a session delivers the same
+  records on the same tick, in the same order.</li>
+</ul>
+<h2 id="3-routing-modes">3. Routing modes<a class="headerlink" href="#3-routing-modes" title="Permanent link">&para;</a></h2>
+<p><strong><code>FeatureOutbox</code>'s session config sets <code>"route"</code>:</strong> <code>"session"</code> (the default) or <code>"host"</code>. It is
+part of the session's config, as the tick rate is, and the same on every peer.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>session</code></th>
+<th><code>host</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The session delivers records with a <code>Target</code></td>
+<td>Yes, on the next tick</td>
+<td>Never</td>
+</tr>
+<tr>
+<td>A host reads the ring</td>
+<td>For logging or presentation only; it must not route</td>
+<td>Yes, and routes</td>
+</tr>
+<tr>
+<td><code>NextToRoute</code></td>
+<td>Moves</td>
+<td>Stays 0</td>
+</tr>
+<tr>
+<td>TotD</td>
+<td></td>
+<td>Phone and server, every world</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mixing the two is unsupported.</strong> If a session delivered records and a host also routed them, a
+record with a real <code>Target</code> would arrive twice. The config picks one.</p>
+<h3 id="delivery-in-session-mode">Delivery in <code>session</code> mode<a class="headerlink" href="#delivery-in-session-mode" title="Permanent link">&para;</a></h3>
+<p><code>FeatureOutbox</code> runs in the session's <code>PreUpdate</code> channel. That is after the tick's queued actions
+have reached the worlds (<code>ApplyWorldActions</code>), and before any world updates. On tick T:</p>
+<ol>
+<li><strong>Fix the ends.</strong> For each world, in creation order (<code>WorldManager::GetWorlds</code>), it notes the
+   range from <code>NextToRoute</code> to the first record whose <code>Tick</code> is T, or to <code>NextSerial</code> if there is
+   none. Records are in tick order, so that range is every record posted before T and not yet
+   delivered.</li>
+<li><strong>Deliver.</strong> For each world in the same order, and each record in its range in serial order:</li>
+<li>If <code>Target</code> is <code>None</code>, it skips the record.</li>
+<li>If no world has the id <code>Target</code>, it logs a warning and skips the record.</li>
+<li>Otherwise it calls <code>WorldManager::SendAction</code> with the record's action, <code>Sender</code> set to
+     <code>PlayerIndex::World</code>, <code>SourceWorld</code> set to the sender's id, and <code>StepIndex</code> <code>NoStepIndex</code>.</li>
+<li><strong>Advance.</strong> It sets each world's <code>NextToRoute</code> to the end fixed in step 1.</li>
+</ol>
+<p><strong>The lead is one tick, from wherever the post came.</strong> A record posted on tick T, in an action
+handler (TotD's case), in a world update or in a delivery's handler, is stamped T and delivered at
+the start of T + 1. Because the ends are fixed first, a reply posted while routing runs waits for
+the next tick, whichever world it lands in. A delay that belongs to the game ("arrives in three
+seconds", TotD's warning) is the receiver's to schedule. The receiver knows its own clock, and it
+sees the arrival, which it may want to show during the delay.</p>
+<p><strong>Why not <code>EnqueueActionAt(tick + lead, target)</code>, as the card proposed:</strong> the queue is outside the
+buffer (section 1). A restore drops the action, a recording stores it as an input that the replay
+then derives again, and a rollback can't take it back. Routing from the buffer avoids all three. It
+runs on the stepping thread and needs no lock, and its order doesn't depend on when anything was
+queued.</p>
+<p><strong>What a recording holds.</strong> Deliveries are not inputs, so the recorder never sees them. A replay
+derives them again from the replayed worlds.</p>
+<h3 id="ordering-guarantees-in-session-mode">Ordering guarantees in <code>session</code> mode<a class="headerlink" href="#ordering-guarantees-in-session-mode" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Between</th>
+<th>Guarantee</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two records from one world</td>
+<td>Serial order, the order they were posted, on the same tick</td>
+</tr>
+<tr>
+<td>Records from different worlds on one tick</td>
+<td>By sender world in creation order, then by serial</td>
+</tr>
+<tr>
+<td>A delivery and the tick's queued actions</td>
+<td>Queued actions first, then deliveries</td>
+</tr>
+<tr>
+<td>A delivery and the target's update</td>
+<td>The delivery is handled before the target's <code>PreWorldUpdate</code> on the same tick</td>
+</tr>
+<tr>
+<td>A reply to a delivery</td>
+<td>The tick after the delivery</td>
+</tr>
+</tbody>
+</table>
+<p>In <code>host</code> mode, the only order is the one the host gives. Within one seat, <code>LockstepDriver</code> applies
+actions in <code>Submit</code> order.</p>
+<h2 id="4-host-mode-reading-and-draining">4. <code>host</code> mode: reading and draining<a class="headerlink" href="#4-host-mode-reading-and-draining" title="Permanent link">&para;</a></h2>
+<p>A host routes a record anywhere: to a world in another session, or in another process, or nowhere.
+Phoenix provides the reading, and the routing is the host's.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">FeatureOutbox::GetNextSerial</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+<span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">FeatureOutbox::GetCapacity</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span><span class="w">   </span><span class="c1">// 0 without the feature</span>
+
+<span class="c1">// Calls back with each record from `serial` that is still in the ring and was posted on or before</span>
+<span class="c1">// `upToTick`, oldest first. Returns how many were skipped because the ring had written over them.</span>
+<span class="c1">// `outNext` is the serial to ask for next time.</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">TCallback</span><span class="o">&gt;</span>
+<span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">FeatureOutbox</span><span class="o">::</span><span class="n">ForEachOutboundSince</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">serial</span><span class="p">,</span><span class="w"> </span><span class="n">simtime_t</span><span class="w"> </span><span class="n">upToTick</span><span class="p">,</span>
+<span class="w">                                                  </span><span class="n">uint32</span><span class="o">&amp;</span><span class="w"> </span><span class="n">outNext</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TCallback</span><span class="o">&amp;</span><span class="w"> </span><span class="n">callback</span><span class="p">);</span>
+
+<span class="c1">// One record, if it is still in the ring. An out-parameter, not a struct return, for the FFI.</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">FeatureOutbox::GetOutbound</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">serial</span><span class="p">,</span><span class="w"> </span><span class="n">OutboundAction</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
+</code></pre></div>
+<p><strong><code>upToTick</code> is the last tick the host knows won't be rolled back.</strong> A routed action can't be taken
+back, and after a rollback the re-run ticks reuse serials for what may be different records. Under
+today's lockstep every stepped tick is confirmed, so a host passes the world's current tick. A
+future rollback driver passes its last confirmed tick. The argument is in phase 1, so no reader is
+written that would read ahead of confirmation.</p>
+<p>TotD's server, after each step of its copy of world A, on A's simulation thread:</p>
+<div class="highlight"><pre><span></span><code><span class="k">const</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">skipped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureOutbox</span><span class="o">::</span><span class="n">ForEachOutboundSince</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">NextWanted</span><span class="p">[</span><span class="n">A</span><span class="p">],</span><span class="w"> </span><span class="n">session</span><span class="p">.</span><span class="n">GetSimTime</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">NextWanted</span><span class="p">[</span><span class="n">A</span><span class="p">],</span><span class="w"> </span><span class="p">[</span><span class="o">&amp;</span><span class="p">](</span><span class="k">const</span><span class="w"> </span><span class="n">OutboundAction</span><span class="o">&amp;</span><span class="w"> </span><span class="n">r</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Coordinator</span><span class="p">.</span><span class="n">Enqueue</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span><span class="w">     </span><span class="c1">// decides, logs, and Submits to the match seat of each world concerned</span>
+<span class="p">});</span>
+<span class="c1">// skipped is 0 for a host that reads every step</span>
+</code></pre></div>
+<p><strong>The lead across processes is the driver's.</strong> <code>Submit</code> puts the result in the match seat's open
+turn, which applies <code>InputLead</code> ticks after the target's last stepped tick: about one input delay
+(M3 plan section 4). The host doesn't choose the tick. A game that needs a later one puts it in the
+arguments, and the receiver waits for it.</p>
+<h3 id="reads-drains-and-serials">Reads, drains and serials<a class="headerlink" href="#reads-drains-and-serials" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The sim can't know what a host has read.</strong> A host's position isn't state: it differs between
+  machines and isn't rolled back. So the host keeps its own position, the next serial it wants, and
+  the ring keeps the records.</li>
+<li><strong>A host that reads after every step, up to the confirmed tick, sees every confirmed record
+  exactly once</strong> (section 2). TotD's server is such a host.</li>
+<li><strong>Exactly once across a host restart is the host's job.</strong> TotD's coordinator writes each record's
+  (world, serial) to its match log before it acts, and starts again from the log. Because a host
+  reads only confirmed ticks, (world, serial) names one record for good. A receiver that must not
+  apply something twice can carry the source and serial in the arguments and ignore a repeat.</li>
+<li><strong>A serial gap</strong> means the host fell behind the ring. <code>ForEachOutboundSince</code> returns how many
+  serials it skipped. An empty slot never passes for a record, because each record's <code>Serial</code> is
+  checked against the one asked for.</li>
+<li><strong>After a restore or a rejoin,</strong> the ring holds the restored world's records. A host that takes
+  over a world sets its position from its own log, or to <code>GetNextSerial</code> to skip what an earlier
+  host handled.</li>
+</ul>
+<h2 id="timing-and-replays">Timing and replays<a class="headerlink" href="#timing-and-replays" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Across sessions, a delivered event is an input to the receiving world.</strong> It is a match-seat
+  action that lands on that world's first open tick, about one input delay after the server drains
+  the record. Worlds keep independent clocks, so the sender's tick and the receiver's tick are not
+  related.</li>
+<li><strong>Each world's recording is self-contained,</strong> so each world replays on its own. A phone records
+  only its own world, and a whole match is the server's set of recordings, one per world. A
+  delivered event carries its source world and serial in its arguments, so it can be traced back to
+  the record that caused it.</li>
+<li><strong>In <code>session</code> mode, deliveries are derived, not recorded.</strong> A replay of all the worlds derives
+  them again.</li>
+<li><strong>Exactly once lives in the server's gap between drain and <code>Submit</code>.</strong> The coordinator logs
+  (world, serial) before it acts, and a restarted server resumes from that log.</li>
+</ul>
+<h2 id="5-trust">5. Trust<a class="headerlink" href="#5-trust" title="Permanent link">&para;</a></h2>
+<p><strong>Who may post:</strong> the world's own simulation, meaning C++ features and the world's script, on its
+simulation thread. A host can't post. It sends input, and the simulation decides whether to post.
+Every record is therefore a consequence of inputs that every peer and every recording holds.</p>
+<h3 id="the-sender-of-a-delivery">The sender of a delivery<a class="headerlink" href="#the-sender-of-a-delivery" title="Permanent link">&para;</a></h3>
+<p>A delivery in <code>session</code> mode has <code>Sender = PlayerIndex::World</code>.</p>
+<ul>
+<li><strong>The value.</strong> <code>PlayerIndex::World</code> is a new constant, 128: in the unassigned gap between the
+  players (1 to 32) and the reserved seats (248 to 255), and distinct from 247, which <code>FromValue</code>
+  gives an out-of-range index. <code>IsNone</code>, <code>IsPlayer</code>, <code>IsReserved</code> and <code>IsValid</code> are all false for
+  it. <code>IsWorld</code> is new, and true only for it.</li>
+<li><strong>Session-only gates refuse it.</strong> It isn't <code>None</code>, so <code>set_player_faction</code>, the roster verbs and
+  any game verb gated on <code>Sender.IsNone()</code> refuse a delivery. A script can't post a session-only
+  verb to another world and have it applied with the session's authority.</li>
+<li><strong>No input can carry it.</strong> A queued action from <code>World</code> is refused in <code>ApplySessionActions</code>,
+  because <code>Players::Find</code> finds no seat for an index that isn't valid. It never reaches a world, so
+  the FFI's <code>Phoenix_EnqueueAction</code>, a peer's turn and a playback can't pass as a delivery.
+  <code>LockstepDriver::Submit</code> refuses it too, because no seat has it. Phase 1 adds a test for each.</li>
+<li><strong>It travels with the action.</strong> <code>Sender</code> is part of the <code>Action</code>, so it survives where a handler
+  forwards the action alone, as <code>FeatureTask::SendAction</code> does, where the args would be lost.</li>
+<li><strong>Which world sent it</strong> is <code>SourceWorld</code>, a new field on both <code>FeatureActionArgs</code> and
+  <code>WorldSendActionArgs</code>, which <code>SendAction</code> copies through. Only <code>FeatureOutbox</code> sets it. Every
+  queued action reaches a world with <code>SourceWorld</code> <code>None</code>.</li>
+<li><strong>The poster's <code>Sender</code> is not kept.</strong> If a delivery acted as player 3, it would pass every
+  <code>Sender == owner</code> check written for player 3's own input. "On behalf of" goes in the arguments,
+  where the receiver chooses whether to believe it.</li>
+</ul>
+<p><strong>The phase 1 audit.</strong> A new sender value means every handler that reads <code>Sender</code> has to be
+checked. Those found at <code>3e1eab0e</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Handler</th>
+<th>Reads</th>
+<th>Under <code>World</code></th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Players::ApplyAction</code> (<code>Players.cpp:124-145</code>)</td>
+<td><code>IsNone</code>, <code>Find</code></td>
+<td>Never reached: deliveries skip the session pass</td>
+<td>None. Test that a queued <code>World</code> sender is refused</td>
+</tr>
+<tr>
+<td><code>set_player_faction</code> (<code>FeatureUnlocks.cpp:1863</code>)</td>
+<td><code>IsNone()</code></td>
+<td>Refused</td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>unlock_upgrade</code> (<code>FeatureUnlocks.cpp:1856</code>)</td>
+<td><code>!IsNone()</code>, then <code>Owner::Player(Sender.Value)</code></td>
+<td>Would unlock for "player 128"</td>
+<td>Gate on <code>IsPlayer()</code></td>
+</tr>
+<tr>
+<td><code>unlock_skill</code> (<code>FeatureUnlocks.cpp:1849</code>)</td>
+<td>Owner <code>== Sender.Value</code></td>
+<td>No unit is owned by 128: refused</td>
+<td>Gate on <code>IsPlayer()</code> for clarity</td>
+</tr>
+<tr>
+<td>Selection verbs (<code>FeatureSelection.cpp:140</code>)</td>
+<td><code>Sender.Value</code> as the player, then <code>PlayerSelectionGroups[player * MaxNumGroupsPerPlayer + i]</code> (<code>FeatureSelection.cpp:90</code>, <code>125</code>)</td>
+<td>Indexes <code>PlayerSelectionGroups</code> out of bounds: the array holds players 0 to 32 (<code>PHX_RTS_MAX_PLAYER_SELECTION_GROUPS</code>)</td>
+<td>Bound the lookup, and gate the verbs on <code>IsPlayer()</code></td>
+</tr>
+<tr>
+<td>Command verbs (<code>FeatureOrders.cpp:474</code>)</td>
+<td>The sender's selection, through <code>GetHighestPriorityHandlersForSelection</code> (<code>FeatureOrders.cpp:226-229</code>)</td>
+<td>Reads the sender's selection the same way, so indexes <code>PlayerSelectionGroups</code> out of bounds</td>
+<td>The bounded lookup, and an <code>IsPlayer()</code> gate</td>
+</tr>
+</tbody>
+</table>
+<p>Reserved seats (255 to 248) reach the selection lookup today, through their own turns, and index
+past the array the same way. Phase 1 bounds the lookup itself, so that a sender with no selection
+reads none rather than relying on every caller's gate.</p>
+<p>A game audits its own handlers the same way. TotD's <code>FeatureMatchLink</code> takes its outbound verbs
+from <code>TowerOwner</code> or <code>None</code>, and its inbound verbs from <code>Reserved(0)</code>. A <code>World</code> sender passes
+none of those.</p>
+<h3 id="across-processes">Across processes<a class="headerlink" href="#across-processes" title="Permanent link">&para;</a></h3>
+<p>The host reads records from its own copy of the sender's world, derived from the sender's inputs.
+A client can only lie about its own world, and a lie shows as a hash mismatch on the next exchange
+(the M3 plan's "the phone cannot forge a cross-world event"). The receiver checks the seat the host
+submits as. TotD's handlers take <code>prophecy_arrive</code> and <code>bm_result</code> only from
+<code>PlayerIndex::Reserved(0)</code>, whose authority is the server.</p>
+<h2 id="6-interaction-with-lockstep">6. Interaction with lockstep<a class="headerlink" href="#6-interaction-with-lockstep" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Every peer runs the same session</strong> (symmetric lockstep, <code>session</code> mode): every peer delivers
+  the same records on the same ticks. Nothing goes over the network. A peer's host may read the
+  ring to show what was sent, but it must not route.</li>
+<li><strong>Worlds split across processes, one routing host</strong> (TotD, <code>host</code> mode on the phone and the
+  server alike): both step world A and write the same records into A's ring. The record holds no
+  routing result, so the per-tick hash matches whichever other worlds each process hosts. The
+  phone never reads the ring. The server reads its own copy and routes. Nothing changes in
+  <code>LockstepDriver</code>.</li>
+<li><strong>Several peers that could each route</strong> (a future peer-to-peer game of separate sessions): pick
+  one host to route. Two would route each record twice.</li>
+<li><strong>Rollback (unbuilt).</strong> A rollback takes the ring and <code>NextToRoute</code> back with the world, and
+  <code>session</code>-mode delivery is derived again on the re-run ticks. A <code>host</code>-mode host reads only up to
+  the confirmed tick (section 4), so it never routes a record that a rollback takes away.</li>
+</ul>
+<h2 id="7-the-c-ffi-and-lua-surface">7. The C++, FFI and Lua surface<a class="headerlink" href="#7-the-c-ffi-and-lua-surface" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">PHOENIX_SIM_API</span><span class="w"> </span><span class="n">FeatureOutbox</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IFeature</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_FEATURE_TYPE</span><span class="p">(</span><span class="n">FeatureOutbox</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FEATURE_WORLD_BLOCK</span><span class="p">(</span><span class="n">OutboxBlock</span><span class="p">,</span><span class="w"> </span><span class="n">EBufferBlockType</span><span class="o">::</span><span class="n">Dynamic</span><span class="p">)</span>
+<span class="w">        </span><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">WorldInitialize</span><span class="p">)</span>
+<span class="w">        </span><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">PreUpdate</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// On the world's simulation thread. False if there is no room (section 2), or without the feature.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">Post</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Action</span><span class="o">&amp;</span><span class="w"> </span><span class="n">action</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetRoom</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetNextSerial</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetCapacity</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetRefused</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">GetOutbound</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">serial</span><span class="p">,</span><span class="w"> </span><span class="n">OutboundAction</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
+<span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">TCallback</span><span class="o">&gt;</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">ForEachOutboundSince</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">serial</span><span class="p">,</span><span class="w"> </span><span class="n">simtime_t</span><span class="w"> </span><span class="n">upToTick</span><span class="p">,</span>
+<span class="w">                                       </span><span class="n">uint32</span><span class="o">&amp;</span><span class="w"> </span><span class="n">outNext</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TCallback</span><span class="o">&amp;</span><span class="w"> </span><span class="n">callback</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<ul>
+<li><strong>Reflection</strong> registers <code>Post(world, target, verb, a0..a5)</code> (raw words), <code>GetRoom</code>,
+  <code>GetNextSerial</code>, <code>GetCapacity</code>, <code>GetRefused</code> and <code>GetOutbound</code> under the <code>Phoenix.Outbox</code>
+  namespace, so LuaGen and the FFI bridges generate them. <code>GetOutbound</code> returns through an
+  out-parameter, because a struct return breaks the FFI on MSVC.</li>
+<li><strong>Lua:</strong> <code>Phoenix.Outbox.Post(target, verb, a0, ..., a5) -&gt; bool</code>, with the world injected as for
+  every binding. <code>target</code> and <code>verb</code> are strings, hashed as names, and <code>target</code> is <code>nil</code> for a
+  host-only record. The arguments are integers, as <code>Phoenix_EnqueueAction</code> takes them, and missing
+  ones are 0. A script that sends a fixed-point value sends its raw word.</li>
+<li><strong>Receiving in Lua is not part of this design.</strong> A delivery is an ordinary world action, and
+  scripts don't handle actions today. A game hears it in C++ and raises its own event to its
+  script, as TotD's <code>FeatureMatchLink</code> does. A general script action hook would be its own FR.</li>
+<li><strong>C# / Unity:</strong> nothing in phase 1. A client that wants to show what its world sent can map
+  <code>OutboxBlock</code> from a view, as <code>FxCueReader</code> maps the cue ring.</li>
+</ul>
+<h2 id="8-costs">8. Costs<a class="headerlink" href="#8-costs" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feature not registered</td>
+<td>Nothing: no block, no channel, and <code>Post</code> returns false</td>
+</tr>
+<tr>
+<td>Registered, nothing posted</td>
+<td>784 bytes a world at the default capacity, hashed with the world (one clean chunk under the incremental hash). Each tick in <code>session</code> mode, one compare per world</td>
+</tr>
+<tr>
+<td>Posting</td>
+<td>One 48-byte write. A <code>session</code>-mode delivery is one <code>SendAction</code>, the cost of any action to a world</td>
+</tr>
+<tr>
+<td>Recording</td>
+<td>Nothing extra. The ring is part of the world's pages, and deliveries aren't inputs</td>
+</tr>
+</tbody>
+</table>
+<p><code>PHX_SIM_OUTBOX</code> can go down to 4 (208 bytes a world, 2 posts a tick sustained) for a game that
+posts rarely, or up for a burst-heavy one. The sustained rate is always half the capacity.</p>
+<h2 id="9-alternatives-considered">9. Alternatives considered<a class="headerlink" href="#9-alternatives-considered" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>For</th>
+<th>Against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Session-scope events (#112)</strong>: the sender raises in the session, and a session listener forwards</td>
+<td>Exists; immediate; typed payloads</td>
+<td>Immediate dispatch runs the receiver's code in the middle of the sender's update, which breaks world isolation and any future parallel stepping. No block, so nothing is captured, rolled back or left for a host to drain</td>
+</tr>
+<tr>
+<td><strong>A host-only callback</strong>: <code>Post</code> calls a host delegate</td>
+<td>Simplest for TotD's server; no block</td>
+<td>Not state: a replay, a seek or a rollback calls it again or never. Nothing for one-session games. Runs host code on the simulation thread mid-update. Unhashed, so peers can't see that their posts differ</td>
+</tr>
+<tr>
+<td><strong><code>EnqueueActionAt</code> from the world</strong> (the card's first sketch)</td>
+<td>No new storage; reuses the queue's sender ordering</td>
+<td>The queue is outside the buffer: dropped by <code>ApplyState</code> and restore, recorded as input and then derived again on replay, not rolled back (section 3)</td>
+</tr>
+<tr>
+<td><strong>A feature-level queue in each game</strong> (the interim)</td>
+<td>Works today; the game shapes the record</td>
+<td>Every game rebuilds it, with its own overflow and serial rules and no in-session delivery, Lua binding or FFI</td>
+</tr>
+<tr>
+<td><strong>The ring in <code>WorldBufferBlock</code>, always present</strong></td>
+<td>No feature to register</td>
+<td>784 bytes and a hashed chunk in every world of every game, used or not</td>
+</tr>
+<tr>
+<td><strong>Deliver with <code>Sender = None</code> and check <code>SourceWorld</code></strong></td>
+<td>No new sender value</td>
+<td><code>None</code> is the session's authority. Every existing <code>IsNone()</code> gate would accept a delivery until it learned to check <code>SourceWorld</code>, and <code>SourceWorld</code> is lost where only the <code>Action</code> is forwarded</td>
+</tr>
+<tr>
+<td><strong>A reserved seat as the world sender</strong></td>
+<td>No new <code>PlayerIndex</code> predicate</td>
+<td>Reserved seats belong to the game (TotD's match seat is <code>Reserved(0)</code>), and they pass <code>IsValid</code>, so the roster would have to keep one for it</td>
+</tr>
+<tr>
+<td><strong>Delivered and NoTarget flags on the record</strong></td>
+<td>A host can skip what the session handled</td>
+<td>They depend on which worlds the process hosts, so the hashed block would differ between a phone and a server that step the same world</td>
+</tr>
+<tr>
+<td><strong>A typed payload</strong>, as events carry (up to 128 bytes, reflected)</td>
+<td>Richer records; generated Lua marshaling</td>
+<td>A record becomes an event rather than an action, so the receiver needs a second handling path. 144-byte slots make the ring three times bigger. Six words cover every channel in section 1</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-moving-the-interim-onto-it">10. Moving the interim onto it<a class="headerlink" href="#10-moving-the-interim-onto-it" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Interim (<code>FeatureMatchLink</code>)</th>
+<th>Phoenix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MatchLinkBlock::Outbox[8]</code>, <code>NextSerial</code></td>
+<td>Removed. The game registers <code>FeatureOutbox</code> with <code>"route": "host"</code></td>
+</tr>
+<tr>
+<td><code>OutboundRecord{Serial, Kind, Arg0, Arg1, Tick}</code></td>
+<td><code>OutboundAction{Serial, Tick, Target, Value}</code></td>
+</tr>
+<tr>
+<td><code>EOutboundKind::ProphecySend</code>, <code>BlackMarketClaim</code></td>
+<td><code>Value.Verb</code>: <code>prophecy_send</code>, <code>bm_claim</code> (the M3 plan's names)</td>
+</tr>
+<tr>
+<td><code>Arg0</code>, <code>Arg1</code> (kind and target slot; rotation and card)</td>
+<td><code>Value.Args[0]</code>, <code>Args[1]</code>, unchanged in meaning</td>
+</tr>
+<tr>
+<td><code>Tick</code> = Conclave tick</td>
+<td><code>Tick</code> = session tick. The Conclave tick goes in an argument if the coordinator wants it</td>
+</tr>
+<tr>
+<td>No target field; the slot in <code>Arg1</code></td>
+<td><code>Target</code> <code>None</code>; the slot stays in <code>Args[1]</code></td>
+</tr>
+<tr>
+<td><code>Post(block, tick, kind, a, b)</code> after spending</td>
+<td><code>if (!FeatureOutbox::GetRoom(world)) refuse;</code> then spend, then <code>FeatureOutbox::Post</code></td>
+</tr>
+<tr>
+<td>Serials from 1; <code>DrainOutbox(world, afterSerial, ...)</code>, <code>afterSerial</code> the last read, 0 for none</td>
+<td>Serials from 0; <code>ForEachOutboundSince(world, next, upToTick, next, cb)</code>. Interim serial n is Phoenix serial n - 1, so the server's <code>afterSerial</code> carries over unchanged as <code>next</code>: 0 at the start, which is Phoenix's first serial</td>
+</tr>
+<tr>
+<td>Overwrites the oldest</td>
+<td>Refuses (section 2)</td>
+</tr>
+<tr>
+<td><code>TotD.Match.Send(kind, target, a, b)</code> (Lua, planned)</td>
+<td><code>Phoenix.Outbox.Post(nil, "prophecy_send", kind, targetSlot)</code>, the same <code>Args[0]</code>/<code>Args[1]</code> as the C++ post; or a thin game wrapper over it</td>
+</tr>
+<tr>
+<td>Server drains in <code>OnPostWorldUpdate</code></td>
+<td>Unchanged, on the same thread, with <code>upToTick</code> the session's tick</td>
+</tr>
+</tbody>
+</table>
+<p>The match-seat handlers, the coordinator and the inbound verbs don't change. The state format does,
+which is fine while recordings carry no compatibility promise.</p>
+<h2 id="11-phases">11. Phases<a class="headerlink" href="#11-phases" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Builds</th>
+<th>TotD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><code>FeatureOutbox</code> in <code>Phoenix.Sim</code>: the block, <code>Post</code>, <code>GetRoom</code>, the readers with <code>upToTick</code>, the <code>route</code> config, <code>session</code>-mode delivery in <code>PreUpdate</code>. <code>PlayerIndex::World</code> and <code>IsWorld</code>. <code>SourceWorld</code> on <code>FeatureActionArgs</code> and <code>WorldSendActionArgs</code>. The sender audit (section 5) with its <code>IsPlayer</code> gates, and a bounded <code>PlayerSelectionGroups</code> lookup. Reflection for Lua and the FFI. Docs: a section in <code>docs/sim/core.md</code>. <strong>Tests:</strong> two worlds in one session sending to each other and to themselves; a post from an action handler and one from an update, both arriving the next tick; a reply from a delivery's handler arriving the tick after, in either creation order; ordering within and across worlds and against queued actions; a missing target; <code>host</code> mode never delivering; <code>World</code> refused from the queue, from <code>Submit</code> and by <code>set_player_faction</code>; refusal when the ring is full of the current and previous ticks' records; capture and restore with a record posted but not yet delivered; a recording played back delivering each record once; <code>ForEachOutboundSince</code> gaps and <code>upToTick</code>; the multi-world session through <code>determinism.py</code></td>
+<td>Migrates <code>FeatureMatchLink</code> (section 10)</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>A C# reader mapping the block, and a script action hook (its own FR), on demand</td>
+<td>The phone shows "sent" from the ring instead of from a game event, if wanted</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-open-decisions-for-the-ceo">12. Open decisions for the CEO<a class="headerlink" href="#12-open-decisions-for-the-ceo" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Overflow: refuse, or overwrite the oldest?</strong> <em>Recommend refuse,</em> as deterministic and visible:
+   a loss is counted, logged and attached to the post that caused it. The cost is real: posters must
+   check <code>GetRoom</code> before spending, and a script can ignore the return value. At TotD's rate neither
+   policy ever loses a record. Overwrite is the simpler choice if the CEO weighs that cost higher.</li>
+<li><strong>In-session lead: fixed at one tick, or a per-post delay?</strong> <em>Recommend fixed,</em> counted from the
+   tick the record was posted on. A delay is the receiver's to schedule. A per-post delay keeps
+   records in the ring longer, which needs a bigger ring and a more complicated overflow rule.</li>
+<li><strong>The delivered sender: a new <code>PlayerIndex::World</code>, or <code>None</code>?</strong> <em>Recommend <code>World</code></em> (128), with
+   <code>SourceWorld</code> on the args. <code>None</code> is the session's authority: <code>Players::ApplyAction</code> passes it,
+   and <code>set_player_faction</code> accepts only it. <code>World</code> passes no session-only gate, no input can carry
+   it, and it survives forwarding. Its cost is the phase 1 audit of the six handlers in section 5's
+   table that read <code>Sender</code>, four of which change: <code>unlock_upgrade</code> and <code>unlock_skill</code> gain
+   <code>IsPlayer()</code> gates, and the selection and command verbs gain gates and a bounded lookup.</li>
+<li><strong>Routing modes: one per session, <code>session</code> or <code>host</code>, never both?</strong> <em>Recommend it</em>, with
+   <code>session</code> as the default. Supporting both at once would need a per-record rule for who routes,
+   and a mistake would deliver twice.</li>
+<li><strong>Where it lives: an opt-in <code>FeatureOutbox</code> in <code>Phoenix.Sim</code>, a module of its own, or built into
+   every world?</strong> <em>Recommend the opt-in feature in <code>Phoenix.Sim</code>.</em> It is tied to the session's
+   delivery, needs nothing else, and costs nothing when not registered.</li>
+<li><strong>The payload: one <code>Action</code>, or a typed event-style payload?</strong> <em>Recommend one <code>Action</code>.</em> Six
+   words cover the five channels, and a delivery is then an ordinary action.</li>
+<li><strong>Capacity: a per-build macro, default 16?</strong> <em>Recommend it</em>: <code>PHX_SIM_OUTBOX</code>, a power of two,
+   the same for every peer because every peer runs the same build. 784 bytes a world, and 8 posts a
+   tick sustained.</li>
+<li><strong>TotD's targets: <code>None</code> with the slot in the arguments, or a world id per slot?</strong> <em>Recommend
+   <code>None</code> for M3</em>, since the coordinator decides every record. Giving each slot's world a
+   deterministic id would later let a harness run a whole match in one <code>session</code>-mode session, but
+   the coordinator would then need an in-session form too, which is a larger change than this card.</li>
+</ol>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Phoenix at <code>3e1eab0e</code>:</li>
+<li><code>modules/Phoenix.Sim/Phoenix.Sim/</code>: <code>Session.{h,cpp}</code> (<code>EnqueueAction</code>, <code>EnqueueActionAt</code>,
+    <code>Step</code>, <code>TakeDueActions</code>, <code>ApplySessionActions</code>, <code>ApplyWorldActions</code>, <code>ApplyState</code>);
+    <code>Worlds.{h,cpp}</code> (<code>WorldManager::SendAction</code>, <code>SendActionToWorld</code>, <code>UpdateWorld</code>,
+    <code>SetSimTime</code>, <code>GetWorlds</code>, <code>WorldSendActionArgs</code>); <code>Actions.h</code>; <code>Features.h</code>
+    (<code>FeatureActionArgs</code>, channels); <code>PlayerIndex.h</code>; <code>Players.cpp</code> (<code>ApplyAction</code>, <code>Find</code>);
+    <code>Determinism/SessionRecorder.h</code>, <code>SessionState.h</code> and <code>Recording.h</code>.</li>
+<li><code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>: <code>Effects/FxCue.h</code> and <code>FeatureEffects.{h,cpp}</code>;
+    <code>Unlocks/FeatureUnlocks.cpp:1849-1870</code>; <code>Selection/FeatureSelection.cpp:140</code>;
+    <code>Orders/FeatureOrders.cpp:226-246, 466-478</code>.</li>
+<li><code>modules/Phoenix.Tasks/Phoenix.Tasks.Sim/FeatureTask.cpp</code> (<code>SendAction</code>);
+    <code>modules/Phoenix.Net/Phoenix.Net.Sim/LockstepDriver.h</code>;
+    <code>modules/Phoenix.Sim/Phoenix.Sim.FFI/Sessions/SessionInstance.h</code> (<code>Phoenix_EnqueueAction</code>).</li>
+<li>Docs: <code>docs/sim/events.md</code>, <code>docs/sim/abilities-and-effects.md</code> ("The cue ring"),
+    <code>docs/architecture/sessions-worlds-features.md</code>, <code>docs/proposals/networking.md</code>.</li>
+<li>Tower of the Dead: <code>docs/tech/m3-plan.md</code> (sections 1, 2 and 4, "Sequencing", "Phoenix board
+  cards"), <code>docs/design/gdd.md</code> ("Multiplayer, expanded"), and <code>FeatureMatchLink.{h,cpp}</code> on
+  <code>totd/m3-two-worlds</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../weapons-and-auto-fire/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Weapons and Auto-Fire">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Weapons and Auto-Fire
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../internet-safe-networking/" class="md-footer__link md-footer__link--next" aria-label="Next: Internet-Safe Lockstep">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Internet-Safe Lockstep
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

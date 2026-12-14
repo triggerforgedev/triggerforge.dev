@@ -1,0 +1,4487 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/events/">
+      
+      
+        <link rel="prev" href="../licensee-gaps/">
+      
+      
+        <link rel="next" href="../stats-and-modifiers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Simulation Events - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#simulation-events" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simulation Events
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-question-deferred-or-immediate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question: deferred or immediate?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The question: deferred or immediate?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-immediate-is-the-primitive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why immediate is the primitive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-immediate-costs-and-how-post-covers-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What immediate costs, and how Post covers it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-or-delegates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events or delegates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#module-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module placement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-event-is-an-id-with-a-reflected-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An event is an id with a reflected payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-declared-in-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events declared in script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listening
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Listening">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#listener-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listener sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raising-and-the-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raising, and the stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#posting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-state-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where state lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lua-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lua API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#luagen-work-this-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LuaGen work this needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#re-entering-wasm3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Re-entering wasm3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errors-in-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors in handlers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trigger-system-on-top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The trigger system on top
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-pr-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to PR #97
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-question-deferred-or-immediate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The question: deferred or immediate?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The question: deferred or immediate?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-immediate-is-the-primitive" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why immediate is the primitive
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-immediate-costs-and-how-post-covers-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What immediate costs, and how Post covers it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-or-delegates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events or delegates
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#module-placement" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module placement
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#an-event-is-an-id-with-a-reflected-payload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An event is an id with a reflected payload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#events-declared-in-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events declared in script
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#listening" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listening
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Listening">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#listener-sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Listener sources
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#raising-and-the-stack" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Raising, and the stack
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#posting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Posting
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capture
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#where-state-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where state lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Script">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lua-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lua API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-bridge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The bridge
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#luagen-work-this-needs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LuaGen work this needs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#re-entering-wasm3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Re-entering wasm3
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#errors-in-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Errors in handlers
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-trigger-system-on-top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The trigger system on top
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and rollback
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relationship-to-pr-97" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relationship to PR #97
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#out-of-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#implementation-plan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementation plan
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="simulation-events">Simulation Events<a class="headerlink" href="#simulation-events" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: built</p>
+<p>Shipped on main: <code>Phoenix.Events.Sim</code> with reflected payloads, immediate prioritized dispatch, <code>Post</code>, <code>Capture</code> and generated script bindings.
+Reference: <a href="../../sim/events/">Phoenix.Events.Sim</a>. Code: <code>modules/Phoenix.Events/Phoenix.Events.Sim/</code>.</p>
+</div>
+<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<p>Gameplay code needs to say "this happened" without knowing who cares:</p>
+<ul>
+<li><strong>Features to features.</strong> <code>FeatureUnit::OnUnitKilled</code> marks a unit dead and clears its orders,
+  but nothing else can hear the death. The first licensee's game scans every unit each tick for
+  the Dead flag instead (<a href="../licensee-gaps/">Licensee Gaps</a>, "Unit-died event").</li>
+<li><strong>Features to script.</strong> A script can only run in the fixed lifecycle exports
+  (<code>OnWorldUpdate</code> and friends). It cannot be told that a unit died or a timer expired.</li>
+<li><strong>Script to features, and script to script.</strong> A Lua rule that decides "the boss is enraged"
+  has no way to announce it.</li>
+<li><strong>The trigger system, later.</strong> A trigger is "when <em>event</em>, if <em>conditions</em>, do <em>actions</em>". It
+  needs one uniform way to name an event, read its fields (the "triggering unit"), keep them
+  after a wait, and list every event and its fields in an editor.</li>
+</ul>
+<p><code>TMulticastDelegate</code> already covers the first case for tightly coupled C++ (FeatureECS's
+<code>OnEntityAcquired</code>/<code>OnEntityReleasing</code>/<code>OnEntityReleased</code>). It doesn't cover the rest. See
+<a href="#events-or-delegates">Events or delegates</a> for why exposing delegates to script doesn't close
+the gap.</p>
+<h2 id="the-question-deferred-or-immediate">The question: deferred or immediate?<a class="headerlink" href="#the-question-deferred-or-immediate" title="Permanent link">&para;</a></h2>
+<p><strong>Recommendation: immediate dispatch is the primitive. Deferral is something the raiser chooses
+per call (<code>Post</code>). It is not a property of the event.</strong></p>
+<h3 id="why-immediate-is-the-primitive">Why immediate is the primitive<a class="headerlink" href="#why-immediate-is-the-primitive" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Stack semantics need it.</strong> "A broadcast can trigger other broadcasts, so execution works
+   like a stack" describes synchronous, nested dispatch. A deferred queue drains in FIFO order.
+   The nesting is lost, and with it any notion of "the event currently being handled", which is
+   what trigger event responses ("triggering unit") read.</li>
+<li><strong>Listeners must see the world as the raiser left it.</strong> PR #97 delivers on the tick after the
+   raise. A <code>unit_died</code> handler running on tick N+1 can find the unit already released. A chain
+   A → B → C takes three ticks, and each hop's side effects land a tick later than the code
+   reads.</li>
+<li><strong>Listeners can act before the raiser continues.</strong> A <code>unit_dying</code> listener that revives the
+   unit, or a <code>damage_taken</code> listener that adds a shield, only works if it runs inside the call.
+   That can't be emulated on top of a queue. A queue can be built on top of immediate dispatch.</li>
+</ol>
+<h3 id="what-immediate-costs-and-how-post-covers-it">What immediate costs, and how <code>Post</code> covers it<a class="headerlink" href="#what-immediate-costs-and-how-post-covers-it" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Handlers run inside the raiser's code</strong>, possibly mid-loop. Adding and removing components
+  is already deferred, but acquiring and releasing entities is not, so a listener that spawns or
+  releases entities mid-iteration changes what the raiser walks. A raiser that doesn't want
+  foreign code running mid-loop calls <code>Post</code>. The event is queued and raised at a defined flush
+  point, with the same stack semantics from there on.</li>
+<li><strong>Handlers can't run inside a parallel job.</strong> Script is single-threaded and listener order
+  must be deterministic. Today that costs nothing. Worlds update serially (<code>WorldManager::Step</code>,
+  "TODO (jfarris): parallelize"). The death path is serial too: <code>FeatureVitals::ApplyDamage</code> is
+  called from <code>EffectDamageHandler::Execute</code> and <code>VitalsTask::OnUpdate</code>, and neither Effects nor
+  Tasks use the job system. Parallel code that wants to raise follows the ECS command-buffer
+  pattern: collect inside the job, raise after the join.</li>
+</ul>
+<h3 id="events-or-delegates">Events or delegates<a class="headerlink" href="#events-or-delegates" title="Permanent link">&para;</a></h3>
+<p>The difference between an event and a delegate isn't timing. Both are synchronous. The
+difference is addressing, typing and visibility:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>TMulticastDelegate</code></th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identity</td>
+<td>A C++ object you must hold a reference to</td>
+<td>An <code>FName</code>. Any code, script or data can name it</td>
+</tr>
+<tr>
+<td>Coupling</td>
+<td>The listener links and includes the raiser's module</td>
+<td>The listener needs the payload type, or nothing at all for script</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Compile-time C++ types, one hand-written marshaling path per delegate type</td>
+<td>A reflected struct. Script, triggers, capture and FFI handle every event through reflection</td>
+</tr>
+<tr>
+<td>Script</td>
+<td>Each delegate needs its own binding</td>
+<td>Bindings are generated for every event type</td>
+</tr>
+<tr>
+<td>Keeping it</td>
+<td>Arguments are gone when the call returns</td>
+<td>Capture copies the event out, ref-counted</td>
+</tr>
+<tr>
+<td>Rollback</td>
+<td>Bound targets are host pointers</td>
+<td>Captures and the post queue live in a world block</td>
+</tr>
+</tbody>
+</table>
+<p><strong>"Maybe the real gap is exposing delegates to script via reflection."</strong> Reflection is the right
+lever, but on the payload, not the delegate. A delegate binding would still be one per
+signature. It would put script handler references into C++ delegate storage, which holds host
+pointers and sits outside the world buffer, so rollback and recording can't see it. And it would
+give triggers no uniform identity. Delegates stay the right tool for C++-to-C++ mechanism (sim to
+engine glue, ECS bookkeeping). Events are for gameplay facts that script, data or triggers might
+care about. A useful test: would a designer write a trigger on it?</p>
+<h2 id="design">Design<a class="headerlink" href="#design" title="Permanent link">&para;</a></h2>
+<h3 id="module-placement">Module placement<a class="headerlink" href="#module-placement" title="Permanent link">&para;</a></h3>
+<p>A new module, <code>Phoenix.Events</code> (<code>modules/Phoenix.Events/Phoenix.Events.Sim/</code>, namespace
+<code>Phoenix::Events</code>), depends on <code>Phoenix.Sim</code> only, like <code>Phoenix.Blackboard</code>.</p>
+<p>It has to sit that low. <code>Phoenix.Tasks</code>, a natural raiser of timer events, sits below
+<code>Phoenix.ECS</code>. Anything higher would stop it raising. Payload types live in whichever module
+raises them (<code>UnitDiedEvent</code> in <code>Phoenix.RTS</code>), so the events module never needs to know ECS types.</p>
+<pre class="mermaid"><code>graph BT
+    Sim[Phoenix.Sim] --&gt; Events[Phoenix.Events]
+    Events --&gt; Tasks[Phoenix.Tasks]
+    Events --&gt; ECS[Phoenix.ECS]
+    Events --&gt; Script[Phoenix.Script]
+    ECS --&gt; RTS[Phoenix.RTS]
+    Tasks --&gt; ECS
+    Script --&gt; Lua[Phoenix.Lua]</code></pre>
+<p><code>Phoenix.Script</code> depends on <code>Phoenix.Events</code>, not the other way round: script is one listener
+among many.</p>
+<h3 id="an-event-is-an-id-with-a-reflected-payload">An event is an id with a reflected payload<a class="headerlink" href="#an-event-is-an-id-with-a-reflected-payload" title="Permanent link">&para;</a></h3>
+<p>A payload is a plain struct with reflected fields. An event declaration names an id and its
+payload type, and several events can share one payload:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Phoenix.RTS - payloads are ordinary reflected structs</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">RegionEvent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">RegionId</span><span class="w"> </span><span class="n">Region</span><span class="p">;</span><span class="w"> </span><span class="n">UnitId</span><span class="w"> </span><span class="n">Unit</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">UnitDiedEvent</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">UnitId</span><span class="w"> </span><span class="n">Unit</span><span class="p">;</span><span class="w"> </span><span class="n">EntityId</span><span class="w"> </span><span class="n">Killer</span><span class="p">;</span><span class="w"> </span><span class="n">Vec2</span><span class="w"> </span><span class="n">Position</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// Header: typed keys, inline constexpr TEvent&lt;TPayload&gt;, each registered at static init</span>
+<span class="n">PHX_DECLARE_SIM_EVENT</span><span class="p">(</span><span class="n">RegionEntered</span><span class="p">,</span><span class="w"> </span><span class="n">RegionEvent</span><span class="p">,</span><span class="w">   </span><span class="s">"region_entered"</span><span class="p">);</span>
+<span class="n">PHX_DECLARE_SIM_EVENT</span><span class="p">(</span><span class="n">RegionExited</span><span class="p">,</span><span class="w">  </span><span class="n">RegionEvent</span><span class="p">,</span><span class="w">   </span><span class="s">"region_exited"</span><span class="p">);</span>
+<span class="n">PHX_DECLARE_SIM_EVENT</span><span class="p">(</span><span class="n">UnitDied</span><span class="p">,</span><span class="w">      </span><span class="n">UnitDiedEvent</span><span class="p">,</span><span class="w"> </span><span class="s">"unit_died"</span><span class="p">);</span>
+
+<span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Raise</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">UnitDied</span><span class="p">,</span><span class="w"> </span><span class="n">UnitDiedEvent</span><span class="p">{</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">killer</span><span class="p">,</span><span class="w"> </span><span class="n">position</span><span class="w"> </span><span class="p">});</span>
+<span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Listen</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">RegionEntered</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">RegionEvent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>The typed key makes C++ pass the right payload for each event, checked at compile time. The
+dispatch core is untyped: an id, the payload's <code>TypeDescriptor</code> and a pointer to it. The typed
+calls are thin templates over it:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">EventView</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Id</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">TypeDescriptor</span><span class="o">*</span><span class="w"> </span><span class="n">Type</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">Payload</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">*</span><span class="w"> </span><span class="n">As</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">   </span><span class="c1">// null unless Type is T</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Reflection does the work the original draft of this page did by hand:</p>
+<ul>
+<li><strong>No argument limit and no kind enum.</strong> A payload is whatever its fields are: handles, names,
+  any <code>TFixed</code>, <code>Vec2</code>, <code>Color</code>, nested structs.</li>
+<li><strong>Fields have names.</strong> Script reads <code>e.Unit</code> and <code>e.Position.X</code>, not argument 1 and argument 3.</li>
+<li><strong>The signature registry is just a list.</strong> <code>PHX_DECLARE_SIM_EVENT</code> also adds <code>{ id, name,
+  payload type }</code> to the event registry at static init, from an inline variable beside the key,
+  so every source file including the declaration registers it, however the module was linked.
+  "Sim" keeps the macro apart from the delegates this codebase also calls events (FeatureECS's
+  <code>EntityAcquiredEvent</code>). The fields come from the payload's reflection. Two events claiming one id is a
+  startup error. The registry tells the trigger editor every event and its fields, and tells the
+  build tools what to generate. Build tools already whole-archive the modules they read, so
+  their declarations are present.</li>
+</ul>
+<p><strong>Size.</strong> A payload is at most <strong>128 bytes</strong> (<code>static_assert</code> in <code>PHX_DECLARE_SIM_EVENT</code>), which is
+what a capture slot holds. <code>UnitDiedEvent</code> is 16.</p>
+<p><strong>Padding.</strong> Captured and posted payloads land in a block that gets hashed. A C++ temporary with
+uninitialized padding would hash differently on different machines. <code>PHX_DECLARE_SIM_EVENT</code>
+therefore requires the payload to be trivially copyable and padding-free
+(<code>std::has_unique_object_representations_v</code>), checked at compile time with a message saying so.
+A copy into a block is then a plain <code>memcpy</code>, and nothing is silently dropped.</p>
+<p>This is rarely work for the author. Payloads are made of handles, names and fixed-point values,
+all four or eight bytes and four-aligned, and those pack without gaps. The exceptions are <code>bool</code>
+and <code>uint8</code> fields (a <code>PlayerIndex</code> is one byte), which need widening or an explicit reserved
+field.</p>
+<p>Zeroing padding on copy, using a mask computed from the reflected fields, was considered and
+rejected. Reflection can't tell padding from a field someone forgot to reflect, so such a field
+would read correctly during the raise and as zero after a capture, with no error.</p>
+<h3 id="events-declared-in-script">Events declared in script<a class="headerlink" href="#events-declared-in-script" title="Permanent link">&para;</a></h3>
+<p>A script can't declare a C++ type, so nothing can be generated for an event that only exists in
+Lua. Those events use one built-in payload type:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">DynamicEvent</span><span class="w">            </span><span class="c1">// a reflected struct like any other, 128 bytes</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">EventArg</span><span class="w"> </span><span class="n">Args</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span><span class="w">          </span><span class="c1">// trailing args are Kind None</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">EventArg</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">EEventArgKind</span><span class="w"> </span><span class="n">Kind</span><span class="p">;</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="n">C</span><span class="p">;</span><span class="w"> </span><span class="p">};</span><span class="w">   </span><span class="c1">// Bool, Int, Fixed, Name, Entity, Vec2</span>
+</code></pre></div>
+<p>A script-declared event therefore goes through the same core: stack, <code>Post</code>, capture. A C++
+listener can hear one by id and read <code>As&lt;DynamicEvent&gt;()</code>. An id that isn't in the registry is
+dynamic. Raising a declared id this way is refused, with an error naming the event to raise
+instead, so a declared event never arrives with the wrong shape.</p>
+<h3 id="listening">Listening<a class="headerlink" href="#listening" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="n">EventListenerHandle</span><span class="w"> </span><span class="nf">FeatureEvents::Listen</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="p">,</span><span class="w"> </span><span class="n">EventHandler</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span>
+<span class="n">EventListenerHandle</span><span class="w"> </span><span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Listen</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TEvent</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">TTypedHandler</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w">                </span><span class="nf">FeatureEvents::Unlisten</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">EventListenerHandle</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="n">EventHandler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EventView</span><span class="o">&amp;</span><span class="p">)</span><span class="o">&gt;</span><span class="p">;</span>
+</code></pre></div>
+<ul>
+<li>Listeners are per world. They're registered in <code>OnWorldInitialize</code>, like ECS queries, so the
+  order is the same on every machine. They're code, not state: they live in the feature, not in
+  a block.</li>
+<li><strong>Order:</strong> higher priority first. Within one priority, registration order.</li>
+<li>Changes during a dispatch are safe. A listener added mid-dispatch doesn't receive the event in
+  flight. A listener removed mid-dispatch is skipped if it hasn't run yet. Storage is a
+  <code>std::deque</code>, so adding a listener never moves the handler that is running. Removals are swept
+  once the outermost dispatch returns.</li>
+</ul>
+<h4 id="listener-sources">Listener sources<a class="headerlink" href="#listener-sources" title="Permanent link">&para;</a></h4>
+<p>Some listeners aren't code registered once at world init. They're <strong>state</strong> that changes during
+play: Lua handlers added by <code>On</code>, and later triggers turned on and off by other triggers. That
+state has to live in the world buffer so it rolls back. A host-side listener list can't hold it,
+and one catch-all listener per consumer can't honour priorities. A priority-10 Lua handler must
+run before a priority-5 C++ handler, which in turn runs before a priority-0 Lua handler.</p>
+<p>So a consumer can register a <strong>listener source</strong> at world init:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IEventListenerSource</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// The priorities this source has handlers at for id, read from its block state.</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">GetPriorities</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">TFunctionRef</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">(</span><span class="n">int32</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// Run this source's handlers for the event at one priority, in its own order.</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Dispatch</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">EventView</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">int32</span><span class="w"> </span><span class="n">priority</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">EventListenerHandle</span><span class="w"> </span><span class="nf">FeatureEvents::AddListenerSource</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">IEventListenerSource</span><span class="o">&amp;</span><span class="p">);</span>
+</code></pre></div>
+<p>At each raise, FeatureEvents merges the event's C++ listeners with each source's priorities into
+one descending sequence. When it reaches a priority a source has, it calls <code>Dispatch</code> for that
+source. Within a priority, a source sits where it registered. A source answers from block state,
+so after a rollback it answers from the rolled-back state with no extra bookkeeping. Script is
+the first source, and the trigger system would be the second.</p>
+<h3 id="raising-and-the-stack">Raising, and the stack<a class="headerlink" href="#raising-and-the-stack" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Raise</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TEvent</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">FeatureEvents::Raise</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TypeDescriptor</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+<span class="k">const</span><span class="w"> </span><span class="n">EventView</span><span class="o">*</span><span class="w"> </span><span class="nf">FeatureEvents::GetCurrentEvent</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="p">);</span><span class="w">   </span><span class="c1">// top of the stack</span>
+</code></pre></div>
+<p><code>Raise</code> pushes a frame (an <code>EventView</code> pointing at the caller's payload, with no copy), runs
+every listener, and pops. A listener that raises pushes on top. The stack is empty between
+dispatches, so it needs no block storage and has nothing to roll back.</p>
+<p>Depth is capped at <strong>32</strong>. Past that, <code>Raise</code> logs an error naming the event and the chain, and
+returns <code>false</code>. A listener that re-raises what it hears stops there instead of overflowing the
+native stack.</p>
+<h3 id="posting">Posting<a class="headerlink" href="#posting" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="o">&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Post</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">TEvent</span><span class="o">&lt;</span><span class="n">T</span><span class="o">&gt;&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">T</span><span class="o">&amp;</span><span class="w"> </span><span class="n">payload</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">FeatureEvents::FlushPosted</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">);</span>
+</code></pre></div>
+<p><code>Post</code> copies the event into the world's queue (a Dynamic block). The queue is raised in order at
+the end of the tick, in FeatureEvents' <code>OnPostWorldUpdate</code>, which takes the last place in that
+channel whatever order features are registered in, or earlier by whoever calls <code>FlushPosted</code>, for example a
+feature right after its own loop. A flush raises only what was queued when it began. Events
+posted during the flush wait for the next one, so a handler that posts what it handles can't
+hold up the tick. The queue survives the tick boundary inside the block, so rollback and
+recording see it. <code>Post</code> is sim-thread only, like <code>Raise</code>.</p>
+<h3 id="capture">Capture<a class="headerlink" href="#capture" title="Permanent link">&para;</a></h3>
+<p>This is the Stormgate pattern: copy an event out of the stack so it outlives its dispatch, and
+ref-count it.</p>
+<div class="highlight"><pre><span></span><code><span class="n">CapturedEvent</span><span class="w"> </span><span class="nf">FeatureEvents::Capture</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">);</span><span class="w">                  </span><span class="c1">// the current event</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">FeatureEvents::AddRef</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">CapturedEvent</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">FeatureEvents::Release</span><span class="p">(</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="n">CapturedEvent</span><span class="p">);</span><span class="w">           </span><span class="c1">// frees at zero</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">FeatureEvents::GetCaptured</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">CapturedEvent</span><span class="p">,</span><span class="w"> </span><span class="n">EventView</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li>A captured event is a fixed-size record in the world's Dynamic block: id, payload type id,
+  refcount, generation and 128 payload bytes. It is hashed, snapshotted and recorded with the
+  rest of the world. The payload type id is the <code>TypeDescriptor</code>'s hash, not a pointer, so the
+  record holds no host addresses.</li>
+<li>A <code>CapturedEvent</code> is 32 bits: a 12-bit slot index and a 20-bit generation. A released slot
+  bumps its generation, so a stale handle fails instead of reading someone else's event until one
+  slot has been reused 2^20 times. It fits in a Lua integer and an FFI <code>uint32</code>.</li>
+<li>When the pool is full, <code>Capture</code> returns an invalid handle and logs an error. Leaked captures
+  show up as a pool that never drains. The debug panel can list live captures with their
+  refcounts.</li>
+</ul>
+<h3 id="where-state-lives">Where state lives<a class="headerlink" href="#where-state-lives" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Where</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event registry (id → payload type)</td>
+<td>Process-wide, filled at static init</td>
+<td>Declarations in code, identical everywhere</td>
+</tr>
+<tr>
+<td>Listeners and listener sources</td>
+<td>FeatureEvents, per world</td>
+<td>Code, registered deterministically at world init</td>
+</tr>
+<tr>
+<td>Dispatch stack</td>
+<td>FeatureEvents, per world</td>
+<td>Empty between dispatches</td>
+</tr>
+<tr>
+<td>Captured events</td>
+<td>World Dynamic block</td>
+<td>Outlive the tick: must hash, snapshot and record</td>
+</tr>
+<tr>
+<td>Posted queue</td>
+<td>World Dynamic block</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Script subscriptions (id, priority, count)</td>
+<td>FeatureScript's Dynamic block</td>
+<td>A listener source's state. Must roll back together with the Lua handler table in WASM memory, which lives in that block</td>
+</tr>
+</tbody>
+</table>
+<p>Config, under <code>"FeatureEvents"</code> in the session config: <code>max_captured</code> (default 128) and
+<code>max_posted</code> (default 256). At 148 bytes per record that is about 57 KB per world.</p>
+<h2 id="script">Script<a class="headerlink" href="#script" title="Permanent link">&para;</a></h2>
+<h3 id="lua-api">Lua API<a class="headerlink" href="#lua-api" title="Permanent link">&para;</a></h3>
+<p>Every declared event gets a generated table, named after its declaration:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="py">UnitDied</span><span class="p">.</span><span class="nf">On</span><span class="p">(</span><span class="kr">function</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w">              </span><span class="c1">-- e is a UnitDiedEvent table</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">e</span><span class="p">.</span><span class="py">Killer</span><span class="p">:</span><span class="nf">IsValid</span><span class="p">()</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="kr">end</span>
+<span class="kr">end</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="py">RegionEntered</span><span class="p">.</span><span class="nf">On</span><span class="p">(</span><span class="nv">onEntered</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)</span><span class="w">      </span><span class="c1">-- optional priority, higher first</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="py">UnitDied</span><span class="p">.</span><span class="py">Raise</span><span class="p">{</span><span class="w"> </span><span class="nv">Unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">u</span><span class="p">,</span><span class="w"> </span><span class="nv">Killer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">k</span><span class="p">,</span><span class="w"> </span><span class="nv">Position</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">p</span><span class="w"> </span><span class="p">}</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="py">UnitDied</span><span class="p">.</span><span class="py">Post</span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="py">UnitDied</span><span class="p">.</span><span class="nf">Off</span><span class="p">(</span><span class="nv">fn</span><span class="p">)</span>
+</code></pre></div>
+<p>Script-declared events, and lookup by id, use the generic calls:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">On</span><span class="p">(</span><span class="s2">"boss_enraged"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">e</span><span class="p">)</span><span class="w"> </span><span class="kd">local</span><span class="w"> </span><span class="nv">boss</span><span class="p">,</span><span class="w"> </span><span class="nv">stacks</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">e</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="nv">e</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="kr">end</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Raise</span><span class="p">(</span><span class="s2">"boss_enraged"</span><span class="p">,</span><span class="w"> </span><span class="nv">boss</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">   </span><span class="c1">-- DynamicEvent; immediate; true if raised</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Post</span><span class="p">(</span><span class="s2">"boss_enraged"</span><span class="p">,</span><span class="w"> </span><span class="nv">boss</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Off</span><span class="p">(</span><span class="s2">"boss_enraged"</span><span class="p">,</span><span class="w"> </span><span class="nv">fn</span><span class="p">)</span>
+
+<span class="kd">local</span><span class="w"> </span><span class="nv">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Capture</span><span class="p">()</span><span class="w">              </span><span class="c1">-- inside any handler: keep this event</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Recall</span><span class="p">(</span><span class="nv">h</span><span class="p">)</span><span class="w">              </span><span class="c1">-- later: the same table the handler got</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Events</span><span class="p">.</span><span class="nf">Release</span><span class="p">(</span><span class="nv">h</span><span class="p">)</span>
+</code></pre></div>
+<p>A handler always receives one table. For a declared event it has the payload's fields by name.
+That is not just style: reflected fields are kept in a <code>std::map</code>, so their order is alphabetical,
+not declaration order, and positional arguments would be unreadable. For a <code>DynamicEvent</code> the
+table is the array of arguments. <code>Phoenix.d.lua</code> annotates every generated <code>On</code> with its payload
+type, so editors autocomplete <code>e.</code>.</p>
+<p>In the dynamic form, Lua values map by type: boolean → <code>Bool</code>, integer → <code>Int</code>, float → <code>Fixed</code>,
+<code>Entity</code> handle → <code>Entity</code>, <code>Vec2</code> → <code>Vec2</code>, string → its hash as a <code>Name</code>.</p>
+<h3 id="the-bridge">The bridge<a class="headerlink" href="#the-bridge" title="Permanent link">&para;</a></h3>
+<p><code>Phoenix.Script</code> registers a <a href="#listener-sources">listener source</a> per world. Its state is the
+world's <strong>subscription table</strong> in <code>FeatureScriptDynamicBlock</code>: sorted <code>(id, priority)</code> pairs,
+each with a handler count. <code>On</code> increments the pair, adding it if new. <code>Off</code> decrements it and
+removes it at zero. The Lua side keeps one handler list per pair, in the order handlers were
+added. <code>GetPriorities</code> is a binary search over the table, so events no script listens to cost a
+lookup, not a WASM call. <code>Dispatch</code> calls into Lua once for each priority it has.</p>
+<p>Both directions go through lua.wasm's exported event buffer:</p>
+<ul>
+<li><strong>To Lua.</strong> The host writes the payload into the buffer in the flattened layout the generated
+  code already uses for structs (<code>WriteStructToWasmMemory</code>), then calls the
+  <code>OnEvent(id, typeId, priority)</code> export. LuaGen generates one switch over payload type ids that
+  reads the fields back and calls the struct's existing <code>_phx_pack_&lt;Struct&gt;</code> helper. Handlers
+  for <code>RegionEntered</code> and <code>RegionExited</code> share the <code>RegionEvent</code> case.</li>
+<li><strong>From Lua.</strong> The generated <code>Raise</code> unpacks the Lua table with the payload's existing
+  <code>_phx_unpack_&lt;Struct&gt;</code> helper, which rejects a wrong field by name ("UnitDiedEvent.Killer is a
+  table, got number"), writes it into the buffer, and calls one host import,
+  <code>Phoenix.Events._RaiseStaged(id, typeId, deferred)</code>. The host checks the type against the
+  registry, rebuilds the struct from the buffer with a read counterpart of
+  <code>WriteStructToWasmMemory</code>, and dispatches. It copies first, so a nested Lua raise can reuse the
+  buffer.</li>
+</ul>
+<p>Using the buffer instead of flattened import parameters avoids the 32-byte cap on struct
+parameters (<code>Script::IsExpandableStruct</code>). The <code>DynamicEvent</code> path is hand-written in lua.wasm,
+because its shape is per raise, not per type.</p>
+<p>Ids cross the boundary as integer hashes, not <code>FName</code> parameters. Generated bindings read an
+<code>FName</code> parameter with <code>luaL_checkstring</code> (<code>PhoenixLuaGen.cpp</code>), which would turn a hash passed
+as a number into its decimal text and hash that.</p>
+<h3 id="luagen-work-this-needs">LuaGen work this needs<a class="headerlink" href="#luagen-work-this-needs" title="Permanent link">&para;</a></h3>
+<p>The current generator gets two things wrong for event payloads, and both are fixes every
+reflected struct benefits from:</p>
+<ol>
+<li><strong>Entities.</strong> Lua had three shapes for an entity: <code>{ Id = n }</code> for <code>EntityId</code> through
+   reflection, a plain integer for <code>UnitId</code> and the other derived handles, and <code>{ _id = n }</code> for
+   <code>Phoenix.Entity</code> / <code>Phoenix.Unit</code> objects. None accepted the others. Decided: an entity is its
+   integer id everywhere in script. Integers compare with <code>==</code> and key tables, which a fresh
+   handle table per crossing does not, and nothing is allocated per crossing. <code>EntityId</code>'s
+   reflection carries <code>ScriptInteger</code> metadata so the script layer treats it as an integer, and a
+   class's methods are plain functions taking the entity first: <code>Phoenix.Unit.IsValid(u)</code>, not
+   <code>u:IsValid()</code>.</li>
+<li><strong>The 32-byte struct cap.</strong> <code>CollectStructTypes</code> skips every struct over 32 bytes, so a larger
+   payload would get no pack or unpack helpers. Payload types are exempt, since they travel
+   through the buffer and never as flattened parameters.</li>
+</ol>
+<p>LuaGen and WasmGen also gain <code>Phoenix.Events.Sim</code> in their module lists. LuaGen reads the event
+registry and generates the payload type switch and the per-event <code>On</code>/<code>Off</code>/<code>Raise</code>/<code>Post</code>
+tables.</p>
+<h3 id="re-entering-wasm3">Re-entering wasm3<a class="headerlink" href="#re-entering-wasm3" title="Permanent link">&para;</a></h3>
+<p>Immediate dispatch means Lua can raise an event that a Lua handler hears: Lua calls a host
+import, the host dispatches, and the host calls <code>OnEvent</code>, all while the outer WASM call is still
+running. wasm3 doesn't support that as shipped. <code>m3_Call</code> always writes its arguments at
+<code>runtime-&gt;stack</code>, the base of the stack, and runs from there (<code>m3_env.c</code> at the pinned
+revision), which would overwrite the frames of the call still in progress.</p>
+<p>The fix is small and has precedent. <code>WasmEnvironment</code> already re-enters compiled WASM from a host
+import for Emscripten's <code>invoke_*</code> (<code>DispatchTableCall</code>), by placing the callee's frame above the
+import's own slots. The same idea applies to exports. The host trampoline records the top of the
+import's frame. A <code>CallExport</code> made while an import is running points <code>runtime-&gt;stack</code> there for
+the call and restores it afterwards. <code>m3_GetResults</code> reads from the same base, so results come
+back correctly. The stack limit is unchanged, so overflow is still caught. Lua tolerates the
+nesting: <code>OnEvent</code> runs as a nested call on the same <code>lua_State</code>, the way any C function calls
+back into Lua.</p>
+<h3 id="errors-in-handlers">Errors in handlers<a class="headerlink" href="#errors-in-handlers" title="Permanent link">&para;</a></h3>
+<p><code>pcall</code> doesn't catch errors inside lua.wasm today. Lua's <code>longjmp</code> reaches the host's
+<code>_emscripten_throw_longjmp</code>, which returns a trap and abandons the whole WASM call. A failing
+nested handler therefore abandons only the nested call, which is no worse than a failing
+top-level callback today: the Lua state leaks the abandoned frames and carries on.</p>
+<p>The real fix is separate work. lua.wasm already exports <code>setThrew</code>, <code>_emscripten_stack_restore</code>
+and <code>emscripten_stack_get_current</code>, so <code>DispatchTableCall</code> can implement Emscripten's invoke
+protocol: save the stack pointer, run, and on the longjmp trap restore it, call <code>setThrew(1, 0)</code>
+and return normally. That makes <code>pcall</code> work. It also turns script errors from traps into
+caught, printed Lua errors, so error reporting (<code>WasmEnvironment::GetErrorCount</code>, and the tests
+that read error-level logs) has to move with it. That's why it is a follow-up and not part of
+this change.</p>
+<h2 id="the-trigger-system-on-top">The trigger system on top<a class="headerlink" href="#the-trigger-system-on-top" title="Permanent link">&para;</a></h2>
+<p>Nothing here is trigger-specific, but each trigger concept maps onto an event concept:</p>
+<table>
+<thead>
+<tr>
+<th>Trigger concept</th>
+<th>Built from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trigger event ("a unit dies")</td>
+<td>A listener source whose state is the enabled triggers, in a world block</td>
+</tr>
+<tr>
+<td>The editor's event list</td>
+<td>The id → type registry</td>
+</tr>
+<tr>
+<td>Event response ("dying unit")</td>
+<td>A field of the current event's payload, read through reflection: <code>UnitDiedEvent::Unit</code></td>
+</tr>
+<tr>
+<td>Wait, then use the response</td>
+<td><code>Capture</code> before the wait, read the capture after, <code>Release</code> when the trigger thread ends</td>
+</tr>
+<tr>
+<td>Custom script event</td>
+<td><code>DynamicEvent</code></td>
+</tr>
+</tbody>
+</table>
+<p>Because responses are reflected fields, the editor can offer "Unit (UnitId)" for any event
+without a hand-written table per event.</p>
+<h2 id="determinism-and-rollback">Determinism and rollback<a class="headerlink" href="#determinism-and-rollback" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Listener order is priority, then registration order. Registration happens in world
+  initialization, which runs in the same order everywhere. Sources answer from block state.</li>
+<li>Raises happen on the world's sim thread in deterministic code, so dispatch order is
+  deterministic.</li>
+<li>Everything that outlives a dispatch (captures, the post queue, script subscriptions) lives in
+  the world buffer. Blocks are zeroed when laid out (<code>BlockBuffer.cpp</code>), payloads have no
+  padding, and records store type hashes rather than pointers, so every byte hashes the same
+  everywhere.</li>
+<li>Lua handler tables live in WASM linear memory, which is already in the world buffer.</li>
+</ul>
+<h2 id="relationship-to-pr-97">Relationship to PR #97<a class="headerlink" href="#relationship-to-pr-97" title="Permanent link">&para;</a></h2>
+<p>PR #97 bundles four changes. This design replaces one of them: host-to-script events
+(<code>FeatureScript::RaiseEvent</code>, its per-world queue, delivery at <code>OnPreWorldUpdate</code> the next tick).
+The other three are independent and stay as they are: game modules in <code>lua.wasm</code>, <code>lua.wasm</code>
+from host bytes, and script lists and reload.</p>
+<p>PR #97's tagged 16-byte argument survives as <code>EventArg</code>, now used only for script-declared
+events. So do the shape of the Lua prelude (<code>On</code>/<code>Off</code>, copy the handler list before dispatch)
+and the event-buffer export. What changes:</p>
+<ul>
+<li>Events become a standalone module, not FeatureScript API.</li>
+<li>Payloads are reflected structs with generated marshaling, not positional arguments.</li>
+<li>Dispatch is immediate, with <code>Post</code> for deferral, instead of always next tick.</li>
+<li>Script is one listener among many.</li>
+<li>Capture is added.</li>
+<li>The prelude extends <code>Phoenix.Events</code> instead of replacing it (<code>Phoenix.Events = {}</code> would wipe
+  generated bindings registered under that namespace).</li>
+</ul>
+<p>PR #97 also adds <code>PHX_EXTRA_SCRIPT_MODULES</code> so out-of-tree modules reach LuaGen. That is what
+lets a licensee's own event types get generated bindings, so this design wants it to land. The
+two PRs touch the same lines in <code>lua_wasm.c</code> and <code>FeatureScript</code>, so whichever merges second
+rebases.</p>
+<h2 id="out-of-scope">Out of scope<a class="headerlink" href="#out-of-scope" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Producers.</strong> <code>UnitDied</code> from <code>FeatureUnit::OnUnitKilled</code>, and <code>TimerExpired</code> from
+  FeatureTimers. Each is a few lines once the module exists, but the names and fields are part
+  of the game API and deserve their own review.</li>
+<li><strong>Session-level events</strong> (no world: player joined, world created). Added: see <a href="../../sim/events/#worlds-and-the-session">the reference</a>.</li>
+<li><strong>Raising from parallel jobs.</strong> This would need per-thread buffers merged in a deterministic
+  order.</li>
+<li><strong>The Unity/FFI surface.</strong> FFIGen already marshals reflected structs, so engine-side listeners
+  are a natural next step, but what the engine should hear (and when, relative to presentation)
+  is its own design.</li>
+<li><strong>An editor panel</strong> showing the event log and live captures.</li>
+<li><strong>The <code>pcall</code> fix</strong> described above.</li>
+<li><strong>Entity events from FeatureECS.</strong> ECS sits above <code>Phoenix.Events</code>, so it can raise
+  <code>EntityAcquired</code>/<code>EntityReleased</code> (payload <code>{ EntityId Entity }</code>) next to its delegates. They
+  fire for every entity, so each raise is guarded by <code>FeatureEvents::HasListeners(world, id)</code>:
+  one lookup when nobody listens. The delegates stay, because engine glue uses them.</li>
+</ul>
+<h2 id="decisions">Decisions<a class="headerlink" href="#decisions" title="Permanent link">&para;</a></h2>
+<p>Settled in review on 2026-10-04 and 2026-10-05:</p>
+<ol>
+<li><strong>Several events can share a payload type.</strong> <code>RegionEntered</code> and <code>RegionExited</code> both carry
+   <code>RegionEvent</code>, so events are declared with <code>PHX_DECLARE_SIM_EVENT(Name, Payload, "id")</code> and
+   listed in an event registry, rather than marked on the payload type.</li>
+<li><strong>Payloads must be padding-free, checked at compile time.</strong> That is the safest option and
+   rarely costs anything. Zeroing padding on copy was rejected because it can silently zero a
+   field someone forgot to reflect (see <a href="#an-event-is-an-id-with-a-reflected-payload">Padding</a>).</li>
+<li><strong><code>Post</code> flushes at the end of the tick.</strong></li>
+<li><strong>Listeners have priorities from the start</strong>, higher first, ties in registration order. Script
+   and triggers take part through listener sources.</li>
+<li><strong>FeatureECS may raise entity events later</strong>, guarded by <code>HasListeners</code>. See
+   <a href="#out-of-scope">Out of scope</a>.</li>
+<li><strong>An entity is its integer id in script</strong>, everywhere (see <a href="#luagen-work-this-needs">LuaGen work this
+   needs</a>).</li>
+</ol>
+<h2 id="implementation-plan">Implementation plan<a class="headerlink" href="#implementation-plan" title="Permanent link">&para;</a></h2>
+<p>One PR, in reviewable commits:</p>
+<ol>
+<li><strong>Entities as integers in script</strong>, with the in-repo scripts and Lua tests updated.</li>
+<li><strong>The <code>Phoenix.Events</code> module:</strong> <code>PHX_DECLARE_SIM_EVENT</code>, the event
+   registry, FeatureEvents (listen with priority, listener sources, raise,
+   stack, post, capture), <code>DynamicEvent</code>, the generic script bindings (<code>Capture</code>, <code>AddRef</code>,
+   <code>Release</code>), and unit tests for priority order, sources interleaving with C++ listeners,
+   nesting, the depth cap, mutation during dispatch, capture generations, duplicate ids and the post flush.</li>
+<li><strong><code>Phoenix.Script</code>:</strong> wasm3 re-entrancy in <code>WasmEnvironment</code>, the subscription table and the
+   script listener source, the buffer read counterpart of <code>WriteStructToWasmMemory</code>, and
+   <code>_RaiseStaged</code>.</li>
+<li><strong>Generation and lua.wasm:</strong> LuaGen's payload type switch and per-event tables, the lua.wasm
+   prelude, exports and <code>DynamicEvent</code> path, <code>Phoenix.d.lua</code>, and module lists. Lua tests: C++
+   raises to Lua, Lua raises a declared event to C++, two events sharing a payload, a wrong field
+   rejected by name, Lua and C++ handlers interleaving by priority, Lua to C++ to Lua nested (the
+   re-entrancy case), dynamic events both ways, capture and recall across ticks, <code>Off</code>.</li>
+<li><strong>Docs:</strong> a <code>docs/sim/events.md</code> reference page; this proposal marked implemented.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../licensee-gaps/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Licensee Gaps, October 2026">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Licensee Gaps, October 2026
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../stats-and-modifiers/" class="md-footer__link md-footer__link--next" aria-label="Next: Stats and Modifiers">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Stats and Modifiers
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4439 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/expressions/">
+      
+      
+        <link rel="prev" href="../stats-and-modifiers/">
+      
+      
+        <link rel="next" href="../skill-and-tech-trees/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Expressions - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#expressions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Expressions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-expressions-are-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What expressions are not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-module-of-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A module of its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-lds-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What LDS changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The registry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The registry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#named-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Named formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-expressions-at-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating expressions at runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-player-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-player overrides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scope types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-slot-exposes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a slot exposes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#name-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Name resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blackboard-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blackboard keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-expressions-are-not" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What expressions are not
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-shape" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The shape
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The shape">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-module-of-its-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A module of its own
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-lds-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What LDS changes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-registry" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The registry
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The registry">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#named-formulas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Named formulas
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#creating-expressions-at-runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Creating expressions at runtime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#per-player-overrides" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Per-player overrides
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope types
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Scope types">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-slot-exposes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a slot exposes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#name-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Name resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#aliases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Aliases
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#blackboard-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Blackboard keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#phasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="expressions">Expressions<a class="headerlink" href="#expressions" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: partly built</p>
+<p>Built, phases 1 to 5: typed blackboard keys; the language, compiler and VM in <code>Phoenix.Expression.Sim</code>; formulas in LDS data, compiled and evaluated by <code>FeatureExpression</code>; the <code>EffectNode</code> scope; and validators on abilities, effects and responses.
+Not built: the dynamic tier (runtime <code>Create</code>, writes to the world's dynamic catalog, <code>AssignToLDS</code>), per-player overrides, and the editor tooling.
+Reference: <a href="../../sim/data-lds/">LDS and data</a>. Code: <code>modules/Phoenix.Expression/Phoenix.Expression.Sim/</code>.</p>
+</div>
+<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<p>Every number in LDS data is a literal. <code>EffectDamage.amount</code> is <code>10</code>, and it stays <code>10</code> whatever
+the source has researched, whatever buffs it carries and whatever state the target is in.
+Designers hit that wall quickly: damage that scales with an upgrade, a heal that returns a share
+of the damage dealt, a bonus against wounded targets. Upgrades are per player and permanent, and
+are covered by <a href="#per-player-overrides">per-player overrides</a>. Expressions cover the rest, and are
+how overrides compose.</p>
+<p>Each time, the workaround so far has been a new schema field and new C++ for one formula:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>The formula it hard-codes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TagBonus.amount</code> + <code>AmountIsScalar</code></td>
+<td><code>amount</code>, or <code>amount</code> times the effect's damage, when the target has a tag</td>
+</tr>
+<tr>
+<td><code>ResponseDamage.amount_scalar</code>, <code>clamp</code>, <code>clamp_remainder_scalar</code></td>
+<td>scale and clamp the damage of the effect being responded to</td>
+</tr>
+<tr>
+<td><code>EffectHeal.damage_fraction</code> (staged abilities, PR #98)</td>
+<td><code>amount + fraction * damage</code>, for life steal</td>
+</tr>
+</tbody>
+</table>
+<p>An expression is a designer-written formula stored where a literal would be, evaluated against
+live simulation state when the property is read:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=super * (target.health &lt; target.health_max / 2 ? 1.5 : 1) + 2 * target.stacks('Expose')"</span>
+</code></pre></div>
+<p>With expressions, life steal is <code>"amount": "=0.15 * parent.damage"</code> on an ordinary heal, and the
+three rows above become data.</p>
+<h3 id="what-expressions-are-not">What expressions are not<a class="headerlink" href="#what-expressions-are-not" title="Permanent link">&para;</a></h3>
+<p><strong>Not a scripting language.</strong> No loops, no assignment, no side effects. A formula reads state and
+returns a number or a bool. Logic that has to <em>do</em> things is a building block: an effect handler
+in C++, or one in Lua once script building blocks exist.</p>
+<p><strong>Not Lua.</strong> Phoenix already runs Lua, but not in a way that suits a formula evaluated on every
+hit:</p>
+<ul>
+<li>Numbers cross into Lua as doubles and back through a cast, so a formula's arithmetic is not the
+  fixed-point arithmetic C++ does.</li>
+<li>Lua is interpreted inside WebAssembly, which wasm3 interprets in turn, and source is compiled
+  on every <code>RunString</code>.</li>
+<li>The host cannot call a Lua function with arguments and get a result back yet.</li>
+</ul>
+<p>A battle deals thousands of hits a tick. Formulas need to cost tens of nanoseconds, not
+microseconds.</p>
+<p><strong>Not stat modifiers.</strong> An expression only sees new state when its property is read again. Some
+properties are read on every use: damage on every hit, weapon ranges and timings on every attack.
+Others are read once and copied into a component: vital <code>max</code> and <code>regen</code> at spawn, unit radii at
+spawn, movement speed when a move starts. An upgrade that overrides <code>VitalStats.max</code> reaches
+only units spawned after the research. Values cached in components need a modifier system that
+recomputes them and writes the result back, which is separate work (see
+<a href="#open-questions">Open questions</a>). Any value property may hold a formula, so a formula on a
+property read only at spawn is evaluated only then. Tooling should show which properties are read
+that way.</p>
+<h2 id="the-shape">The shape<a class="headerlink" href="#the-shape" title="Permanent link">&para;</a></h2>
+<h3 id="a-module-of-its-own">A module of its own<a class="headerlink" href="#a-module-of-its-own" title="Permanent link">&para;</a></h3>
+<p>Expressions live in <code>modules/Phoenix.Expression/Phoenix.Expression.Sim/</code>. LDS is the first
+consumer, not the owner, and does not depend on the module.</p>
+<div class="highlight"><pre><span></span><code>Phoenix.RTS ──────────► Phoenix.Expression.Sim ──► Phoenix.LDS.Sim
+   registers scope         compiler, VM,           ──► Phoenix.ECS.Sim
+   types, native           FeatureExpression,      ──► Phoenix.Blackboard.Sim
+   functions, aliases      scope-type registry,    ──► Phoenix.Sim
+                           LDS/ECS/blackboard
+                           member providers
+</code></pre></div>
+<p>The module contains:</p>
+<ul>
+<li><strong>The compiler</strong>: tokenizer, parser, name resolution, type checking, constant folding and
+  bytecode emission.</li>
+<li><strong>The VM</strong>: a stack machine over fixed-point numbers.</li>
+<li><strong><code>FeatureExpression</code></strong>: the registry of compiled expressions, in a static and a dynamic tier
+  (<a href="#the-registry">below</a>).</li>
+<li><strong>The scope-type registry</strong>: what a formula may read in each context
+  (<a href="#scope-types">below</a>).</li>
+<li><strong>The generic member providers</strong>: LDS data, reflected component fields and blackboard values.</li>
+</ul>
+<p>Game-specific vocabulary (<code>health</code>, buff stacks) comes from the modules that own that
+state, which depend on <code>Phoenix.Expression.Sim</code> and register it.</p>
+<h3 id="what-lds-changes">What LDS changes<a class="headerlink" href="#what-lds-changes" title="Permanent link">&para;</a></h3>
+<p>LDS stores formulas without knowing their language. It depends on nothing in
+<code>Phoenix.Expression</code>; the evaluator registers itself with LDS instead.</p>
+<ul>
+<li>
+<p><strong>Any value property may hold a formula,</strong> with no per-property flag: numbers, bools, names,
+  enums and object references. Arrays, objects, flags, text and assets may not, since nothing
+  reads a computed size or string. An object writes a formula as a string starting with <code>=</code>, or
+  <code>@Name</code> for a named formula, where a literal would go:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=super * 1.5"</span>
+</code></pre></div>
+</li>
+</ul>
+<p>Elsewhere such a string is the literal it looks like.
+- <strong>A type declares its scope once,</strong> and every type derived from it inherits it:</p>
+<div class="highlight"><pre><span></span><code>```json
+{ "id": "Effect", "type": "Object", "expression_scope": "EffectNode", ... }
+```
+</code></pre></div>
+<p>A formula is compiled against the scope its object's type declares.
+- <strong>The record holds the formula; the catalog keeps its source.</strong> The record has type
+  <code>Expression</code> and its payload is the source's hash. The catalog keeps each formula's source, the
+  type its property declares, and an enum's items. Today <code>Text</code> keeps its string only in the
+  FName name-entry table, which <code>Name.h</code> marks as not safe for stateful use, so the source can't
+  live there.
+- <strong>Reads don't change.</strong> A typed read (<code>GetValue</code>, <code>TryGetValue</code>, and the pointers built on
+  them) that reaches a formula record hands it to the evaluator, which returns a value of the
+  property's type. A context with no evaluator, or a formula without a value, reads as the
+  property's declared default; it never reinterprets the hash as a number.
+- <strong>The query context carries the scope.</strong> <code>LDSFeatureQueryContext::WithExpressionScope</code> attaches
+  the values formulas read. LDS treats them as opaque; whoever reads fills them in, such as an
+  effect while it runs.
+- <strong><code>Expression#T</code></strong> (as on <code>Validator.execute</code>) is a property of type <code>T</code> whose objects always
+  write a formula.
+- <strong><code>super</code> reads below the record that holds the formula.</strong> <code>ExcludingRecord</code> gives the same
+  read with that record removed, by walking the catalogs. Exclusions accumulate, so <code>super</code>
+  inside <code>super</code> keeps going down.
+- <strong>Formulas compile once every feature has registered what they may refer to:</strong> the session's
+  when the first world initializes, and each world's as it initializes.</p>
+<p>Inheritance needs nothing new. An expression record sits in the catalog like any other, so a
+child object inherits its parent's formula, and a child's literal shadows it.</p>
+<h2 id="the-language">The language<a class="headerlink" href="#the-language" title="Permanent link">&para;</a></h2>
+<p>A formula is one expression:</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Literals</td>
+<td><code>10</code>, <code>0.15</code>, <code>true</code>, <code>'HealthVital'</code> (a name, only as an argument)</td>
+</tr>
+<tr>
+<td>Arithmetic</td>
+<td><code>+ - * /</code>, unary <code>-</code>, <code>^</code> (a whole power: <code>0.85 ^ self.jump</code>)</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td><code>== != &lt; &lt;= &gt; &gt;=</code></td>
+</tr>
+<tr>
+<td>Logic</td>
+<td><code>and</code>, <code>or</code>, <code>not</code></td>
+</tr>
+<tr>
+<td>Conditional</td>
+<td><code>target.health &lt; 50 ? 2 : 1</code></td>
+</tr>
+<tr>
+<td>Fallback</td>
+<td><code>target.health ?? 0</code></td>
+</tr>
+<tr>
+<td>Built-in functions</td>
+<td><code>min</code>, <code>max</code>, <code>clamp</code>, <code>abs</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>sqrt</code>, <code>lerp</code>; <code>vector(x, y)</code>, <code>distance(a, b)</code>, and <code>v.x</code> and <code>v.y</code>, on two-component vectors, which have no arithmetic of their own; <code>choose(i, a, b, ...)</code>, the <code>i</code>th value after <code>i</code> from 1, absent past either end, evaluating only the value it picks; <code>random()</code> and <code>chance(p)</code>, drawn from the world's random stream (see <strong>Chance</strong> below)</td>
+</tr>
+<tr>
+<td>Members</td>
+<td><code>target.health</code>, <code>self.damage</code>, <code>data.tag_bonuses[0].amount</code></td>
+</tr>
+<tr>
+<td>Calls</td>
+<td><code>vital(target, 'ManaVital')</code>, <code>formula('WoundedBonus')</code></td>
+</tr>
+<tr>
+<td><code>super</code></td>
+<td>the value this formula's record shadows</td>
+</tr>
+</tbody>
+</table>
+<p>The built-in functions are the ones <code>FixedMath.h</code> provides. It has no <code>pow</code>, <code>exp</code> or <code>log</code>, so
+the language has none either. <code>^</code> takes only a whole exponent and multiplies repeatedly, so it is
+exact; a fractional one is absent.</p>
+<p><strong>Numbers.</strong> Every number is one internal type, <code>TFixed&lt;16, int64&gt;</code>. The result converts to the
+property's type (<code>Value</code>, <code>Time</code>, <code>Speed</code>, <code>Angle</code>...) at the end and saturates if it does not
+fit. Division by zero yields <em>absent</em> (below) rather than reaching fixed-point division, which
+does not check. Evaluation is integer arithmetic throughout, so it is bit-identical on every
+platform.</p>
+<p><strong>Absent.</strong> A read that fails at runtime does not stop evaluation. Reading a dead target's
+health, a component the entity lacks, an unset blackboard value or a missing LDS record yields
+<em>absent</em>. Absent propagates through arithmetic and comparisons. <code>??</code> replaces it:
+<code>target.health ?? 0</code>. A formula that is absent at the end returns the property's declared
+default and reports a diagnostic (<a href="#validation">Validation</a>).</p>
+<p><strong><code>super</code>.</strong> A property's value is found by searching the layers in order: the player's
+overrides, the world's dynamic layer, the world's static data, the session's dynamic layer, the
+session's static data, then the type default. Static data is searched object by object, an
+object's own records before its base's. <code>super</code> is the value that search finds <em>after</em> the record
+holding the formula, as if that record were not there.</p>
+<ul>
+<li>On a child object, <code>"amount": "=super * 1.5"</code> means "half again what the parent deals".</li>
+<li>In a player's override, <code>"=super + 2"</code> means "two more than this property would otherwise be",
+  whatever map script or data lies beneath.</li>
+</ul>
+<p>The name is deliberately not <code>base</code>: in LDS, <code>/base</code> is the parent object, one link of the chain,
+not the value. Because any layer of the chain can change at runtime, <code>super</code> is a continued
+lookup, never a folded constant.</p>
+<p><strong>Chance.</strong> <code>random()</code> is a number from 0 up to but not including 1, and <code>chance(p)</code> is true with
+probability <code>p</code>, without a draw for <code>p</code> of 0 or less or 1 or more. They draw from the stream the
+caller's <code>ExpressionScope</code> carries (<code>SetRandom</code>), the world's random stream, and are absent where
+the scope carries none. A caller sets one only for an evaluation the simulation commits to, in the
+deterministic order it runs effects; compiling never calls them, and they never fold. RTS sets it
+for scopes made from a world it may change
+(<a href="../../sim/abilities-and-effects/#chance">Abilities, Effects and Buffs</a>).</p>
+<p><strong>Member-style calls.</strong> <code>target.health</code> is shorthand for <code>health(target)</code>. A function or alias
+whose first parameter accepts the slot's type reads like a field of it.</p>
+<h2 id="the-registry">The registry<a class="headerlink" href="#the-registry" title="Permanent link">&para;</a></h2>
+<p><code>FeatureExpression</code> holds compiled expressions in tiers, in the same order LDS searches its
+catalogs:</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Filled from</th>
+<th>Storage</th>
+<th>Lifetime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World dynamic</td>
+<td>Script and features at runtime</td>
+<td>A <code>Dynamic</code> block in the world buffer</td>
+<td>The world</td>
+</tr>
+<tr>
+<td>World static</td>
+<td>The world's catalogs</td>
+<td>Heap</td>
+<td>The world</td>
+</tr>
+<tr>
+<td>Session static</td>
+<td>Session catalogs, plus named formulas and aliases in module and game data</td>
+<td>Heap, immutable after load</td>
+<td>The session</td>
+</tr>
+</tbody>
+</table>
+<p>Lookup goes world dynamic, then world static, then session static. LDS also searches a session
+dynamic catalog between world static and session static, but nothing registers one today; if
+something does, expressions gain a session dynamic tier at the same place. All tiers hold the same
+bytecode format and run on the same VM. Because the dynamic tier lives in the world buffer, it is
+hashed, recorded and snapshotted with the rest of the world with no extra work.</p>
+<h3 id="ids">Ids<a class="headerlink" href="#ids" title="Permanent link">&para;</a></h3>
+<p>An <code>ExpressionId</code> is 32 bits.</p>
+<ul>
+<li>An inline formula's id is the hash of everything its program depends on: its source text, the
+  scope type it is compiled against, the type it produces, and whether <code>super</code> means something
+  there. The same text on a <code>Value</code> property and on a <code>Time</code> property, or in two scope types,
+  compiles to different programs and gets different ids. Identical formulas in the same place
+  share one compiled program, a script that creates <code>"=super * 2"</code> gets the same id on every peer
+  without agreeing on anything, and a recording names a formula by what it says.</li>
+<li>A named formula's or alias's id is the FName of its name.</li>
+</ul>
+<p>Both share one id space. When two different sources hash to the same id, loading fails, or a
+runtime <code>Create</code> fails, identically on every peer.</p>
+<h3 id="named-formulas">Named formulas<a class="headerlink" href="#named-formulas" title="Permanent link">&para;</a></h3>
+<p>A formula used by 25 unit types should exist once. Named formulas live in data files of their
+own, which the module loads into the session static tier and which game data can override in
+catalog dependency order:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WoundedBonus"</span><span class="p">,</span><span class="w"> </span><span class="nt">"scope"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EffectNode"</span><span class="p">,</span><span class="w"> </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"target.health &lt; target.health_max / 2 ? 1.5 : 1"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>A property can reference one inline (<code>"=super * formula('WoundedBonus')"</code>) or point at it
+directly (<code>"amount": "@WoundedBonus"</code>).</p>
+<h3 id="creating-expressions-at-runtime">Creating expressions at runtime<a class="headerlink" href="#creating-expressions-at-runtime" title="Permanent link">&para;</a></h3>
+<p>Script and features can compile a formula during the simulation and assign it to runtime LDS
+data:</p>
+<div class="highlight"><pre><span></span><code><span class="n">ExpressionId</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">FeatureExpression</span><span class="o">::</span><span class="n">Create</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="s">"=super * 2"</span><span class="p">,</span><span class="w"> </span><span class="s">"EffectNode"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FeatureExpression</span><span class="o">::</span><span class="n">AssignToLDS</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">objectId</span><span class="p">,</span><span class="w"> </span><span class="s">"amount"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Compiling inside the simulation has consequences:</p>
+<ul>
+<li><strong>The compiler is integer-only.</strong> <code>.Sim</code> modules may not use <code>float</code> or <code>double</code>
+  (<code>build/check-no-float.py</code>), so number literals go through an integer decimal-to-fixed parser.
+  The static tier uses the same parser, so a literal compiles to the same bits whether it was
+  loaded or created. LDS reads plain JSON numbers through <code>json.get&lt;double&gt;()</code>, so <code>1.1</code> written
+  as a plain value and <code>1.1</code> inside a formula can differ in the last bit.</li>
+<li><strong>Bytecode holds no pointers.</strong> Members are referenced by index into the scope-type registry,
+  which is built in a fixed order at session initialization and is identical on every peer
+  running the same build.</li>
+<li><strong>The dynamic tier has a fixed capacity.</strong> It is configurable like LDS's
+  <code>max_dynamic_object_records</code>, and expressions stay resident until the world ends: nothing
+  tracks whether a formula is still referenced. Deduplication by source means re-creating a
+  formula costs nothing, but a script that builds one per unit
+  (<code>"=x * " .. i</code>) will run out, and does so the same way on every peer.</li>
+<li><strong>Only the simulation creates expressions.</strong> Players' actions carry ids, never source text.</li>
+<li><strong><code>AssignToLDS</code> checks scopes.</strong> It refuses a formula whose scope type differs from the one the
+  object's type declares.</li>
+</ul>
+<p>Assigning to runtime LDS data needs LDS work first. Nothing writes the world dynamic catalog
+today, and <code>TLDSRecordStore::SetRecord</code> appends to a list that stays sorted only when <code>Sort()</code> is
+called.</p>
+<h2 id="per-player-overrides">Per-player overrides<a class="headerlink" href="#per-player-overrides" title="Permanent link">&para;</a></h2>
+<p>Upgrades change data for one player for the rest of the match: +2 Marine damage, +50 Barracks
+health. StarCraft II models this without formulas: an upgrade rewrites catalog fields for its
+player. LDS already has the shape for it, a dynamic catalog in the world buffer layered over the
+static ones, and needs a per-player layer on top.</p>
+<p><strong>Storage.</strong> One <code>FixedLDSCatalog</code> per seat in a world <code>Dynamic</code> block, with a configurable
+capacity (<code>max_player_records</code>) and allocated for the configured number of seats. An upgrade
+touches tens to hundreds of records, so a small capacity per seat is enough. Seat 0, no player,
+has no layer. A record's key already uses all 64 bits for object and property, so a separate
+catalog per seat is simpler than folding the player into the key.</p>
+<p><strong>Lookup.</strong> The player's layer is the most specific, above the order LDS already reads in:
+player, world dynamic, world static, session dynamic, session static, then the type default the
+same way. A scope's data beats a wider one's, and within a scope a dynamic record beats a static
+one. Like the world's dynamic layer, a player record is exact: it applies to the object it names,
+not to objects based on it. An upgrade that changes a family of objects writes each one, which
+<code>FeatureLDS::SetDynamicObjectRecordWithDescendants</code> already does for the world's layer.</p>
+<p><strong>The query context carries the player.</strong> Any per-player data needs a player at read time,
+whether it is an override or a counter a formula reads. The aim is that gameplay code never
+handles it. Every LDS read already takes a query context (<code>effectDamage.Amount().GetValue(lds)</code>),
+so the context carries the player. Reads do not change; only the places that obtain a context do.
+In the simulation there are about 65 of those, against about 75 reads, and nearly all already
+hold the unit they act for:</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>Sites</th>
+<th>What it becomes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effect handlers (<code>EffectDamageHandler</code> and the rest)</td>
+<td>0</td>
+<td>Nothing. <code>FeatureEffects::ExecuteEffect</code> builds the context once from the source's owner, and handlers keep reading <code>context.LdsQueryContext</code>.</td>
+</tr>
+<tr>
+<td><code>FeatureEffects</code>, <code>FeatureProjectile</code></td>
+<td>14</td>
+<td>The source player, which effects already track and projectiles would carry.</td>
+</tr>
+<tr>
+<td><code>Weapons.cpp</code>, weapon and attack states, <code>FeatureOrders</code>, <code>FeatureAbilities</code>, <code>FeatureUnit</code></td>
+<td>~35</td>
+<td>These already take the unit; <code>Weapons.cpp</code> ignores it today. They call <code>FeatureUnit::GetQueryContext(world, unit)</code>, which reads <code>UnitComponent::OwningPlayer</code>.</td>
+</tr>
+<tr>
+<td>HUD view models</td>
+<td>~10</td>
+<td>The local player.</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>Weapons::GetRangeMax(world, archer, weapon)</code> reads the archer's owner's data, and so does
+everything resolved from there (weapon, effect, damage). Its caller passes the archer, as it
+already does, and never sees a player.</p>
+<ul>
+<li><strong>The owner is resolved at read time</strong>, never captured at spawn. A unit that changes hands
+  reads its new owner's data from the next read on.</li>
+<li><strong>Shared reads are explicit.</strong> <code>StaticGetWorldQueryContext</code> is renamed (to something like
+  <code>GetSharedQueryContext</code>), so obtaining a context means choosing "for this unit" or "shared" on
+  purpose rather than forgetting by default. A shared context skips the player layer.</li>
+<li><strong>Read sites move over one at a time.</strong> Until a site does, it reads shared data, exactly as
+  today.</li>
+</ul>
+<p>A further step would bind a unit's data pointer to its context
+(<code>FeatureUnit::GetData(world, archer).Weapon().Damage().GetValue()</code>, with no context argument).
+That reworks the whole LDS pointer family for convenience rather than correctness, so it is left
+for later.</p>
+<p><strong>Overrides are formulas relative to <code>super</code>.</strong> An upgrade that wrote the literal <code>12</code> would
+silently shadow a map script that later changed the shared value. <code>=super + 2</code> composes with
+whatever lies beneath, the same way on every peer. When several upgrades modify one property,
+the upgrade system combines them into one formula per player and property, such as
+<code>=(super + 2) * 1.1</code>, and rewrites it when a level changes. Deduplication by source keeps the
+dynamic tier to one formula per distinct combination, and those stay resident. A literal override
+remains available for a deliberately absolute value.</p>
+<p><strong>Sharing is the upgrade system's rule, not a layer.</strong> Allies sharing research needs no team
+layer in LDS. The upgrade system already combines every upgrade that applies to a player into one
+formula per property; sharing only widens which upgrades apply (the player's own research, plus
+what their allies' research shares with them). When research finishes or an alliance changes, it
+recomputes and rewrites the formula for every affected seat. A seat that no upgrade applies to
+any more has its override removed rather than rewritten, so it reads shared data again, and the
+removal is announced like any other change. A team layer would instead add a
+catalog search to every read, make precedence between a player's formula and the team's
+invisible to designers, and need rebuilding whenever alliances change. Writing per recipient costs
+a few records per ally when research finishes, and identical formulas deduplicate. Whether allies
+share everything, some upgrades or nothing is game design, which LDS should not know about.</p>
+<p>Data follows the owner, not the controller. A player commanding an ally's units under shared
+control does not apply their own upgrades to them, because reads resolve through <code>OwningPlayer</code>.</p>
+<p><strong>Changes are announced.</strong> A write to a player or world dynamic layer reports the player, object
+and property, so features that copied a value at spawn can re-read it for the units it affects.
+This is the hook stat modifiers need (see <a href="#open-questions">Open questions</a>).</p>
+<p>The upgrade system itself (its data, research, levels) is separate work. This page only fixes how
+it writes data and how formulas see the result.</p>
+<h2 id="scope-types">Scope types<a class="headerlink" href="#scope-types" title="Permanent link">&para;</a></h2>
+<p>A formula is compiled against a <strong>scope type</strong>: a registered, named set of slots. Each slot has
+a type that determines its members. The caller fills the slots when it evaluates. For
+<code>EffectDamage.amount</code>:</p>
+<div class="highlight"><pre><span></span><code>EffectNode
+  self    Entity&lt;EffectComponent&gt;   the effect node running the effect
+  parent  Entity&lt;EffectComponent&gt;   the node it runs under; for an effect a response runs, the
+                                    node responded to
+  scope   Entity&lt;EffectComponent&gt;   the EffectScope at the root of the effect tree
+  source  Entity&lt;UnitComponent&gt;
+  target  Entity&lt;UnitComponent&gt;
+  player  Player                    the source's owner
+  data    LDS                       the effect's object
+</code></pre></div>
+<p><code>self</code>, <code>parent</code> and <code>scope</code> are different entities. A handler such as <code>EffectDamageHandler</code>
+runs on an effect node, and per-node values like the <code>damage</code> blackboard entry live on the node,
+not on the <code>EffectScope</code> at the root. A heal run by a response to damage is a node of its own, so
+life steal reads the damage from <code>parent</code>, the node it responds to, not from <code>self</code>.</p>
+<p>A node's units and its parent are functions of the node named like the slots, so formulas reach
+up the tree: <code>parent.target</code> is the unit the node above was aimed at, and <code>parent.parent</code> the node
+above that. A damage effect under a search round a fallen unit deals a share of its health as
+<code>parent.target.health_max * 0.3</code>. A bare <code>target</code> is still the slot.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Fills the slots from the node and attaches them to the query context the handler reads through.</span>
+<span class="k">const</span><span class="w"> </span><span class="n">EffectFormulaScope</span><span class="w"> </span><span class="nf">formulas</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">context</span><span class="p">.</span><span class="n">LdsQueryContext</span><span class="p">,</span><span class="w"> </span><span class="n">nodeId</span><span class="p">);</span>
+<span class="n">Value</span><span class="w"> </span><span class="n">amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">effectDamage</span><span class="p">.</span><span class="n">Amount</span><span class="p">().</span><span class="n">GetValue</span><span class="p">(</span><span class="n">formulas</span><span class="p">.</span><span class="n">GetQueryContext</span><span class="p">());</span>
+</code></pre></div>
+<p>A scope can be rebuilt from a node alone, so handlers, the tasks that carry an effect on, and
+responses all read through one. <code>FeatureEffects::ExecuteEffect</code> attaches one without <code>self</code> for
+the reads made before the node exists.</p>
+<p><code>ExpressionScope</code> is a small fixed struct: a scope-type id and a handful of slot values. It
+allocates nothing.</p>
+<h3 id="what-a-slot-exposes">What a slot exposes<a class="headerlink" href="#what-a-slot-exposes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Provided by</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflected component fields</td>
+<td><code>Phoenix.Expression.Sim</code>, from <code>PHX_DEFINE_TYPE</code> registrations</td>
+<td><code>self.SourcePos</code></td>
+</tr>
+<tr>
+<td>Declared blackboard keys</td>
+<td><code>Phoenix.Expression.Sim</code>, from component and feature reflection (<a href="#blackboard-keys">below</a>)</td>
+<td><code>self.damage</code></td>
+</tr>
+<tr>
+<td>LDS data</td>
+<td><code>Phoenix.Expression.Sim</code></td>
+<td><code>data.tag_bonuses[0].amount</code>, <code>lds('Marine/weapon/range_max')</code></td>
+</tr>
+<tr>
+<td>Native functions</td>
+<td>The module that owns the state</td>
+<td><code>vital(e, id)</code> from <code>FeatureVitals</code>, <code>stacks(e, buff)</code> from <code>FeatureBuffs</code></td>
+</tr>
+<tr>
+<td>Aliases</td>
+<td>Module and game data (<a href="#aliases">below</a>)</td>
+<td><code>target.health</code></td>
+</tr>
+</tbody>
+</table>
+<p>A slot typed <code>Entity&lt;C&gt;</code> guarantees component <code>C</code>. That guarantee is what tooling offers
+completions from and what the compiler checks names against. Reading a component the slot does
+not guarantee is allowed (<code>target.ShieldComponent.Value</code>), and yields absent when the entity
+lacks it.</p>
+<h3 id="name-resolution">Name resolution<a class="headerlink" href="#name-resolution" title="Permanent link">&para;</a></h3>
+<p>Every name resolves at compile time. Members need a slot prefix (<code>self.</code>, <code>target.</code>); bare names
+are only <code>super</code>, built-in functions, named formulas and aliases. A name that two sources on the
+same slot both provide is a compile error. The compiler never searches the slots in order,
+because which one a bare name meant would then depend on that order.</p>
+<p>LDS data is the one place where lookup searches upward, and it does so the way LDS reads always
+have. <code>data.x</code> is relative to the slot's object, and <code>lds('Object/path')</code> is absolute. Both
+resolve through the world's query context for the scope's <code>player</code> slot: that player's
+overrides, the world dynamic catalog, the world static catalog, the session static catalog, then
+the <code>/base</code> chain, then the type default. Because the dynamic layers can override any record at
+runtime, an LDS read never folds to a constant; only literals do.</p>
+<h3 id="aliases">Aliases<a class="headerlink" href="#aliases" title="Permanent link">&para;</a></h3>
+<p>Reflection reaches fields, but not everything designers mean by a word. Health lives in
+<code>VitalsComponent</code>'s array of vitals, keyed by vital id. Reflection registers only <code>VitalCount</code>,
+and index 0 is not guaranteed to be health. So the module that owns the state registers a native
+function (<code>FeatureVitals</code> registers <code>vital(e, id)</code>), and an alias names the game's meaning on top
+of it:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"health"</span><span class="p">,</span><span class="w">     </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"e"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Entity&lt;VitalsComponent&gt;"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vital(e, 'HealthVital').current"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"health_max"</span><span class="p">,</span><span class="w"> </span><span class="nt">"params"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"e"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Entity&lt;VitalsComponent&gt;"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"body"</span><span class="p">:</span><span class="w"> </span><span class="s2">"vital(e, 'HealthVital').max"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>An alias is a named formula with parameters, inlined at compile time. It costs nothing at
+  runtime.</li>
+<li>Through member-style calls, <code>target.health</code> reads like a field. Tooling offers it on any slot
+  whose type satisfies the first parameter.</li>
+<li>Aliases are per game. Modules ship defaults, and a game's data overrides them in catalog
+  dependency order.</li>
+<li>A cycle between aliases is a load error.</li>
+</ul>
+<p>Reflected fields and native functions are the mechanism; aliases are the vocabulary designers
+are expected to use. Formulas written against aliases survive C++ renames, and when a rename
+does break an alias, it breaks one alias rather than every formula.</p>
+<h2 id="blackboard-keys">Blackboard keys<a class="headerlink" href="#blackboard-keys" title="Permanent link">&para;</a></h2>
+<p>Per-entity blackboard values are useful formula inputs: the effect node's <code>damage</code> is how a
+response or a heal reads the damage of the effect it runs under. But no blackboard key is
+declared anywhere, so neither tooling nor the compiler can list them or know their types.</p>
+<p>Their types matter for C++ as much as for formulas. A typed read builds a
+<code>BlackboardQuery(key, BlackboardValueType&lt;T&gt;::Type)</code>, so the value's type is part of the lookup:
+reading <code>"damage"</code> as the wrong type misses, silently, and returns the default.</p>
+<p>Keys are declared on the type that owns them, and registered as static fields through the
+reflection components already use:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">PHOENIX_RTS_API</span><span class="w"> </span><span class="n">EffectComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">IComponent</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_TYPE</span><span class="p">(</span><span class="n">EffectComponent</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">IComponent</span><span class="p">)</span>
+
+<span class="w">    </span><span class="c1">// What the node's damage effect deals, after tag bonuses and responses.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="n">Blackboard</span><span class="o">::</span><span class="n">TBlackboardKey</span><span class="o">&lt;</span><span class="n">Value</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Damage</span><span class="p">{</span><span class="w"> </span><span class="s">"damage"</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="p">...</span>
+<span class="p">};</span>
+
+<span class="n">PHX_DEFINE_TYPE</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectComponent</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">registration</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Field</span><span class="p">(</span><span class="s">"SourceId"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectComponent</span><span class="o">::</span><span class="n">SourceId</span><span class="p">)</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="p">.</span><span class="n">StaticField</span><span class="p">(</span><span class="s">"Damage"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectComponent</span><span class="o">::</span><span class="n">Damage</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>TBlackboardKey&lt;T&gt;</code> carries a reflection extension, so <code>Blackboard::ForEachBlackboardKey(type)</code>
+finds every key a type registers, with its name, id and value type, and reflection needs nothing
+new. A key that holds one value per instance of something, such as a weapon's cooldown, is
+declared per-instance and used through <code>For(instance)</code>:
+<code>UnitComponent::CooldownEndTime.For(weaponId)</code>.</p>
+<ul>
+<li><strong>C++ gets type safety.</strong> <code>FeatureECS::GetBlackboardValue(world, id, EffectComponent::Damage)</code>
+  takes its type from the key, so the silent miss above cannot happen. Moving the RTS keys over
+  found one: <code>weapon_preswing_hot</code> was written as <code>Time + Time</code>, which is not a <code>Time</code>, and so
+  never read back.</li>
+<li><strong>Tooling gets the list for free.</strong> Keys appear wherever component reflection is already
+  walked: the inspector, the scope-type export, completion.</li>
+<li><strong>There is no new registry.</strong> Registration rides on reflection, avoiding static-init
+  registration. That is fragile across Windows DLLs, which load only for a function imported
+  from them.</li>
+<li><strong>Keys get an owner.</strong> A slot typed <code>Entity&lt;EffectComponent&gt;</code> resolves <code>self.damage</code> against
+  that component's fields and keys alike. World and session keys hang off the owning feature's
+  type the same way.</li>
+</ul>
+<p>Keys that scripts or designers invent are declared in data and merged into the same view:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"rage"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Value"</span><span class="p">,</span><span class="w"> </span><span class="nt">"owner"</span><span class="p">:</span><span class="w"> </span><span class="s2">"UnitComponent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>The blackboard stays dynamic: Lua can still write any key. A formula reads an undeclared key only
+through <code>bb(slot, 'key', default)</code>, which puts the type and default where a reader can see them.</p>
+<p>The declarations belong to the blackboard and reflection, not to <code>Phoenix.Expression</code>. Script
+bindings and AI tooling can use them too.</p>
+<h2 id="validation">Validation<a class="headerlink" href="#validation" title="Permanent link">&para;</a></h2>
+<p>Component fields are readable by default, with no opt-in. Validation makes that safe by catching
+every break where it happens:</p>
+<table>
+<thead>
+<tr>
+<th>When</th>
+<th>Catches</th>
+<th>On failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load</td>
+<td>Unknown names, type mismatches, alias cycles, id collisions, a formula whose scope type differs from the property's</td>
+<td>The load fails, naming the object, property and source position. A renamed C++ field fails the next run, loudly.</td>
+</tr>
+<tr>
+<td><code>Create</code> at runtime</td>
+<td>The same checks</td>
+<td><code>Create</code> returns false with the error, identically on every peer.</td>
+</tr>
+<tr>
+<td>Evaluation</td>
+<td>Dead or stale entities, missing components, unset blackboard values, missing LDS records, division by zero</td>
+<td>The value is absent. Unless <code>??</code> handles it, the property's default is returned and a diagnostic is recorded.</td>
+</tr>
+</tbody>
+</table>
+<p>Diagnostics stay out of simulation state. They name the expression, the member that failed and
+the tick, are rate-limited, and never enter the state hash. Whether they are compiled in can
+differ between Debug and Release; the value a formula returns cannot.</p>
+<p>Fields that are pure bookkeeping, such as <code>EffectComponent::RefCount</code>, can be hidden with a
+reflection attribute if exposing them turns out to cause trouble.</p>
+<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A literal costs what it costs today.</strong> A formula that folds to a constant (<code>"=60 * 0.5"</code>) is
+  stored as a plain record. The only new work is one type check on the read, plus one search of
+  the player's override catalog.</li>
+<li><strong>A formula costs its reads.</strong> Arithmetic is a few nanoseconds per operation on a fixed-size
+  stack, with no allocation. Member reads cost what the equivalent C++ costs: a component lookup,
+  a blackboard search, or an LDS read (a search of each dynamic layer and of one resolved view).
+  <code>super</code> is one more read, starting below the record that holds the formula.</li>
+<li><strong>Evaluation is pure, but for draws.</strong> A formula reads state and writes nothing but the random
+  stream its scope carries, which only the simulation's own serial reads give it. Evaluating from
+  parallel jobs, which have no stream, is safe wherever the equivalent C++ reads would be.</li>
+</ul>
+<h2 id="phasing">Phasing<a class="headerlink" href="#phasing" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Typed blackboard keys</strong> (built). <code>TBlackboardKey&lt;T&gt;</code>, the reflection extension, and migrating the
+   typed call sites. This pays off before any formula exists.</li>
+<li><strong>Language, compiler and VM</strong> (built) in <code>Phoenix.Expression.Sim</code>, unit-tested on their own: parsing,
+   folding, absent semantics, overflow and division, and a determinism test across platforms.</li>
+<li><strong>LDS integration</strong> (built). Formula records on any value property, scopes declared per
+   type, the <code>=</code> and <code>@</code> forms, the source table, typed reads that evaluate, <code>super</code> reading
+   below its record, and <code>FeatureExpression</code>. The runtime tier comes in phase 6.</li>
+<li><strong>Scope types and RTS bindings</strong> (built). The <code>EffectNode</code> scope; <code>damage</code>, <code>jump</code>,
+   <code>vital</code>, <code>has_tag</code> and <code>stacks</code>; the <code>health</code> aliases; <code>^</code>. <code>TagBonus.AmountIsScalar</code>, the
+   <code>ResponseDamage</code> scalars and <code>EffectHeal.damage_fraction</code> are retired. So are the effect
+   node's <code>Scale</code> and <code>EffectBounce.falloff</code>: a hidden multiplier on some amounts, which a
+   bounce's damage now writes as <code>"=85 * 0.85 ^ self.jump"</code>.</li>
+<li><strong>Validators</strong> (built). <code>Validator.execute</code> as a boolean formula, composed with <code>all</code> and
+   <code>any</code>, run by abilities as a cast starts and by the effect and response pipelines. A refused
+   cast tells its player why, through <code>AbilityRefused</code> and the validator's or target filter's
+   <code>error</code>, whose string LDS now keeps.</li>
+<li><strong>The dynamic tier.</strong> Runtime <code>Create</code>, writes to the world dynamic LDS catalog, and
+   <code>AssignToLDS</code>.</li>
+<li><strong>Per-player overrides.</strong> The per-seat layer, a player on every query context, <code>FeatureUnit::GetQueryContext</code>,
+   the rename of the shared accessor, read sites moved over, and change notices. The upgrade system builds on this.</li>
+<li><strong>Tooling.</strong> Export of the scope-type registry for the editor, and an expression panel in a
+   <code>Phoenix.Expression.Engine.Editor</code> glue module.</li>
+</ol>
+<h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Stat modifiers.</strong> Two kinds of change reach values that units copy at spawn. Per-player,
+  permanent changes are overrides, and the change notice tells the owning feature to re-read them.
+  Per-unit, temporary changes come from buffs (<code>move_speed</code> ×1.2 while hasted), and a catalog per
+  unit would cost too much memory. One direction: buffs declare modifiers, and a stats feature
+  recomputes a unit's stat from its owner's catalog value and its buffs' modifiers when its buffs
+  or the catalog change, then writes the result into the component. Buff instances would be the
+  only per-unit storage, nothing would run per tick, and a modifier's amount could be an
+  expression (per stack, for instance). A licensee already writes <code>SteeringComponent::MaxSpeed</code>
+  every tick to get this. It needs a proposal of its own.</li>
+<li><strong>Literal bits.</strong> Moving plain LDS numbers onto the integer parser would make a value read the
+  same in a literal and in a formula, and would remove <code>double</code> from the load path. It changes
+  the bits of existing data, which is acceptable while data formats are still free to change.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../stats-and-modifiers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stats and Modifiers">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Stats and Modifiers
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../skill-and-tech-trees/" class="md-footer__link md-footer__link--next" aria-label="Next: Skill Trees and Tech Trees">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Skill Trees and Tech Trees
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

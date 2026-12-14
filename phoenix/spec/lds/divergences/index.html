@@ -1,0 +1,5346 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/spec/lds/divergences/">
+      
+      
+        <link rel="prev" href="../versioning/">
+      
+      
+        <link rel="next" href="../../../contributing/feature-development-workflow/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Open divergences - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#open-divergences" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Open divergences
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#d-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-9
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-10
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-13
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-15
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-18
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-19
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-20
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-21
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-22
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-25
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-27
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-28
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-30
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-31
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-32
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-33
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-34
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-35
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-36
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-37
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-38
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-39
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-40
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-41
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-42
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-43
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-44
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-45
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-46
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-47
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-48" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-48
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-49
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-50
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-51
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-52
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#d-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-5
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-6
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-7
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-8
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-9
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-10
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-11
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-12
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-13
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-14
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-15
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-16
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-17
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-18
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-19
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-20
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-21
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-22
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-23
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-24
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-25
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-26" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-26
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-27" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-27
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-28" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-28
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-29" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-29
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-30
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-31
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-32
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-33" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-33
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-34" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-34
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-35" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-35
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-36" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-36
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-37" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-37
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-38" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-38
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-39" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-39
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-40
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-41" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-41
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-42" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-42
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-43" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-43
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-44" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-44
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-45" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-45
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-46" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-46
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-47" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-47
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-48" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-48
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-49" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-49
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-50
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-51" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-51
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D-52
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="open-divergences">Open divergences<a class="headerlink" href="#open-divergences" title="Permanent link">&para;</a></h1>
+<p>Places where LDS's behaviour on <code>main</code> at the v1 commit looks accidental, or where two code paths
+disagree. The specification does not make rules of them. Each is an open question for the CEO:
+<strong>intended</strong> (it becomes a rule in the next version, with a test) or <strong>bug</strong> (it is fixed, and the
+rule follows the fix).</p>
+<p>Paths are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> unless they say otherwise. Line numbers are
+at the v1 commit. The chapters cite these as <code>D-n</code>.</p>
+<p>A divergence the CEO has ruled on is marked <strong>Resolved (#n)</strong> in the table and carries a
+<strong>Resolved (#n):</strong> paragraph at the end of its entry stating the rule it now follows, below its
+original <code>Question:</code>, which stays as the record of what was open before the ruling. D-13, D-17,
+D-30, D-32 and D-49 are marked this way.</p>
+<table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Summary</th>
+<th>Cited by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#d-1">D-1</a></td>
+<td>Keys on an <code>Object#X</code> property are ignored</td>
+<td>note in 1.3</td>
+</tr>
+<tr>
+<td><a href="#d-2">D-2</a></td>
+<td>An embedded type's <code>base</code> is not followed</td>
+<td>note in 1.3</td>
+</tr>
+<tr>
+<td><a href="#d-3">D-3</a></td>
+<td><code>LDSCatalogQueryContext</code> disagrees with the resolved views across scopes</td>
+<td>LDS-1.1.4</td>
+</tr>
+<tr>
+<td><a href="#d-4">D-4</a></td>
+<td>A world's type redeclaration merges, and keeps the session's <code>base</code></td>
+<td>LDS-1.6.5</td>
+</tr>
+<tr>
+<td><a href="#d-5">D-5</a></td>
+<td>The session dynamic layer has no writer</td>
+<td>LDS-1.5.7, 6.8</td>
+</tr>
+<tr>
+<td><a href="#d-6">D-6</a></td>
+<td><code>DynamicOnly</code> reads an object's id as a type</td>
+<td>LDS-1.9.4</td>
+</tr>
+<tr>
+<td><a href="#d-7">D-7</a></td>
+<td>An object with no <code>/base</code> has two root types</td>
+<td>LDS-1.3.3</td>
+</tr>
+<tr>
+<td><a href="#d-8">D-8</a></td>
+<td>A type sharing an id with an object loses its base in catalog-level reads</td>
+<td>none yet</td>
+</tr>
+<tr>
+<td><a href="#d-9">D-9</a></td>
+<td>Chain bounds differ: 256, 64 and none</td>
+<td>LDS-1.3.5</td>
+</tr>
+<tr>
+<td><a href="#d-10">D-10</a></td>
+<td><code>TLDSCatalog::IsType</code> never returns for a non-matching base</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="#d-11">D-11</a></td>
+<td>A test and comment claim defaults are materialized onto objects</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="#d-12">D-12</a></td>
+<td>An unset array item never reads the array's item default</td>
+<td>LDS-1.4.8</td>
+</tr>
+<tr>
+<td><a href="#d-13">D-13</a></td>
+<td>A duplicate id or a missing id inside one catalog does not fail the load</td>
+<td><strong>Resolved (#650).</strong> LDS-2.3.1, 2.3.3</td>
+</tr>
+<tr>
+<td><a href="#d-14">D-14</a></td>
+<td>A type's <code>implements</code> entry of the wrong kind throws instead of logging</td>
+<td>LDS-8.1.1</td>
+</tr>
+<tr>
+<td><a href="#d-15">D-15</a></td>
+<td><code>default</code> on <code>Enum</code>, <code>EnumFlags</code>, <code>ObjectRef</code> and <code>Array</code> is ignored</td>
+<td>LDS-2.4.16</td>
+</tr>
+<tr>
+<td><a href="#d-16">D-16</a></td>
+<td>Type-name edge cases: <code>Asset</code> prefix, bare <code>Expression</code>, <code>ObjectRef</code> as an enum underlying type</td>
+<td>LDS-2.4.2</td>
+</tr>
+<tr>
+<td><a href="#d-17">D-17</a></td>
+<td><code>FeatureLDS</code> ignores a failed catalog load</td>
+<td><strong>Resolved (#650).</strong> LDS-2.6.1</td>
+</tr>
+<tr>
+<td><a href="#d-18">D-18</a></td>
+<td>A property named <code>id</code> or <code>base</code> can never be set</td>
+<td>LDS-2.5.3</td>
+</tr>
+<tr>
+<td><a href="#d-19">D-19</a></td>
+<td>A second manifest with an id already seen is dropped without a message</td>
+<td>LDS-2.3.5</td>
+</tr>
+<tr>
+<td><a href="#d-20">D-20</a></td>
+<td>A base naming both an object and a type is typed by the type at load</td>
+<td>LDS-2.5.2</td>
+</tr>
+<tr>
+<td><a href="#d-21">D-21</a></td>
+<td>A hexadecimal string is read to its first non-digit and the rest is ignored</td>
+<td>LDS-2.5.4</td>
+</tr>
+<tr>
+<td><a href="#d-22">D-22</a></td>
+<td><code>EnumFlags</code> strings: empty tokens, a trailing bar, and values read as Int32</td>
+<td>LDS-3.4.2</td>
+</tr>
+<tr>
+<td><a href="#d-23">D-23</a></td>
+<td>A typed read reinterprets the payload and checks neither tag nor size</td>
+<td>LDS-3.8.2</td>
+</tr>
+<tr>
+<td><a href="#d-24">D-24</a></td>
+<td><code>min</code>, <code>max</code> and <code>min_items</code> are recorded, never enforced, and read back as raw integers</td>
+<td>LDS-3.2.4</td>
+</tr>
+<tr>
+<td><a href="#d-25">D-25</a></td>
+<td><code>LDSRecordPtr::RecordExists</code> ignores the pointer's flags</td>
+<td>LDS-3.8.6</td>
+</tr>
+<tr>
+<td><a href="#d-26">D-26</a></td>
+<td><code>GetRecordType</code> and <code>GetRecordValue</code> dereference a missing record</td>
+<td>LDS-3.8.6</td>
+</tr>
+<tr>
+<td><a href="#d-27">D-27</a></td>
+<td>A fixed-point number too large for 64 bits converts undefinedly</td>
+<td>LDS-3.2.3</td>
+</tr>
+<tr>
+<td><a href="#d-28">D-28</a></td>
+<td>An <code>Enum</code> with an explicit <code>underlying_type</code> is stored with tag <code>Unknown</code></td>
+<td>LDS-3.4.1, 2.5.8</td>
+</tr>
+<tr>
+<td><a href="#d-29">D-29</a></td>
+<td><code>ForEachItemValueAs</code> and <code>GetItemValuesAs</code> omit the context and cannot compile</td>
+<td>none</td>
+</tr>
+<tr>
+<td><a href="#d-30">D-30</a></td>
+<td>Ids that hash alike are one id, and the duplicate checks compare strings</td>
+<td><strong>Resolved (#650).</strong> LDS-4.1.3, 4.5.3</td>
+</tr>
+<tr>
+<td><a href="#d-31">D-31</a></td>
+<td>A property name containing <code>/</code> builds the path of nested properties</td>
+<td>LDS-4.3.4</td>
+</tr>
+<tr>
+<td><a href="#d-32">D-32</a></td>
+<td>An empty <code>id</code> is accepted by a type file and fails an object file with a misleading message</td>
+<td><strong>Resolved (#650).</strong> LDS-4.1.2, 4.2.3</td>
+</tr>
+<tr>
+<td><a href="#d-33">D-33</a></td>
+<td><code>HasValue</code> is true for a record only a type default or a formula supplies</td>
+<td>LDS-5.3.4</td>
+</tr>
+<tr>
+<td><a href="#d-34">D-34</a></td>
+<td><code>LDSArrayPtr::ForEachItem</code> and two forms ignore a callback's request to stop</td>
+<td>LDS-5.4.5</td>
+</tr>
+<tr>
+<td><a href="#d-35">D-35</a></td>
+<td>A redeclared type with no <code>implements</code> takes the list of the type it redeclares</td>
+<td>LDS-5.8.4</td>
+</tr>
+<tr>
+<td><a href="#d-36">D-36</a></td>
+<td>A write under a none or empty id answers true and stores nothing</td>
+<td>LDS-6.2.3</td>
+</tr>
+<tr>
+<td><a href="#d-37">D-37</a></td>
+<td>A removed dynamic record's bytes stay in the block, and the world hash reads them</td>
+<td>LDS-6.7.3</td>
+</tr>
+<tr>
+<td><a href="#d-38">D-38</a></td>
+<td>A family write at the capacity limit is partial, and names none of the objects it refused</td>
+<td>LDS-6.5.4</td>
+</tr>
+<tr>
+<td><a href="#d-39">D-39</a></td>
+<td>A <code>max_dynamic_*</code> value of the wrong kind throws from world layout</td>
+<td>LDS-6.5.2</td>
+</tr>
+<tr>
+<td><a href="#d-40">D-40</a></td>
+<td>An <code>ObjectRef</code> property holds a formula, though it cannot be declared formula-only</td>
+<td>LDS-7.1.2</td>
+</tr>
+<tr>
+<td><a href="#d-41">D-41</a></td>
+<td>A formula without a value reads the type default whatever the read's flags say</td>
+<td>LDS-7.4.2</td>
+</tr>
+<tr>
+<td><a href="#d-42">D-42</a></td>
+<td>A formula record written at runtime reads as no value</td>
+<td>none yet</td>
+</tr>
+<tr>
+<td><a href="#d-43">D-43</a></td>
+<td>The session's formulas compile when the first world initializes</td>
+<td>LDS-7.2.2</td>
+</tr>
+<tr>
+<td><a href="#d-44">D-44</a></td>
+<td>A declaration refused while it is pulled in as a base is treated as registered, so the load can answer true</td>
+<td>note in 8.2</td>
+</tr>
+<tr>
+<td><a href="#d-45">D-45</a></td>
+<td>Nothing compares the catalog contents peers loaded; only an app-stamped data version is checked</td>
+<td>LDS-9.1.3</td>
+</tr>
+<tr>
+<td><a href="#d-46">D-46</a></td>
+<td>A read that evaluates a formula can advance the sim's random stream</td>
+<td>LDS-9.6.2</td>
+</tr>
+<tr>
+<td><a href="#d-47">D-47</a></td>
+<td>LDS states no thread contract for its reads</td>
+<td>LDS-9.6.5</td>
+</tr>
+<tr>
+<td><a href="#d-48">D-48</a></td>
+<td>A dynamic store of 2^28 records or more overflows its 32-bit byte size</td>
+<td>LDS-10.3.2 note</td>
+</tr>
+<tr>
+<td><a href="#d-49">D-49</a></td>
+<td>A type that embeds itself recurses without a bound</td>
+<td><strong>Resolved (#652).</strong> LDS-2.4.11</td>
+</tr>
+<tr>
+<td><a href="#d-50">D-50</a></td>
+<td>An <code>/implements/N</code> record path is cut at 15 characters from N = 1000</td>
+<td>LDS-10.5.1</td>
+</tr>
+<tr>
+<td><a href="#d-51">D-51</a></td>
+<td>A catalog carries no format version, so a newer catalog's new keys are dropped silently or fail</td>
+<td>LDS-11.1.1, 11.2.1</td>
+</tr>
+<tr>
+<td><a href="#d-52">D-52</a></td>
+<td>A recording checks a dynamic layer by world type, block position and size only, and LDS adds no version</td>
+<td>LDS-11.3.1, 11.3.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="d-1">D-1<a class="headerlink" href="#d-1" title="Permanent link">&para;</a></h2>
+<p><strong>Keys written on a concrete <code>Object#X</code> property are silently ignored.</strong></p>
+<p><code>JsonCatalogTypeBuilder::ProcessEmbeddedObject</code> receives the property's JSON and never reads it. It
+finds X's type file and processes that instead (<code>Json/JsonCatalogTypeBuilder.cpp:323-357</code>, the
+property's <code>jsonObject</code> is unused after the <code>Object#</code> split at 335-342). An inline <code>Object</code> property
+does read its own <code>default</code> (<code>:219-224</code>). So the same key works on <code>"type": "Object"</code> and does
+nothing on <code>"type": "Object#SmartCast"</code>.</p>
+<p>Evidence in shipped data: <code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Abilities/Ability.json:5-10</code>
+declares <code>smart_cast</code> as <code>Object#SmartCast</code> with <code>"default": { "priority": 0 }</code>. Nothing reads it.
+It is harmless there only because SmartCast's own default is also 0.</p>
+<p>No test covers it. The loader logs nothing.</p>
+<p>Question: is a key on an <code>Object#X</code> property meant to work (as <code>default</code> does on <code>Object</code>), to be
+refused at load, or to stay ignored?</p>
+<h2 id="d-2">D-2<a class="headerlink" href="#d-2" title="Permanent link">&para;</a></h2>
+<p><strong>An embedded type's <code>base</code> is not followed.</strong></p>
+<p><code>ProcessEmbeddedObject</code> runs X's type JSON through <code>ProcessJsonObject</code> under the owner's path
+(<code>Json/JsonCatalogTypeBuilder.cpp:351</code>). That reads X's own <code>properties</code> and <code>default</code> only. Following
+<code>base</code> is done only by <code>RegisterType</code> (<code>:55-78</code>), for a type registered as a type. So a property
+<code>Object#X</code> where X has a base gets X's own properties and none of X's base's.</p>
+<p>Consequences, from the code: the owner's type has no <code>/p/&lt;inherited&gt;/type</code> records, so an object that
+states <code>inherited</code> fails to load with "Could not find type of object" (<code>Json/JsonCatalogObjectBuilder.cpp:99</code>),
+and the inherited property has no default.</p>
+<p>The proposal that found it records that no shipped <code>Object#X</code> embeds a type that has a base
+(<code>docs/proposals/lds-polymorphic-inline-objects.md</code>, section "Embedded objects are flattened").
+No test covers it.</p>
+<p>Question: should an embedded type's base chain be followed, or should a base on an embedded type be
+refused at load?</p>
+<h2 id="d-3">D-3<a class="headerlink" href="#d-3" title="Permanent link">&para;</a></h2>
+<p><strong><code>LDSCatalogQueryContext</code> disagrees with the resolved views across scopes.</strong></p>
+<p><code>LDSCatalogQueryContext</code> answers from its own catalog, and asks the fallback catalog only if that
+returned nothing (<code>LDSCatalogQueryContext.cpp:25-39</code>). Each catalog resolves its own chain
+(<code>LDSCatalog.h:102-130</code>). It does not merge a world's and a session's declarations of an id, and a
+world's redeclared parent does not reach a session child.</p>
+<p>Example, with the catalogs of LDS-1.6 (a session <code>Parent</code> with <code>value</code> 10, a session <code>Child</code> based
+on it, and a world <code>Parent</code> with <code>value</code> 20): <code>FeatureLDS</code>'s world context reads Child <code>/value</code> as
+20 (LDS-1.6.3). <code>LDSCatalogQueryContext(world, Object, session)</code> reads it as 10, because the world's
+catalog holds no <code>Child</code>, and the session's catalog resolves the chain alone.</p>
+<p>The loaders use this context for every enum and flag lookup while a catalog is built
+(<code>Json/JsonCatalogBuilderBase.cpp:123-127</code>; <code>Json/JsonCatalogObjectBuilder.cpp:266, 272, 308,
+317, 323, 371, 373</code>). Those are type-store reads, so the effect is limited to type records, but the
+rule they follow is not chapter 1's.</p>
+<p>No test compares the two.</p>
+<p>Question: should the loaders resolve through the rules of chapter 1 (and this context be removed or
+made to agree), or is the load-time rule meant to differ?</p>
+<h2 id="d-4">D-4<a class="headerlink" href="#d-4" title="Permanent link">&para;</a></h2>
+<p><strong>A world's redeclaration of a type is merged path by path, and takes the session's <code>base</code> unless it
+states its own.</strong></p>
+<p>Objects must state <code>base</code> (<code>Json/JsonCatalogObjectBuilder.cpp:57</code>), so a world's object always
+replaces the session's base (LDS-1.6.2). A type may omit it (<code>Json/JsonCatalogTypeBuilder.cpp:55</code>).
+<code>Layers::Base</code> returns the first layer's <code>/base</code> record (<code>LDSResolvedView.cpp:38-42</code>), and the walk
+does the same (<code>LDSFeatureQueryContext.cpp:520</code>). A world type without <code>base</code> therefore inherits the
+session type's base. A world cannot make a session type base-less.</p>
+<p>The merge keeps every session record of the id that the world does not restate. When a world
+re-declares a property with another value type, the session's sub-records of the old type
+(for example an array's <code>/items/...</code>) remain visible to type-mode reads.</p>
+<p>No test covers a world type that omits <code>base</code>, or re-types a property.</p>
+<p>Question: is a world's type redeclaration meant to adjust (merge) or to replace? And should a type's
+<code>base</code> be required to be restated, as an object's is?</p>
+<p>Chapter 1 states only the observed behaviour (LDS-1.6.5).</p>
+<h2 id="d-5">D-5<a class="headerlink" href="#d-5" title="Permanent link">&para;</a></h2>
+<p><strong>The session dynamic layer has no writer.</strong></p>
+<p><code>docs/sim/data-lds.md</code> and <code>LDSFeatureQueryContext.h:14-31</code> describe four layers, including the
+session's dynamic layer. <code>FeatureLDS</code> registers a dynamic block for worlds only
+(<code>FeatureLDS.cpp:267-283</code>, no <code>OnSessionLayout</code>), and every write goes to the world's block
+(<code>FeatureLDS.cpp:365-435</code>). <code>LDSFeatureQueryContext::Create</code> reads a session block if one exists
+(<code>LDSFeatureQueryContext.cpp:41-44</code>), and none does unless another feature registers one. The tests
+build the layer by hand (<code>LDSResolutionFixtures.h</code>, <code>DynamicCatalog</code>) and check its ranking
+(<code>test_lds_resolution.cpp:447-483</code>).</p>
+<p>Question: is the session dynamic layer part of LDS (then it needs a writer and a registration), or
+is it vestigial (then the rules about it come out and the tests go)?</p>
+<p>Chapter 1 states only what <code>FeatureLDS</code> builds (LDS-1.5.7).</p>
+<h2 id="d-6">D-6<a class="headerlink" href="#d-6" title="Permanent link">&para;</a></h2>
+<p><strong><code>DynamicOnly</code> reads an object's id as a type, not its real root type.</strong></p>
+<p>With <code>DynamicOnly</code> an object-mode read does not walk the chain, so its root type stays the read's own
+id (<code>LDSFeatureQueryContext.cpp:243-244, 296-301</code>), and the default step reads dynamic type records
+for that id. A type default written dynamically on the object's real root type is not found.
+<code>test_lds_resolution.cpp:519-533</code> pins this: Widget <code>/other</code> is 77, and Child <code>/other</code> (Child's chain
+ends at Widget) is nothing, with the same dynamic record in place. The comment at line 531 states the
+intent ("An object's chain is static data, which DynamicOnly does not read"), so the behaviour looks
+deliberate. What is open is whether it should be.</p>
+<p>Question: should <code>DynamicOnly</code> find the dynamic default of the object's real root type (which needs
+the static chain, to learn the type)?</p>
+<h2 id="d-7">D-7<a class="headerlink" href="#d-7" title="Permanent link">&para;</a></h2>
+<p><strong>An object with no <code>/base</code> record has two root types.</strong></p>
+<p>A view gives an object whose base is None the root type None (<code>LDSResolvedView.cpp:198-202</code>). The walk
+gives it its own id (<code>LDSFeatureQueryContext.cpp:492-495</code>, "An object without a base is no object at
+all: read the id as a type"). The loaders refuse an object without <code>base</code>
+(<code>Json/JsonCatalogObjectBuilder.cpp:57</code>), so only a catalog built by other means can show it. No
+test covers it, and LDS-1.3.3 leaves it out of the rules.</p>
+<p>Question: which is right? The two paths must agree (LDS-1.7.1).</p>
+<h2 id="d-8">D-8<a class="headerlink" href="#d-8" title="Permanent link">&para;</a></h2>
+<p><strong>A type that shares an id with an object loses its base in catalog-level reads.</strong></p>
+<p><code>TLDSCatalog::GetBaseId</code> looks in the object store before the type store
+(<code>LDSCatalog.h:328-340</code>), and <code>GetBaseTypeId</code> returns the first base that names a type
+(<code>:300-324</code>). For a type <code>Widget</code> with base <code>Base</code>, plus an object <code>Widget</code> with base <code>Widget</code> (a
+default instance, which LDS-1.3.4 allows), <code>GetBaseTypeId(Widget)</code> is <code>Widget</code>. So
+<code>TLDSCatalog::FindTypeRecord(Widget, ...)</code> (<code>:214-238</code>) stops at <code>Widget</code> and never reaches <code>Base</code>.
+The context and the views read the type store's own <code>/base</code> and reach <code>Base</code>
+(<code>LDSFeatureQueryContext.cpp:510-529</code>; <code>LDSResolvedView.cpp:198</code>).</p>
+<p>The builders use the catalog-level lookup to type each key of an object
+(<code>Json/JsonCatalogBuilderBase.cpp:45-54, 56-91</code>). The test with a default instance
+(<code>test_lds_resolution.cpp:150</code>) has a type with no base, so does not show it.</p>
+<p>Question: should the catalog-level lookup read the type store's base for a type chain?</p>
+<h2 id="d-9">D-9<a class="headerlink" href="#d-9" title="Permanent link">&para;</a></h2>
+<p><strong>Chain bounds differ.</strong></p>
+<p>Contexts and views stop a chain at 256 objects (<code>LDSCatalog.h:18</code>; <code>LDSResolvedView.cpp:188</code>;
+<code>LDSFeatureQueryContext.cpp:482</code>). The loaders' own walks stop at 64
+(<code>Json/JsonCatalogBuilderBase.cpp:61, 101</code>), as does the test reference resolver
+(<code>LDSResolutionFixtures.h</code>). <code>TLDSCatalog::FindObjectRecord</code> has no bound and loops on a base cycle
+(<code>LDSCatalog.h:107-124</code>). The loader refuses a cycle, so none of this shows in loaded data. Chapter 1
+states 256 (LDS-1.3.5), the bound of the paths that serve reads.</p>
+<p>Question: should one bound apply everywhere, and which?</p>
+<h2 id="d-10">D-10<a class="headerlink" href="#d-10" title="Permanent link">&para;</a></h2>
+<p><strong><code>TLDSCatalog::IsType</code> never advances.</strong></p>
+<p>The loop in <code>IsType</code> never changes <code>currBaseId</code> (<code>LDSCatalog.h:387-399</code>), so a first base that does not
+match runs forever. It has no callers.</p>
+<p>Question: delete it, or fix it?</p>
+<h2 id="d-11">D-11<a class="headerlink" href="#d-11" title="Permanent link">&para;</a></h2>
+<p><strong>A test and a comment claim type defaults are materialized onto objects.</strong></p>
+<p><code>test_lds_feature_query_scopes.cpp:213-215</code> and <code>:240-246</code> say a type default is "materialized onto
+the object at build time" and that <code>Exact</code> finds it. The object loader writes only the keys the object
+states (<code>Json/JsonCatalogObjectBuilder.cpp:147-163</code>). The test passes because its helper
+<code>Populate</code> states <code>value</code> on the object (<code>:17-32</code>). The specification follows the loader: nothing
+is materialized (LDS-1.4.1).</p>
+<p>Question: delete the claim, or is materialization wanted?</p>
+<h2 id="d-12">D-12<a class="headerlink" href="#d-12" title="Permanent link">&para;</a></h2>
+<p><strong>An unset array item never reads the array's item default.</strong></p>
+<p>A type declares an array's item default at <code>&lt;path&gt;/items/default</code>
+(<code>Json/JsonCatalogTypeBuilder.cpp:373, 455-478</code>; <code>test_lds_json.cpp:509</code>). The default step reads the
+read's own path followed by <code>/default</code> (<code>LDSFeatureQueryContext.cpp:256</code>), so a read of <code>/list/2</code> looks
+for <code>/list/2/default</code>, which nothing writes. A formula without a value does reach the item default,
+because the loader stores <code>DefaultPath</code> with <code>/items</code> in it (<code>Json/JsonCatalogObjectBuilder.cpp:364</code>;
+<code>LDSExpression.h:29</code>; <code>modules/Phoenix.Expression/Phoenix.Expression.Sim.Tests/test_lds_formulas.cpp:231</code>).</p>
+<p>Question: should a plain read of an array index past what is stated fall back to the item default?</p>
+<p>Chapter 1 states only the path rule (LDS-1.4.8).</p>
+<h2 id="d-13">D-13<a class="headerlink" href="#d-13" title="Permanent link">&para;</a></h2>
+<p><strong>A duplicate id, or a file with no id, inside one catalog is logged and does not fail the load.</strong></p>
+<p><code>JsonDataSource::LoadFromCatalog</code> calls <code>RegisterType</code> and <code>RegisterObject</code> and discards what they
+return (<code>Json/JsonDataSource.cpp:73</code>, <code>:112</code>), and only a file that does not parse makes the load
+fail (<code>:69</code>, <code>:108</code>, <code>:117</code>). <code>RegisterType</code> and <code>RegisterObject</code> themselves reject a second
+declaration of an id and a declaration with no <code>id</code> (<code>:152-165</code>, <code>:299-312</code>; <code>test_lds_data_source.cpp:66-85</code>).
+So two files of one catalog that declare the same id load; the first one read stays, and the
+order of a directory's files is the file system's. Unordered catalogs that declare the same id do
+fail the load (LDS-2.2.6).</p>
+<p>No test goes through a load.</p>
+<p>Question: is a duplicate inside one catalog meant to fail the load, as one across unordered
+catalogs does? If not, which file wins?</p>
+<p><strong>Resolved (#650):</strong> a duplicate id, or a file with no <code>id</code>, inside one catalog fails the load, the
+same as an unordered duplicate across catalogs already did. <code>JsonDataSource::LoadFromCatalog</code> now
+propagates <code>RegisterType</code>'s and <code>RegisterObject</code>'s result instead of discarding it, so the checks
+those already had (<code>Json/JsonDataSource.cpp:159-165, 306-312</code>) reach the load's own result.</p>
+<h2 id="d-14">D-14<a class="headerlink" href="#d-14" title="Permanent link">&para;</a></h2>
+<p><strong>A type's <code>implements</code> entry that is not a string throws.</strong></p>
+<p><code>JsonDataSource::RegisterType</code> reads each entry of a type's <code>implements</code> list with
+<code>get&lt;std::string&gt;()</code> and no kind check (<code>Json/JsonDataSource.cpp:232</code>). <code>nlohmann::json</code> throws
+<code>type_error</code> for a mismatch, and no code under <code>Phoenix.LDS.Sim</code> catches it, so the exception leaves
+catalog loading. Every other structural key the loaders read as a string or a number (<code>id</code>, <code>depends</code>,
+<code>types</code> and <code>objects</code> entries, <code>base</code>, <code>type</code>, <code>underlying_type</code>, <code>min</code>, <code>max</code>, <code>min_items</code>,
+<code>max_items</code>) is read through <code>GetJsonOrError</code> (<code>Json/JsonFile.cpp:120-145</code>), which logs an error and
+fails the file, declaration or load.</p>
+<p>A neighbouring read is also unchecked: <code>expression_scope</code> is read only when it is a string, so another
+kind is ignored without a message (<code>Json/JsonCatalogTypeBuilder.cpp:109-113</code>).</p>
+<p>No test covers an <code>implements</code> entry of the wrong kind. The other keys are covered by
+<code>test_lds_json.cpp</code> ("... of the wrong kind fails instead of throwing"), <code>test_lds_data_source.cpp</code> and
+<code>test_lds_catalog_graph.cpp</code>.</p>
+<p>Question: should an <code>implements</code> entry of the wrong kind log an error and fail the type, as the other keys do?</p>
+<h2 id="d-15">D-15<a class="headerlink" href="#d-15" title="Permanent link">&para;</a></h2>
+<p><strong>A <code>default</code> key on an <code>Enum</code>, <code>EnumFlags</code>, <code>ObjectRef</code> or <code>Array</code> declaration is silently ignored.</strong></p>
+<p>Only a value type's declaration reads <code>default</code> (<code>Json/JsonCatalogTypeBuilder.cpp:455-478</code>), and an
+<code>Object</code> declaration reads <code>default</code> as an object of values (<code>:219-224</code>). <code>ProcessEnumProperty</code>,
+<code>ProcessEnumFlagsProperty</code>, <code>ProcessObjectRef</code> and <code>ProcessArray</code> never look for it (<code>:509-711</code>,
+<code>:282-321</code>, <code>:359-398</code>; the array's TODO says so at <code>:395</code>). The shipped
+<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Abilities/Ability.json:11-19</code> writes
+<code>"default": "Entity|Location"</code> on an <code>EnumFlags</code>; no record is made from it. A default for such a
+property is written in the owning <code>Object</code>'s <code>default</code> object instead.</p>
+<p>No test covers it.</p>
+<p>Question: is <code>default</code> on these kinds meant to work, to be refused, or to stay ignored?</p>
+<h2 id="d-16">D-16<a class="headerlink" href="#d-16" title="Permanent link">&para;</a></h2>
+<p><strong>Type-name edge cases.</strong></p>
+<ul>
+<li>A <code>type</code> string that merely begins with <code>Asset</code> is an Asset (<code>Json/JsonCatalogTypeBuilder.cpp:169</code>).
+  One that begins with <code>ObjectRef</code> goes to the object-reference path, and one that begins with
+  <code>Object</code> but is not <code>Object</code> goes to the embedded path, so <code>ObjectFoo#X</code> embeds X (<code>:158-167</code>).</li>
+<li>A bare <code>Expression</code> is a value-type name (<code>LDSValue.cpp:33</code>) and is read as a value property
+  (<code>TB:190-199</code>), but the value readers cannot read an Expression and assert
+  (<code>Json/JsonCatalogBuilderBase.cpp:285</code>).</li>
+<li><code>ObjectRef</code> is accepted as an enum <code>underlying_type</code> (<code>TB:502</code>), but the item reader cannot read an
+  ObjectRef and asserts (<code>BB:285</code>).</li>
+</ul>
+<p>No test covers them.</p>
+<p>Question: should these be refused with an error?</p>
+<h2 id="d-17">D-17<a class="headerlink" href="#d-17" title="Permanent link">&para;</a></h2>
+<p><strong><code>FeatureLDS</code> ignores the result of a catalog load.</strong></p>
+<p><code>FeatureLDS::Initialize</code> and <code>OnWorldInitialize</code> call <code>LoadCatalog</code> and do nothing with a <code>false</code>
+(<code>FeatureLDS.cpp:229-234</code>, <code>:308-312</code>). On failure the catalog keeps the records registered before
+the failure and is not sorted (<code>:528</code> is reached only on success). The session and the world then
+start, and build their views and query contexts on that catalog (<code>:237-240</code>, <code>:316-327</code>).</p>
+<p>No test covers it.</p>
+<p>Question: is a failed load meant to stop the session or the world, or to leave a partial catalog?</p>
+<p><strong>Resolved (#650):</strong> a failed catalog load stops the session or the world from starting, rather
+than running it on the partial catalog registered before the failure. <code>FeatureLDS::Initialize</code> and
+<code>OnWorldInitialize</code> now throw <code>std::runtime_error</code> when <code>LoadCatalog</code> answers false. CEO decision:
+flagged for explicit sign-off since it changes a path every session and world load goes through -
+see the PR for #650.</p>
+<h2 id="d-18">D-18<a class="headerlink" href="#d-18" title="Permanent link">&para;</a></h2>
+<p><strong>A property named <code>id</code> or <code>base</code> can never be set on an object.</strong></p>
+<p><code>JsonCatalogObjectBuilder::ProcessObjectProperties</code> skips the keys <code>id</code> and <code>base</code> at every depth
+(<code>Json/JsonCatalogObjectBuilder.cpp:155-158</code>), not only on the root. A type may declare a property
+with either name and an object cannot give it a value, and the loader says nothing.</p>
+<p>No test covers it.</p>
+<p>Question: should the skip apply to the root only?</p>
+<h2 id="d-19">D-19<a class="headerlink" href="#d-19" title="Permanent link">&para;</a></h2>
+<p><strong>A second manifest with an id already seen is dropped without a message.</strong></p>
+<p><code>LDSCatalogGraph::Visit</code> reads a manifest's <code>id</code>, and returns success at once when the id is already
+closed (<code>Json/LDSCatalogGraph.cpp:91-94</code>). Two different manifest files with one <code>id</code> therefore load
+as the first; the second file's types, objects and dependencies are never read.</p>
+<p>No test covers it (the diamond test reaches one file by two paths: <code>test_lds_catalog_load.cpp:514</code>).</p>
+<p>Question: should two manifests with one id fail the load?</p>
+<h2 id="d-20">D-20<a class="headerlink" href="#d-20" title="Permanent link">&para;</a></h2>
+<p><strong>A base that names both an object and a type is typed by the type while loading, and read as the object.</strong></p>
+<p>When it loads an object, the loader walks <code>/base</code> records and stops at the first id that is a type
+in scope (<code>Json/JsonCatalogBuilderBase.cpp:56-91</code>, the check at <code>:77</code>). A read, with the same
+base, takes the object (LDS-1.3.3; <code>test_lds_resolution.cpp:150</code>). So the declarations that decide
+how the object's properties are read at load can come from the type, while its values are inherited
+from the object.</p>
+<p>Read from the code only. No test loads such a catalog.</p>
+<p>Question: which should decide the type of the object's properties?</p>
+<h2 id="d-21">D-21<a class="headerlink" href="#d-21" title="Permanent link">&para;</a></h2>
+<p><strong>A hexadecimal string for an Int32 or UInt32 is read up to its first non-digit, and the rest is ignored.</strong></p>
+<p><code>TryParseHexString</code> calls <code>std::from_chars</code> and never compares the end pointer it returns with the
+end of the string (<code>Json/JsonCatalogBuilderBase.cpp:137-169</code>). So <code>"0x10"</code> is 0, <code>"10zz"</code> is 16 and
+<code>"12 "</code> is 18, each with no message. Only a string with no leading hexadecimal digit (or an
+overflowing one) is refused.</p>
+<p>No test covers it.</p>
+<p>Question: should text after the digits be an error?</p>
+<h2 id="d-22">D-22<a class="headerlink" href="#d-22" title="Permanent link">&para;</a></h2>
+<p><strong>An <code>EnumFlags</code> string with an empty token, or a trailing <code>|</code>, is read by <code>std::getline</code>'s rules, and
+each item is combined as an <code>Int32</code> whatever the underlying type.</strong></p>
+<p><code>ProcessEnumFlags</code> splits the string with <code>std::getline(stream, token, '|')</code> and refuses a token that
+names no item (<code>Json/JsonCatalogObjectBuilder.cpp:278-329</code>). So <code>"A||B"</code> and <code>"|A"</code> are refused
+(the empty token names no item), while <code>"A|"</code> is <code>A</code> and <code>""</code> is a record of value 0, with no message.
+Each item's value is read as an <code>Int32</code> and or-ed in an <code>int32</code> (line 323) before the result is
+tagged with the underlying type, so an underlying type whose payload is not an integer
+(<code>Distance</code>, say) is combined on its raw bits.</p>
+<p>No test covers it.</p>
+<p>Question: should an empty token, or a trailing <code>|</code>, be an error, and should an <code>EnumFlags</code>
+underlying type be limited to the integer kinds?</p>
+<h2 id="d-23">D-23<a class="headerlink" href="#d-23" title="Permanent link">&para;</a></h2>
+<p><strong>A typed read reinterprets the payload as <code>T</code> and checks neither the record's tag nor <code>T</code>'s size.</strong></p>
+<p><code>TryQueryRecordValueAs&lt;T&gt;</code> copies <code>*reinterpret_cast&lt;const T*&gt;(&amp;value.Value)</code> after finding a
+record, whatever its tag (<code>LDSQueryContext.inl:30</code>). Reading a <code>Distance</code> record as a <code>Time</code>, or an
+<code>Int32</code> as a <code>Color</code>, answers the same bits without a message. A <code>T</code> wider
+than the 4-byte payload (the union has no member that wide) would read the bytes after it, which
+are the tag and padding. <code>ColorPtr</code> is such a read of a 4-byte payload: it takes the four bytes in
+memory order as R, G, B and A, so the order of the hex digits of a <code>Color</code> default
+(<code>Phoenix.LDS.Data/Types/Color.json</code>) and of the channels follows the host's byte order.</p>
+<p>No test covers it.</p>
+<p>Question: should a typed read refuse a record whose tag is not <code>T</code>'s kind, and should <code>Color</code> be
+read from a defined byte order?</p>
+<h2 id="d-24">D-24<a class="headerlink" href="#d-24" title="Permanent link">&para;</a></h2>
+<p><strong><code>min</code> and <code>max</code> of a value declaration, and <code>min_items</code> of an array, are recorded and never
+compared with a value.</strong></p>
+<p><code>ProcessValueProperty</code> records <code>min</code> and <code>max</code> as <code>Int32</code> records (<code>Json/JsonCatalogTypeBuilder.cpp:436-453</code>)
+and no loader or reader compares an object's value to them. <code>LDSNumericTypePtr</code> and
+<code>LDSArrayTypePtr</code> hold pointers to <code>min</code>, <code>max</code> and <code>min_items</code> for a caller to read
+(<code>ObjectModel/Type/LDSNumericTypePtr.inl:22-24</code>, <code>LDSArrayTypePtr.inl:28-29</code>). A <code>min</code> on a
+<code>Distance</code> is an <code>Int32</code> record, so reading it through a <code>DistancePtr</code> takes the integer as a
+fixed-point raw value (D-23). Only <code>max_items</code> acts (LDS-2.5.7).</p>
+<p>No test covers it.</p>
+<p>Question: are the bounds metadata for editors only, or should the loader refuse (or clamp) a value
+outside them?</p>
+<h2 id="d-25">D-25<a class="headerlink" href="#d-25" title="Permanent link">&para;</a></h2>
+<p><strong><code>LDSRecordPtr::RecordExists(context)</code> reads with no flags, while <code>GetRecord</code> reads with the
+pointer's.</strong></p>
+<p><code>RecordExists</code> calls <code>context.RecordExists(Path)</code> (<code>ObjectModel/LDSRecordPtr.cpp:46-48</code>), so a
+pointer made with <code>Exact</code> or <code>IgnoreDefaultValue</code> can answer true for a record its <code>GetRecord</code> does
+not find (an inherited one, or the default's).</p>
+<p>No test covers it.</p>
+<p>Question: should it pass <code>Flags</code>?</p>
+<h2 id="d-26">D-26<a class="headerlink" href="#d-26" title="Permanent link">&para;</a></h2>
+<p><strong><code>GetRecordType</code> and <code>GetRecordValue</code> dereference the record without a null check.</strong></p>
+<p>Both call <code>GetRecord(context)</code> and use the result (<code>ObjectModel/LDSRecordPtr.cpp:61-69</code>), and
+<code>QueryRecord</code> answers null when no record answers. A read of a missing record through these two
+members is a null dereference. The typed reads (<code>GetValue</code>, <code>TryGetValue</code>) do not have it.</p>
+<p>No test covers it.</p>
+<p>Question: should they answer <code>Unknown</code> and a zero value, or be removed?</p>
+<h2 id="d-27">D-27<a class="headerlink" href="#d-27" title="Permanent link">&para;</a></h2>
+<p><strong>A fixed-point number too large to scale in 64 bits converts undefinedly.</strong></p>
+<p>The conversion multiplies the number by 2 to the power of the fractional bits and casts the double to
+<code>int64</code> before it compares with the 32-bit range (<code>modules/Phoenix/Phoenix/FixedPoint/FixedPoint.h:93-102</code>).
+A JSON number such as <code>1e300</code> for a <code>Distance</code> makes that cast out of range, which C++ leaves
+undefined, so the saturation that LDS-3.2.3 describes is not guaranteed for it. A smaller result,
+up to about 2 to the 63rd divided by the scale, saturates.</p>
+<p>No test covers it.</p>
+<p>Question: should the conversion clamp in floating point first, so every JSON number saturates?</p>
+<h2 id="d-28">D-28<a class="headerlink" href="#d-28" title="Permanent link">&para;</a></h2>
+<p><strong>An <code>Enum</code> with an explicit <code>underlying_type</code> is stored with the tag <code>Unknown</code>.</strong></p>
+<p><code>ProcessEnumPropertyItem</code> reads the item's value into a fresh <code>LDSTypedValue</code> with
+<code>GetValueFromJson</code>, which sets the payload and never the tag (<code>Json/JsonCatalogTypeBuilder.cpp:583-625</code>).
+Only the default case sets it (<code>LDSTypedValue(itemValue)</code>, a <code>UInt32</code>, line 616). <code>ProcessEnum</code>
+copies the item's value into the object's record (<code>Json/JsonCatalogObjectBuilder.cpp:242-276</code>), so
+the record and the type's item value have the tag <code>Unknown</code>, with the right payload. Typed reads do
+not look at the tag (D-23), so reads work. The shipped RTS enums all give <code>"underlying_type":"UInt32"</code>.
+<code>EnumFlags</code> is unaffected: its record is tagged with the underlying type (LDS-3.4.2).</p>
+<p>Only the default case is tested, and the tag is not checked there.</p>
+<p>Question: should the item value carry the underlying type as its tag?</p>
+<h2 id="d-29">D-29<a class="headerlink" href="#d-29" title="Permanent link">&para;</a></h2>
+<p><strong><code>LDSArrayUtil::ForEachItemValueAs</code> and <code>GetItemValuesAs</code> call <code>GetItemValueAs</code> without the context.</strong></p>
+<p>Both call <code>GetItemValueAs&lt;TValue, TValuePtr&gt;(path, i, flags)</code> (<code>ObjectModel/LDSArrayUtil.inl:71</code>,
+<code>170</code>), whose parameters are <code>(context, path, index, defaultValue, flags)</code>. Instantiating either
+cannot compile, so no caller uses them.</p>
+<p>No test covers it.</p>
+<p>Question: fix or remove?</p>
+<h2 id="d-30">D-30<a class="headerlink" href="#d-30" title="Permanent link">&para;</a></h2>
+<p><strong>Two different id strings with one hash are one id, and nothing detects it.</strong></p>
+<p>An id is a 32-bit FNV-1a hash and a record holds no string (LDS-4.1.3). The duplicate checks do not
+compare alike: the data source and the catalog graph compare the id strings
+(<code>Json/JsonDataSource.cpp:160-166, 307-313</code>; <code>Json/LDSCatalogGraph.cpp:169-181</code>), and the builders
+compare the hash, skipping a second declaration with an <code>Info</code> message
+(<code>Json/JsonCatalogTypeBuilder.cpp:49-53</code>; <code>Json/JsonCatalogObjectBuilder.cpp:48-52</code>). Two ids that
+differ as strings and agree as hashes therefore pass the first two, and the second to reach the builder is dropped with only an
+<code>Info</code> message. Which one that is depends on the order the builders walk a source, which is an
+<code>unordered_map</code>'s (<code>Json/JsonDataSource.cpp:188-191, 321-324</code>), so the survivor is not specified. Two
+properties whose paths hash alike share a record in the same way (LDS-4.2.1), and the text table keeps the
+first string of a hash (LDS-3.3.2).</p>
+<p>Example: <code>u31992</code> and <code>u605430</code> both hash to <code>0xB214C604</code>. This was computed by reimplementing the
+hash of <code>Phoenix/Hashing.h</code> outside LDS, and was not run through a load.</p>
+<p>No test covers a collision. With 32 bits a catalog of a few tens of thousands of ids has a real chance
+of one, and the paths of its properties add to the count.</p>
+<p>Question: should a load refuse two strings of one hash (the data source keeping the hash of each id it
+registers), or is a collision an accepted risk of the id type?</p>
+<p><strong>Resolved (#650):</strong> a load refuses a second id string that hashes the same as one already
+registered, citing both strings. <code>JsonDataSource::RegisterType</code>/<code>RegisterObject</code> and
+<code>JsonCatalogTypeBuilder::RegisterType</code>/<code>JsonCatalogObjectBuilder::RegisterObject</code> each keep a
+hash-to-string map of the ids they have registered and check a new id's hash against it before
+accepting it - the data source for one catalog's own files, the builders for the whole chain a
+load resolves. A property path collision (LDS-4.2.1) and the text table's first-string-wins rule
+(LDS-3.3.2) are unchanged; this covers id collisions only.</p>
+<h2 id="d-31">D-31<a class="headerlink" href="#d-31" title="Permanent link">&para;</a></h2>
+<p><strong>A property name containing <code>/</code> builds the path of nested properties.</strong></p>
+<p>Both builders make a property's path by joining <code>/</code> and the JSON key to its parent's path, with no
+escaping (<code>Json/JsonCatalogTypeBuilder.cpp:253</code>; <code>Json/JsonCatalogObjectBuilder.cpp:160-161</code>). A key
+<code>a/b</code> therefore makes the string <code>/a/b</code>, which is also the path of <code>b</code> inside <code>a</code>. The records of the
+two are the same records. When an object file writes a value, the loader looks the property's type
+up by splitting the path at every <code>/</code> and reading <code>/a/type</code> first
+(<code>Json/JsonCatalogBuilderBase.cpp:307-333, 383-388</code>), so a type that declares a literal property
+<code>a/b</code> and no <code>a</code> may not be writable from an object file; that was read from the code and not run.</p>
+<p>No test covers it, and nothing refuses such a name.</p>
+<p>Question: should a <code>/</code> in a property name be refused at load, or escaped?</p>
+<h2 id="d-32">D-32<a class="headerlink" href="#d-32" title="Permanent link">&para;</a></h2>
+<p><strong>An empty <code>id</code> is accepted by a type file and fails an object file with a misleading message.</strong></p>
+<p>The empty string hashes to <code>FName::Empty</code>, as can any other string that hashes to 0 or to <code>Empty</code>'s hash (not exercised), and a record with that object id is invalid, so it is never found
+and is dropped at the next sort (LDS-4.2.3; <code>LDSRecord.cpp:29-32</code>). Nothing in the loaders or the
+data source refuses an empty <code>id</code> (<code>Json/JsonDataSource.cpp:150-166, 297-319</code>). Read from the code, not run:</p>
+<ul>
+<li>A type with <code>"id": ""</code> registers: each record it writes is invalid, <code>HasType("")</code> stays false
+  and the load succeeds, so the type declares nothing and no message says so.</li>
+<li>An object with <code>"id": ""</code> writes an invalid <code>/base</code>, finds no <code>/base</code> to follow, and fails with
+  "No base object or type registered with id '<its base>'" (<code>Json/JsonCatalogObjectBuilder.cpp:62-79</code>), which
+  names the base and not the empty id. The load fails.</li>
+</ul>
+<p>No test covers it.</p>
+<p>Question: should an empty <code>id</code> be an error that names it, in a type file as in an object file?</p>
+<p><strong>Resolved (#650):</strong> an empty <code>id</code> is an error naming it as empty, in a type file as in an object
+file. <code>JsonDataSource::RegisterType</code> and <code>RegisterObject</code> now refuse an empty id before the
+duplicate-id check, instead of a type registering it with no message and an object failing later
+with a message naming the base rather than the empty id.</p>
+<h2 id="d-33">D-33<a class="headerlink" href="#d-33" title="Permanent link">&para;</a></h2>
+<p><strong><code>HasValue</code> and <code>HasTypeValue</code> are true for a record that only a type default or a formula supplies.</strong></p>
+<p>Both call <code>QueryObjectRecord</code> (or <code>QueryTypeRecord</code>) with no flags and test for a record
+(<code>FeatureLDS.cpp:541-544, 601-604</code>), so the default step (LDS-1.4) and the dynamic layers count, and
+a formula record is found without being evaluated. The header says the function tells "whether a
+record exists at all, as distinct from existing and holding a value equal to the default a getter
+would have substituted" (<code>FeatureLDS.h</code>, above <code>HasValue</code>). A path whose only record is the type's
+<code>path/default</code> answers true; a formula that has no value and no declared default answers true,
+while a getter of the same path answers the caller's default.</p>
+<p>No test calls <code>HasValue</code>.</p>
+<p>Question: is <code>HasValue</code> meant to answer "a record resolves" (as it does), or "the object states
+it" (<code>IgnoreDefaultValue</code>, or <code>Exact</code>)?</p>
+<h2 id="d-34">D-34<a class="headerlink" href="#d-34" title="Permanent link">&para;</a></h2>
+<p><strong><code>LDSArrayPtr::ForEachItem</code>, <code>ForEachItemAsObject</code> and <code>ForEachItemAsReadObject</code> never stop early.</strong></p>
+<p><code>LDSArrayUtil</code>'s walks, and the value, object and reference array pointers that call them, stop when
+the callback returns true (<code>ObjectModel/LDSArrayUtil.inl:43-58</code>, through <code>InvokeForEachCallbackWithIndex</code>).
+These three members of <code>LDSArrayPtr</code> loop over the indexes themselves and call <code>callback(i, ...)</code>,
+discarding its result (<code>ObjectModel/LDSArrayPtr.inl:68-77, 93-103, 106-119</code>). A callback written
+to stop a walk by returning true does so through some pointers and not through these. They also call the callback
+as <code>callback(i, ...)</code> only, so a callback without the index parameter does not compile with them.</p>
+<p>No test covers it.</p>
+<p>Question: should these three call <code>InvokeForEachCallbackWithIndex</code> like the others?</p>
+<h2 id="d-35">D-35<a class="headerlink" href="#d-35" title="Permanent link">&para;</a></h2>
+<p><strong>A type redeclared in a dependent catalog with no <code>implements</code> is given the redeclared type's list.</strong></p>
+<p><code>GetInterfacesOfType</code> answers the nearest level that recorded a list for the type id, and falls
+through to the parent when this level recorded none (<code>Json/JsonDataSource.cpp:234-246</code>). A
+dependent catalog may redeclare a type of the catalog it depends on (LDS-4.5.3). If the
+redeclaration has no <code>implements</code>, the lookup finds none at its own level and answers the
+parent's, and the type builder writes those as the redeclared type's <code>/implements</code> records
+(<code>Json/JsonCatalogTypeBuilder.cpp:88-102</code>). A redeclaration that lists interfaces gets only its own.
+Separately, <code>GetTypesImplementingInterface</code> collects every level without checking that the type
+there is still the one declared, so the parent's implementer is listed as well (<code>:248-262</code>), and
+<code>RegisterInterface</code> adds only the interface-to-types direction (<code>:229-232</code>). Read from the code,
+not run.</p>
+<p>No test has more than one level with interfaces.</p>
+<p>Question: is the fall-through meant to apply to the list of a redeclared type, or does a
+redeclaration state its own interfaces whole?</p>
+<h2 id="d-36">D-36<a class="headerlink" href="#d-36" title="Permanent link">&para;</a></h2>
+<p><strong>A write under a none or empty id answers true and stores nothing.</strong></p>
+<p><code>TLDSRecordStore::SetRecord</code> looks for a record at the key and, finding none, adds one
+(<code>LDSRecordStore.h:131-139</code>). A record whose object id is <code>None</code> or <code>Empty</code> is invalid
+(<code>LDSRecord.cpp:29-32</code>), so the list adds it without counting it (<code>FixedSortedList.h:221-240</code>) and
+the sort that every writer ends with drops it (<code>FeatureLDS.cpp:379</code>, <code>FixedSortedList.h:731-784</code>).
+<code>SetDynamicObjectRecord</code> and <code>SetDynamicTypeRecord</code> therefore answer true, and
+<code>SetDynamicObjectRecordWithDescendants</code> counts the object, for a write that is not there. If the
+store is full the same write answers false. Read from the code, not run.</p>
+<p>No test covers it.</p>
+<p>Question: should a write under an id LDS cannot hold answer false?</p>
+<h2 id="d-37">D-37<a class="headerlink" href="#d-37" title="Permanent link">&para;</a></h2>
+<p><strong>A removed dynamic record's bytes stay in the block, and the world hash reads them.</strong></p>
+<p>A removal marks the record, and the writer's sort moves it to the back and lowers the list's size;
+nothing clears the slot (<code>FixedSortedList.h:731-784</code>, <code>FixedArray.h:324-327</code>). A record is built
+over the whole of a slot when one is added (<code>FixedArray.h:177-187</code>), so the bytes are overwritten
+by the next record that takes the slot. Until then they are in the block, and the block's hash is
+taken over every byte of it (<code>BlockBuffer.cpp:352-366</code>). Two worlds that hold the same live records
+can hash differently when one wrote and removed a record the other never held. Worlds fed the same
+inputs agree. Read from the code, not run.</p>
+<p>No test covers it.</p>
+<p>Question: is a state hash meant to depend on the history of a layer, or should the sort clear the
+slots it gives up? (<code>PopBack</code> zeroes the slot it drops, <code>FixedArray.h:252-262</code>; <code>SetSize</code> does not.)</p>
+<h2 id="d-38">D-38<a class="headerlink" href="#d-38" title="Permanent link">&para;</a></h2>
+<p><strong>A family write at the capacity limit is partial, and names none of the objects it refused.</strong></p>
+<p><code>SetDynamicObjectRecordWithDescendants</code> tries each object in turn and counts those it set
+(<code>FeatureLDS.cpp:405-410</code>). An object with no record at the path is refused once the store is
+full; an object with a record is replaced whatever the fill (<code>LDSRecordStore.h:131-139</code>). The caller
+gets a count, not the objects, and a count short of the family's size leaves some objects with the
+new value and some without. The header says only that the single writer answers false when the
+layer is full (<code>FeatureLDS.h:145</code>). Which objects are refused follows the descendant order, which
+LDS-1.8.3 leaves unspecified.</p>
+<p>No test covers it.</p>
+<p>Question: should a family write that cannot complete write nothing (and answer 0), or write all it
+can, as it does now?</p>
+<h2 id="d-39">D-39<a class="headerlink" href="#d-39" title="Permanent link">&para;</a></h2>
+<p><strong>A <code>max_dynamic_object_records</code> or <code>max_dynamic_type_records</code> value of the wrong kind throws from world layout.</strong></p>
+<p><code>OnWorldLayout</code> reads both with <code>nlohmann::json::value</code> (<code>FeatureLDS.cpp:278-279</code>), which throws
+when the value is present and is not a number. A negative or fractional number does not throw; it converts to the <code>uint32</code> capacity, so -1 asks for about four billion records. Nothing in the layout loop of <code>NewWorld</code> catches it
+(<code>Worlds.cpp:293-312</code>), so the exception leaves <code>NewWorld</code>. This is the same shape as D-14, in the
+configuration instead of a catalog. Read from the code, not run.</p>
+<p>No test covers it.</p>
+<p>Question: should the layout log the value and keep the default?</p>
+<h2 id="d-40">D-40<a class="headerlink" href="#d-40" title="Permanent link">&para;</a></h2>
+<p><strong>An <code>ObjectRef</code> property holds a formula, though <code>Expression#ObjectRef</code> is refused.</strong></p>
+<p><code>IsFormulaCapable</code> answers true for <code>ObjectRef</code> (<code>LDSExpression.cpp:20</code>), and the object loader turns a
+formula source written for any such property into a formula record (<code>Json/JsonCatalogObjectBuilder.cpp:105-108</code>).
+The reference evaluator converts the result to a name (<code>LDSFormulaEvaluator.cpp:278, 327</code>) and
+<code>test_lds_formulas.cpp:170</code> reads one. But <code>Expression#T</code> is checked only by <code>TryParse</code> and <code>IsFormulaCapable</code>, which pass for <code>ObjectRef</code>
+(<code>LDSValue.cpp:29</code>; <code>Json/JsonCatalogTypeBuilder.cpp:137-142</code>). <code>Expression#ObjectRef</code> then fails in
+<code>ProcessObjectRef</code> as a malformed reference with no <code>#</code> (<code>:158-160, 293-298</code>), and <code>Expression#ObjectRef#X</code>
+fails the check itself, because <code>ObjectRef#X</code> is not a value type name. So an <code>ObjectRef</code> property cannot be
+declared formula-only (LDS-2.4.17). Chapter 2 lists the value types that can hold a formula without
+<code>ObjectRef</code>; LDS-7.1.2 lists it.</p>
+<p>Question: is an object reference meant to hold a formula? If so, should <code>Expression#ObjectRef#X</code> be
+accepted, and LDS-2.4.17's list say so? If not, should the object loader refuse it?</p>
+<h2 id="d-41">D-41<a class="headerlink" href="#d-41" title="Permanent link">&para;</a></h2>
+<p><strong>A formula without a value reads the type default whatever the read's flags say.</strong></p>
+<p>A read with <code>IgnoreDefaultValue</code> finds a formula record, since it is a stated record, and calls
+<code>ResolveFormula</code>, which takes no flags (<code>LDSQueryContext.cpp:18-21</code>). <code>ResolveFormula</code> then reads the type
+default of the property with no per-read flags (<code>LDSFeatureQueryContext.cpp:185</code>). The flag asks that no type
+default answer (LDS-1.4.7), and a formula with no value answers one. <code>Exact</code> has the same effect: the
+fallback is not an own-object read. <code>super</code> also drops the read's flags (LDS-7.3.4). Read from the code,
+not run.</p>
+<p>No test covers it.</p>
+<p>Question: should the flags of the read reach the fallback, and <code>super</code>?</p>
+<h2 id="d-42">D-42<a class="headerlink" href="#d-42" title="Permanent link">&para;</a></h2>
+<p><strong>A formula record written at runtime reads as no value.</strong></p>
+<p>The writers accept a value of any tag (<code>FeatureLDS.cpp:372-381</code>), including <code>Expression</code>. The evaluator knows a
+formula by the address of its record in a static catalog (<code>LDSFormulaEvaluator.cpp:125-130</code>), so a dynamic record
+of that tag is never found, and <code>ResolveFormula</code> takes the fallback (<code>LDSFeatureQueryContext.cpp:173-192</code>). The
+fallback looks for an expression source of the record's object and path in a static catalog, so it answers
+the type default when a static formula exists at the same path and no value otherwise. A formula cannot
+be written at runtime, and the write is neither refused nor reported. Read from the code, not run.</p>
+<p>No test covers it.</p>
+<p>Question: should a writer refuse a record of tag <code>Expression</code>?</p>
+<h2 id="d-43">D-43<a class="headerlink" href="#d-43" title="Permanent link">&para;</a></h2>
+<p><strong>The session's formulas compile when the first world initializes.</strong></p>
+<p>The session's catalog is compiled in <code>OnWorldInitialize</code> (<code>FeatureLDS.cpp:329-333</code>), or in
+<code>SetExpressionEvaluator</code> when a world is already running (<code>FeatureLDS.cpp:110-114</code>). With no world, the
+evaluator holds none of the session's formulas, so a read of the session's context, which the session's
+<code>FeatureLDS</code> makes available before and without a world (LDS-5.1.1), reads each as no value and then as its
+default (LDS-7.4.2). The session's formulas stay compiled after the last world shuts down. Read from the
+code, not run.</p>
+<p>No test covers it.</p>
+<p>Question: should the session's catalog compile when the evaluator is set, and the session's context
+evaluate without a world?</p>
+<h2 id="d-44">D-44<a class="headerlink" href="#d-44" title="Permanent link">&para;</a></h2>
+<p><strong>A declaration that is refused while another pulls it in as a base is registered later without an error, and the load can answer true.</strong></p>
+<p>When a type or an object has a base that is not registered yet, the builder registers the base first
+and discards what that registration answers (<code>Json/JsonCatalogTypeBuilder.cpp:60-69</code>,
+<code>Json/JsonCatalogObjectBuilder.cpp:64-73</code>). A base refused midway has already made records
+(its <code>/type</code> record, or its <code>/base</code> record), so the derived declaration finds them and is registered
+whole. When the loop then reaches the base itself, the catalog already holds its id, so the builder logs
+at Info level that it is registered and answers true (<code>TB:49-53</code>, <code>OB:48-52</code>). The error was logged
+once, when the base was first tried, and the load answers true if nothing else failed. If the loop reaches
+the base before any declaration derived from it, the same base is refused as a top-level declaration and
+the load answers false. The loops walk an unordered map (<code>TB:30-33</code>, <code>OB:29-32</code>), so which happens is
+not specified by the catalog. A base refused before its chain reaches a type is different (for a
+type, before its <code>/type</code> record): the derived declaration is refused for its missing base.</p>
+<p>Read from the code, not run. No test covers it.</p>
+<p>Question: should a declaration refused midway be recorded as failed, so that a later attempt, and a
+declaration derived from it, fail the load whatever the order?</p>
+<h2 id="d-45">D-45<a class="headerlink" href="#d-45" title="Permanent link">&para;</a></h2>
+<p><strong>Nothing compares the catalog contents two peers loaded; the handshake checks only a version the app stamps.</strong></p>
+<p>The static layers are heap objects outside every block buffer, so the state hash, a snapshot and a
+recording do not cover them (LDS-9.1.1; <code>Phoenix.Sim/Determinism/SessionRecorder.cpp:104-107</code>). A
+lockstep hello carries a fingerprint, a hash of an <code>appBuild</code> and a <code>dataVersion</code> that the app
+sets, and a server or lobby refuses a different one (<code>Phoenix.Net.Sim/Fingerprint.h:3-9, 22-24</code>;
+<code>Phoenix.Net.ENet/ENetClientTransport.cpp:58-79</code>, <code>ENetServer.cpp:971</code>, <code>ENetLobby.cpp:248</code>). It is
+"versions, not hashes of files". LDS neither computes nor reads the <code>dataVersion</code>. Peers whose catalog
+files differ under one stamp, by a missing file or a duplicate id that the file system orders
+differently (D-13), hash alike until a read of a differing value reaches hashed state, and then
+report a desync with no sign of where it came from.</p>
+<p>No test covers it.</p>
+<p>Question: should the fingerprint, or the recording, carry a digest of the loaded static layers, and
+should LDS offer one?</p>
+<h2 id="d-46">D-46<a class="headerlink" href="#d-46" title="Permanent link">&para;</a></h2>
+<p><strong>A read that evaluates a formula can advance the sim's random stream.</strong></p>
+<p><code>random()</code> and <code>chance(p)</code> are not pure functions: each evaluation that reaches one draws from the
+random stream of the read's expression scope (<code>Phoenix.Expression.Sim/ExpressionEnvironment.cpp:63-78,
+119-130</code>). A value read is the only way LDS evaluates a formula, so a read made for another purpose
+than the sim's (a tool, a preview, a debug print) that carries a scope with a stream draws from the
+stream as the sim does and changes what it draws next. LDS cannot tell the two uses apart and has no
+read that evaluates without drawing; the expression module's way to avoid it is a scope with no
+stream, which makes both functions absent.</p>
+<p>The expression-level tests cover the draw (<code>test_random.cpp:72, 95</code>); none draws through an LDS read.</p>
+<p>Question: is it intended that the caller's choice of scope is the only guard, or should LDS offer a
+read that never draws?</p>
+<h2 id="d-47">D-47<a class="headerlink" href="#d-47" title="Permanent link">&para;</a></h2>
+<p><strong>LDS states no thread contract for its reads.</strong></p>
+<p>LDS takes no lock and uses no atomic, and a search finds no <code>mutable</code> member, <code>thread_local</code> or
+function-local static in its sources outside the loaders (LDS-9.6.5). Reads therefore touch no shared
+mutable state of LDS. The mutators (the writers, the world hooks, <code>SetExpressionEvaluator</code>, a load)
+change structures that reads walk, and nothing says which of them may run while a job reads. The ECS
+runs jobs on worker threads when an executor is installed (<code>Phoenix.ECS.Sim/FeatureECS.cpp:1597-1598</code>),
+and several RTS systems read LDS. No test reads from two threads at once.</p>
+<p>Question: is a read from a job meant to be supported while writers run in other phases, and should the
+header say which calls are safe in which phase?</p>
+<h2 id="d-48">D-48<a class="headerlink" href="#d-48" title="Permanent link">&para;</a></h2>
+<p><strong>A dynamic store of 2^28 records or more overflows its 32-bit byte size.</strong></p>
+<p>A fixed record store sizes its block as <code>uint32 allocSize = config.Capacity * sizeof(T)</code>
+(<code>modules/Phoenix.Sim/Phoenix.Sim/Containers/FixedMemory.h:233</code>), and its construction asks the
+allocator for <code>sizeof(T) * num</code> bytes through a <code>uint32</code> parameter
+(<code>Phoenix.Sim/BlockBuffer/BlockBufferAllocator.h:16-19</code>). An <code>LDSRecord</code> is 16 bytes
+(<code>LDSRecord.h:67</code>), so a capacity of 2^28 records or more truncates the size, while the container
+keeps the full capacity (<code>FixedMemory.h:225-227</code>). <code>max_dynamic_object_records</code> and
+<code>max_dynamic_type_records</code> take any number that converts to <code>uint32</code> (LDS-6.5.2, D-39), a negative one
+included. The layout also adds the two stores' sizes in 32 bits, so two smaller ones can overflow
+together.</p>
+<p>Nothing tests it, and it was read from the code and not run. What the world does with a block
+smaller than its capacity (a fault on a write past the block, or silent damage to a neighbour) is
+not established.</p>
+<p>Question: should the configuration refuse a capacity whose block does not fit, and at what value?</p>
+<h2 id="d-49">D-49<a class="headerlink" href="#d-49" title="Permanent link">&para;</a></h2>
+<p><strong>A type that embeds itself recurses without a bound.</strong></p>
+<p><code>ProcessEmbeddedObject</code> finds the embedded type <code>X</code> in the data source and processes its JSON again at
+the property's path. A type <code>A</code> with a property of type <code>Object#A</code>, or <code>A</code> and <code>B</code> embedding each
+other, therefore recursed until the process's stack ended. The loader's other cycle guards (a
+dependency cycle, a chain of bases) did not apply to it.</p>
+<p><strong>Resolved (#652):</strong> the loader refuses a type that embeds itself, directly or through other types,
+with an error that names the cycle, as it refuses a dependency cycle (LDS-2.2.4). <code>RegisterType</code> and
+<code>ProcessEmbeddedObject</code> track the types open for embedding (<code>OpenEmbeddedTypes</code>,
+<code>OpenEmbeddedTypeStack</code>, <code>Json/JsonCatalogTypeBuilder.cpp:131-139, 389-397</code>), and a type reached
+again while open fails with "Embedded type cycle". Tested by <code>test_lds_json.cpp</code> ("register object type
+refuses a property embedding itself", "... two types embedding each other", and a non-cyclic chain
+that still loads).</p>
+<h2 id="d-50">D-50<a class="headerlink" href="#d-50" title="Permanent link">&para;</a></h2>
+<p><strong>An <code>/implements/N</code> record path is cut at 15 characters from N = 1000.</strong></p>
+<p>The type builder records the interfaces a data source lists for a type under <code>/implements/&lt;index&gt;</code>.
+It formats the path into <code>char buffer[16]</code> with <code>snprintf(buffer, 16, ...)</code> and builds the <code>FName</code>
+from <code>FName(buffer, len)</code>, where <code>len</code> is the length <code>snprintf</code> would have written
+(<code>Json/JsonCatalogTypeBuilder.cpp:97-99</code>). <code>/implements/</code> is 12 characters, so an index of 1000 or
+more is cut to <code>/implements/100</code>, and the <code>FName</code> reads <code>len</code> bytes, one past the text, into the
+terminating zero. Every index from 1000 to 9999 then names the same record. A type with 1000
+interfaces is not a case any shipped data comes near.</p>
+<p>Nothing tests it, and it was read from the code and not run.</p>
+<p>Question: should the buffer be sized for the largest index, or the count limited with an error?</p>
+<h2 id="d-51">D-51<a class="headerlink" href="#d-51" title="Permanent link">&para;</a></h2>
+<p><strong>A catalog carries no format version, so a catalog of a newer format loads partly or fails by accident of the key.</strong></p>
+<p>No manifest, type file or object file has a key that names the format it was written for, and the
+loader reads none (LDS-11.1.1). A key it does not look for in a manifest or a type file is dropped
+without a message (LDS-2.1.5), and an unknown <code>type</code> string or an undeclared object key fails the
+declaration (LDS-2.4.2, 2.5.3). A catalog using a feature added after the loader was built is
+therefore half-read or refused according to where the new construct sits, and neither tells the
+author that the loader is too old.</p>
+<p>Nothing tests it, and it was read from the code and not run.</p>
+<p>Question: should a manifest carry a format version that the loader checks, refusing a newer one with
+an error, or is silent dropping of unknown manifest keys intended and the absence of a version a
+decision? A version key would also be the natural place for the JSON Schema companion to name its
+schema.</p>
+<h2 id="d-52">D-52<a class="headerlink" href="#d-52" title="Permanent link">&para;</a></h2>
+<p><strong>A recording checks a dynamic layer by world type, block position and size only, and LDS adds no version to it.</strong></p>
+<p>A recording is checked by its header (magic, <code>FileVersion</code>, action width) and, per world, by the
+world's type and the offset and size of its hashed state (LDS-11.3.1, 11.3.2). The 16-byte record of
+the layer (LDS-6.7.2) and the meaning of its fields have no version. A build that changed what a
+record's payload or tag means, or what an id hashes to, but kept the record's size and the block's
+size, would replay an old recording's layer without an error, and the state hash would be the only
+sign. Nothing is stated about whether old recordings must stay readable, and the project's
+position is that recording formats may drift (the note after LDS-11.3.3).</p>
+<p>Nothing tests it, and it was read from the code and not run.</p>
+<p>Question: should the dynamic layer's block carry, or the recording's world record include, a layout
+version that a change to the record's meaning raises, as <code>FileVersion</code> is raised for the file, or is
+the header version enough because such a change raises it too?</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../versioning/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 11. Versioning">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                11. Versioning
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../contributing/feature-development-workflow/" class="md-footer__link md-footer__link--next" aria-label="Next: Writing a Feature">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Writing a Feature
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4425 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/networking/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../platform/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Networking - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#networking-lockstep-session-layer" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Networking
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope-for-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope for v1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-model-symmetric-input-lockstep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model: symmetric input lockstep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The model: symmetric input lockstep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turn-authority-and-host-ordered-as-a-second-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn authority, and host-ordered as a second mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prediction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-driver-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the driver runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#starting-a-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a game
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turns-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turns on the wire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desync-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desync detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desync detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-networked-game-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a networked game records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disconnects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disconnects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Disconnects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#computer-players" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computer players
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-join-and-reconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Late join and reconnect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of work
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#out-of-scope-for-v1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Out of scope for v1
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-exists" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What exists
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-model-symmetric-input-lockstep" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model: symmetric input lockstep
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The model: symmetric input lockstep">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#turn-authority-and-host-ordered-as-a-second-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turn authority, and host-ordered as a second mode
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prediction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prediction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#where-the-driver-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where the driver runs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#starting-a-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Starting a game
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#turns-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Turns on the wire
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#desync-detection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Desync detection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Desync detection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-networked-game-records" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a networked game records
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#disconnects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Disconnects
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Disconnects">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#computer-players" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Computer players
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#late-join-and-reconnect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Late join and reconnect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Testing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of work
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="networking-lockstep-session-layer">Networking: Lockstep Session Layer<a class="headerlink" href="#networking-lockstep-session-layer" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: partly built</p>
+<p>Built: players, checked senders, same-tick order and scheduled actions in <code>Phoenix.Sim</code>; the symmetric lockstep driver, simulated network, disconnect agreement, computer seats and late join or rejoin in <code>Phoenix.Net.Sim</code>; ENet, Steam and WebSocket transports and a match server.
+Not built: host-ordered mode and rollback.
+Reference: <a href="../../sim/networking/">Networking</a>. Code: <code>modules/Phoenix.Net/</code>.</p>
+</div>
+<h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
+<p>Deterministic lockstep is Phoenix's headline claim, and nothing yet proves that two machines can
+play one game together. The determinism work is real: fixed-point state, a recording format that
+hashes every buffer every tick, and a CI job that compares traces across Windows, Linux x64,
+Linux ARM64 and WebAssembly. What's missing is the layer that carries inputs between machines and
+keeps their simulations in step.</p>
+<p>This page covers that layer as <strong>middleware</strong>: a lockstep session that works with any engine and
+any transport, one real transport, and an automated test proving N peers stay in sync over a bad
+network. Lobbies, parties, chat and matchmaking are the <em>platform</em> built on top of it - see
+<a href="../platform/">Platform</a> and <a href="../matchmaking/">Matchmaking</a> - and come later.</p>
+<h3 id="out-of-scope-for-v1">Out of scope for v1<a class="headerlink" href="#out-of-scope-for-v1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Rollback.</strong> v1 runs a fixed input delay and stalls on missing input; RTS players tolerate
+  roughly 100-200 ms of input latency, and the game hides it with instant acknowledgment. Rollback
+  is planned for and built later - see <a href="#prediction">Prediction</a>.</li>
+<li><strong>Host-ordered mode.</strong> Planned as a second mode on the same driver, after disconnect agreement.</li>
+<li><strong>Desync correction.</strong> A desync is detected and reported, with enough recorded to diagnose it,
+  and the game ends. Nothing tries to repair it.</li>
+<li><strong>Dedicated servers</strong>, and any backend infrastructure.</li>
+<li><strong>Browser transports.</strong> WebAssembly builds run the simulated transport only; neither candidate
+  UDP library targets the browser.</li>
+</ul>
+<h2 id="what-exists">What exists<a class="headerlink" href="#what-exists" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Where</th>
+<th>What it gives lockstep</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Players</td>
+<td><code>Phoenix.Sim/Players.h</code>, <code>PlayerIndex.h</code></td>
+<td>Seats 1-32 plus reserved seats counting down from 255, kinds (<code>Human</code>, <code>Computer</code>, <code>Neutral</code>) and statuses as <code>FName</code>s, all in the session buffer. Changed only by actions the session sends, so peers agree on them by construction.</td>
+</tr>
+<tr>
+<td>A checked sender</td>
+<td><code>Action::Sender</code></td>
+<td>Every action says which seat it's from. The session refuses actions from a seat that isn't playing, and player changes it didn't send. RTS orders reach only units the sender controls (<code>FeatureUnit::PlayerControlsUnit</code>).</td>
+</tr>
+<tr>
+<td>A same-tick order</td>
+<td><code>Session::TakeDueActions</code></td>
+<td>A tick's actions apply by sender, each sender's in the order queued - the one order peers agree on when the network delivers different players' inputs in different orders.</td>
+</tr>
+<tr>
+<td>Scheduling</td>
+<td><code>Session::EnqueueActionAt</code></td>
+<td>Queue an action for a later tick; a tick already stepped is refused.</td>
+</tr>
+<tr>
+<td>Starting players</td>
+<td><code>SessionCtorArgs::StartingPlayers</code></td>
+<td>Added on tick 1 as session actions, before any world initializes, so <code>OnWorldInitialize</code> can spawn per player.</td>
+</tr>
+<tr>
+<td>Recording</td>
+<td><code>Phoenix.Sim/Determinism/</code></td>
+<td>Actions against the tick they applied on, a hash per buffer per tick, keyframes and deltas. Refuses a recording from a build whose recorded state differs in size or offset.</td>
+</tr>
+<tr>
+<td>State hash</td>
+<td><code>BlockBuffer::Hash(Dynamic)</code></td>
+<td>Cached and chunked, so hashing every tick costs what the tick changed (<a href="../incremental-state-hash/">Incremental State Hash</a>).</td>
+</tr>
+<tr>
+<td>Divergence diagnosis</td>
+<td><code>tests/Phoenix.Harness</code>, <code>build/determinism.py</code></td>
+<td>Replays a recording and names the first tick and field where two runs part.</td>
+</tr>
+<tr>
+<td>Lockstep driver</td>
+<td><code>Phoenix.Net.Sim/LockstepDriver.h</code></td>
+<td>Turns per seat from each seat's authority, input delay, empty first turns, stalls, sender stamping, per-tick hash exchange and desync detection, agreement on a gone peer's last turn, a status that tells peers that left from peers that never connected, computer seats dealt over the peers and moved when one goes, and pacing at the tick rate as a <code>SessionInstance</code> controller. No rewind window yet.</td>
+</tr>
+<tr>
+<td>Transports</td>
+<td><code>Phoenix.Net.Sim/Transport.h</code>, <code>SimulatedNetwork.h</code></td>
+<td><code>ITransport</code> (reliable, ordered per peer pair, and saying when a peer has gone and whether it had ever connected, with an unreliable send for what can be lost), and an in-process network with seeded latency, jitter, loss and disconnects: a reliable message lost is resent late and holds up those behind it, an unreliable one is gone. A transport with no unreliable path (a WebSocket) says so with <code>CanSendUnreliably</code>; the driver then sends no copies of its recent turns and plans its input delay for the hold a loss makes, a round trip and a tick, from the shortest round trip it has timed (or the longer delay its pings measure).</td>
+</tr>
+<tr>
+<td>Input from the game</td>
+<td><code>ISessionController::Submit</code></td>
+<td>A controller that takes input itself is handed what the game queues through <code>SessionInstance::EnqueueAction</code>; the lockstep driver puts it in the sender's next turn. The game's tools need nothing new.</td>
+</tr>
+<tr>
+<td>Lobby</td>
+<td><code>Phoenix.Net.ENet/ENetLobby.h</code></td>
+<td>A host waits at a known port; players join it with a fingerprint of their build, and those whose fingerprint differs are turned away. Once all are in, each learns which peer it is and where every peer listens - where it reached the lobby from, so the game's transport takes over the same ports. Direct address only.</td>
+</tr>
+<tr>
+<td>RTSDemo</td>
+<td><code>NetworkGameService</code></td>
+<td><code>--host PORT --players N</code> and <code>--join HOST:PORT</code>: a session with a human seat per peer, stepped in lockstep from its first tick. See <a href="../../projects/rts-demo/#network-games">RTSDemo</a>.</td>
+</tr>
+<tr>
+<td>ENet transport</td>
+<td><code>Phoenix.Net.ENet/ENetTransport.h</code></td>
+<td>Peers over UDP, IPv4 or IPv6 (ENet6, one socket for both), by direct address, each connected to every other: the higher-numbered connects to the lower, saying who it is, and a claim from an address not listed for that peer is refused. Messages sent before a peer connects wait for it; one that doesn't connect in time, or goes unheard too long, is reported gone, the first as never having connected. What is sent unreliably goes on a second, unsequenced channel, and only to peers already connected. Native presets only, and LAN-only: documented as the transport for LAN games, the demo and CI's two-process check.</td>
+</tr>
+<tr>
+<td>ENet server</td>
+<td><code>Phoenix.Net.ENet/ENetServer.h</code>, <code>ENetClientTransport.h</code></td>
+<td>A match server on one UDP port, hosting many games of one phone each; phones connect out and never listen. LAN-only pieces (the mesh, lobby and probe) are left out of a server build with <code>PHX_NET_LAN=OFF</code>. See <a href="../internet-safe-networking/#built-server-mode">Internet-safe lockstep</a>.</td>
+</tr>
+<tr>
+<td>WebSocket server</td>
+<td><code>Phoenix.Net.WebSocket/WebSocketServer.h</code>, <code>WebSocketClientTransport.h</code></td>
+<td>The match server on one TCP port behind a TLS proxy, for browsers: the same <code>MatchServerCore</code> as <code>ENetServer</code>, with RFC 6455 and the HTTP upgrade written in the repo (no library), an Origin allow-list, message, fragment, rate and idle limits, and a native ws:// client. One ordered path, so <code>CanSendUnreliably</code> is false and the driver sends no copies. See <a href="../browser-multiplayer/">Browser multiplayer</a>.</td>
+</tr>
+<tr>
+<td>Match protocol core</td>
+<td><code>Phoenix.Net.Core/MatchServerCore.h</code>, <code>MatchClientTransport.h</code>, <code>ServerLink.h</code>, <code>ClientLink.h</code></td>
+<td>The part of a match server and its phones that does not depend on how bytes travel: the hello and its replay checks, the sealed confirmation, numbering and resume of the reliable stream, the seat's rules, a game's queues, and a phone's reconnecting. It reaches a connection through two small interfaces, <code>IServerLink</code> and <code>IClientLink</code>, which <code>ENetServer</code> and <code>ENetClientTransport</code> implement and a WebSocket link will. The ticket, hello, sealing and framing code (<code>Crypto</code>, <code>SignedTicket</code>, <code>HelloCodec</code>, <code>SealedChannel</code>, <code>ServerFraming</code>, <code>ResendBuffer</code>, ...) is in the same target. It links libsodium and no socket library, so it builds wherever libsodium does, WebAssembly included. See <a href="../browser-multiplayer/">Browser multiplayer</a>.</td>
+</tr>
+<tr>
+<td>Steam transport</td>
+<td><code>Phoenix.Net.Steam/SteamTransport.h</code></td>
+<td>Peers by Steam user over <code>ISteamNetworkingMessages</code>, so Valve's relays carry what can't go direct and nobody needs a reachable address. Reliable messages are split to fit Steam's largest and joined again; unreliable ones go whole on a channel of their own. Steam itself is started by the host. Built only with the Steamworks SDK in <code>vendor/steamworks</code>, which Valve's license keeps out of the repository and of package managers. RTSDemo gathers its peers in a Steam lobby (<code>--steam-host</code>, <code>--steam-join</code>, or Steam's Join Game).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-model-symmetric-input-lockstep">The model: symmetric input lockstep<a class="headerlink" href="#the-model-symmetric-input-lockstep" title="Permanent link">&para;</a></h2>
+<p>Every peer runs the whole simulation. Time advances in ticks (64 per second). Each peer owns the
+seats its players sit in and, for each tick, sends a <strong>turn</strong>: that seat's actions for the tick,
+possibly none. A peer steps tick <em>T</em> only once it holds every playing seat's turn for <em>T</em>.</p>
+<ul>
+<li><strong>Input delay.</strong> Just before a peer steps tick <em>T</em>, it closes and sends its seats' turns for
+  <em>T + D</em>, holding whatever input they gave since the last turn was closed. Input given after that
+  goes into the turn for <em>T + 1 + D</em>, closed before <em>T + 1</em> is stepped - so every input lands in
+  the first turn still open, and none is left out of one already sent. Covering 100-200 ms means
+  <em>D</em> of roughly 6 to 13 ticks.</li>
+<li><strong>Adapting <em>D</em></strong> (<code>LockstepConfig::AdaptInputDelay</code>). Each peer times its round trips to the
+  others every quarter second, takes the longest of the last few seconds', and works out the <em>D</em>
+  that gets a turn to the furthest peer before it is due: half the round trip in ticks, plus two.
+  When that differs from what it last asked for, it says so in its next turn - at once for more,
+  only after five seconds of needing less for less. <em>D</em> is the most any playing peer has asked
+  for, one that hasn't counting as the starting delay, and changes as the turn saying so is
+  applied - on the same tick everywhere, so every player's input lands the same distance ahead.
+  A seat's turns follow on from the last one sent: when <em>D</em> rises the ticks between get empty
+  turns, and when it falls nothing is sent until <em>T + D</em> passes the last turn sent. Windows that
+  depend on how far apart peers can be - the quiet window of a seat that moves or comes back, how
+  long hashes and stepped turns are kept - use the most <em>D</em> can be, so they hold whatever it does.
+  Over the harness's network - 40 ms each way, 40 ms jitter, 5% loss resent late - it settles at
+  13 to 17 ticks, and peers spend a fifth to a quarter as many frames waiting as at a fixed 8.</li>
+<li><strong>The first <em>D</em> turns.</strong> Turns for ticks 1 to <em>D</em> would be closed before tick 1 exists, so a
+  peer that has finished loading sends its seats' turns for them at once, all empty; the first
+  turn that can hold input is <em>1 + D</em>, closed just before tick 1 is stepped. Tick 1 still waits
+  for every seat's empty turns, which is what makes every peer start together: nobody steps until
+  everyone has loaded.</li>
+<li><strong>Empty turns.</strong> A seat with nothing to do still sends its turn, so the others know it has
+  nothing rather than that it is late.</li>
+<li><strong>Stalls.</strong> A missing turn stops every peer on that tick until it arrives. Nothing is skipped.</li>
+<li><strong>Order.</strong> The driver queues each turn's actions with <code>EnqueueActionAt</code>, stamping <code>Sender</code> with
+  the seat the transport says the turn came from - never what the turn claims. The session's
+  same-tick order does the rest.</li>
+</ul>
+<h3 id="turn-authority-and-host-ordered-as-a-second-mode">Turn authority, and host-ordered as a second mode<a class="headerlink" href="#turn-authority-and-host-ordered-as-a-second-mode" title="Permanent link">&para;</a></h3>
+<p>Every seat's turns come from one peer: its <strong>authority</strong>. The driver waits, for each tick, on
+every playing seat's turn from that seat's authority, and doesn't care who the authority is.</p>
+<ul>
+<li><strong>Symmetric</strong>: each seat's authority is the peer its player sits at.</li>
+<li><strong>Host-ordered</strong>: the host is the authority for every seat. Clients send their input to the host,
+  which puts it into its own turns on the next tick it can still schedule, and every peer steps on
+  the host's turns alone. This was the July design, with the Steam lobby owner as host.</li>
+<li><strong>Dedicated server</strong>: host-ordered with a host that has no seat - the shape ranked play may need
+  (see <a href="../matchmaking/#open-questions">Matchmaking</a>).</li>
+<li><strong>Computer seats</strong> need authority in either mode: an AI seat's turns come from the peer running
+  its AI (see <a href="#computer-players">Computer players</a>).</li>
+</ul>
+<p>Handing a seat to a new authority - an AI moving when its peer drops, or a new host taking over -
+is one operation: the peers agree on the seat's last turn from the old authority, then take turns
+from the new one. Host migration is that operation for every seat at once.</p>
+<p>The two modes trade:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Symmetric</th>
+<th>Host-ordered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who waits on whom</td>
+<td>Everyone waits for the slowest seat's turn</td>
+<td>Clients wait for the host; the host waits for no one, so a laggy client only delays their own inputs</td>
+</tr>
+<tr>
+<td>Input fairness</td>
+<td>Every input lands exactly <em>D</em> ticks after it's issued</td>
+<td>The host's inputs skip the network; a client's arrive <em>D</em> plus its latency late</td>
+</tr>
+<tr>
+<td>Extra work</td>
+<td>None</td>
+<td>The host forwards clients' input into its turns</td>
+</tr>
+<tr>
+<td>A peer drops</td>
+<td>Its seats move to new authorities, if AI, or go <code>Left</code></td>
+<td>The same for a client; for the host, every seat moves at once</td>
+</tr>
+<tr>
+<td>Testability</td>
+<td>N identical peers</td>
+<td>A host role and a client role to cover</td>
+</tr>
+</tbody>
+</table>
+<p>Where packets travel is a separate choice from who orders them. Symmetric turns can go peer to
+peer or through a relay - the lobby owner's machine, or a service - that forwards them without
+reading them; over a relay, a client's input takes two hops either way. Host-ordered's real
+advantage is that one slow client doesn't stall the room. Symmetric lockstep's answer is to wait,
+show who is being waited on, and let the others drop them after a while (<code>LockstepDriver::Drop</code>),
+as Warcraft III and StarCraft II do.</p>
+<p><strong>Decided: no turn deadlines.</strong> A deadline would declare a slow seat's turn for a tick empty and
+play on. But some peers may already hold the real turn, and may have stepped on it, so each late
+tick would need the agreement a departure needs (below) - and the slow player's orders would be
+dropped without a word. Jitter is better met by an adaptive input delay (above).</p>
+<p><strong>Decided: symmetric first.</strong> The driver is built around per-seat authority from the start, and
+host-ordered follows as a second mode once disconnect agreement exists.</p>
+<h2 id="prediction">Prediction<a class="headerlink" href="#prediction" title="Permanent link">&para;</a></h2>
+<p>Lockstep has nothing for a host to correct in the way a shooter's server corrects its clients:
+every peer computes the same state from the same inputs, and the only thing a peer can get wrong
+is a guess about inputs it hasn't received yet. Prediction here means simulating ahead of the
+inputs a peer has confirmed, guessing the rest, and - when a real input turns out different from
+the guess - restoring the state at that tick and simulating forward again. That is rollback. In
+host-ordered mode, "correction from the host" is the host scheduling an input on a different tick
+than the client guessed, and the same rollback corrects it.</p>
+<p>There are three levels, cheapest first:</p>
+<ol>
+<li><strong>Instant acknowledgment</strong> - v1, built. The click's marker, a unit's voice line, the unit
+   beginning to turn: presentation only, the simulation untouched. It's how Warcraft III and
+   StarCraft II hide their input delay, and it belongs to the game or the engine glue, not the
+   network layer. RTSDemo marks each order where it's given (<code>OrderMarkerService</code>), and
+   shows a selection as soon as it's made: <code>PlayerSelectionService::PredictPrimarySelection</code>
+   holds the selection the player's own input will make until the simulation's agrees, or until
+   the input must have landed - when a selection that came out otherwise, a unit dying first,
+   is put right.</li>
+<li><strong>Cosmetic prediction.</strong> The engine moves the local player's own units toward the click at once
+   and blends them into the simulation's positions as confirmed ticks arrive. No simulation
+   changes. Good for moves, weak for anything combat decides.</li>
+<li><strong>Rollback</strong> - planned for, built later. The local seat's input applies with little or no
+   delay; remote seats are guessed to send nothing; when a real remote turn isn't empty, the peer
+   restores the tick it applies to and re-simulates to the present.</li>
+</ol>
+<p>Phoenix is well placed for rollback:</p>
+<ul>
+<li><strong>All simulation state is in buffers</strong>, the script VM's memory included (a Dynamic block), so
+  restoring the buffers restores everything.</li>
+<li><strong>Stepping backwards is already cheap.</strong> A recording at the scrubbable level keeps each tick's
+  changed bytes in both directions, and the recorder measured about 1 KB changed per RTSDemo
+  tick. <code>Session::ApplyState</code> moves a session to another tick's state, and world views follow the
+  move as they follow a step.</li>
+<li><strong>RTS input is sparse</strong>: a few actions a second across all players, so "no input" is usually the
+  right guess and rollbacks are rare.</li>
+</ul>
+<p>What it costs:</p>
+<ul>
+<li><strong>Measured at battle scale.</strong> RTSDemo's <code>BattleSession</code> - two armies of 150 fighting it
+  out, 300 units at the start and about 90 left standing - in a Release build, single-threaded,
+  over the half minute the fight takes:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>median</th>
+<th>p95</th>
+<th>worst</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step</td>
+<td>4.4 ms</td>
+<td>8.3 ms</td>
+<td>about 18 ms</td>
+</tr>
+<tr>
+<td>Step, recording each tick's state</td>
+<td>4.8 ms</td>
+<td>10 ms</td>
+<td>about 18 ms</td>
+</tr>
+<tr>
+<td>Restore 1 tick back</td>
+<td>0.81 ms</td>
+<td>1.1 ms</td>
+<td>1.4 ms</td>
+</tr>
+<tr>
+<td>Restore 8 ticks back</td>
+<td>1.7 ms</td>
+<td>2.6 ms</td>
+<td>2.7 ms</td>
+</tr>
+<tr>
+<td>Restore 16 ticks back</td>
+<td>3.0 ms</td>
+<td>4.3 ms</td>
+<td>5.0 ms</td>
+</tr>
+</tbody>
+</table>
+<p>The first tick, which spawns the armies, takes about 75 ms and is left out. Eight workers
+  bring the step to 3.7 ms at the median and 6.0 ms at p95. Most of a tick is steering: each
+  unit whose way is blocked tries directions to either side until one is clear, and in a melee
+  most are blocked. The worst ticks are steering's too, a wave of paths planned at once when
+  the armies are ordered in and again when they meet.
+- <strong>What a rollback costs, then.</strong> A restore and the ticks after it: rolling back six ticks - a
+  remote turn about 100 ms late - is about 28 ms, two frames at 60 frames a second, and about
+  50 ms if every one of those ticks is a p95 tick. Too much at this scale. The restore is the
+  small part, 1.5 ms of it. What decides it is the cost of a tick, and the always-on cost:
+  every tick's state recorded for the restore to undo, about 0.4 ms a tick at the median.
+- <strong>To reproduce:</strong> record with <code>Phoenix.Harness --data demos/RTS/Data --config
+  BattleSession --world DefaultWorld --ticks 1920 --record battle.phxr --record-state --timings</code>,
+  then time the restores with the same <code>--data</code>, <code>--config</code> and <code>--world</code> and <code>--play battle.phxr
+  --rollback-cost</code>.
+- <strong>Presentation that tolerates rewinds.</strong> Sounds and effects fired from simulation events need
+  de-duplicating, and a death the peer predicted can be undone.</p>
+<p>So the v1 driver is built not to preclude it: it keeps every seat's input per tick after applying
+it, tracks the last <em>confirmed</em> tick (every seat's turn received) separately from the tick being
+<em>presented</em>, and already keeps the window of rewind deltas desync diagnosis needs (see
+<a href="#what-a-networked-game-records">What a networked game records</a>). In v1 the confirmed and
+presented ticks are always the same.</p>
+<p>Shooter-style state correction - a host sending authoritative state that clients snap to - is
+state synchronization rather than lockstep, and would give up what lockstep gives Phoenix:
+recordings that are just inputs, exact replays, and desync diagnosis. Rollback gets the
+responsiveness without it.</p>
+<h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Game / engine glue        submits the local seat's input
+        |
+Phoenix.Net.Sim           LockstepDriver: per-seat turns and authority, input delay, stall,
+        |                 hashes, pacing
+        |                 ITransport: send, poll, peer events
+        |                 SimulatedNetwork: in-process peers with seeded latency, jitter and
+        |                 loss - a loopback at zero
+        |
+Phoenix.Net.ENet          ENet transport, optional: ENetServer, ENetClientTransport and the LAN mesh
+Phoenix.Net.Core          the match protocol over any link (tickets, hello, sealing, resume), libsodium
+Phoenix.Net.WebSocket     WebSocket link of the match server, and a ws:// client, optional, no library
+Phoenix.Net.Steam         Steam transport, optional, with the Steamworks SDK
+        |
+Phoenix.Sim               Session: EnqueueActionAt, players, same-tick order
+</code></pre></div>
+<ul>
+<li><strong><code>Phoenix.Net.Sim</code></strong> (<code>modules/Phoenix.Net/Phoenix.Net.Sim/</code>) is engine-agnostic native code
+  with no third-party dependencies, so it builds on every preset including WebAssembly, and is
+  exported with <code>phx_export_module</code> like the other modules.</li>
+<li><strong><code>Phoenix.Net.Core</code></strong> (<code>modules/Phoenix.Net/Phoenix.Net.Core/</code>) is the match server's protocol
+  without a transport: libsodium and no sockets. <code>PHX_BUILD_NET_CORE</code> builds it wherever libsodium
+  is installed (the <code>net</code> or <code>sodium</code> vcpkg feature); the <code>webgl</code> preset sets it off until libsodium
+  is built there. Like <code>Phoenix.Net.ENet</code>, it is not part of the installed package.</li>
+<li><strong><code>Phoenix.Net.WebSocket</code></strong> (<code>PHX_BUILD_WEBSOCKET</code>, on in the native presets, off for WebAssembly)
+  is the match server's link for browsers, and a native client for it. Not exported either.</li>
+<li><strong>The real transport</strong> is a separate target beside it, <code>Phoenix.Net.ENet</code>, built with
+  <code>PHX_BUILD_ENET</code> and the <code>net</code> vcpkg feature, which the native presets turn on and WebAssembly
+  presets leave off. <strong>Decided: ENet</strong> (vcpkg <code>enet</code>, no dependencies). The alternative weighed
+  was GameNetworkingSockets, for its Steam-shaped API; but vcpkg's port is v1.4.1, dynamic-only,
+  pulls in OpenSSL and protobuf, and builds without its peer-to-peer support - so it offers
+  direct-IP connections, which is what ENet offers with nothing attached. Steam's relays came later
+  as a second transport behind the same interface, <code>Phoenix.Net.Steam</code>, built where the Steamworks
+  SDK is (<code>PHX_BUILD_STEAM</code>, on by default). Neither is an installed-package component yet.</li>
+<li><strong>No room service in v1.</strong> The driver needs a fixed list of peers and the seats each drives, handed
+  over at start. <code>ENetLobby</code> gathers them at a host's address; lobbies anyone can find - lists,
+  matchmaking, NAT traversal - are platform work.</li>
+</ul>
+<h3 id="where-the-driver-runs">Where the driver runs<a class="headerlink" href="#where-the-driver-runs" title="Permanent link">&para;</a></h3>
+<p>Both hosts - the Phoenix Engine and Unity - step sessions on <code>SessionInstance</code>'s own sim thread
+(<code>SessionInstance::SessionWorker</code>), and that loop already hands control to replay: while a
+<code>PlaybackTransport</code> drives the session, the worker updates it instead of ticking, and
+<code>SessionInstance::EnqueueAction</code> refuses live input. The lockstep driver takes the same place,
+as an <code>ISessionController</code> (<code>Phoenix.Sim/Sessions/SessionController.h</code>) handed to
+<code>SessionInstance::SetController</code>:</p>
+<ul>
+<li>A <code>SessionInstance</code> always steps through a controller: its own clock by default, an open
+  replay's playback, or one handed over with <code>SetController</code> - from any thread, at any time,
+  taking effect between two steps. Set before <code>Start</code>, the session never takes a step on its own
+  clock; peers agreeing on the tick they start from is the start handshake's job, not the
+  controller's.</li>
+<li>The sim thread calls the active controller with the real time since the last call, and sleeps
+  as long as it asks. The driver calls <code>Session::Step</code> when the next tick's turns are complete,
+  and not otherwise. No stall hook in <code>Session</code> is needed.</li>
+<li>The driver owns pacing: it steps the ticks real time says are due, as turns allow, and makes up
+  time a stall cost afterwards, up to the input delay's worth.</li>
+<li>Local input goes to the driver (<code>LockstepDriver::Submit</code>, callable from the game's thread), not
+  <code>Session::EnqueueAction</code>, which a controlled session refuses - the same rule replay uses. A
+  controlled session also opens no replay.</li>
+</ul>
+<h2 id="starting-a-game">Starting a game<a class="headerlink" href="#starting-a-game" title="Permanent link">&para;</a></h2>
+<p>Peers must agree on everything that isn't an action before tick 1:</p>
+<ul>
+<li><strong>Seats</strong>: which seats exist, their kinds, and which peer drives each - passed to every peer's
+  session as <code>StartingPlayers</code>.</li>
+<li><strong>Build and data</strong>: a fingerprint of the app's build id and the version of the data set the match
+  loads (<code>ComputeFingerprint(appBuild, dataVersion)</code>, with Phoenix's lockstep protocol version). A
+  mismatch is refused at the handshake instead of surfacing as a desync on tick 1. It compares
+  versions, not bytes, so a byte difference under equal versions (a <code>lua.wasm</code> built on another
+  host) is not refused; a game guards that by stamping the data version as a content hash of its
+  staged data and <code>lua.wasm</code>. See
+  <a href="../internet-safe-networking/#the-fingerprint-fr-50">internet-safe-networking.md</a>.</li>
+<li><strong>Worlds</strong>: every peer creates the same worlds, in the same order, before tick 1. World ids seed
+  their generators, so the order matters. Creating worlds mid-game waits on
+  <a href="../async-world-lifecycle/">Asynchronous World Lifecycle</a> - whose "ready, then activate on tick
+  <em>A</em>" step becomes a set of actions, one per seat, rather than a router's decision.</li>
+<li><strong>Input delay</strong> <em>D</em>.</li>
+</ul>
+<h2 id="turns-on-the-wire">Turns on the wire<a class="headerlink" href="#turns-on-the-wire" title="Permanent link">&para;</a></h2>
+<p>A turn is <code>(tick, seat, actions...)</code>. <code>Action</code> is a fixed-size POD with every byte written -
+<code>Sender</code>'s padding included - so it is sent as it is. The recording format already defines the
+same shape (<code>RecordedAction</code>: tick, target world, action), and the driver shares its encoding
+rather than inventing a second one. Turns go reliable and in order; a missing turn is a stall,
+never a guess.</p>
+<p>A lost turn is resent, but late: a reliable transport waits to hear it wasn't delivered, and
+holds back everything sent after it until it is. On a long link that is most of the time a game
+spends waiting. So each step a peer also sends its seats' recent turns again, unreliably, and a
+lost turn arrives with the next copy, a tick later. The copies go back two input delays - a peer
+can be that far behind the last turn sent to it, having sent its own turns a delay ahead of a
+tick the sender has stepped - and are split into messages of about 1,100 bytes, so each fits in
+a packet: a larger one is lost if any part of it is. A turn too big for a packet on its own goes
+only reliably. A peer stalled on a missing turn keeps
+sending them, a tick apart, so two peers each waiting on the other don't wait on resends. Without
+input, a copy at 200 ms is about 36 turns of 7 bytes. Four peers 200 ms apart, with 20 ms jitter
+and 3% loss, each loss resent 600 ms later, over half a minute: with only reliable turns, some
+peer waits in nearly every frame, at worst 89 in a row; with the copies, in one frame or none.</p>
+<h2 id="desync-detection">Desync detection<a class="headerlink" href="#desync-detection" title="Permanent link">&para;</a></h2>
+<p>Every <em>N</em> ticks each peer sends the combined hash of its session and world buffers
+(<code>BlockBuffer::Hash(Dynamic)</code>, the same hash recordings store). The driver computes it itself
+rather than reading it from a recorder, so detection doesn't depend on recording being on.</p>
+<p>On a mismatch the game ends and each peer keeps its recording, so a desync report arrives with
+the inputs that caused it and each peer's state where they parted - what a bare "hashes differ"
+never tells you.</p>
+<h3 id="what-a-networked-game-records">What a networked game records<a class="headerlink" href="#what-a-networked-game-records" title="Permanent link">&para;</a></h3>
+<p><code>SessionRecorder</code> defaults to inputs and hashes only, which is enough to replay a game but not to
+serve late join or name the field two peers disagree on. Every networked game records instead:</p>
+<ul>
+<li><strong>At the keyframes level, hashing every tick.</strong> Hashes every tick name the exact tick a peer
+  parted. Keyframes (every 300 ticks by default, whole every tenth and patches between) are where
+  a late or reconnecting peer starts from. By the recorder's own measurements - about 110 KB for a
+  whole world keyframe, a quarter of that for a patch - that is a few tens of megabytes an hour.</li>
+<li><strong>Plus a short window of rewind deltas, in memory.</strong> The driver keeps each of the last few ticks'
+  changed bytes in both directions, as a scrubbable recording does, covering at least the hash
+  interval plus the worst turn latency. A mismatch for tick <em>T</em> arrives after <em>T</em> has been
+  stepped; the window lets a peer rewind to <em>T</em>. Rollback needs the same window later.</li>
+</ul>
+<p>A recording is written once, in tick order, so a peer can't add state for a tick it has already
+passed. Instead, on a mismatch each peer rewinds to <em>T</em> and writes a <strong>state dump</strong> beside its
+recording: each buffer's Dynamic state as it stood at the end of <em>T</em> - the bytes the per-tick
+hashes cover, and nothing else. Scratch is left out: it holds pointers and other per-process bytes
+that differ between peers who agree. Two peers' dumps for the same tick diff byte for byte, and
+each differing offset is named by the buffer's layout (<code>BlockBuffer::DescribeOffset</code>, which
+<code>Phoenix.Harness --describe</code> uses).</p>
+<p><strong>Retention:</strong> a recording lasts as long as its game and is discarded after a clean one, unless
+the player keeps it as a replay. A desynced game's recordings and state dumps are kept and go with
+the report.</p>
+<h2 id="disconnects">Disconnects<a class="headerlink" href="#disconnects" title="Permanent link">&para;</a></h2>
+<p>When a peer drops, the others must agree on the last tick that peer's seats sent a turn for: some
+may have received turns others didn't, and they can forward those to each other, since a turn is
+just data. Once agreed, the session applies <code>player_set_status(seat, Left)</code> on the next tick; from
+then on nobody waits for the seat, and the sim refuses anything sent as it. AI hand-over and host
+migration build on this agreement, since each is a seat moving to a new
+<a href="#turn-authority-and-host-ordered-as-a-second-mode">authority</a>.</p>
+<p><strong>Built:</strong> <code>LockstepDriver</code> settles it through a coordinator - the lowest-numbered peer still
+driving seats:</p>
+<ol>
+<li>A peer learns another has gone from its transport, or from another peer's report; one peer's
+   word is enough, since a peer one can't hear would stall everyone. The host can also <code>Drop</code> a
+   peer it has waited on too long.</li>
+<li>Each peer broadcasts a <strong>report</strong> addressed to the coordinator: the ticks it has stepped, and
+   every turn of the gone peer's it holds, including recently stepped ones.</li>
+<li>With a report from every peer still in, the coordinator settles on the latest tick for which
+   someone holds all of the gone peer's seats' turns. No peer can have stepped past that tick,
+   since stepping needs every turn. It broadcasts a <strong>settlement</strong>: that tick and the turns up to it.</li>
+<li>Every peer fills in the turns it lacked, steps to that tick, and on the next queues the seats'
+   <code>Left</code> status before any turn, in seat order, so all queue it alike.</li>
+</ol>
+<p>If the coordinator goes mid-way, the next one asks for reports again. A peer holding the old
+settlement holds its turns, and nobody holds later ones, so a new settlement lands on the same tick;
+a coordinator that already holds one hands it to whoever reports. A peer the others report gone
+stops (<code>WasDropped</code>). Peers that drive no seat take no part, and can step on a gone peer's turn
+that no seat-driving peer received - they need late join's catch-up instead.</p>
+<p>Turns passed on for a gone peer are vouched for, not proven: a peer could report turns for the
+gone seat that it never received, and act as it for the ticks nobody else holds. Two peers
+reporting different turns for the same seat and tick are caught, and the game halts as for a
+desync, but a turn only one peer claims is taken on its word. Proving it needs turns signed by
+their authority - the same thing a relay that forwards turns without reading them would need (see
+<a href="#open-questions">Open questions</a>).</p>
+<p>The same agreement from the other side is a partition: a peer cut off from everyone sees them all
+leave, settles alone and plays on in a game of one. The driver can't tell that from being the last
+one left; it says only that it is alone (<code>LockstepStatus::OthersGone</code>), and the game decides what to
+show, as it decides whether a two-player game ends when one leaves.</p>
+<p><strong>A peer that never connected</strong> goes the same way, but the transport says it never connected
+(<code>ITransport::HasConnected</code>, true for a transport that can't tell), and the driver names it in its
+status (<code>NeverConnected</code>) until it is heard from. When every other peer of the game went so, none was
+ever reached: the network or the game's setup failed, and nobody left. The status says so
+(<code>Unreached</code>), and a game that would rather fail than play alone sets
+<code>LockstepConfig::StopIfUnreached</code>, which stops the driver before it steps on (otherwise it plays on,
+as before). Without it, two peers whose game connection never got through each play a game of one
+from tick 1, with no stall or desync to show for it: only the status tells. A game should end on
+<code>Unreached</code> rather than wait for it to clear: should those two peers link up later, they have played
+different games, and halt as a desync at the first hash they compare.</p>
+<h3 id="computer-players">Computer players<a class="headerlink" href="#computer-players" title="Permanent link">&para;</a></h3>
+<p>AI runs outside the simulation, like a player: it reads the world and sends actions for its seat,
+so its code doesn't have to be deterministic and its actions are recorded like anyone's. Some peer
+runs each <code>Computer</code> seat's AI and is that seat's authority.</p>
+<p><strong>Decided and built: AI seats are spread over the peers, and only a gone peer's move.</strong></p>
+<ul>
+<li><strong>Dealt at setup</strong> by <code>LockstepConfig::AddComputerSeats</code>: in seat order, each to the peer with a
+  <code>Human</code> seat that runs the fewest so far, ties to the one with the lowest <code>Human</code> seat. AI costs
+  CPU, and this keeps it off any one machine.</li>
+<li><strong>Moved when their peer goes</strong>, by the same rule, on the tick after its settled last turn - the
+  tick its <code>Human</code> seats go <code>Left</code>. Every peer steps that tick from the same session state, so all
+  choose the same peer without a message. Only the gone peer's AI seats move; an AI running
+  elsewhere keeps its state.</li>
+<li><strong>Quiet for two input delays.</strong> The moved seat's turns are empty from that tick for <em>2D</em> ticks.
+  Its new peer's first turn goes out as it steps <em>T + D</em>, and no peer can be more than <em>D</em> behind
+  it, so none hears from the new authority before making the move itself.</li>
+<li><strong>Nobody to take it:</strong> with no peer left driving a playing <code>Human</code> seat, the AI seat goes <code>Left</code>.</li>
+</ul>
+<p>The AI's private state is lost in a move, so AI code has to be able to pick up from any world state.
+The game runs AI for the seats <code>LockstepDriver::Drives</code> says are this peer's, which can change
+mid-game. <code>Neutral</code> seats take no input at all; their behaviour (creep aggression and the like) is
+simulation code.</p>
+<h2 id="late-join-and-reconnect">Late join and reconnect<a class="headerlink" href="#late-join-and-reconnect" title="Permanent link">&para;</a></h2>
+<p>A player whose game crashed, or hung long enough to be dropped, comes back into the game they left.</p>
+<p><strong>Decided:</strong></p>
+<ul>
+<li><strong>A gone player's seat stands idle.</strong> It goes <code>Left</code>, and its units stay where they are. A computer
+  taking it over is the game's to decide - ending a PvP game after a long wait, an AI in co-op with
+  the players told, whatever an arcade map wants - and needs an AI any game can script. Too far out
+  to settle now.</li>
+<li><strong>The seat is held as long as the game runs.</strong> The players left chose to play on, and the one who
+  went can come back at any point.</li>
+<li><strong>Identity is Steam's.</strong> Until then a game carries a random token its peers share, which a
+  returning peer presents: nothing is public before Steam.</li>
+</ul>
+<p><strong>How a peer comes back</strong>, in four steps, all built: the last two run in CI over the simulated
+network (<code>LockstepDriver::Rejoin</code>, <code>CaptureSessionState</code>/<code>RestoreSessionState</code>) and over ENet in
+<code>Phoenix.Net.ENet.Tests</code>; the first two are ENet's and RTSDemo's:</p>
+<ol>
+<li><strong>Finding the game.</strong> No service maps a player to a game yet. A direct-IP game keeps a <em>rejoin
+   ticket</em> per user where it starts - the game's token, this peer's number, every peer's address,
+   the session, map and input delay, and the data fingerprint - held with a file lock while it is
+   played, so a second instance on the same machine never offers a seat still in use. A relaunch
+   that starts nothing else asks each ticket's peers whether the game still runs (<code>ENetProbe</code>),
+   forgets the ones nobody answers for, and offers the newest still going: Rejoin, or Abandon,
+   which forgets it for good. Closing the window forgets nothing. Once rooms are Steam lobbies, the
+   lobby is the ticket.</li>
+<li><strong>Getting back on the network.</strong> Every connection starts with a hello carrying the game's token,
+   which the lobby hands out; a connection without it is refused. A returning peer listens on the
+   port it had and connects to every other peer, and each takes it in place of the one before -
+   gone, or not yet known to be - if it presents the token from the address listed for it. The hello
+   also names the process, drawn as it starts, so a connection the same process makes again (its
+   first unanswered in time) carries on where the first left off: the answerer sends it again
+   everything it sent on the first, in order, where a new process starts afresh. Behind
+   a NAT that means the same port maps to the same address again, which holds on a LAN and often
+   not beyond it; Steam's networking replaces this before anything is public.</li>
+<li><strong>Catching up.</strong> The returning peer asks a playing peer for the game. That peer sends its state as
+   it stands after the tick it last stepped - the session's buffer and each world's, a page at a
+   time: pages of zeros and pages the same as an earlier one are a word each, and the rest are
+   deflated - with the driver's seat table, and every turn it holds after that tick. For the
+   harness's four-player game that is about 300 KB, and capturing it holds that peer up for about
+   60 ms in Release - under an input delay, so the others don't wait on it. A peer asking again
+   while the game is on its way isn't sent it twice.
+   The returning peer makes its session as at the start, puts it in that state, and steps on the
+   turns as they arrive: it watches, driving no seat, until it is within an input delay of the
+   others.</li>
+<li><strong>Taking the seat back.</strong> Once caught up it asks again, and the peer it asked puts the request
+   in its own next turn - so every peer meets it on the same tick T, and agrees without a word more.
+   On T each takes the returning peer off its list of the gone, makes it the seat's authority again
+   and has its status go back to <code>Playing</code>; the seat's turns are due from T plus two input delays,
+   the same quiet window a computer seat's move has. The returning peer, stepping the same turns,
+   does the same, and sends its first turn for that tick.</li>
+</ol>
+<p>A helper that goes before the seat is back is replaced: the returning peer asks the next. One that
+waits ten seconds for its seats - the helper having given up on it after a minute - asks for the
+game again.</p>
+<p>Constraints:</p>
+<ul>
+<li>The layout and data fingerprints have to match, as at the start.</li>
+<li>Playback refuses to cross a tick where a world was created or destroyed, and catching up does the
+  same, so it works for games whose worlds all exist from the start until world lifecycle is
+  simulation-driven.</li>
+<li>The returning peer isn't a hash participant until its seat is back.</li>
+<li>A peer that comes back the same process, after a hang, does it the same way: its own state has
+  stopped where the others gave up on it, and is thrown away.</li>
+</ul>
+<h2 id="testing">Testing<a class="headerlink" href="#testing" title="Permanent link">&para;</a></h2>
+<p>The claim a customer can check is "N peers over a bad network stay in sync", so that is what CI runs:</p>
+<ul>
+<li><strong>In one process.</strong> Several sessions, each with its own driver, connected by the simulated
+  transport and stepped on one thread. The network's latency, jitter, loss and reordering come
+  from a seed, so a failure replays exactly. <code>Phoenix.Net.Sim.Tests</code> does this with a test
+  feature over several seeds; <code>Phoenix.Harness --peers N</code> does it with the whole standard feature
+  set and content, each peer ordering its own units about as a player would. <code>--computers</code> adds AI
+  seats, ordered about by whichever peer runs them, and <code>--drop-peer</code> cuts one off partway; with
+  <code>--rejoin</code> it comes back as a new process three quarters of the way, and must take up the game and
+  its seat in step with the others.</li>
+<li><strong>What it checks.</strong> Every peer's state hashes the same on every tick, and no peer waits on a
+  turn past a stall budget - counted in frames where the game should have moved and didn't.</li>
+<li><strong>Everywhere.</strong> <code>build/determinism.py check</code> runs four harness peers and four computer seats
+  for 600 ticks over 40 ms latency, 40 ms jitter and 5% loss, cutting the coordinator off halfway,
+  so its computer seat moves, and bringing it back at three quarters, the input delay adapting
+  as it goes. CI checks it on every platform, WebAssembly included.
+  The simulated transport has no dependencies.</li>
+<li><strong>For real.</strong> The same check then runs two harness processes, one peer each, over ENet on
+  localhost (<code>Phoenix.Harness --enet-peer N --enet-peers HOST:PORT,...</code>), and requires their
+  per-tick hashes to match and neither to have played on without the other - on every native
+  platform; a WebAssembly harness has no sockets.</li>
+</ul>
+<h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Turn batching.</strong> At 64 ticks a second, a turn per seat per tick is fine for eight players. If
+  it isn't for thirty-two, a turn covers several ticks.</li>
+<li><strong>Stall experience.</strong> Built for a peer that stops: <code>LockstepDriver::GetStatus</code> says who the next
+  tick waits on and for how long, and RTSDemo shows it and offers the drop
+  (<code>NetworkStallService</code>). Open for a peer that is only slow: it holds the others to its pace
+  without any one wait being long, and nothing says so.</li>
+<li><strong>Signed turns.</strong> Each peer signs its turns, with keys exchanged when the game is set up, so a
+  turn passed on by anyone - a peer settling a departure, a relay - can be checked against its
+  seat's authority.</li>
+<li><strong>Rollback's cost at battle scale</strong> - measured: too much at 300 units fighting, where rolling
+  back a turn 100 ms late costs two frames or more. It waits on a cheaper tick, steering's
+  avoidance first. See <a href="#prediction">Prediction</a>.</li>
+<li><strong>KoldPlay.</strong> The July design mirrored its host/client driver split so it could slot in later.
+  With host-ordered as a mode of one driver, that split no longer exists to mirror, and the piece
+  of KoldPlay most likely to be reused, its protocol-blind router, sits behind the transport
+  interface. Proposed: stop designing around it.</li>
+<li><strong>Chat.</strong> <code>Action</code> has no room for text. In-game chat needs a side channel or a string table,
+  and whether it belongs in the lockstep stream at all depends on whether replays should show it.</li>
+</ul>
+<h2 id="order-of-work">Order of work<a class="headerlink" href="#order-of-work" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Simulation side.</strong> Done: players, checked senders, same-tick order, <code>EnqueueActionAt</code>,
+   starting players (PRs #52, #53).</li>
+<li><strong><code>Phoenix.Net.Sim</code>.</strong> Done: the lockstep driver, <code>ITransport</code> and the simulated network.
+   The <code>SessionInstance</code> hook and the driver's pacing too.</li>
+<li><strong>The multi-peer harness test</strong> and its CI job. Done: <code>Phoenix.Harness --peers</code>, run by
+   <code>build/determinism.py check</code>.</li>
+<li><strong>Disconnect agreement</strong> and AI hand-over. Done: reports, a coordinator's settlement, <code>Drop</code>,
+   computer seats dealt and moved, and the harness and CI dropping a peer that runs one. Turn
+   deadlines dropped for wait-and-drop.</li>
+<li><strong>ENet</strong>, and two RTSDemo instances playing each other, with instant acknowledgment of
+   their commands. Done: the transport and its two-process CI check, a lobby, RTSDemo's
+   <code>--host</code>/<code>--join</code>, order markers and predicted selection.</li>
+<li><strong>Host-ordered mode.</strong></li>
+<li><strong>Late join and reconnect</strong>. Done: the state and the protocol over the simulated network, with
+   the harness and CI; ENet taking a peer back, the game token and probe; RTSDemo's rejoin
+   ticket and the prompt on launch.</li>
+<li><strong>Rollback</strong>. Its cost at battle scale is measured (see <a href="#prediction">Prediction</a>) and is too
+   much as ticks cost now; it waits on a cheaper tick, and on presentation that tolerates rewinds.</li>
+<li><strong>Engine glue</strong> - a network status panel - then the platform: lobbies, chat, matchmaking.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../platform/" class="md-footer__link md-footer__link--next" aria-label="Next: Platform">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Platform
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

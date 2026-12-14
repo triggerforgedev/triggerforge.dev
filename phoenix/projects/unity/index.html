@@ -1,0 +1,4897 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/projects/unity/">
+      
+      
+        <link rel="prev" href="../rts-demo/">
+      
+      
+        <link rel="next" href="../../proposals/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Unity Integration - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unity-integration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Unity Integration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-anatomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module anatomy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-and-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#package-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package layout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Package layout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#script-guids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script GUIDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-plugin-loading-and-hot-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native plugin loading and hot reload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-generator-produces-and-what-it-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the generator produces, and what it refuses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-and-writing-the-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading and writing the simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-c-runtime-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The C# runtime layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The C# runtime layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-entities-get-a-gameobject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entities get a GameObject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawing-between-ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawing between ticks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-dead-units-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A dead unit's body
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sockets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editor tooling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#player-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Player builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Networking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#joining-a-match-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Joining a match server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rejoining-a-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejoining a game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-anatomy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module anatomy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-and-deploy" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and deploy
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#package-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Package layout
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Package layout">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#script-guids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Script GUIDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#native-plugin-loading-and-hot-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Native plugin loading and hot reload
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-the-generator-produces-and-what-it-refuses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the generator produces, and what it refuses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reading-and-writing-the-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading and writing the simulation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-c-runtime-layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The C# runtime layer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The C# runtime layer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#which-entities-get-a-gameobject" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Which entities get a GameObject
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#drawing-between-ticks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drawing between ticks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-dead-units-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A dead unit's body
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sockets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sockets
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#module-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Module data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#editor-tooling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Editor tooling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#player-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Player builds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#networking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Networking
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Networking">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#joining-a-match-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Joining a match server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#rejoining-a-game" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Rejoining a game
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#android" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Android
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ios" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        iOS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#webgl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WebGL
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#known-gaps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Known gaps
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="unity-integration">Unity Integration<a class="headerlink" href="#unity-integration" title="Permanent link">&para;</a></h1>
+<p>Phoenix runs inside Unity as a native plugin: the simulation is the same C++ that
+<a href="../rts-demo/">RTSDemo</a> runs, on its own thread, with Unity acting purely as a renderer,
+input source, and asset host. This page describes how that integration is put together — what gets
+built, what gets generated, what is hand-written, and the constraints that shaped each decision.</p>
+<p>It is the second real integration in the repository, and the more interesting one: where
+the <a href="../phoenix-engine/">Phoenix Engine</a> is Phoenix's own host, built directly on SDL3, Unity is a
+foreign engine with its own object model, threading rules, and build pipeline. Most of what follows
+exists because one of those refused to bend.</p>
+<p>The architectural direction this follows — engine targets as peers rather than
+Unity-plus-hypotheticals — is described in
+<a href="../../proposals/multi-target-modules/">Multi-Target Module Architecture</a>. This page is the "what
+exists today" companion to that proposal.</p>
+<h2 id="the-layers">The layers<a class="headerlink" href="#the-layers" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>Unity C# (game code)                         the Unity project's own Assets/
+    |
+Phoenix.*.Unity   (hand-written C#)          modules/Phoenix.&lt;N&gt;/Phoenix.&lt;N&gt;.Unity/
+Phoenix.&lt;N&gt;.g.cs  (generated C#)             emitted by Phoenix.Build.FFIGen
+    |
+Phoenix.Native.Host.dll (stub)               the only DLL Unity itself imports
+Phoenix.&lt;N&gt;.Bridge.dll  (generated C)        emitted by Phoenix.Build.FFIGen
+    |
+Phoenix.&lt;N&gt;.Sim.dll     (the simulation)     modules/Phoenix.&lt;N&gt;/Phoenix.&lt;N&gt;.Sim/
+</code></pre></div>
+<h2 id="module-anatomy">Module anatomy<a class="headerlink" href="#module-anatomy" title="Permanent link">&para;</a></h2>
+<p>A module is a bundle of per-target folders under one grouping directory, each folder named exactly
+after its CMake target:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contains</th>
+<th>Built as</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.Sim/</code></td>
+<td>the simulation itself — Features, systems, components</td>
+<td>C++ static lib or DLL</td>
+</tr>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.FFI/</code></td>
+<td>hand-rolled <code>extern "C"</code> bridge code for shapes the generator can't express</td>
+<td>C++ static lib, whole-archived</td>
+</tr>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.Unity/</code></td>
+<td>hand-written runtime C# — sync systems, handles, mirrors</td>
+<td>copied into the package</td>
+</tr>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.Unity.Editor/</code></td>
+<td>Editor-only C# — inspectors, windows, build hooks</td>
+<td>copied into the package's <code>Editor/</code></td>
+</tr>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.Unity.Native/</code></td>
+<td>native code the plugin itself needs, such as Unity's log and profiler hookup (only core <code>Phoenix</code> has one)</td>
+<td>C++ static lib, linked whole into the module's bridge</td>
+</tr>
+<tr>
+<td><code>Phoenix.&lt;N&gt;.Data/</code></td>
+<td>the LDS catalog the module owns (types + default objects)</td>
+<td>copied into <code>ModuleData~/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Not every module has every folder. <code>Phoenix.Sim.Unity</code> carries the session and world plumbing every
+other module's C# depends on; <code>Phoenix.Actor.Data</code> carries just the <code>Actor</code> and <code>PortraitFraming</code>
+type declarations. The same grouping folder holds the other targets' folders (<code>.Engine</code>,
+<code>.Engine.Editor</code>, <code>.Unreal</code>); the Unity build ignores them. The orchestrator finds each folder by
+scanning, so a manifest never lists them.</p>
+<h2 id="build-and-deploy">Build and deploy<a class="headerlink" href="#build-and-deploy" title="Permanent link">&para;</a></h2>
+<p>One command does everything:</p>
+<div class="highlight"><pre><span></span><code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unity \
+    --manifest build/unity-manifest.json --deploy &lt;path-to-unity-project&gt;
+</code></pre></div>
+<p>Options: <code>--repo &lt;path&gt;</code> (the repository, the current directory by default), <code>--config
+Debug|Release|ReleaseWithSymbols</code> (<code>Debug</code> by default; each config stages into its own folder),
+<code>--android</code>, <code>--ios</code>, <code>--webgl</code> or <code>--webgl-threads</code> (see the platform sections below), and
+<code>--deploy &lt;path&gt;</code> (a Unity project with an <code>Assets/</code> folder; leave it out to build and stage only).</p>
+<p>The manifest is JSON with <code>engine</code> (<code>"unity"</code>), <code>modules</code> (the feature modules to include; trimming
+it produces a smaller plugin that builds faster), and optional <code>moduleDirs</code> (grouping folders of a
+game's own modules, laid out like <code>modules/</code> and resolved against the manifest's own folder),
+<code>exports</code> (C names of a game's own native entry points that do not start with <code>Phoenix_</code>, for iOS)
+and <code>companions</code> (libraries a module's bridge imports, see <a href="#networking">Networking</a>).
+<code>Phoenix</code> and <code>Phoenix.Sim</code> are always built whatever <code>modules</code> says. <code>build/unity-manifest.json</code> lists
+every first-party module; <code>demos/RTS/Unity/phoenix-manifest.json</code> is the RTS demo's.</p>
+<p>On Windows the orchestrator then:</p>
+<ol>
+<li>builds every module DLL plus <code>Phoenix.Build.FFIGen</code> itself with the <code>windows-plugin</code> preset, via
+   <code>build/build_cli.ps1</code>;</li>
+<li>stages those DLLs and runs FFIGen against them, generating the native bridges and the C#
+   bindings;</li>
+<li>builds each module's <code>&lt;Module&gt;.Bridge.dll</code>, <code>Phoenix.Native.Host</code> (the stub) and <code>lua.wasm</code>;</li>
+<li>assembles the package under <code>.build/&lt;preset&gt;/packages/&lt;config&gt;/com.phoenix.unity/</code>, removing
+   anything left over from a previous, larger module list, and writes a <code>.meta</code> beside every script
+   (see <a href="#script-guids">Script GUIDs</a>);</li>
+<li>mirrors that package into <code>&lt;project&gt;/Packages/com.phoenix.unity/</code>, again removing stale files.
+   Script and <code>.asmdef</code> <code>.meta</code> files are copied with them; every other <code>.meta</code> is Unity's and is
+   kept while its asset exists. It also copies <code>lua.wasm</code> to
+   <code>&lt;project&gt;/Assets/StreamingAssets/PhoenixData/</code>, and asks a running Editor to unload and reload
+   the plugin when the copy changed something (see
+   <a href="#native-plugin-loading-and-hot-reload">Native plugin loading and hot reload</a>).</li>
+</ol>
+<p>A step-2 failure reading <code>PhoenixFFIGen: FAILED to load ...</code> means a requested module's <em>native</em>
+dependency is missing from the manifest; the lines after it name each DLL it imports that isn't
+staged. Phoenix modules depend on each other natively, not only through reflection —
+<code>Phoenix.Script</code> needs <code>Phoenix.Events</code>, <code>Phoenix.RTS</code> needs <code>Phoenix.Expression</code> — so the fix is
+to add the missing module, not to work around the loader.</p>
+<h2 id="package-layout">Package layout<a class="headerlink" href="#package-layout" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>com.phoenix.unity/
+  package.json       written once, never overwritten (Unity 6000.0 or later)
+  link.xml           keeps the Phoenix.Unity.Generated assembly out of managed code stripping
+  Editor/            Phoenix.Unity.Editor.asmdef + every *.Unity.Editor/ C# file
+  Runtime/           Phoenix.Unity.Generated.asmdef + every *.Unity/ C# file
+    Generated/       Phoenix.&lt;N&gt;.g.cs — the generated bindings
+    Plugins/x86_64/  Phoenix.Native.Host.dll — the ONLY DLL Unity imports
+    Plugins~/x86_64/ every module's &lt;N&gt;.Bridge.dll and Sim DLL, plus companions
+    Plugins/Android/arm64-v8a/  libPhoenixUnity.so, with --android
+    Plugins/iOS/     PhoenixUnity.xcframework, with --ios, and PrivacyInfo.xcprivacy always
+    Plugins/WebGL/   libPhoenixUnity.a and the .jslib files, with --webgl (see WebGL)
+    ModuleData~/     each module's LDS catalog, one folder per module id
+</code></pre></div>
+<p>The two tilde-suffixed folders are the load-bearing detail. Unity's <code>AssetDatabase</code> ignores any
+folder whose name ends in <code>~</code>, and its <code>PluginImporter</code> locks every DLL it <em>does</em> see for the
+Editor's lifetime. Hiding the module DLLs there is what makes native hot-reload possible at all —
+they are loaded by Phoenix's own loader, not by Unity.</p>
+<p>The cost is that Unity's build pipeline ignores them too, so a Player would ship the stub and
+nothing the stub needs. For a Windows Player (<code>StandaloneWindows64</code>), <code>PhoenixPlayerBuildPostprocessor</code>
+copies both folders into the Player's data directory after the build, dropping the tilde on the way
+(<code>Plugins/x86_64/</code> and <code>ModuleData/</code>) — a Player has no <code>AssetDatabase</code>, so the suffix would be a
+convention outliving its reason. For WebGL it copies the module data into the build's
+<code>StreamingAssets</code> (see <a href="#webgl">WebGL</a>). Android and iOS ship one library Unity itself bundles.</p>
+<h3 id="script-guids">Script GUIDs<a class="headerlink" href="#script-guids" title="Permanent link">&para;</a></h3>
+<p>A scene, prefab or asset refers to a <code>MonoBehaviour</code> or <code>ScriptableObject</code> by its script's GUID,
+which lives in the script's <code>.meta</code>, and an assembly definition can refer to another by its
+<code>.meta</code>'s GUID. A game's repository ignores the deployed package, <code>.meta</code> files included, so if
+Unity made them, every fresh clone or clean deploy would give each script a new GUID, and every
+<code>FxCatalog</code> asset, <code>PhoenixWorld</code> component or <code>EntitySpawner</code> would lose its script.</p>
+<p>So the package ships them. Phoenix keeps no <code>.meta</code> files in its own tree: the orchestrator writes
+one beside every script in the package, hand-written, game-module and generated alike, and its GUID
+is the first 16 bytes of the SHA-256 of <code>com.phoenix.unity:&lt;key&gt;</code>. A script's key is
+<code>&lt;namespace&gt;.&lt;type&gt;</code>, for the top-level type the file is named after, or its path in the package
+when it has none. An <code>.asmdef</code>'s is <code>asmdef:&lt;assembly name&gt;</code>. The GUID is the same on every machine
+and every deploy, and survives moving the file to another folder or module.</p>
+<p>Unity keeps a script's <code>.meta</code>, and so its references, when the type is renamed or moved to another
+namespace, but here either changes the key. A script that has shipped keeps its GUID through such a
+change by pinning its old key on a line of its own:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// unity-guid-key: Phoenix.FxCatalog</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Phoenix.Fx</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">public</span><span class="w"> </span><span class="k">sealed</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">FxCatalog</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">ScriptableObject</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">...</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The build then checks the result and fails if any type a game can serialize, any non-abstract,
+non-generic class deriving (through the package's own classes too, resolved by namespace,
+<code>using</code> and alias) from <code>MonoBehaviour</code>, <code>ScriptableObject</code>, <code>EditorWindow</code>, <code>Editor</code> or the like:</p>
+<ul>
+<li>is nested, or sits in a file not named after it, since Unity cannot then reference it at all;</li>
+<li>has no <code>.meta</code>, or one whose GUID is not the one derived from its pinned key or else its full
+  name;</li>
+</ul>
+<p>or if an <code>.asmdef</code> has no <code>.meta</code> with the GUID derived from its assembly name, or if two of them
+share a GUID. It also fails on a line mentioning <code>unity-guid-key</code> that isn't exactly a pin, and on a
+script with two pins, since a pin that doesn't parse would let the GUID change unnoticed. <code>tests/Phoenix.Build.Orchestrator.Tests</code> runs the same check over
+every module's C# on each pull request, with no native build.</p>
+<p>A deploy copies a script's or <code>.asmdef</code>'s <code>.meta</code> only when the project has none. One the project
+has is kept, so importer settings made in the Editor, such as an execution order, survive, but
+before the copy the orchestrator gives it the package's GUID. A project deployed before the package
+shipped its <code>.meta</code> files holds Unity's GUIDs, so on its first deploy after that the orchestrator
+also repoints every text-serialized file under the project's <code>Assets/</code> (scenes, prefabs, <code>.asset</code>
+files, and the <code>GUID:</code> references of <code>.asmdef</code> and <code>.asmref</code> files) from each old GUID to its new
+one.</p>
+<p>A committed asset can also hold a GUID that no deployed <code>.meta</code> on this machine has: Unity's random
+one from the machine that saved it, in a fresh clone or a checkout whose own deploy got another.
+Unity writes the type beside the script reference, as <code>m_EditorClassIdentifier:
+&lt;assembly&gt;::&lt;namespace&gt;.&lt;type&gt;</code>. So on every deploy, a block whose <code>m_Script</code> GUID matches no
+<code>.meta</code> under the project's <code>Assets/</code> or <code>Packages/</code>, and whose identifier names one of the
+package's assemblies and a type it ships (by full name or pinned key), is repointed to that type's
+script. Commit the repointed files, so other checkouts need no repair.</p>
+<p>The orchestrator writes all of those files or none of them. A binary-serialized asset is left as
+it is, and loses its script.</p>
+<h2 id="native-plugin-loading-and-hot-reload">Native plugin loading and hot reload<a class="headerlink" href="#native-plugin-loading-and-hot-reload" title="Permanent link">&para;</a></h2>
+<p><code>[DllImport]</code> is not used for any Phoenix function. The CLR binds a <code>DllImport</code> module once and
+never releases it for the process's lifetime, which is exactly what makes native-plugin iteration
+impossible under ordinary P/Invoke — every rebuild would mean restarting the Editor.</p>
+<p>Instead, on Windows, <code>NativePluginLoader</code> manages every module DLL through
+<code>LoadLibrary</code>/<code>FreeLibrary</code> directly, and each bridge function is bound to a
+<code>[PluginFunction]</code>-tagged delegate field resolved by <code>NativePluginBinder</code>.
+<code>NativePluginBootstrap</code> does both once at startup, in the Editor's Play mode and in a Player alike,
+then calls <code>UnityInterop.Install</code>. In the Editor each DLL is loaded from a fresh copy under
+<code>Library/PhoenixHotReload/Shadow/</code>, so a redeploy never fights a file lock. A redeploy unloads,
+reloads from a new shadow copy and rebinds; <code>HotReloadWatcher</code> triggers that when the orchestrator
+signals it through files under <code>Library/PhoenixHotReload/</code>. A Player loads once and never unloads.
+On Android Unity loads the one <code>libPhoenixUnity.so</code> itself, and the loader resolves every export
+through <code>Phoenix_Android_GetExport</code>; on iOS and WebGL it loads nothing (see those sections).</p>
+<p>Two traps live here, both already paid for:</p>
+<ul>
+<li><strong>Never call <code>GetModuleHandle</code> directly.</strong> It appends <code>.dll</code> only when the name contains no <code>.</code>,
+  and every module except core <code>Phoenix</code> has dots in its base name — so <code>"Phoenix.Blackboard.Sim"</code>
+  is read as a module named <code>Phoenix.Blackboard</code> with extension <code>.Sim</code> and returns null even though
+  the DLL is mapped. Adoption then silently fails, each load adds an untracked reference, and
+  unloads never balance. Use the loader's <code>GetMappedModule</code> helper.</li>
+<li><strong>The stub is the exception.</strong> <code>Phoenix.Native.Host.dll</code> stays Editor-compatible so Unity loads it
+  normally and calls <code>UnityPluginLoad</code> on it, which is how <code>IUnityInterfaces</code> is obtained. It is
+  never manually loaded or unloaded.</li>
+</ul>
+<p>Because Unity holds that one stub open, <strong>a redeploy only requires closing the Editor when the
+stub's own bytes change</strong> — that is, when the native FFI surface changes. Ordinary simulation edits
+redeploy against a running Editor.</p>
+<h2 id="what-the-generator-produces-and-what-it-refuses">What the generator produces, and what it refuses<a class="headerlink" href="#what-the-generator-produces-and-what-it-refuses" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Build.FFIGen</code> walks the full <code>TypeRegistry</code> and emits, per module, one <code>extern "C"</code> native
+bridge and one C# binding file. It deliberately does <em>not</em> consume <code>IScriptBindings</code> — that registry
+serves in-sim Lua/WASM, a different consumer with different safety rules.</p>
+<p>A reflected method qualifies only if all of the following hold. Anything else is <strong>skipped with a
+logged reason</strong> rather than guessed at, so coverage gaps are visible instead of silently wrong:</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <code>World</code> parameter must be <code>WorldConstRef</code></td>
+<td><strong>a mutable <code>WorldRef</code> is never bridged.</strong> C# calls originate off the sim thread; mutation goes through the action queue</td>
+</tr>
+<tr>
+<td>Never returns <code>World</code>, never returns a mutable reference</td>
+<td>same reason</td>
+</tr>
+<tr>
+<td>Every parameter and the return type must be marshalable</td>
+<td>no way to express it across the ABI otherwise</td>
+</tr>
+<tr>
+<td>An instance method's declaring type must be value-marshalable</td>
+<td>it is passed by value</td>
+</tr>
+</tbody>
+</table>
+<p>A member marked <code>.ScriptHidden()</code> is still bridged: the flag hides it from scripts, and C# is a
+host. That is how a read is offered to a C# host without a script being able to call it.</p>
+<p>Two further rules matter because violating them fails at link time, far from the cause:</p>
+<ul>
+<li><strong>The reflected declaration name must equal the real C++ symbol name.</strong> Generated code calls the
+  function directly rather than through <code>MethodDescriptor::Execute</code>'s <code>Variant</code> dispatch, so a
+  reflection alias that renames an overload will not link. The overload-disambiguation aliases in
+  <code>FeatureECS.h</code> are excluded for this reason.</li>
+<li><strong>Struct returns always become out-parameters</strong> — never by-value returns, and never flattened to a
+  primitive. Under the MSVC x64 ABI any struct with a user-declared constructor (<code>FName</code>,
+  <code>EntityId</code>, <code>Vec2</code>) is returned through a hidden pointer parameter the C# side cannot see, which
+  corrupts the call silently. Generated glue routes them through an out-param instead.</li>
+</ul>
+<p><code>extern "C"</code> also trips MSVC C4190 for those same struct returns. Dropping the linkage specifier is
+not an option — it is what keeps export names undecorated so C# can resolve <code>Phoenix_&lt;Type&gt;_&lt;Method&gt;</code>
+by exact string — so each generated block is wrapped in a pragma that disables the warning.</p>
+<p>Registration is generated the same way: FFIGen emits one <code>Phoenix_Register_&lt;Qualified_Type&gt;</code> per
+concrete, default-constructible <code>IService</code> (every Feature, and the ability, effect and response
+handlers), and C# chooses which to call before handing the builder to
+<code>Phoenix_CreateSessionInstance</code>. <strong>That choice is the feature-selection mechanism</strong> — no separate
+manifest-consuming build step is needed for it. Export names use the <em>qualified</em> type name because
+<code>Actor::FeatureActor</code> and <code>RTS::FeatureActor</code> deliberately share a base and collide otherwise. A
+type that is not default-constructible via reflection is skipped and must be registered by hand.</p>
+<p>Hand-rolled bridges cover the shapes the generator cannot express — <code>FName</code>'s string conversion,
+<code>SessionInstance</code>/<code>WorldInstance</code> handle traversal, <code>ServiceContainerBuilder</code>, and <code>ComponentChunks</code>,
+whose array-of-descriptors return does not fit a by-value marshaling model. These live in the owning
+module's <code>.FFI/</code> folder, never in a shared kernel file: module-specific bridge code in the
+module-agnostic kernel would couple the kernel to that module always being linked.</p>
+<h2 id="reading-and-writing-the-simulation">Reading and writing the simulation<a class="headerlink" href="#reading-and-writing-the-simulation" title="Permanent link">&para;</a></h2>
+<p><strong>Reads</strong> come in two shapes. Per-entity queries go through generated <code>WorldConstRef</code> calls. Bulk
+reads — transforms for thousands of units every frame — go through <code>ComponentChunks</code>, which hands
+back raw pointers into archetype storage with no copy and no per-entity FFI call, suitable for Burst
+jobs.</p>
+<p>Chunk lifetime is the rule to respect: chunks are valid until the next <code>SessionDriver.Tick</code> and are
+invalidated by it. Fetch them inside <code>Sync</code>, use them there, never store one in a field. The
+guarantee holds because the sim thread mutates <code>SimView</code> while the game thread reads <code>WorldView</code>,
+and the only swap between them is one the game thread itself performs.</p>
+<p><strong>Writes</strong> go through exactly one path: <code>Phoenix_EnqueueAction</code>, wrapping <code>Session::EnqueueAction</code>.
+<code>SimAction</code> mirrors the native <code>Action</code> — a verb plus six 32-bit argument slots. The verb is carried
+as a string and hashed natively; <code>Sender</code> is the index of the player the action is from, zero for
+the session. The session refuses actions from a player it hasn't seated, so a game passes its players
+to <code>SessionDriver.CreateSession</code> as <code>StartingPlayer</code>s, which join on the session's first tick.</p>
+<h2 id="the-c-runtime-layer">The C# runtime layer<a class="headerlink" href="#the-c-runtime-layer" title="Permanent link">&para;</a></h2>
+<p><code>SessionDriver</code> owns the session lifecycle and ticks it. It registers with <code>PlayerLoopHook</code> rather
+than living on a <code>MonoBehaviour</code>, so framework code ticks every frame with no scene object — and
+works identically in Play mode and in a Player, unlike <code>EditorApplication.update</code>.</p>
+<p>One consequence worth internalizing: the hook appends to the <strong>end</strong> of Unity's Update phase, so
+transforms driven by the sim are only current in <code>LateUpdate</code>. Anything that follows a synced
+transform must run there.</p>
+<p>Game-facing state is bridged by <code>ISyncSystem</code> implementations, one per concern —
+<code>TransformSyncSystem</code>, <code>UnitSyncSystem</code>, <code>ActorSyncSystem</code>, <code>AnimationSyncSystem</code>,
+<code>SelectionSyncSystem</code>, <code>ProjectileSyncSystem</code>. Each reads the world view and pushes into Unity
+objects; none of them write back.</p>
+<h3 id="which-entities-get-a-gameobject">Which entities get a GameObject<a class="headerlink" href="#which-entities-get-a-gameobject" title="Permanent link">&para;</a></h3>
+<p><code>EntityLifecycleTracker</code> diffs the sim's entity roster every frame and raises <code>OnSpawn</code> and
+<code>OnDestroy</code>. <code>EntitySpawner</code> turns those into GameObjects, but only for the entities a mapper
+claims. The game decides what to claim, and Phoenix's glue never names a game's kinds.</p>
+<ul>
+<li>An <code>IEntityComponentMapper</code> claims an entity when its <code>CanMap</code> returns true. It can check a
+  component through its feature, as <code>UnitActorMapper</code> (<code>FeatureUnit.GetUnitDataId</code>) and
+  <code>ProjectileActorMapper</code> (<code>FeatureProjectiles.IsProjectile</code>) do, a tag (<code>FeatureECS.HasTag</code>), or
+  the entity's kind (<code>EntityLifecycleTracker.TryGetEntity</code>, one compare for the entity being
+  spawned).</li>
+<li><code>UnitActorMapper</code> claims every unit with a <code>UnitData</code>. It gives the root an <code>ActorComponent</code>,
+  under which <code>ActorSyncSystem</code> loads the unit's <code>actor</code>, and an <code>ActorAnimatorView</code>, and
+  registers the unit with <code>UnitSyncSystem</code> for its selection ring, team color and minimap blip. An
+  optional filter, the constructor's last argument (<code>Func&lt;EntityId, WorldHandle, bool&gt;</code>), narrows
+  the claim to the units it accepts. It runs once per spawned unit, after the <code>UnitData</code> check,
+  never per frame, and a unit it rejects is left to the other mappers. Without a filter every
+  unit is claimed.</li>
+<li>A claimed entity gets a root GameObject with a <code>SimComponent</code>. Each mapper that claimed it runs
+  its <code>OnSpawn</code>, then the spawner raises <code>Spawned</code>. When the entity goes, the spawner raises
+  <code>Destroying</code>, runs the same mappers' <code>OnDestroy</code> and destroys the root. <code>TryGetRoot</code> finds it in
+  between.</li>
+<li>An unclaimed entity gets nothing: no GameObject, no <code>TryGetRoot</code> entry, no per-frame work in the
+  spawner or in any system that registers through it. What it still costs is the roster diff (a
+  hash insert and two lookups per entity per frame, without allocating: about 40 µs for 1,200
+  entities on desktop .NET) and one dictionary probe in <code>TransformSyncSystem</code>'s walk over the
+  transforms, which it skips entirely while nothing is registered.</li>
+<li>Work every root needs whoever claimed it, such as transform and animation sync, subscribes to
+  <code>Spawned</code> and <code>Destroying</code>. Subscribing never claims an entity.</li>
+<li><code>DelegateEntityComponentMapper</code> without a <code>canMap</code> claims every entity: it is the spawn-all
+  mapper. A game that registers its transform sync that way gives every entity a GameObject,
+  effect scopes and nodes included, which is what the RTS demo's Unity host (<code>demos/RTS/Unity</code>) does for its transform and animation sync.</li>
+</ul>
+<p>A game that draws its crowd with GPU instancing claims only its projectiles, and hands the
+projectile and fx glue the positions it draws its crowd at:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">tracker</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EntityLifecycleTracker</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">transformSync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TransformSyncSystem</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">actorSync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ActorSyncSystem</span><span class="p">();</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">spawner</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">GameObject</span><span class="p">(</span><span class="s">"PhoenixEntities"</span><span class="p">).</span><span class="n">AddComponent</span><span class="o">&lt;</span><span class="n">EntitySpawner</span><span class="o">&gt;</span><span class="p">();</span>
+
+<span class="c1">// Where the game draws an entity without a GameObject: its instanced crowd, and its sockets.</span>
+<span class="n">FxAnchorResolver</span><span class="w"> </span><span class="n">crowdAt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">crowd</span><span class="p">.</span><span class="n">TryGetPosition</span><span class="p">;</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">sockets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">EntitySockets</span><span class="p">(</span><span class="n">spawner</span><span class="p">,</span><span class="w"> </span><span class="n">crowd</span><span class="p">.</span><span class="n">TryGetSocket</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">projectileSync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ProjectileSyncSystem</span><span class="p">(</span><span class="n">spawner</span><span class="p">,</span><span class="w"> </span><span class="n">crowdAt</span><span class="p">,</span><span class="w"> </span><span class="n">sockets</span><span class="p">);</span>
+
+<span class="n">spawner</span><span class="p">.</span><span class="n">RegisterMapper</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">ProjectileActorMapper</span><span class="p">(</span><span class="n">actorSync</span><span class="p">,</span><span class="w"> </span><span class="n">projectileSync</span><span class="p">));</span>
+<span class="n">spawner</span><span class="p">.</span><span class="n">Spawned</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">transformSync</span><span class="p">.</span><span class="n">Register</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">root</span><span class="p">.</span><span class="n">transform</span><span class="p">);</span>
+<span class="n">spawner</span><span class="p">.</span><span class="n">Destroying</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">root</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">transformSync</span><span class="p">.</span><span class="n">Unregister</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="n">spawner</span><span class="p">.</span><span class="n">Initialize</span><span class="p">(</span><span class="n">tracker</span><span class="p">);</span>
+
+<span class="kt">var</span><span class="w"> </span><span class="n">fx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">FxCueSyncSystem</span><span class="p">(</span><span class="n">catalog</span><span class="p">,</span><span class="w"> </span><span class="n">fxRoot</span><span class="p">,</span><span class="w"> </span><span class="n">FxSpawner</span><span class="p">.</span><span class="n">AnchorsFrom</span><span class="p">(</span><span class="n">spawner</span><span class="p">,</span><span class="w"> </span><span class="n">crowdAt</span><span class="p">),</span><span class="w"> </span><span class="n">sockets</span><span class="p">);</span>
+
+<span class="c1">// Projectile sync runs after transform sync, which writes the flat pose it lifts into an arc.</span>
+<span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">ISyncSystem</span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">tracker</span><span class="p">,</span><span class="w"> </span><span class="n">transformSync</span><span class="p">,</span><span class="w"> </span><span class="n">projectileSync</span><span class="p">,</span><span class="w"> </span><span class="n">actorSync</span><span class="p">,</span><span class="w"> </span><span class="n">fx</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+<p>Projectiles then get a GameObject, their actor prefab and their arc. An arc's caster and target
+ends follow the crowd through <code>crowdAt</code>, or without a resolver sit where the sim recorded them at
+launch. Fx that follow a projectile follow its GameObject, and fx that follow a crowd unit follow
+<code>crowdAt</code>, so a loop on a unit plays until its stop cue rather than stopping because the unit has
+no GameObject.</p>
+<p>A game that draws its own crowd but wants a few units drawn through the actor glue, such as a
+tower whose skins are <code>UnitActor</code> objects, also registers <code>UnitActorMapper</code>, with a filter that
+claims only those units. This one claims one unit kind, by the unit's data:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">uint</span><span class="w"> </span><span class="n">towerData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PhoenixName</span><span class="p">.</span><span class="n">FromString</span><span class="p">(</span><span class="s">"Tower"</span><span class="p">);</span>
+<span class="n">Func</span><span class="o">&lt;</span><span class="n">EntityId</span><span class="p">,</span><span class="w"> </span><span class="n">WorldHandle</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="o">&gt;</span><span class="w"> </span><span class="n">isTower</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">world</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<span class="w">    </span><span class="n">FeatureUnit</span><span class="p">.</span><span class="n">GetUnitDataId</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnitId</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">.</span><span class="n">Id</span><span class="w"> </span><span class="p">}).</span><span class="n">Hash</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">towerData</span><span class="p">;</span>
+
+<span class="c1">// Built as for any game that draws units with GameObjects; add both to the sync list.</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">unitSync</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">UnitSyncSystem</span><span class="p">(</span><span class="n">selectionService</span><span class="p">,</span><span class="w"> </span><span class="n">relationships</span><span class="p">,</span><span class="w"> </span><span class="n">minimap</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">animationApply</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">AnimationApplySystem</span><span class="p">(</span><span class="n">animationSync</span><span class="p">);</span>
+<span class="n">spawner</span><span class="p">.</span><span class="n">RegisterMapper</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UnitActorMapper</span><span class="p">(</span><span class="n">actorSync</span><span class="p">,</span><span class="w"> </span><span class="n">unitSync</span><span class="p">,</span><span class="w"> </span><span class="n">animationApply</span><span class="p">,</span><span class="w"> </span><span class="n">isTower</span><span class="p">));</span>
+</code></pre></div>
+<p>The tower then gets a root with its skin loaded under it, and the crowd still gets nothing.
+<a href="#sockets">Sockets</a> need nothing more: the same <code>EntitySockets</code> finds the tower's <code>weapon</code> under
+its root, in the skin <code>ActorSyncSystem</code> loaded, and a crowd unit, which has no root, still falls
+to <code>crowd.TryGetSocket</code>.</p>
+<h3 id="drawing-between-ticks">Drawing between ticks<a class="headerlink" href="#drawing-between-ticks" title="Permanent link">&para;</a></h3>
+<p>By default <code>TransformSyncSystem</code> puts each root at its entity's newest transform, so a 32 Hz sim
+steps under a 120 Hz display. With <code>Interpolate</code> on, each root moves from where it is drawn toward
+each new tick's transform instead, as the Unreal glue's <code>SetInterpolation</code> does:</p>
+<ul>
+<li><strong>The clock</strong> is a <code>TickBlend</code>. It times each blend by how long ticks have been taking to
+  arrive, measured in game time (<code>Time.timeAsDouble</code>), so it follows whatever drives the session:
+  its own clock at any speed, a host stepping it, or a replay. It starts at the previous frame, so
+  a frame that brings a tick moves things too. Presentation runs about a tick behind and never
+  ahead: interpolation only goes between ticks the sim has produced, and there is no extrapolation
+  or prediction.</li>
+<li><strong>Sharing the clock.</strong> <code>Blend</code> is the clock the system draws by. A game that draws other things
+  between ticks, such as an instanced crowd, advances one <code>TickBlend</code> with the same view and
+  <code>Time.timeAsDouble</code> from every place that draws, and hands it to the transform sync, so
+  everything moves together. Advancing it again in the same frame does nothing.</li>
+<li><strong>Arrival:</strong> an entity's first transform is placed, not blended in from the origin. So a
+  projectile spawned this tick is drawn at its sim position while its moving shooter is drawn up
+  to a tick behind: a lead of at most one tick, never ahead of the sim. Unreal's glue does the
+  same.</li>
+<li><strong>Jumps:</strong> a move further than <code>MaxSpeed</code> (320 sim units a second by default) allows in the
+  time, such as a blink or a revive, is taken at once. So is more than a quarter second of sim
+  arriving at once, such as a seek or a stall, or a step back.</li>
+<li><strong>Ticks are told apart by sim time.</strong> A rollback that corrects transforms without moving the
+  view's sim time is not yet treated as a new tick: blends keep their old target until the next
+  one, at most a tick.</li>
+<li><strong>Rotation</strong> turns the short way.</li>
+<li><strong>Removal:</strong> with <code>HoldRemovals(spawner)</code>, an entity the sim removes keeps its root, and every
+  mapper's hold on it, until it has been drawn where the sim last had it; then <code>Destroying</code> and
+  the mappers' <code>OnDestroy</code> run. A projectile reaches the end of its arc a tick late rather than
+  vanishing short of it. An id the sim reuses meanwhile takes over at once. Without
+  <code>HoldRemovals</code>, a root goes as its entity does.</li>
+<li><strong>Reading the drawn pose:</strong> everything that reads a root's Transform after the transform sync
+  reads the drawn pose. That includes <code>ProjectileSyncSystem</code>'s arc and its ends,
+  <code>FxSpawner</code>'s anchors and <code>EntitySockets</code>. <code>TryGetDrawnPose</code> returns the drawn pose, the
+  counterpart of Unreal's <code>GetDrawnTransform</code>.</li>
+<li><strong>The drawn sim time:</strong> <code>DrawnSimSeconds</code> is the sim time presentation is drawn at, on the same
+  blend, and <code>FrameSimSeconds</code> is how far it moved this frame. It keeps pace with the session's
+  speed, holds while the sim is paused or late, and never passes the newest tick. Anything a game
+  animates itself, such as an instanced crowd's clip time, advances by <code>FrameSimSeconds</code> so it
+  keeps pace with motion.</li>
+<li><strong>Animation on the same clock:</strong> by default Mecanim advances each <code>ActorAnimatorView</code> on Unity's
+  <code>deltaTime</code> at the sim's playback rate, whatever the session's speed. Set
+  <code>AnimationApplySystem.Clock</code> to the same <code>TickBlend</code> and each Animator advances by the drawn sim
+  time instead. It plays faster at 4x and slower at a quarter speed, and stops while the sim is
+  paused or late. Clips the sim or <code>UnitDeathSyncSystem</code> places (sim-owned playback, death and
+  decay) are placed at their time as before.</li>
+<li><strong>Speed changes:</strong> the pace is seeded from the session's speed (<code>GetSimSpeed</code>), and seeded again
+  whenever it changes, then measured from the ticks. So a switch to a quarter speed blends its
+  first tick over four tick times, without stepping while the estimate converges.</li>
+<li><strong>Everything else</strong> shows the newest tick: health and deaths.</li>
+<li><strong>Off costs nothing extra:</strong> the walk writes each root's transform directly, as it always has.
+  Turning interpolation off releases held roots and forgets every blend, so turning it on again
+  places each entity where it is. Disposing the system releases held roots too.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="n">transformSync</span><span class="p">.</span><span class="n">Interpolate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">;</span>
+<span class="n">transformSync</span><span class="p">.</span><span class="n">HoldRemovals</span><span class="p">(</span><span class="n">spawner</span><span class="p">);</span>
+<span class="n">animationApply</span><span class="p">.</span><span class="n">Clock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">transformSync</span><span class="p">.</span><span class="n">Blend</span><span class="p">;</span>
+</code></pre></div>
+<p>Unlike Unreal's, the blend's limits are in sim seconds rather than ticks, since a Unity host reads
+the view's sim time (<code>World.GetSimTime</code>) and not its tick. The Unity RTS demo turns interpolation
+on, as the Unreal one does.</p>
+<h3 id="a-dead-units-body">A dead unit's body<a class="headerlink" href="#a-dead-units-body" title="Permanent link">&para;</a></h3>
+<p>A dead unit stays a sim entity through its death and decay, and <code>UnitDeathSyncSystem</code> shows it
+from the state the sim keeps (<a href="../../sim/abilities-and-effects/#bodies-death-and-decay">death and decay</a>).
+Pass it to <code>UnitActorMapper</code> (its <code>deathSync</code> argument) and add it to the sync list after
+<code>AnimationApplySystem</code>, which hands a clip back to the sim whenever the sim's animation changes.
+Each frame it reads <code>FeatureUnit.GetLifeState</code>, <code>GetLifeStateElapsed</code> and <code>GetLifeStateDuration</code>
+and times the unit's <code>ActorAnimatorView</code> through <code>ITimedClipView</code>:</p>
+<ul>
+<li><strong>Dead</strong>: the death clip plays at its own pace, or faster when it is longer than the death
+  time, and holds its last frame. A kept body has no death time and is left to the sim's playback.</li>
+<li><strong>Decaying</strong>: a <code>Decay</code> clip is stretched over the decay time, whatever length it was authored
+  at. Without one, the death clip holds its last frame and the visual root sinks straight down,
+  <code>SinkDepth</code> (1 by default) below where it stood by the end, or the depth <code>ResolveSinkDepth</code>
+  gives that unit.</li>
+<li><strong>Revived</strong>: the visual root goes back where it was and the clip back to the sim's playback.</li>
+</ul>
+<p>Everything is read from the sim each frame, so a rollback, a seek, or a view whose visual resolves
+late lands on the right frame. <code>ClipTiming.Normalized</code> is the arithmetic, for a game's own view.</p>
+<h3 id="sockets">Sockets<a class="headerlink" href="#sockets" title="Permanent link">&para;</a></h3>
+<p>A socket is a named point on a unit that projectiles and fx start or end at, such as a tower's
+weapon. The data names it, and the game's prefab carries it; the sim never reads it, so only names
+travel in data. To make a tower's shots leave its weapon:</p>
+<ol>
+<li>Put a child Transform named <code>weapon</code> on the tower's prefab, where the shots should leave, its
+   forward axis along the barrel. It can sit at any depth under the prefab.</li>
+<li>
+<p>Name it in the projectile's data, with the offset in the socket's own frame:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tower_Arrow"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Projectile"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"launch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"socket"</span><span class="p">:</span><span class="w"> </span><span class="s2">"weapon"</span><span class="p">,</span><span class="w"> </span><span class="nt">"offset"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"fx"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fx_Muzzle"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>The offset is in the sim's axes as everywhere in data (x, y along the ground, z up), turned
+with the socket and not scaled by it, in the Phoenix Engine as in Unity: <code>y: 0.2</code> here is 0.2 m out along the barrel.
+3. Pass one <code>EntitySockets</code> to both <code>ProjectileSyncSystem</code> and <code>FxCueSyncSystem</code>, as above.</p>
+</li>
+</ol>
+<p>Every skin of the tower names its point <code>weapon</code>, so a new skin or arena needs no data change.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Socket</th>
+<th>On</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Projectile</code></td>
+<td><code>launch.socket</code></td>
+<td>the caster: the arc and its launch fx leave from it, with <code>launch.offset</code> in its frame</td>
+</tr>
+<tr>
+<td><code>Projectile</code></td>
+<td><code>impact.socket</code></td>
+<td>the target: the arc and its impact fx land on it, with <code>impact.offset</code> in its frame</td>
+</tr>
+<tr>
+<td><code>Effect</code> (every effect)</td>
+<td><code>fx_socket</code></td>
+<td>the unit its fx plays on (<code>fx_at</code>'s), an <code>EffectPersistent</code>'s <code>fx_loop</code> and an <code>EffectBounce</code> arc's first end</td>
+</tr>
+<tr>
+<td><code>Effect</code></td>
+<td><code>fx_target_socket</code></td>
+<td>an <code>EffectBounce</code> arc's other end</td>
+</tr>
+<tr>
+<td><code>Buff</code></td>
+<td><code>fx_socket</code></td>
+<td>the host: its <code>fx</code> loop and its <code>fx_tether</code>'s host end</td>
+</tr>
+<tr>
+<td><code>Buff</code></td>
+<td><code>fx_target_socket</code></td>
+<td>the caster: its <code>fx_tether</code>'s caster end, a tower's beam leaving its weapon</td>
+</tr>
+</tbody>
+</table>
+<p><code>EntitySockets</code> finds a socket as the first descendant of the entity's root GameObject with that
+name, depth first, once per entity and socket. It keeps what it found, or that it found none, until
+the entity's root changes, its <code>ActorComponent</code>'s visual changes (a new skin), or the socket is
+destroyed; a game that rebuilds a hierarchy some other way calls <code>Invalidate</code>. A frame then reads
+the socket's live pose and allocates nothing. Where the hierarchy has no such socket, or the entity
+has no GameObject (a crowd drawn by GPU instancing), the <code>SocketResolver</code> it was given answers: a
+crowd game says where its own socket is drawn, or returns false.</p>
+<p>A buff's <code>fx</code> is shown from state, not a cue: <code>FxSpawner.SyncBuffs(world, hosts)</code> walks the buffs of the units it is given (<code>FeatureBuffs.GetNumBuffs</code> and <code>GetBuffIdAt</code>), starts a loop for each buff whose data names an <code>fx</code> and has none, and stops the loops it started for buffs no longer on. <code>FxCueSyncSystem.BuffHosts</code> fills the list of units each Sync (without it a buff's fx is not shown); <code>EntitySpawner.CollectEntities</code> lists the units that have a root, and a game that draws units some other way (a crowd drawn by instancing) adds those. The fx is placed by the buff's <code>fx_socket</code>.</p>
+<p>An effect's or buff's sockets place only its own <code>fx</code>, <code>fx_loop</code>, <code>fx_arc</code> and <code>fx_tether</code>: another fx the sim writes in its name, such as a target's <code>dodge_fx</code> with the damage effect as its source, plays at its unit's point. A game's own cue (<code>Origin</code> <code>Game</code>) uses its source's sockets.</p>
+<p>A socket found overrides the root. With no socket named, or none found, everything stays where it
+was without sockets: an arc's end is the entity's root plus the offset, and an fx plays at its
+unit's point raised by its entry's <code>Height</code>. At a socket an fx is turned with it and <code>Height</code> does
+not apply. An fx that follows its unit follows the socket; one that doesn't stays where the socket
+was when it spawned.</p>
+<p><strong>Fx</strong> come from the sim's fx cues (<a href="../../sim/abilities-and-effects/#fx">Abilities, Effects and Buffs</a>), through three pieces in <code>Phoenix.RTS.Unity/Fx/</code>:</p>
+<ul>
+<li><code>FxCueReader</code> maps the world view's <code>FxCueBlock</code> and returns the cues written since its last read. It is one per world view. It counts the cues the ring wrote over before it read them, and keeps its place when a rollback takes the ring back below it.</li>
+<li><code>FxSpawner</code> spawns the prefab an <code>FxCatalog</code> entry gives the cue's <code>FXActor</code> asset, from a pool per prefab. It places the fx at the cue's point, or keeps it on a unit when the cue follows one, and stops a loop on its <code>LoopStop</code>, or when the unit is no longer drawn. A tether (<code>TetherStart</code> to <code>TetherStop</code>) or an arc is drawn between its two ends, following each unit while it lives: a <code>LineRenderer</code> in the prefab gets its points spread from one end to the other, and a prefab without one sits at the first end, faces the second and is stretched along its forward axis, so it is modelled one metre long. A tether also stops when either unit is no longer drawn. A buff's <code>fx_tether</code> is no cue: <code>SyncBuffs</code> draws it from each unit's buffs (<code>GetBuffTetherAt</code> names the caster), moves it to a new caster, and stops it when the caster is dead or the buff gone. A prefab with only lines needs a <code>Lifetime</code> for its arcs, since nothing in it plays out. After a read that missed cues, <code>RecheckLoops</code> stops every loop <code>IsLoopLive</code> says is over: by default a buff's loop whose unit no longer has the buff, since its stop may have been among the cues missed. A projectile's launch and impact fx sit at the <code>launch.offset</code> and <code>impact.offset</code> its data gives the model, at its <code>launch.socket</code> and <code>impact.socket</code> when the unit has them, and other fx and the ends of tethers and arcs at the <a href="#sockets">sockets</a> their data names. A one-shot goes back to its pool, its particles cleared, when its particles and sounds finish. Caps bound it: one-shots per tick, live instances per prefab and in all (past either, the oldest one-shot or stopped loop is reused), and one-shots older than <code>StaleTicks</code> behind the newest cue, which a view catching up drops.</li>
+<li><code>FxCueSyncSystem</code> is an <code>ISyncSystem</code> that does both each frame. It takes the catalog, a parent transform, an <code>FxAnchorResolver</code> that says where a unit is drawn, and the <code>EntitySockets</code> that finds sockets: <code>FxSpawner.AnchorsFrom(spawner)</code> for GameObject units, <code>FxSpawner.AnchorsFrom(spawner, crowdAt)</code> for a game whose spawner claims only some entities and which draws the rest itself, or the game's own for an instanced crowd. Without <code>EntitySockets</code>, no fx plays at a socket.</li>
+</ul>
+<p><code>FxCatalog</code> is a ScriptableObject type, and the game makes the asset. Each entry maps an asset name, exactly as the data writes it, to a prefab, with a prewarm count, a live cap, a height above the ground point, and an optional lifetime. Sound is the prefab's: an <code>AudioSource</code> that plays on enable plays with every spawn, and its pool caps its voices. A prefab that disables itself when done, as Cartoon FX's <code>Disable</code> clear behaviour does, returns to its pool; one that destroys itself is dropped from it.</p>
+<p><code>LDSRecord</code> is the C# counterpart to the native <code>Data::*Ptr</code> lazy catalog pointers, letting C# read
+authored game data — icons, portrait framing, reference speeds — through the same
+inheritance-chain lookup the simulation uses, so that data has one authority rather than a mirrored
+copy.</p>
+<h2 id="module-data">Module data<a class="headerlink" href="#module-data" title="Permanent link">&para;</a></h2>
+<p>Each module ships the LDS types and default objects it owns in its <code>.Data/</code> folder, and catalogs
+declare their dependencies rather than one app catalog declaring everything. On a native build that
+data is staged beside the session data, which is what <code>Session</code> falls back to when given nothing.</p>
+<p>Unity is the case that fallback does not fit: the data travels inside the plugin package, not next
+to the project's own <code>Data</code> folder, so <code>ModuleDataPaths.Resolve</code> computes the path explicitly and
+hands it to the session — one answer in the Editor, another in a Player, for the tilde reasons
+above.</p>
+<h2 id="editor-tooling">Editor tooling<a class="headerlink" href="#editor-tooling" title="Permanent link">&para;</a></h2>
+<p>The package ships Editor integration alongside the runtime: a simulation toolbar, a world-context
+selector, inspector sections for ECS/Blackboard/Tasks/Orders, a profiler module, a log-level menu,
+the hot-reload watcher, and the portrait framing window that authors per-actor camera placement back
+into <code>Phoenix.Actor.Data</code>.</p>
+<p><code>FxCatalogValidator</code> reads the LDS JSON under an <code>FxCatalog</code>'s <code>DataRoots</code> and lists every fx the data names (an effect's, a buff's, a projectile's launch and impact) whose <code>FXActor</code> asset has no prefab in the catalog. A player build logs that list as a warning, and <strong>Phoenix &gt; Fx &gt; Validate Fx Catalogs</strong> checks on demand.</p>
+<p><code>PluginImportSettingsProcessor</code> is the piece that enforces the loading model described above,
+disabling Editor-platform compatibility on everything except the stub.</p>
+<h2 id="player-builds">Player builds<a class="headerlink" href="#player-builds" title="Permanent link">&para;</a></h2>
+<p>Three things differ in a Player, each of which has bitten once:</p>
+<ul>
+<li><strong>Plugins and module data must be copied in</strong> by the post-build hook (Windows Players), since the
+  tilde folders are invisible to Unity's build pipeline. The symptom is not subtle — no modules load, no bridges bind,
+  no session starts, and the game runs with no simulation at all.</li>
+<li><strong><code>PanelSettings</code> must be a real asset (for a game that draws with UI Toolkit).</strong> ICU text data is
+  assigned to <code>PanelSettings</code> <em>assets</em> at build time and is simply absent from one created at
+  runtime with <code>CreateInstance</code>; text shaping then throws, layout never completes, and the entire UI
+  silently fails to draw. A build must contain at least one <code>PanelSettings</code> asset; the RTS demo
+  generates its own (<code>demos/RTS/Unity/Assets/Scripts/Editor/PhoenixHudAssets.cs</code>).</li>
+<li><strong>Shutdown must be handled outside <code>#if UNITY_EDITOR</code>.</strong> Subscribing only to the Editor's
+  play-mode-change event leaves a Player tearing down its thread pool while the sim thread is still
+  stepping, which crashes on quit. <code>Application.quitting</code> covers the Player case.</li>
+</ul>
+<h2 id="networking">Networking<a class="headerlink" href="#networking" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Net</code> in the manifest brings the ENet lobby and the lockstep driver into the plugin
+(<code>Phoenix.Net.FFI</code>, wrapped by <code>NetLobby</code> and <code>LockstepGame</code>). <code>SessionDriver.CreateSession</code>'s
+<code>beforeStart</code> hook, which returns whether to go on, is where <code>NetLobby.StartGame</code> hands the driver to
+the session instance as its controller; input still goes through <code>SessionDriver.EnqueueAction</code>.</p>
+<ul>
+<li><strong>A manifest that lists <code>Phoenix.Net</code> also declares its companion libraries</strong>, which the bridge
+  imports and the orchestrator stages beside it: <code>"companions": { "Phoenix.Net": ["Phoenix.Net.ENet", "Phoenix.Net.Core", "Phoenix.Net.WebSocket"] }</code>
+  (<code>build/unity-manifest.json</code> has it). <code>Phoenix.Net.Core</code> holds the protocol <code>Phoenix.Net.ENet</code>
+  carries, so a shared build loads both.</li>
+<li><strong>A browser (WebGL) player joins by URL.</strong> Set <code>SeatTicket.Url</code> (<code>ws://</code> or <code>wss://</code>) in place of
+  <code>Host</code> and <code>Port</code>: <code>LockstepGame.JoinServer</code> then calls <code>Phoenix_Net_JoinServerUrl</code>, which in the
+  WebGL plugin runs the page's own <code>WebSocket</code> through <code>PhoenixNetWebSocket.jslib</code>
+  (<code>Runtime/Plugins/WebGL/</code>, staged beside <code>libPhoenixUnity.a</code>; the import processor pins it to WebGL
+  like the archive). The <code>.jslib</code> declares <code>__deps: ['$UTF8ToString']</code>, which needs Emscripten 4
+  (Unity 6000.5 bundles 4.0.20); on an older Unity's emcc remove that line, as <code>UTF8ToString</code> is a
+  runtime function there. A page served over https needs a
+  <code>wss://</code> URL, and the server's allowed origins must name the page. The link has only reliable
+  messages, so the delay follows the round trip (see the browser-multiplayer proposal). The Windows
+  and Android plugins take the same entry point for a <code>ws://</code> server only (no TLS: a shipped phone
+  joins over ENet), and
+  <code>"companions": { "Phoenix.Net": [..., "Phoenix.Net.WebSocket"] }</code> stages its library on Windows.</li>
+<li><strong>An Android host needs <code>android.permission.INTERNET</code>.</strong> Phoenix adds none: set Internet Access to
+  Require in the player settings, or the lobby fails with EACCES and "no lobby answered".</li>
+<li><strong>The port is held until both the session and the <code>LockstepGame</code> are gone.</strong> Destroy the session,
+  then <code>Dispose</code> the game; a lobby that never became a game frees its port on <code>Dispose</code>.</li>
+<li><strong>A peer that stays after the others leave plays on alone.</strong> When another peer goes (the match
+  ended and its process exited, or the link died), the driver settles that peer's seats and the
+  remaining peer keeps stepping: that is the drop-and-rejoin design, where the others go on and the
+  one that left can take the game back. <code>Dropped</code> in the status is for the peer that was left
+  behind, not for a peer whose partners went; <code>OthersGone</code> is for that one. A host that wants the
+  game to end with the match stops stepping on its own cue (the match-over state in the sim), not on
+  the driver halting.</li>
+<li><strong>A peer that never connected is not one that left.</strong> <code>NeverConnected</code> in the status counts the
+  peers the transport gave up on before ever connecting to them, and <code>Unreached</code> is set when that is
+  every other peer: the game connection never got through (a port still held, a firewall), and the
+  peer is playing a game of one by mistake. Show an error and end the game, rather than let it play
+  on or wait for it to clear: two peers that each reached nobody have each played a game of their
+  own, and if they link up later they halt as a desync at the first hash they compare.</li>
+<li><strong>Host channels.</strong> A game joined with <code>hostChannels: true</code> can send its own best-effort messages
+  beside the turns: <code>LockstepGame.OpenHostChannel</code>, <code>SendHost</code> and <code>TryPollHost</code> on channels 1 to
+  255, and <code>GetHostStats</code>. The fingerprint passed stays the plain one; the hello sends
+  <code>NetFingerprint.ComputeWithHostChannels</code> of it, which the ticket must name, and the server's game
+  must be on host channels too. They never reach the sim. A phone sends to the server (peer 1) only.</li>
+<li><strong><code>LockstepGameConfig</code></strong> sets <code>InputDelay</code> (8 ticks), <code>AdaptInputDelay</code> (on), <code>MinInputDelay</code> (2),
+  <code>MaxInputDelay</code> (16) and the <code>Seats</code>. <code>LockstepGame.GetHash(tick)</code> and <code>GetBlockHashes(tick)</code> read
+  the sim's state hashes for desync diagnosis.</li>
+<li>WebAssembly and WebGL build <code>Phoenix.Net.FFI</code> without ENet: the lobby calls return null. iOS
+  builds it with ENet (see iOS, Online play).</li>
+</ul>
+<h3 id="joining-a-match-server">Joining a match server<a class="headerlink" href="#joining-a-match-server" title="Permanent link">&para;</a></h3>
+<p>A phone joins a game on a hosted match server (<code>ENetServer</code>) with a signed ticket from the game's
+backend, in the same <code>beforeStart</code> hook:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">ulong</span><span class="w"> </span><span class="n">fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NetFingerprint</span><span class="p">.</span><span class="n">Compute</span><span class="p">(</span><span class="n">appBuildId</span><span class="p">,</span><span class="w"> </span><span class="n">dataVersion</span><span class="p">);</span>
+<span class="kt">var</span><span class="w"> </span><span class="n">ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SeatTicket</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Ticket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bytes</span><span class="p">,</span><span class="w"> </span><span class="n">SeatKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">key</span><span class="p">,</span><span class="w"> </span><span class="n">ServerKey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">serverKey</span><span class="p">,</span>
+<span class="w">                              </span><span class="n">Host</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">host</span><span class="p">,</span><span class="w"> </span><span class="n">Port</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="n">LocalPeer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">peer</span><span class="p">,</span><span class="w"> </span><span class="n">MatchId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="p">};</span>
+<span class="n">LockstepGame</span><span class="w"> </span><span class="n">game</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LockstepGame</span><span class="p">.</span><span class="n">JoinServer</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">ticket</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">,</span><span class="w"> </span><span class="n">fingerprint</span><span class="p">);</span>
+<span class="n">ticket</span><span class="p">.</span><span class="n">Clear</span><span class="p">();</span><span class="w">   </span><span class="c1">// the native side holds its own copy of the key</span>
+
+<span class="c1">// each frame, until it settles:</span>
+<span class="n">ServerLinkStatus</span><span class="w"> </span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">game</span><span class="p">.</span><span class="n">GetServerLink</span><span class="p">();</span>
+<span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">link</span><span class="p">.</span><span class="n">Outcome</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">ServerOutcome</span><span class="p">.</span><span class="n">Connected</span><span class="p">:</span><span class="w">    </span><span class="k">break</span><span class="p">;</span><span class="w">                      </span><span class="c1">// playing</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">ServerOutcome</span><span class="p">.</span><span class="n">Refused</span><span class="p">:</span><span class="w">      </span><span class="n">Show</span><span class="p">(</span><span class="n">link</span><span class="p">.</span><span class="n">Refusal</span><span class="p">);</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w">  </span><span class="c1">// BuildDiffers, Expired, Full, ...</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">ServerOutcome</span><span class="p">.</span><span class="n">TimedOut</span><span class="p">:</span><span class="w">     </span><span class="k">break</span><span class="p">;</span><span class="w">                      </span><span class="c1">// never came, or no answer in time</span>
+<span class="w">    </span><span class="k">case</span><span class="w"> </span><span class="n">ServerOutcome</span><span class="p">.</span><span class="n">Disconnected</span><span class="p">:</span><span class="w"> </span><span class="k">break</span><span class="p">;</span><span class="w">                      </span><span class="c1">// lost after being welcomed</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>The backend supplies</strong> the ticket bytes, the seat key, the server process's public key, its
+  address, the peer number and the match's data version. Hold them in memory only.</li>
+<li><strong><code>NetFingerprint.TryPeekTicket(bytes, out fp)</code></strong> reads the fingerprint the ticket names, so the
+  game can show "update required" before connecting. <code>JoinServer</code> also refuses a ticket for another
+  build: the link reads <code>Refused</code> / <code>BuildDiffers</code> with <code>RefusalAuthenticated</code> false. A sealed
+  refusal is the server's word; a plain one is a hint to ask the backend about.</li>
+<li><strong><code>rejoin: true</code></strong> takes a seat up again as a new process, with a ticket the backend reissued.</li>
+<li><strong>Resuming after a network change</strong> keeps the same process and the same seat. Tell the game when
+  the network changed, with <code>game.Reconnect()</code> or by giving it a watcher:</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kt">var</span><span class="w"> </span><span class="n">watcher</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">NetworkChangeWatcher</span><span class="p">();</span><span class="w">      </span><span class="c1">// or your own INetworkChangeWatcher</span>
+<span class="n">game</span><span class="p">.</span><span class="n">WatchNetwork</span><span class="p">(</span><span class="n">watcher</span><span class="p">);</span>
+<span class="c1">// in the platform callback (Android's ConnectivityManager.NetworkCallback, iOS's NWPathMonitor):</span>
+<span class="n">watcher</span><span class="p">.</span><span class="n">Notify</span><span class="p">();</span><span class="w">                               </span><span class="c1">// callable from any thread</span>
+</code></pre></div>
+<p>The link also remakes itself when nothing authenticated has come from the server for 1.5 s or
+  ENet drops it, so the watcher only makes it faster. While it is down <code>GetServerLink().Outcome</code> is
+  <code>Resuming</code>; the game waits as for a slow turn (<code>GetStatus().WaitedMicros</code>), and <code>Resumes</code> counts how
+  many times it has come back. It ends in <code>Connected</code>, or after the resume window (20 s unless
+  <code>JoinServer</code> is given the server's own as <code>resumeWindowMillis</code>; <code>quietMillis</code> sets the silence that
+  starts a resume, 1.5 s unless given) in <code>Disconnected</code>, or <code>Refused</code> with <code>NotResumable</code> if the server has let
+  the seat go (the window passed, or another process took it). Then ask the backend for a reissued
+  ticket and <code>JoinServer(..., rejoin: true)</code>. <code>Reconnect</code> does nothing until the server has taken the
+  seat. The seat key stays in native memory for as long as the game, for the resume hellos.
+- <code>JoinServer</code> returns null for an incomplete ticket, a zero fingerprint, no seats, an unresolvable
+  host or a build without ENet. The connect timeout is 10 s unless <code>connectTimeoutMillis</code> is set.</p>
+<h3 id="rejoining-a-game">Rejoining a game<a class="headerlink" href="#rejoining-a-game" title="Permanent link">&para;</a></h3>
+<p>A peer whose process went (a crash, a swiped-away app) takes its seat back with a <code>RejoinTicket</code>:
+its own peer number, every peer's number and address as the game began, and the game's token. The
+other peers keep playing; the returning one asks them for the world, catches up and resumes on the
+same tick everywhere.</p>
+<ul>
+<li><strong>Keep the ticket while the game can be rejoined.</strong> <code>NetLobby.GetRejoinTicket()</code> makes it from a
+  ready lobby (call it before <code>StartGame</code>, which consumes the lobby). A game set up some other way,
+  such as a match server that hands out addresses, builds a <code>RejoinTicket</code> from what it knows. The
+  ticket is plain data: <code>Serialize()</code> gives one line of text for PlayerPrefs or a file, and
+  <code>RejoinTicket.TryParse</code> reads it back. The peer's own <code>Host</code> may be empty; it listens on every
+  interface at its <code>Port</code>, the port it held in the game it left, which the others have listed.</li>
+<li><strong>Rejoin where <code>StartGame</code> would be.</strong> <code>LockstepGame.Rejoin(instance, ticket, config)</code> goes in
+  <code>SessionDriver.CreateSession</code>'s <code>beforeStart</code> hook on a session made as at the start (same
+  starting players, same <code>LockstepGameConfig</code>), and returns the <code>LockstepGame</code>; null if it can't
+  be done (no ENet in the build, a ticket that does not hold, the port taken).</li>
+<li><strong><code>GetStatus().Rejoining</code> is nonzero until the game has caught up.</strong> Show "rejoining" for as long
+  as it is.</li>
+<li>The same address and ports are needed; a peer that moved to another network can't take its seat
+  back.</li>
+</ul>
+<h2 id="android">Android<a class="headerlink" href="#android" title="Permanent link">&para;</a></h2>
+<p><code>--android</code> builds the plugin for arm64-v8a with the <code>android-arm64</code> preset (API 26, always Release):</p>
+<div class="highlight"><pre><span></span><code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unity --manifest &lt;m&gt; --android --deploy &lt;project&gt;
+</code></pre></div>
+<p>It runs after the Windows build and compiles the same modules from that build's generated sources,
+since FFIGen discovers types from the Windows DLLs. The result is one shared library,
+<code>libPhoenixUnity.so</code>: every requested module, its <code>.FFI</code> and <code>.Unity.Native</code>, and the generated
+bridges, linked whole. It is staged at <code>Runtime/Plugins/Android/arm64-v8a/</code>, where Unity bundles it
+into the APK; <code>PluginImportSettingsProcessor</code> pins it to Android ARM64. The NDK is <code>ANDROID_NDK_HOME</code>
+or the newest one a Unity install bundles, and the build needs Unity's plugin API headers
+(<code>PHX_UNITY_EDITOR_PLUGIN_API_DIR</code>, found in the newest Hub editor by default).</p>
+<p>Unity loads the library on the first call into it and calls <code>UnityPluginLoad</code>; every other binding
+resolves by name through <code>Phoenix_Android_GetExport</code>, so the same <code>[PluginFunction]</code> bindings work
+as on Windows. Nothing unloads, so there is no hot reload. <code>LuaRuntime.Load</code> reads <code>lua.wasm</code>
+through <code>UnityWebRequest</code>, since StreamingAssets is inside the APK. An Android game that joins
+online needs the Internet permission (see <a href="#networking">Networking</a>).</p>
+<h2 id="ios">iOS<a class="headerlink" href="#ios" title="Permanent link">&para;</a></h2>
+<p>iOS links native code statically: no library is loaded at runtime, and nothing may be compiled at
+runtime either. The plugin is built on a Mac, since Apple's toolchain makes it:</p>
+<div class="highlight"><pre><span></span><code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unity \
+    --manifest build/unity-manifest.json --ios --deploy &lt;path-to-unity-project&gt;
+</code></pre></div>
+<p>On macOS only <code>--ios</code> builds (no Windows DLLs, no Android library), always Release, and the package
+is staged under <code>.build/macos/packages/Release/</code>. It needs Xcode, CMake, Ninja, emsdk (for lua.wasm)
+and the .NET SDK. CI's <code>build-ios.yml</code> runs exactly this on a macOS runner and uploads the package
+as the <code>unity-ios</code> artifact; it runs in the full matrix, not on every pull request.</p>
+<p><strong>What it builds.</strong></p>
+<ol>
+<li>The <code>macos</code> preset, the host build: <code>Phoenix.Build.FFIGen</code> and lua.wasm. Off Windows, FFIGen finds
+   the reflected types by linking every module in <code>PHX_FFI_MODULES</code> whole, not by loading DLLs, so
+   it generates the same bridges and C# as the Windows build, up to how a compiler spells a type name.</li>
+<li><code>ios-arm64</code> and <code>ios-simulator-arm64</code>, one slice each of <code>Phoenix.Unity.iOS</code>: one static library,
+   <code>libPhoenixUnity.a</code>, holding every requested module, its <code>.FFI</code> and <code>.Unity.Native</code>, the generated
+   bridges and <code>src/Phoenix.FFI.Bridges/iOS/iOSExports.cpp</code>.</li>
+<li><code>xcodebuild -create-xcframework</code> bundles the two into <code>PhoenixUnity.xcframework</code>, staged at
+   <code>Runtime/Plugins/iOS/</code> with a <code>.meta</code> that enables it for iOS only and does not embed it (static
+   libraries are linked into the player, not shipped beside it).</li>
+</ol>
+<p><strong>Why one xcframework.</strong> Unity 6's iOS build adds an <code>.xcframework</code> plugin to the Xcode project, and
+Xcode links the slice that matches the SDK it builds for, device or Simulator. Two plain <code>.a</code> files
+for the same architecture would both be linked, and the Simulator link would fail on the device
+slice; Unity's plugin importer has no per-SDK setting to keep them apart.</p>
+<p><strong>Linking it into the exported Xcode project.</strong> A game can export its Xcode project on Windows,
+where the package has no xcframework, and build it on a Mac. <code>com.phoenix.unity</code>'s editor code
+(<code>IOSXcodeProject</code>, compiled only while the build target is iOS) covers both orders:</p>
+<ul>
+<li><strong>Before the export</strong>, it warns when Target minimum iOS Version is below the slices' 17.0.</li>
+<li><strong>After the export</strong>, when the package held the xcframework, Unity has already added it to the
+  <code>UnityFramework</code> target, and nothing changes. When it did not, the post-process adds a reference
+  to <code>Frameworks/com.phoenix.unity/Runtime/Plugins/iOS/PhoenixUnity.xcframework</code>, where Unity puts
+  the package's copy, to <code>UnityFramework</code>'s link phase. Until the framework is there, Xcode fails the
+  build and names the missing path.</li>
+<li><strong>On the Mac</strong>, <code>build/ios-xcframework.py</code> puts a Mac-built framework where the project links it
+  from: the post-process's path, or Unity's copy, which it replaces. It checks that the framework
+  has both slices, and warns when the project's deployment target is below 17.0. It needs only
+  Python 3 and does not edit the project file:</li>
+</ul>
+<div class="highlight"><pre><span></span><code>python3 build/ios-xcframework.py &lt;exported-project&gt; .build/macos/packages/Release/com.phoenix.unity/Runtime/Plugins/iOS/PhoenixUnity.xcframework
+</code></pre></div>
+<p>A project exported without <code>com.phoenix.unity</code>'s post-process has no reference, and the script
+  refuses it.</p>
+<p><strong>Registrations.</strong> Reflected types and features register from static initializers that nothing names,
+and a static library only contributes the objects a link asks for. So the slice is not an archive
+of many objects but one prelinked object (<code>ld -r</code>, what Xcode calls single-object prelink): every
+module is force-loaded into it once, at Phoenix's build, and the player's first reference to any
+bridge brings in all of it, initializers included. The game's Xcode project needs no <code>-force_load</code>.
+Only <code>Phoenix_*</code> symbols stay global in that object (<code>PHX_UNITY_IOS_EXPORTS</code>); Phoenix's own code,
+wasm3 and zlib become local to it, so a player or another plugin linking its own copies cannot
+collide with them. Two checks then fail Phoenix's build on what would otherwise fail first in a
+game's Xcode build: the object is linked on its own into a throwaway dylib, so nothing it references
+is unresolved, and <code>build/PhoenixUnityExportCheck.cmake</code> lists every C entry point the bridges, a
+<code>.FFI</code> or a <code>.Unity.Native</code> define that the prelink made local, and every <code>[DllImport("__Internal")]</code>
+in the generated bindings or a module's <code>.Unity</code> folder that the object does not export.</p>
+<p><strong>A game's own modules</strong> join exactly as they do on Windows and Android: the manifest's <code>modules</code> and
+<code>moduleDirs</code>. They are configured into all three builds through <code>PHX_EXTRA_MODULE_DIRS</code>, linked whole
+into FFIGen and into the slice, and their bridges generated with Phoenix's. A game whose hand-rolled
+exports are named anything but <code>Phoenix_*</code> lists their patterns in the manifest's <code>exports</code>
+(<code>"exports": ["RTSDemo_*"]</code>, as the demo's does), which the orchestrator adds to
+<code>PHX_UNITY_IOS_EXPORTS</code>. Its hand-rolled bindings belong in its module's <code>.Unity</code> folder, where the
+check sees them; a binding in the game's own <code>Assets</code> is not checked.</p>
+<p><strong>Bindings.</strong> Under <code>(UNITY_IOS || UNITY_WEBGL) &amp;&amp; !UNITY_EDITOR</code>, every generated binding is a
+<code>[DllImport("__Internal")]</code> static extern instead of a <code>[PluginFunction]</code> delegate, and every
+hand-rolled one is a delegate field set from such an extern; everywhere else, the Editor included,
+nothing changes. The player's linker resolves them, so a binding the plugin lacks fails the Xcode
+link rather than a call at runtime. <code>NativePluginLoader</code> loads nothing there: its <code>LoadAll</code> calls
+<code>Phoenix_iOS_RegisterPlugin</code>, which hands Unity's plugin interfaces to Phoenix through
+<code>UnityRegisterPlugin</code>, since Unity calls <code>UnityPluginLoad</code> only on plugins it loads itself.</p>
+<p><strong>Scripts.</strong> wasm3, the WebAssembly runtime Lua runs on, is an interpreter, so nothing is compiled at
+runtime; iOS forbids that. <code>lua.wasm</code> ships in the app bundle: <code>LuaRuntime.Load</code> reads it from
+<code>StreamingAssets/PhoenixData/</code>, a plain file inside the bundle on iOS.</p>
+<p><strong>Privacy manifest.</strong> App Store uploads need a <code>PrivacyInfo.xcprivacy</code> that gives a reason for each
+<a href="https://developer.apple.com/documentation/bundleresources/describing-use-of-required-reason-api">required-reason API</a>
+a binary calls, and Apple's notices name the binary. Phoenix's code is linked into
+<code>UnityFramework.framework</code>, and a framework has one manifest. Unity's iOS export builds that one
+manifest by merging the <code>.xcprivacy</code> files of the project's plugins into its own. So Phoenix ships
+its manifest as a plugin file, <code>Runtime/Plugins/iOS/PrivacyInfo.xcprivacy</code> in <code>com.phoenix.unity</code>
+(from <code>src/Phoenix.FFI.Bridges/iOS/</code>). It comes with an iOS-only <code>.meta</code>, because the export
+merges only a plugin enabled for iOS, and <code>PluginImportSettingsProcessor</code> restores those settings
+if they are lost. Every package build stages it, including a Windows build
+with no xcframework, so a Windows export carries it. Nothing edits a manifest after the export:
+Unity does not support that. Phoenix collects no data and does no tracking; the game declares what
+it collects in its own manifest.</p>
+<p>What the plugin's code calls, audited from the sources of everything linked into a slice (Phoenix's
+modules, <code>src/Phoenix.FFI.Bridges</code>, wasm3, zlib, ENet and libsodium): nothing, so the manifest
+declares no API.</p>
+<ul>
+<li><strong>libsodium</strong> reads its randomness from <code>/dev/urandom</code> on Apple platforms and <code>fstat</code>s the device,
+  a file-timestamp API. None of Apple's reasons covers a device node. The iOS triplets build it
+  with <code>HAVE_SAFE_ARC4RANDOM</code>, so it takes <code>arc4random_buf</code>, Apple's cryptographic generator, and
+  never opens the device.</li>
+<li><strong>Phoenix's</strong> <code>std::filesystem</code> and <code>std::chrono</code> calls go to the system's libc++, which Apple's
+  own manifests cover.</li>
+<li><strong>wasm3</strong> builds without WASI, so its <code>fstat</code> and <code>clock_gettime</code> calls are not compiled.</li>
+<li><strong>zlib and ENet</strong> call none of these APIs.</li>
+<li><strong>Phoenix's C#</strong> calls no .NET API that maps to one of them in a player build.
+  <code>NativePluginLoader</code> reads a file's last-write time only in the Editor.</li>
+</ul>
+<p><code>build/ios-required-reasons.py</code> checks a built slice rather than the sources. It lists the
+required-reason symbols each library in the xcframework imports, and with <code>--manifest</code>, fails when
+the manifest leaves one of them out. Run it where the xcframework is built, after any change to
+what the plugin links:</p>
+<div class="highlight"><pre><span></span><code>python3 build/ios-required-reasons.py .build/macos/PhoenixUnity.xcframework --manifest src/Phoenix.FFI.Bridges/iOS/PrivacyInfo.xcprivacy
+</code></pre></div>
+<p><strong>Unity's plugin API headers</strong> come from a Mac's Unity install
+(<code>/Applications/Unity/Hub/Editor/&lt;version&gt;/Unity.app/Contents/PluginAPI</code>, or wherever the
+<code>PHX_UNITY_EDITOR_PLUGIN_API_DIR</code> option or environment variable points). Without one, as on CI,
+the plugin is built without <code>Phoenix.Unity.Native</code> and links stand-ins for its exports instead: it
+still links into a player, with no Unity log or profiler (<code>UnityInterop.Install</code> reports
+<code>UnityLogUnavailable</code>). A game's build machine has Unity, so its plugin has both.</p>
+<p><strong>Deployment target.</strong> The slices are built for iOS 17.0 (<code>CMAKE_OSX_DEPLOYMENT_TARGET</code>, and the
+triplets' <code>VCPKG_OSX_DEPLOYMENT_TARGET</code>); set the Unity project's minimum iOS version to match, or
+Xcode warns that the plugin was built for a newer iOS than the app.</p>
+<p><strong>Online play.</strong> Both slices build <code>Phoenix.Net.ENet</code> (ENet and libsodium, the <code>net</code> vcpkg feature,
+as Android does), so a phone joins a match server with <code>LockstepGame.JoinServer</code> and plays LAN games
+through the lobby. vcpkg builds libsodium with autotools, so the Mac needs <code>autoconf</code>, <code>automake</code>
+and <code>libtool</code>: GitHub's macOS image has them; elsewhere, <code>brew install</code> them.</p>
+<ul>
+<li><strong>IPv4 and IPv6.</strong> The ENet transport (ENet6) opens one socket for both families and looks a
+  server's name up IPv6 first, so a phone on an IPv6-only network (NAT64, which App Review tests
+  on) reaches the server, falling back to IPv4 when the phone's IPv6 path doesn't answer. Give it
+  the server's <strong>hostname</strong>: the system synthesizes the IPv6 address a NAT64 gateway needs from a
+  name, not from an IPv4 literal. Publish an AAAA record for the server only if it is reachable over
+  IPv6 from everywhere.</li>
+<li><strong>No entitlement is needed</strong> for UDP to the internet. An address on the local network (a LAN
+  game) makes iOS ask the player for Local Network access, which needs
+  <code>NSLocalNetworkUsageDescription</code> in the app's Info.plist; until the player allows it, local
+  addresses are unreachable.</li>
+</ul>
+<h2 id="webgl">WebGL<a class="headerlink" href="#webgl" title="Permanent link">&para;</a></h2>
+<p>A WebGL player runs the plugin in the browser, on iPhones as well as desktops. Four things differ
+from every other target, and the WebGL build exists to handle each one.</p>
+<p><strong>The plugin is a static archive Unity links.</strong> A browser has no dynamic library loader, so Unity
+compiles the player to one WebAssembly module and links every archive under <code>Plugins/WebGL/</code> into
+it, with its own bundled Emscripten (4.0.20 in Unity 6000.5). The plugin is built with that same
+version, because an object from another LLVM fails Unity's link:</p>
+<div class="highlight"><pre><span></span><code>build/build_cli.ps1 -Preset webgl -Config Release -Target Phoenix.Unity.WebGL
+dotnet run --project src/Phoenix.Build.Orchestrator -- build unity --manifest &lt;m&gt; --webgl --deploy &lt;project&gt;
+</code></pre></div>
+<p>The <code>webgl</code> preset (triplet <code>wasm32-webgl</code>) builds the modules and their vcpkg dependencies with
+that Emscripten, single-threaded and static. <code>build/PhoenixWebGL.cmake</code> refuses any other version
+(<code>PHX_WEBGL_EMSCRIPTEN_VERSION</code>). <code>build_cli.ps1</code> finds it in the newest Hub editor with WebGL
+support, or in <code>PHX_UNITY_EDITOR</code>, and sets <code>EM_CONFIG</code> for the whole build, since Unity's
+Emscripten config reads every tool path from it. Set <code>EMSCRIPTEN_ROOT</code> and <code>EM_CONFIG</code> to an emsdk
+of the same version to use that instead, as CI does. <code>--webgl</code> builds the slice from the generated
+sources of the Windows build that runs first, and stages it under <code>Runtime/Plugins/WebGL/</code>.
+<code>PluginImportSettingsProcessor</code> pins those archives to WebGL only.</p>
+<p><strong>Static registrations have to survive a link Phoenix does not control.</strong> Reflected types and
+features register from static initializers that nothing references by name. On Android they
+survive because the plugin's own link takes every module whole. Unity hands its WebGL linker plain
+archives, so nothing can be asked for whole. <code>Phoenix.Unity.WebGL</code> therefore merges every module,
+generated bridge and <code>.FFI</code> library into one relocatable object (a <code>wasm-ld -r</code> with all of them
+<code>--whole-archive</code>) and archives that one object as <code>libPhoenixUnity.a</code>. The first
+<code>[DllImport("__Internal")]</code> the player calls pulls in that object, and every registration comes
+with it. What vcpkg built (zlib) ships beside it as its own archive, so the player's link takes it
+only where nothing else already defines those symbols. <code>Phoenix.Unity.WebGL.LinkCheck</code> links the
+archive the way Unity does and checks, under Node, that <code>FeatureECS</code>, <code>FeatureUnit</code> and <code>FeatureLua</code>
+registered. CI (<code>build-webgl.yml</code>) runs it as part of the full matrix (nightly, a pull request labelled <code>ci:full</code>, or by hand), not on every pull request. The merge also runs the iOS
+plugin's export check (<code>build/PhoenixUnityExportCheck.cmake</code>): every <code>[DllImport("__Internal")]</code> in
+the generated bindings and the modules' <code>.Unity</code> folders must be defined in the object. A relocatable
+link keeps every symbol global, so unlike iOS nothing can be hidden, and a manifest's <code>"exports"</code>
+has nothing to do for WebGL.</p>
+<p><strong>Phoenix.Net.Core is in the plugin, with libsodium.</strong> A browser runs the phone side of the match
+protocol (<code>MatchClientTransport</code>: tickets, hello, sealed messages) in the player, so the <code>webgl</code>
+preset takes the <code>sodium</code> vcpkg feature and <code>Phoenix.Unity.WebGL</code> merges <code>Phoenix.Net.Core</code> into the
+object like any module. libsodium ships beside it as <code>libsodium.a</code>, which the player's link takes
+only for what the object calls: a phone's client path (<code>MatchClientTransport</code>) adds about 111 KB of
+WebAssembly. The preset builds without <code>PHX_NET_DEV_TICKETS</code>, so no development ticket verifier ships. Under Emscripten libsodium draws every random byte through <code>EM_ASM</code> code that reads
+<code>crypto.getRandomValues</code> (it ignores <code>randombytes_set_implementation</code> there), so that code has to
+survive the player's link, and the link check proves it does: it draws bytes, seals, opens and
+signs, under Node (<code>Phoenix.Unity.WebGL.LinkCheck</code>) and in a headless Chrome or Edge
+(<code>Phoenix.Unity.WebGL.LinkCheck.Web</code>, run by <code>python build/webgl-browser-check.py
+.build/webgl/src/Phoenix.FFI.Bridges</code>). A Node link with Closure (<code>--closure 1</code>) passed when run by hand, which
+no CI step repeats. Unity's own link flags are not part of the check.</p>
+<p>Every binding is a <code>[DllImport("__Internal")]</code> the link resolves: the bindings generated under
+<code>(UNITY_IOS || UNITY_WEBGL) &amp;&amp; !UNITY_EDITOR</code>, the same ones iOS uses, and <code>NativePluginLoader</code>
+loads nothing. <code>src/Phoenix.FFI.Bridges/WebGL/WebGLExports.cpp</code> provides the interop entry points
+<code>Phoenix.Unity.Native</code> provides elsewhere. A WebGL player hands a static plugin no Unity interfaces,
+so native log lines go to stderr, which is the browser console.</p>
+<p><strong>Threads are a second plugin.</strong> Unity's WebGL player is single-threaded by default, and the
+<code>webgl</code> build is single-threaded only. <code>SessionInstance::Start</code> starts no sim thread there, so
+<code>Tick</code>, the game thread's call through <code>SessionDriver</code>, steps the session first. The session's clock
+owes at most four steps, so a slow frame is not followed by a burst. <code>Phoenix_InstallTaskPoolExecutor</code>
+installs nothing and returns 0, so ECS jobs run serially. Unity's own job system runs its jobs on the
+main thread there, so the sync jobs need no change.</p>
+<p>A player with <code>PlayerSettings.WebGL.threadsSupport</code> ("Enable Native C/C++ Multithreading") takes the
+<code>webgl-mt</code> build instead (triplet <code>wasm32-webgl-pthreads</code>), which compiles everything with <code>-pthread</code>:</p>
+<div class="highlight"><pre><span></span><code>build/build_cli.ps1 -Preset webgl-mt -Config Release -Target Phoenix.Unity.WebGL
+dotnet run --project src/Phoenix.Build.Orchestrator -- build unity --manifest &lt;m&gt; --webgl-threads --deploy &lt;project&gt;
+</code></pre></div>
+<p>A project ships the plugin that matches its player, <code>--webgl-threads</code> in place of <code>--webgl</code>. The
+link does not always catch a mismatch. Under Emscripten 3.1 (Unity 6000.4), an object compiled
+without <code>-pthread</code> is marked as not thread-safe, and a threaded link refuses it. Under Emscripten 4,
+the merged plugin carries no such mark, and either plugin links into either player (checked with
+emsdk 4.0.18). What happens then:</p>
+<ul>
+<li><strong>The threaded plugin in a single-threaded player</strong> finds no threads at run time. It starts none,
+  <code>Phoenix_InstallTaskPoolExecutor</code> returns 0, and <code>Tick</code> steps the session.</li>
+<li><strong>The single-threaded plugin in a threaded player</strong> is compiled without atomics, so it is safe
+  only while everything that calls it runs on the main thread. That combination is not supported.</li>
+</ul>
+<p>In that build the session steps on its own thread. That thread also does the world view's copy per
+step (the whole world buffer: <code>FullCopyWriteWatch</code>, as on every platform but Windows), so the page's
+main thread keeps only the frame. <code>Phoenix_InstallTaskPoolExecutor</code> starts its workers, so ECS jobs
+run in parallel. <code>ParallelExecutor.Install()</code> with no count picks at most 3 workers in a WebGL player
+(<code>MaxDefaultWebGLWorkers</code>), because the page's threads come from Unity's fixed pool; the native
+default, which a WebAssembly harness gets, is unchanged. The browser link (<code>PhoenixNetWebSocket.jslib</code>) keeps its sockets on the
+main thread and hands their events to the sim thread through the heap. libsodium is set up on each
+thread that draws a random byte.</p>
+<p>What the player needs, read from Unity 6000.4.11f1's WebGL build program and engine libraries (the
+WebGL module of 6000.5, which the plugin's Emscripten is pinned to, has not been checked):</p>
+<ul>
+<li><strong>WebAssembly 2023.</strong> Unity ships threaded engine builds only for it (<code>Variations/*_mt_wasm23</code>, an
+  engine with atomics, bulk memory, exceptions and SIMD), so turn on threads support and WebAssembly
+  2023 together.</li>
+<li><strong>The pool.</strong> Unity links a threaded player with <code>-sPTHREAD_POOL_SIZE=16</code> and <code>PROXY_TO_PTHREAD=0</code>:
+  its main loop stays on the page's main thread, and every thread, Unity's and the plugin's, takes one
+  of those 16 workers. Phoenix takes one for the sim thread, one per task pool worker, and one for a
+  recording's writer while recording. A thread past the pool starts only after the page's main thread
+  yields.</li>
+<li><code>Thread</code>'s constructor doesn't wait for the thread to start on the main thread, so
+    <code>SessionInstance::Start</code> returns.</li>
+<li>Anything else on the main thread that waits for such a thread before it has started never
+    returns, since the main thread doesn't yield while it waits: <code>Thread::GetId</code>, and a join (a
+    <code>SessionInstance</code> shut down with <code>wait</code>, <code>ParallelExecutor.Uninstall</code>).</li>
+<li>Jobs handed to task pool workers that haven't started wait until the frame ends.</li>
+</ul>
+<p>So keep Phoenix's threads within the pool. If Unity's own threads leave too few workers,
+  <code>PlayerSettings.WebGL.emscriptenArgs = "-sPTHREAD_POOL_SIZE=24"</code> should raise the pool. That this overrides Unity's own flag has not been checked.
+- <strong>Stacks.</strong> A thread's stack comes from the heap. The sim thread asks for 2 MB. Task pool workers
+  are <code>std::thread</code>s, so they get Emscripten's default of 64 KB, with no guard page under it. Keep jobs
+  shallow, or raise the default with <code>-sDEFAULT_PTHREAD_STACK_SIZE=...</code> in the same <code>emscriptenArgs</code>,
+  which also raises the stacks of Unity's own threads.
+- <strong>The page must be cross-origin isolated:</strong> <code>Cross-Origin-Opener-Policy: same-origin</code> and
+  <code>Cross-Origin-Embedder-Policy: require-corp</code>. Unity's docs add <code>Cross-Origin-Resource-Policy:
+  cross-origin</code>. Without them the browser has no <code>SharedArrayBuffer</code>, and the player does not start.
+  - On itch.io, this is the game's "SharedArrayBuffer support" option. Safari opens such a game in a
+    window of its own (see the browser-multiplayer proposal).
+  - Under <code>require-corp</code>, every cross-origin request the page makes (the backend's HTTP calls, a CDN)
+    needs CORS or a <code>Cross-Origin-Resource-Policy</code> header.
+  - A <code>wss://</code> WebSocket to the match server is not such a request and needs nothing.
+- <strong>Logs and files go through the main thread.</strong> A log line written on the sim thread, and any file
+  the sim thread opens in the player's in-memory file system, is a call the main thread runs, and the
+  sim thread waits for it. <code>Phoenix_Net_JoinServerUrl</code> loads the session on the calling thread, the
+  main thread, before the sim thread starts.</p>
+<p><code>Phoenix.Unity.WebGL.LinkCheck</code> built with <code>webgl-mt</code> links with <code>-sPTHREAD_POOL_SIZE=16</code>, as Unity
+does. It also checks the plugin off the main thread: a task pool starts, libsodium draws on a thread
+of its own, and the browser link is made and polled from another thread.
+<code>build/webgl-browser-check.py</code> serves its page cross-origin isolated.</p>
+<p><strong>There is no synchronous file system to read data from.</strong> A WebGL player's StreamingAssets is a
+URL, and the plugin's <code>fopen</code> reads the player's in-memory file system. So everything the plugin
+reads is fetched over HTTP and written there first:</p>
+<ul>
+<li><code>lua.wasm</code>: <code>LuaRuntime.Load</code> reads it through <code>UnityWebRequest</code> whenever StreamingAssets is a URL
+  (Android's APK path too), and hands the bytes over.</li>
+<li>Module catalogs: <code>PhoenixPlayerBuildPostprocessor</code> puts <code>ModuleData~</code> under the build's
+  <code>StreamingAssets/PhoenixData/ModuleData/</code>, with an <code>_index.txt</code> listing every file, since a web
+  server lists no directory. <code>yield return ModuleDataPaths.Fetch(path =&gt; ...)</code> downloads them into
+  <code>Application.temporaryCachePath</code> and hands back the path to pass as the session's module data
+  directory. On every other platform it hands back <code>Resolve()</code> at once.</li>
+<li>The game's own session data is the game's to fetch the same way. Writing it under
+  <code>temporaryCachePath</code> keeps it in memory. <code>persistentDataPath</code> is backed by IndexedDB, which a
+  private window may not have.</li>
+</ul>
+<p><strong>What it asks of the browser and the player.</strong>
+- <strong>Browsers:</strong> WebGL 2 and WebAssembly tail calls, the latter for wasm3 (<code>PHX_WASM_TAIL_CALLS</code>):
+  Chrome and Edge 112+, Firefox 121+, Safari 18.2+. A browser without tail calls rejects the whole
+  player, not just its scripts. Every iOS browser runs on WebKit, so that means iOS 18.2 or later
+  on every iPhone and iPad.
+- <strong>C++ exceptions:</strong> the slice is compiled with Emscripten's default, which has catching off. A
+  <code>throw</code> in the plugin aborts the player: a session config that fails to parse, which a native
+  build logs and refuses (<code>Config.cpp</code>), ends the page. Unity's exception-support setting affects
+  only the player's own code. JavaScript-based catching (<code>-fexceptions</code>) routes every call that
+  might throw through a JavaScript trampoline, which is too slow for the sim. Native catching
+  (<code>-fwasm-exceptions</code>) would need the player in Unity's "WebAssembly 2023" mode. Ship data a
+  native build has loaded.</p>
+<p>A WebGL player also needs <code>Application.targetFrameRate</code> left at -1, so the browser paces frames;
+WebGL2 (<code>OpenGLES3</code>) for GPU instancing; and a heap ceiling the target browsers can hold.</p>
+<h2 id="known-gaps">Known gaps<a class="headerlink" href="#known-gaps" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Native logging and profiling need Unity's plugin interfaces.</strong> <code>UnityInterop.Install</code> finds
+  them through the library Unity loaded (<code>Phoenix.Native.Host.dll</code> on Windows, <code>libPhoenixUnity.so</code>
+  on Android, the static plugin on iOS). WebGL has none, and an iOS build made without Unity's
+  plugin API headers has none, so native log lines fall back (to <code>OutputDebugString</code> on Windows, stderr on WebGL) and there is
+  no profiler. Whether the standalone Windows Player finds the stub has not been verified.</li>
+<li><strong>Log level is set inside <code>InstallLogger</code></strong> (to Info). Where the install fails, native logging
+  stays at its default, Verbose, formatting log lines it then discards.</li>
+<li><strong>The UPM <code>file:</code> package route is blocked</strong> on <code>NativePluginLoader.ResolvePluginDirectory</code> and
+  <code>ModuleDataPaths.Resolve</code> hardcoding <code>Packages/com.phoenix.unity</code>. Both need to resolve the
+  package root properly before the package can live anywhere else.</li>
+<li><strong>Windows, Android, iOS and WebGL only.</strong> There is no macOS plugin. The iOS plugin builds only
+  on a Mac, and a Mac builds only it.</li>
+<li><strong>No <code>Phoenix.Unity.Managed</code> C# project.</strong> Generated and hand-written C# is assembled into the
+  package by the orchestrator rather than built as a real <code>.csproj</code>, so outside Unity only the
+  slice <code>tests/Phoenix.Unity.Tests</code> compiles against its stand-ins for Unity and the bindings
+  (<code>EntityLifecycleTracker</code>, <code>EntitySpawner</code> and the mappers, <code>UnitDeathSyncSystem</code>, <code>TickBlend</code>
+  and <code>TransformBlend</code>, <code>EntitySockets</code>, <code>ProjectileSyncSystem</code>, <code>FxSpawner</code> and the <code>Phoenix.Net</code>
+  C# layer) is type-checked and tested. <code>tests/Phoenix.Build.Orchestrator.Tests</code> covers the manifest, the
+  script GUID rules and the WebGL packaging.</li>
+<li><strong>Cinder rendering is not bridged.</strong> <code>DrawList</code> is already engine-agnostic; marshaling it into a
+  Unity <code>Mesh</code> plus a <code>CommandBuffer</code> per batch is the intended path, deliberately avoiding a fully
+  native <code>IssuePluginEvent</code> submission path that would mean reimplementing GPU submission once per
+  graphics backend Unity might run.</li>
+</ul>
+<h2 id="practical-notes">Practical notes<a class="headerlink" href="#practical-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Always build through <code>build/build_cli.ps1</code>, never raw <code>cmake</code> — it sets up the VS dev shell and
+  reconfigures against the same <code>cmake.exe</code> CLion uses, so a hand-rolled invocation can silently
+  diverge from what the IDE produces.</li>
+<li><code>windows-plugin</code> (<code>BUILD_SHARED_LIBS=ON</code>, vcpkg feature <code>net</code> only) is the preset the Unity
+  package is built from; every <code>Phoenix.*</code> module becomes a real DLL under it. <code>windows-shared</code> is
+  the same build with the engine, tests and shader tools too, for working on those. Build one of
+  them, not just <code>windows</code>, after touching export macros, <code>CMakeLists.txt</code> link edges, or anything
+  under a <code>.FFI/</code> folder.</li>
+<li><code>windows-plugin</code> installs only the base vcpkg packages and the <code>net</code> feature (nlohmann_json,
+  zlib, inja, enet6, libsodium). A game module in <code>PHX_EXTRA_MODULE_DIRS</code> that needs a port only the
+  <code>testapp</code> or <code>standalone</code> features install (SDL3, sqlite3, Tracy, ...) configured under
+  <code>windows-shared</code> and fails at configure under <code>windows-plugin</code>: add the port to the game's own
+  dependencies, or build the plugin from <code>windows-shared</code>.</li>
+<li><strong>A failed <code>PHX_ASSERT</code> in a Debug plugin pops a blocking dialog</strong> that will freeze the Editor
+  mid-Play. This is inverted from the usual expectation: Release is worse, not safer — <code>Platform.h</code>'s
+  <code>NDEBUG</code> branch calls <code>__debugbreak()</code> unconditionally, so a hard trap with no message replaces
+  the dialog.</li>
+<li>Verify exports with <code>dumpbin /exports</code> after touching any <code>extern "C"</code> surface. Whole-archive
+  linking mistakes drop unreferenced entry points silently rather than failing the build.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../rts-demo/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RTS Demo">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                RTS Demo
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../proposals/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

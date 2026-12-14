@@ -1,0 +1,4582 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/lobby-game-params/">
+      
+      
+        <link rel="prev" href="../browser-multiplayer/">
+      
+      
+        <link rel="next" href="../lds-polymorphic-inline-objects/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Lobby Game Parameters - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lobby-game-parameters" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lobby Game Parameters
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-lobby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lobby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-sessions-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The session's config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-first-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first tick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unity-glue-and-ffi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unity glue and FFI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Proposal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Proposal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-blob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The blob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 On the wire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-lobby-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 The lobby API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-into-the-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Into the session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-determinism-agree-on-it-dont-trust-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Determinism: agree on it, don't trust it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-rejoin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Rejoin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-replays-and-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Replays and recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-transports-other-than-enet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Transports other than ENet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-size-and-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Size and versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffi-new-entry-points-no-existing-signature-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFI (new entry points; no existing signature changes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Alternatives considered
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Alternatives considered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#send-the-params-as-a-tick-1-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send the params as a tick-1 action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derive-the-seed-from-the-game-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derive the seed from the game token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-the-params-over-the-transport-after-it-connects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send the params over the transport after it connects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#let-each-game-carry-it-outside-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let each game carry it outside Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-the-params-the-session-config-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the params the session config file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-open-decisions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Open decisions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-lobby" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The lobby
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-sessions-config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The session's config
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-first-tick" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The first tick
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-unity-glue-and-ffi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unity glue and FFI
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Proposal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Proposal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-blob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The blob
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-on-the-wire" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 On the wire
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-lobby-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 The lobby API
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-into-the-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Into the session
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-determinism-agree-on-it-dont-trust-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Determinism: agree on it, don't trust it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-rejoin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 Rejoin
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-replays-and-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 Replays and recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-transports-other-than-enet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Transports other than ENet
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-size-and-versioning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 Size and versioning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#c" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C++
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ffi-new-entry-points-no-existing-signature-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FFI (new entry points; no existing signature changes)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#c_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Alternatives considered
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Alternatives considered">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#send-the-params-as-a-tick-1-action" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send the params as a tick-1 action
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derive-the-seed-from-the-game-token" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derive the seed from the game token
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#send-the-params-over-the-transport-after-it-connects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Send the params over the transport after it connects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#let-each-game-carry-it-outside-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Let each game carry it outside Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#make-the-params-the-session-config-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Make the params the session config file
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-open-decisions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Open decisions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lobby-game-parameters">Lobby Game Parameters<a class="headerlink" href="#lobby-game-parameters" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: superseded</p>
+<p>The design on record, not built and not to be built as written. Match setup (<a href="https://github.com/triggerforgedev/Phoenix/issues/390">#390</a>, FR-150) is to be designed instead and takes its findings from this page.</p>
+</div>
+<p>This is FR-149. The CEO parked it on
+2026-10-11: Phoenix's match setup (<a href="https://github.com/triggerforgedev/Phoenix/issues/390">#390</a>,
+FR-150), per-player and match-wide options carried from the lobby to every peer, rejoin and replay,
+is to be designed instead and will take its findings from this page. Tower of the Dead derives its seed from
+the lobby's game token meanwhile.</p>
+<p>What this page proposed: the host of a lobby chooses
+an opaque byte blob, the game parameters, and every joiner reads it from the lobby's start message
+before it makes its session. The same bytes are hashed into the session, stored in a rejoin ticket
+and written into recordings, so a rejoining peer and a replay both reproduce the match.</p>
+<p>Researched 2026-10-11 against Phoenix <code>origin/main</code> <code>84e60dcd</code>. Every file and line below is from
+that commit.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>The gap.</strong> <code>ENetLobby</code> tells a joiner which peer it is, the game's token and where every peer
+  listens, and nothing about the match (<code>ENetLobby.cpp:325-331</code>). A session's seed and config are
+  fixed when the session is made (<code>Session.cpp:75</code>, <code>Worlds.cpp:486-496</code>), so a host that seeds
+  differently from its joiners parts from them on tick 1.</li>
+<li><strong>The proposal.</strong> <code>ENetLobbyOptions</code> gains an optional host-chosen <code>GameParams</code>, up to 4 KiB.
+  <code>ELobbyMessage::Start</code> carries it after the peer list, and the lobby version goes from 3 to 4. A
+  joiner reads it from <code>GetGameParams()</code> once the lobby is <code>Ready</code>, before it creates its session.</li>
+<li><strong>Into the session.</strong> The game decodes the bytes and builds <code>CustomConfig</code> from them, and also
+  hands the same bytes to <code>SessionCtorArgs::GameParams</code>. Phoenix never reads the bytes. It keeps
+  them, hashes them into <code>SessionBufferBlock</code>, and writes them into the recording header.</li>
+<li><strong>Determinism.</strong> The hash is in the Dynamic session buffer, so the per-tick state hash the driver
+  exchanges covers it. A peer with other params desyncs on the first exchange, and a state dump
+  names the field. A rejoiner refuses a game whose params hash differs from its own.</li>
+<li><strong>Rejoin and replay.</strong> Params ride in <code>ENetTransportOptions::GameParams</code>, so anything that keeps
+  the transport options (the rejoin ticket) keeps them. A recording header stores them, and
+  playback refuses a session made with other params.</li>
+<li><strong>Other transports.</strong> The Steam lobby carries them as one more lobby data key. Both lobbies sit
+  behind the same size limit and the same <code>Net::GameParams</code> helpers.</li>
+<li><strong>Does a tick-1 action make this unnecessary?</strong> No. The seed and config are read before any
+  action a peer could send can apply, and the roster's tick-1 actions are themselves built from
+  <code>SessionCtorArgs</code> that the joiner must already hold. Section 6 has the detail, and a cheaper
+  stopgap for the seed alone.</li>
+</ul>
+<h2 id="1-need">1. Need<a class="headerlink" href="#1-need" title="Permanent link">&para;</a></h2>
+<p>Tower of the Dead rolls a fresh seed for every local match (TotD 0.2.23). An online match has to
+get its seed from one place, the host, and every peer, phones included, must start its session on
+it. The seed is the first of the match setup a host would choose: map variant, difficulty,
+modifiers and the like follow the same shape. The interim in TotD is that online matches play the
+stock data's seed and its server logs the seed it used.</p>
+<p>What the host chooses must reach each joiner <strong>before the joiner's session exists</strong>, because
+that is when it is read, and it must reach a peer that comes back into a running game too.</p>
+<h2 id="2-what-exists-today">2. What exists today<a class="headerlink" href="#2-what-exists-today" title="Permanent link">&para;</a></h2>
+<h3 id="the-lobby">The lobby<a class="headerlink" href="#the-lobby" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>ENetLobby</code> is a host-and-joiners gather over ENet (<code>ENetLobby.h:44-47</code>). Its options are the
+  host's address, a port, a player count, a build-and-content <code>Fingerprint</code> and a timeout
+  (<code>ENetLobby.h:13-35</code>). Nothing in them is per match.</li>
+<li>The message set is <code>Hello</code>, <code>Refuse</code>, <code>Start</code> and <code>Welcome</code> (<code>ENetLobby.cpp:20-26</code>), with
+  <code>Version = 3</code> and magic <code>PHXL</code> (<code>ENetLobby.cpp:28-29</code>). The layout comment at <code>ENetLobby.cpp:17-19</code>
+  says Start is: your peer <code>u32</code>, game token <code>u64</code>, count <code>u32</code>, then count times (peer <code>u32</code>, IPv4
+  <code>u32</code>, port <code>u16</code>).</li>
+<li>A joiner sends <code>Hello</code> with magic, version and fingerprint (<code>ENetLobby.cpp:353-357</code>). The host
+  refuses a different version or fingerprint (<code>ENetLobby.cpp:240-246</code>) and a full game, and
+  answers a good <code>Hello</code> with a bare <code>Welcome</code> (<code>ENetLobby.cpp:254-255</code>).</li>
+<li>When the player count is reached the host calls <code>Start()</code> (<code>ENetLobby.cpp:274</code>). <code>Start()</code> makes
+  the game token from <code>std::random_device</code> (<code>ENetLobby.cpp:296</code>), numbers the peers, and sends each
+  greeted joiner a <code>Start</code> message (<code>ENetLobby.cpp:325-335</code>). Joiners that were not greeted are
+  refused (<code>ENetLobby.cpp:318-321</code>).</li>
+<li>The joiner parses <code>Start</code> strictly, checking <code>you</code>, the count and each peer number
+  (<code>ENetLobby.cpp:389-399</code>). On success it stores the result in <code>ENetTransportOptions</code>
+  (<code>ENetLobby.cpp:404-407</code>), and <code>GetTransportOptions()</code> hands that out (<code>ENetLobby.h:76</code>). No
+  other data about the game crosses the lobby.</li>
+</ul>
+<h3 id="the-sessions-config">The session's config<a class="headerlink" href="#the-sessions-config" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>SessionCtorArgs::CustomConfig</code> is a JSON merge patch over the session config file
+  (<code>Session.h:43-46</code>). <code>Session::Create</code> stores it (<code>Session.cpp:59</code>) and loads the config with it
+  (<code>Session.cpp:75</code>). <code>Session::LoadConfig</code> repeats the load, so a reload keeps the patch
+  (<code>Session.cpp:371</code>).</li>
+<li>A world's seed is resolved when the world initializes: the world config's <code>"seed"</code> string
+  hashed, or else the creation tick and world id (<code>Worlds.cpp:486-496</code>). The result is stored in
+  <code>WorldBufferBlock::RandomSeed</code> (<code>Worlds.cpp:495</code>), so a restored world reports the seed its
+  stream came from.</li>
+<li>Config is not state. The session buffer and each world's are what recordings and a rejoin carry
+  (<code>SessionState.h:13-20</code>), and <code>RestoreSessionState</code> requires the receiving session to be "the
+  same build and data, made the same way" (<code>SessionState.h:22-26</code>). Two sessions with different
+  <code>CustomConfig</code> can pass every structural check and then differ in anything that reads config.</li>
+</ul>
+<h3 id="the-first-tick">The first tick<a class="headerlink" href="#the-first-tick" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A session adds its roster on tick 1 from <code>SessionCtorArgs::StartingPlayers</code>, enqueued by the
+  session itself in <code>Initialize</code> (<code>Session.cpp:141-144</code>). PhoenixEngine's <code>StartSession</code> builds
+  them from the lobby's peer count, one human seat per peer
+  (<code>NetworkGameService.cpp:458</code>).</li>
+<li>One step runs: due actions are taken, session-level actions applied, worlds initialized, then
+  world-level actions applied (<code>Session.cpp:243-246</code>). Tick 1 therefore initializes the worlds,
+  and so resolves their seeds, before a driver-submitted action could apply: the driver sends
+  empty turns for the first <code>InputDelay</code> ticks (<code>LockstepDriver.h</code>, class comment on <code>Start</code>), and
+  the default <code>InputDelay</code> is 8 (<code>LockstepDriver.h:38</code>).</li>
+</ul>
+<h3 id="the-driver">The driver<a class="headerlink" href="#the-driver" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Every <code>HashEvery</code> ticks (default 1, <code>LockstepDriver.h</code> <code>HashEvery</code>) each peer sends the hash of
+  its session and world Dynamic buffers (<code>LockstepDriver.cpp:1207-1223</code>), and a mismatch ends the
+  game as a desync (<code>LockstepDriver.cpp:1260</code>).</li>
+<li><code>SessionBufferBlock</code> is a Dynamic block (<code>Session.cpp:109</code>), so what it holds is in that hash and
+  in a captured state.</li>
+<li>A rejoining peer is a new process that makes the same session and calls <code>Rejoin()</code>
+  (<code>LockstepDriver.cpp:1593</code>, <code>NetworkGameService.cpp:353-378</code>, <code>NetworkGameService.cpp:484</code>). A playing peer answers with
+  <code>GameState</code>: seats, departures, turns, then <code>CaptureSessionState(Owner)</code>
+  (<code>LockstepDriver.cpp:1765</code>). The rejoiner calls <code>RestoreSessionState</code> (<code>LockstepDriver.cpp:1880</code>)
+  and gives up (<code>Dropped</code>) if the state does not fit. The state's header checks the tick rate
+  (<code>SessionState.cpp:189</code>, <code>SessionState.cpp:227-232</code>) and nothing about config.</li>
+<li>Nothing in the transport message carries the params of the game. A rejoiner learns what to
+  build from its <strong>rejoin ticket</strong>, which PhoenixEngine keeps per user: the transport options, the
+  session name, the map, the input delay, the fingerprint (<code>RejoinTicket.h:18-31</code>). The map is the
+  only per-match thing it holds, and <code>StartSession</code> rebuilds the session from it
+  (<code>NetworkGameService.cpp:441-446</code>). That function resets <code>CustomConfig</code> before applying the
+  launch options, so the host's and the rejoiner's config come from the same map name.</li>
+</ul>
+<h3 id="recordings">Recordings<a class="headerlink" href="#recordings" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>RecordingHeader</code> (<code>Recording.h:142</code>, <code>Version = 9</code> at <code>Recording.h:145</code>) stores the session
+  buffer layout, capture level, start tick, hash interval and tick rate (<code>SessionRecorder.cpp:36-39</code>).
+  Playback checks the layout and tick rate against the session it is given
+  (<code>PlaybackTransport.cpp:66-83</code>). No config, seed or params is in the header. A replay therefore
+  reproduces a match only if whoever opens it rebuilds the config the same way by hand.</li>
+<li>A networked game records every tick's hash and keyframes (see the networking proposal, "What a
+  networked game records"), so the header is written for every online match.</li>
+</ul>
+<h3 id="steam">Steam<a class="headerlink" href="#steam" title="Permanent link">&para;</a></h3>
+<ul>
+<li>PhoenixEngine gathers peers in a Steam lobby (<code>SteamLobby.cpp</code>). Lobby data keys:
+  <code>phoenix_fingerprint</code>, <code>phoenix_players</code>, <code>phoenix_start</code> (<code>SteamLobby.cpp:27-29</code>). The host
+  writes the start key, a comma list of Steam ids, when enough players are in
+  (<code>SteamLobby.cpp:214-219</code>), and joiners read it (<code>SteamLobby.cpp:232</code>). That code is in the demo
+  app, not in a module: <code>Phoenix.Net.Steam</code> is the transport only.</li>
+</ul>
+<h3 id="the-unity-glue-and-ffi">The Unity glue and FFI<a class="headerlink" href="#the-unity-glue-and-ffi" title="Permanent link">&para;</a></h3>
+<ul>
+<li>C: <code>Phoenix_Net_LobbyHost(port, players, fingerprint)</code> and <code>Phoenix_Net_LobbyJoin(...)</code>, then
+  <code>LobbyPoll</code>, <code>LobbyGetJoined</code>, <code>LobbyGetLocalPeer</code>, <code>LobbyGetError</code>, <code>LobbyDestroy</code> and
+  <code>Phoenix_Net_CreateLockstepDriver</code> (<code>Phoenix.Net.FFI/LockstepDriver.h:54-79</code>). There is no call
+  that reads anything the host sent beyond the local peer number.</li>
+<li>C#: <code>NetLobby.Host</code>, <code>NetLobby.Join</code>, <code>Poll</code>, <code>Joined</code>, <code>LocalPeer</code>, <code>Error</code>, <code>StartGame</code>
+  (<code>NetLobby.cs:26-60</code>). Its comment on <code>StartGame</code> says it is called between the session
+  instance's creation and its start (<code>NetLobby.cs:56-59</code>).</li>
+<li><code>Phoenix_CreateSessionInstance</code> takes a data directory, a config name, a service builder and a
+  module data directory (<code>SessionInstance.h:46-47</code>, <code>SessionInstance.cpp:25-37</code>). <strong>It has no way
+  to set <code>CustomConfig</code></strong>, so a Unity game cannot give a session a config patch today. The
+  precedent for pre-start settings is <code>Phoenix_SessionInstance_AddStartingPlayer</code>
+  (<code>SessionInstance.h:48-52</code>), which appends to <code>SessionInstance::SessionArgs</code> before the sim
+  thread starts (<code>SessionInstance.cpp:111-118</code>).</li>
+</ul>
+<h2 id="3-proposal">3. Proposal<a class="headerlink" href="#3-proposal" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-blob">3.1 The blob<a class="headerlink" href="#31-the-blob" title="Permanent link">&para;</a></h3>
+<p><code>GameParams</code> is <code>std::vector&lt;uint8&gt;</code> in C++ (<code>byte[]</code> in C#, pointer and size in C): opaque to
+Phoenix, chosen by the host's game, at most <code>MaxGameParamsBytes</code> = 4096. The game gives it its own
+version byte and layout. Phoenix does not interpret it, and does not guarantee a byte order or
+text encoding. A game that wants JSON writes UTF-8 JSON.</p>
+<h3 id="32-on-the-wire">3.2 On the wire<a class="headerlink" href="#32-on-the-wire" title="Permanent link">&para;</a></h3>
+<p><code>ELobbyMessage::Start</code> ends with <code>paramsSize u32</code> and then <code>paramsSize</code> bytes, after the peer list
+and before the end of the packet. <code>Version</code> goes from 3 to 4 (<code>ENetLobby.cpp:29</code>), so a peer that
+does not know the field is turned away by the existing check ("not a lobby this game speaks to",
+<code>ENetLobby.cpp:240</code>) instead of reading a message that is too short.</p>
+<p>The joiner's strict parse (<code>ENetLobby.cpp:389-399</code>) gains: <code>paramsSize &lt;= MaxGameParamsBytes</code> and
+exactly <code>paramsSize</code> bytes left in the packet. Anything else is not a valid <code>Start</code>, and is
+ignored the way a bad one is today (<code>valid</code> stays false).</p>
+<p>The params go on <code>Start</code> and not <code>Welcome</code>, because the host may choose them late: a host whose
+match depends on who joined sets them once the last player is in. All joiners get the same bytes.
+ENet fragments a reliable packet that exceeds the MTU, so a 4 KiB <code>Start</code> needs no new framing.</p>
+<h3 id="33-the-lobby-api">3.3 The lobby API<a class="headerlink" href="#33-the-lobby-api" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">ENetLobbyOptions</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...existing...</span>
+<span class="w">    </span><span class="c1">// Hosting: the game's parameters, sent to every joiner with Start. Can be set later with</span>
+<span class="w">    </span><span class="c1">// SetGameParams. Joining: unused.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GameParams</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ENetLobby</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// Hosting only, until the game starts. False if it is too big (MaxGameParamsBytes),</span>
+<span class="w">    </span><span class="c1">// or the game has started, or this lobby is a joiner.</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">SetGameParams</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">params</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// Once ready: the parameters this game was started with. Empty if the host set none.</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GetGameParams</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>Start()</code> copies the options' bytes into <code>Transport.GameParams</code>, a new field on
+<code>ENetTransportOptions</code>, and the joiner fills the same field from the message
+(<code>ENetLobby.cpp:404-407</code>). Putting them in the transport options means the host, the joiner and a
+persisted ticket all hold them in the same place, and <code>Phoenix_Net_CreateLockstepDriver</code> (which
+copies those options, <code>Phoenix.Net.FFI/LockstepDriver.cpp:152</code>) needs no new argument.</p>
+<p><code>Net::GameParams</code> (in <code>Phoenix.Net.Sim</code>, no ENet dependency) holds <code>MaxGameParamsBytes</code> and
+<code>Hash(span)</code>, an FNV1A64 of the bytes. Steam and
+any future lobby use the same limit and the same hash.</p>
+<h3 id="34-into-the-session">3.4 Into the session<a class="headerlink" href="#34-into-the-session" title="Permanent link">&para;</a></h3>
+<p>The game, not Phoenix, turns the bytes into a config:</p>
+<ol>
+<li>Poll the lobby to <code>Ready</code>.</li>
+<li>Read <code>GetGameParams()</code>; decode it in the game's own format.</li>
+<li>Build the session args: <code>args.CustomConfig</code> from what it decoded (a <code>"seed"</code> string on the world
+   config is what <code>InitializeWorld</code> already reads, <code>Worlds.cpp:487-491</code>), and <code>args.GameParams</code> with
+   <strong>the same bytes</strong>.</li>
+<li>Create the session and make the lockstep driver as today.</li>
+</ol>
+<p><code>SessionCtorArgs::GameParams</code> is new: <code>std::vector&lt;uint8&gt;</code>, next to <code>StartingPlayers</code>
+(<code>Session.h:54</code>). <code>Session</code> keeps a copy (<code>GetGameParams()</code>), and writes
+<code>SessionBufferBlock::GameParamsHash</code> (section 3.5) when it is made. Phoenix does not derive
+<code>CustomConfig</code> from <code>GameParams</code>, because the mapping is the game's (see open decision 1).</p>
+<p>PhoenixEngine's <code>StartSession</code> has a <code>LaunchOptions::Apply</code> that sets <code>CustomConfig</code> from the map
+(<code>LaunchOptions.cpp:97-107</code>); the demo can leave that as it is and add the params when it has any.</p>
+<h3 id="35-determinism-agree-on-it-dont-trust-it">3.5 Determinism: agree on it, don't trust it<a class="headerlink" href="#35-determinism-agree-on-it-dont-trust-it" title="Permanent link">&para;</a></h3>
+<p>A joiner gets the host's bytes, so peers of one lobby agree by construction. What can still make
+them disagree is the <strong>game</strong>: it decodes the bytes, builds a config and might build a different
+one on a different build or platform. Two hazards: a joiner that forgets to apply the params, and a
+rejoiner that makes its session from a stale ticket.</p>
+<p>So the params are made part of what the peers' state hash covers:</p>
+<ul>
+<li><code>SessionBufferBlock</code> (Dynamic, <code>Session.cpp:109</code>) gains <code>uint64 GameParamsHash</code>, set from
+  <code>SessionCtorArgs::GameParams</code> when the session is made. The driver's per-tick hash is over the
+  Dynamic session and world buffers (<code>LockstepDriver.cpp:1219</code>), so the next hash exchange
+  catches a peer with different params. A desync leaves a state dump (networking proposal), which
+  names the differing field through <code>BlockBuffer::DescribeOffset</code>.</li>
+<li>This catches a mismatch of the <strong>bytes</strong>, not of the config the game derived from them. For
+  that, the game's own state is what it is: a different <code>"seed"</code> shows in <code>RandomSeed</code>, which is in
+  the world buffer. A config difference that reaches no state is not a divergence.</li>
+<li>The change alters the session buffer's layout, which <code>StateOf(session.GetBuffer())</code> records
+  in recordings (<code>Recording.h:142-159</code>, <code>PlaybackTransport.cpp:66-72</code>). That already invalidates
+  old recordings whenever a block changes, and the recording version moves anyway (3.7).</li>
+<li><strong>Rejoin:</strong> <code>CaptureSessionState</code>'s header gains the sender's params hash beside the tick rate
+  (<code>SessionState.cpp:189</code>). <code>RestoreSessionState</code> refuses a state whose hash differs from the
+  receiving session's, with a log line next to the tick-rate refusal (<code>SessionState.cpp:227-232</code>),
+  and <code>ReceiveGameState</code> then marks the driver <code>Dropped</code>, as it does for any state that does not
+  fit (<code>LockstepDriver.cpp:1880-1885</code>). Without it, the restore would overwrite the rejoiner's own
+  hash with the sender's and hide the mismatch.</li>
+<li>Not hashing, only checking at the lobby, is the cheaper choice and the one that does not change
+  the layout. It does nothing for the rejoin or the recording, which are the cases that go wrong
+  (open decision 3).</li>
+</ul>
+<h3 id="36-rejoin">3.6 Rejoin<a class="headerlink" href="#36-rejoin" title="Permanent link">&para;</a></h3>
+<p>A rejoiner is a new process. It has no lobby. The sequence is the one PhoenixEngine has
+(<code>NetworkGameService.cpp:353-378</code>, <code>StartGame</code> at <code>NetworkGameService.cpp:407-425</code>):</p>
+<ol>
+<li>The ticket supplies the transport options and the session and map. <strong>It now also supplies
+   <code>Transport.GameParams</code></strong>, which the ticket's text format has to write and read
+   (<code>RejoinTicket.cpp:112-160</code>, one more line, hex). The ticket is the game's file; the field
+   it serializes is the transport options Phoenix already defines.</li>
+<li>The game builds the same <code>CustomConfig</code> and <code>GameParams</code> as at the start, makes the session
+   and the transport, calls <code>Rejoin()</code>.</li>
+<li>The state transfer's params-hash check (3.5) proves it did.</li>
+</ol>
+<p>If a rejoiner has no params (a ticket from before the change, or a game that did not keep them),
+the check refuses the game, and the log line says why, instead of a silent desync in the first
+hash after catch-up.</p>
+<p>A playing peer could also hand the params to a rejoiner that lacks them, in the probe a relaunched
+peer already makes before it offers a rejoin (<code>ENetProbe.cpp:74</code>, answered at
+<code>ENetTransport.cpp:574-583</code>). That would extend a protocol that today answers one byte, and the
+rejoiner still needs a ticket for the token and the addresses, so this proposal does not add it
+(open decision 4).</p>
+<h3 id="37-replays-and-recordings">3.7 Replays and recordings<a class="headerlink" href="#37-replays-and-recordings" title="Permanent link">&para;</a></h3>
+<p>A recording has to say what match it recorded:</p>
+<ul>
+<li><code>RecordingHeader</code> gains <code>GameParams</code>: a <code>u32</code> size and the bytes, after the existing fields.
+  <code>Version</code> goes from 9 to 10 (<code>Recording.h:145</code>). The recorder writes <code>session.GetGameParams()</code>
+  (<code>SessionRecorder.cpp:36-39</code>), and <code>RecordingReader</code> exposes it next to the header check
+  (<code>Recording.cpp:460-467</code>).</li>
+<li>A host opening a replay reads the params from the file first, builds its <code>CustomConfig</code> and
+  <code>GameParams</code> from them with the same decoder an online joiner uses, <strong>then</strong> makes its session. A
+  static <code>ReadRecordingGameParams(path)</code> returns them without a session.</li>
+<li><code>PlaybackTransport</code> refuses a session whose <code>GameParamsHash</code> differs from the header's, next to
+  the layout and tick rate checks (<code>PlaybackTransport.cpp:66-83</code>): "recording was made with other
+  game parameters".</li>
+</ul>
+<p>The match is then fully reproducible from the recording alone, which is not true today for
+anything a host does to <code>CustomConfig</code>. Because every online peer records (networking proposal),
+each peer's recording carries the same params.</p>
+<h3 id="38-transports-other-than-enet">3.8 Transports other than ENet<a class="headerlink" href="#38-transports-other-than-enet" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Steam:</strong> the host writes a <code>phoenix_params</code> lobby data key (value: the bytes in base64) <strong>before</strong>
+  it writes <code>phoenix_start</code> (<code>SteamLobby.cpp:219</code>), so a joiner that sees the start has the params.
+  A joiner reads it where it reads the start (<code>SteamLobby.cpp:232</code>). The size limit is Phoenix's
+  4 KiB, so the encoded value is about 5.5 KiB. I have not read Steam's lobby data value limit: the
+  SDK is in <code>vendor/steamworks</code>, which the repository does not hold. It has to be checked before
+  this phase (phase 3).</li>
+<li><strong>Simulated network and tests:</strong> no lobby. A test builds <code>SessionCtorArgs::GameParams</code> itself.</li>
+<li><strong>Any future lobby</strong> (a relay, a service) fills <code>ENetTransportOptions::GameParams</code>' equivalent in
+  its own transport options and uses <code>Net::GameParams</code> for the limit and hash.</li>
+</ul>
+<p>The SteamLobby is in the demo app, so Phoenix cannot enforce this for a game's own Steam lobby. It
+documents the key and offers <code>Net::GameParams</code>.</p>
+<h3 id="39-size-and-versioning">3.9 Size and versioning<a class="headerlink" href="#39-size-and-versioning" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Limit 4096 bytes</strong>, in the lobby code on the host (<code>SetGameParams</code> refuses more) and on the
+  joiner (a bigger <code>Start</code> is not valid). A seed is 8 bytes; a handful of options fit a few
+  hundred. A larger payload (a map, a mod list) belongs in content the fingerprint covers or in a
+  download, not in a lobby message.</li>
+<li><strong>Lobby version</strong> 3 to 4, in the same change (3.2).</li>
+<li><strong>Params version</strong> belongs to the game: its first byte. The <code>Fingerprint</code> (build and content)
+  already makes a joiner on another build leave at <code>Hello</code> (<code>ENetLobby.cpp:244-246</code>), so a version
+  byte exists only for a game that changes its params between builds that share a fingerprint, which
+  is rare.</li>
+<li><strong>Recording version</strong> 9 to 10 (3.7).</li>
+</ul>
+<h2 id="4-api">4. API<a class="headerlink" href="#4-api" title="Permanent link">&para;</a></h2>
+<h3 id="c">C++<a class="headerlink" href="#c" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// Phoenix.Net.Sim/GameParams.h</span>
+<span class="k">namespace</span><span class="w"> </span><span class="nn">Phoenix</span><span class="o">::</span><span class="nn">Net</span><span class="o">::</span><span class="nn">GameParams</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">size_t</span><span class="w"> </span><span class="n">MaxBytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="w">    </span><span class="n">hash64_t</span><span class="w"> </span><span class="nf">Hash</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">params</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// Phoenix.Net.ENet</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ENetTransportOptions</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GameParams</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ENetLobbyOptions</span><span class="w">     </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GameParams</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">ENetLobby::SetGameParams</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="p">);</span>
+<span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">ENetLobby</span><span class="o">::</span><span class="n">GetGameParams</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
+<span class="c1">// Phoenix.Sim</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">SessionCtorArgs</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GameParams</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Session</span><span class="o">::</span><span class="n">GetGameParams</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="kt">bool</span><span class="w"> </span><span class="n">Session</span><span class="o">::</span><span class="p">...</span><span class="w"> </span><span class="c1">// none other: Phoenix never decodes the bytes</span>
+</code></pre></div>
+<h3 id="ffi-new-entry-points-no-existing-signature-changes">FFI (new entry points; no existing signature changes)<a class="headerlink" href="#ffi-new-entry-points-no-existing-signature-changes" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="kt">int32_t</span><span class="w">  </span><span class="nf">Phoenix_Net_LobbySetGameParams</span><span class="p">(</span><span class="n">PhxNetLobbyHandle</span><span class="w"> </span><span class="n">lobby</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span><span class="w"> </span><span class="c1">// 0 ok</span>
+<span class="kt">uint32_t</span><span class="w"> </span><span class="nf">Phoenix_Net_LobbyGetGameParams</span><span class="p">(</span><span class="n">PhxNetLobbyHandle</span><span class="w"> </span><span class="n">lobby</span><span class="p">,</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">buffer</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">capacity</span><span class="p">);</span>
+<span class="w">   </span><span class="c1">// returns the size; with a null buffer it only returns the size; copies min(size, capacity)</span>
+<span class="kt">bool</span><span class="w">     </span><span class="nf">Phoenix_SessionInstance_SetCustomConfig</span><span class="p">(</span><span class="n">PhxSessionInstanceHandle</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">json</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w">     </span><span class="nf">Phoenix_SessionInstance_SetGameParams</span><span class="p">(</span><span class="n">PhxSessionInstanceHandle</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">size</span><span class="p">);</span>
+<span class="w">   </span><span class="c1">// both: between Create and Start only, like AddStartingPlayer (SessionInstance.h:48-52)</span>
+</code></pre></div>
+<p><code>SetCustomConfig</code> is part of this change because the Unity glue cannot set a config patch today
+(section 2): without it, a Unity game gets the bytes and can do nothing with them. Both setters
+append to <code>SessionInstance::SessionArgs</code>, as <code>AddStartingPlayer</code> does (<code>SessionInstance.cpp:111-118</code>).
+All of it is hand-written FFI, so it follows the struct-return rule: bytes by pointer and size, no
+struct returns.</p>
+<h3 id="c_1">C<a class="headerlink" href="#c_1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="k">public</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="n">NetLobby</span><span class="w"> </span><span class="nf">Host</span><span class="p">(</span><span class="kt">ushort</span><span class="w"> </span><span class="n">port</span><span class="p">,</span><span class="w"> </span><span class="kt">uint</span><span class="w"> </span><span class="n">players</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="kt">ulong</span><span class="w"> </span><span class="n">fingerprint</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">gameParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">null</span><span class="p">);</span>
+<span class="k">public</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">SetGameParams</span><span class="p">(</span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">gameParams</span><span class="p">);</span><span class="w">   </span><span class="c1">// host, before the game starts</span>
+<span class="k">public</span><span class="w"> </span><span class="kt">byte</span><span class="p">[]</span><span class="w"> </span><span class="n">GameParams</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">get</span><span class="p">;</span><span class="w"> </span><span class="p">}</span><span class="w">               </span><span class="c1">// once Ready; empty if none</span>
+
+<span class="c1">// SessionInstance / SessionDriver.CreateSession's beforeStart:</span>
+<span class="n">SessionInstance</span><span class="p">.</span><span class="n">SetCustomConfig</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">json</span><span class="p">);</span>
+<span class="n">SessionInstance</span><span class="p">.</span><span class="n">SetGameParams</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span><span class="w"> </span><span class="n">bytes</span><span class="p">);</span>
+</code></pre></div>
+<p>The call order is: poll the lobby to <code>Ready</code>, read <code>lobby.GameParams</code>, create the session, in
+<code>beforeStart</code> set the config and params, then <code>lobby.StartGame(instance, config)</code> (which
+<code>NetLobby.cs:56-59</code> already places there).</p>
+<h2 id="5-tests">5. Tests<a class="headerlink" href="#5-tests" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>Phoenix.Net.ENet.Tests/test_lobby.cpp</code> (suite starts at <code>test_lobby.cpp:56</code>):</li>
+<li>params round trip: host sets bytes, every joiner reads them identical, empty and 4096-byte cases;</li>
+<li><code>SetGameParams</code> refuses more than the limit, a call after start, and a call on a joiner;</li>
+<li>a joiner given a <code>Start</code> with a size that overruns the packet, or over the limit, does not become
+    ready (a crafted packet through a raw ENet host, as the existing "isn't a lobby" test does);</li>
+<li>params set after the last joiner but before the start still arrive;</li>
+<li>a version 3 peer is turned away.</li>
+<li><code>Phoenix.Net.ENet.Tests/test_ffi.cpp</code> (suite at <code>test_ffi.cpp:55</code>): the C entry points,
+  including the size query with a null buffer and a short buffer.</li>
+<li><code>Phoenix.Net.Sim.Tests/test_lockstep.cpp</code>: two peers on the simulated network with different
+  <code>GameParams</code> desync on the first hash and name the session block field in the dump; the same
+  bytes agree over a long run with loss.</li>
+<li>Rejoin, in <code>Phoenix.Net.ENet.Tests</code> (where rejoin runs over ENet today): a rejoiner given the
+  right params takes the game up; given none, or other bytes, it ends <code>Dropped</code> with the params
+  reason in the log.</li>
+<li><code>Phoenix.Sim.Tests</code>: <code>GameParams</code> sets <code>GameParamsHash</code> and <code>GetGameParams()</code>; a recording
+  written with params has them in its header; <code>PlaybackTransport</code> opens it on a session with the same
+  params and refuses one without; <code>ReadRecordingGameParams</code> returns the bytes with no session.</li>
+<li><code>SessionState</code> round trip: a state captured with params restores into a session with the same,
+  and is refused by one with others.</li>
+</ul>
+<h2 id="6-alternatives-considered">6. Alternatives considered<a class="headerlink" href="#6-alternatives-considered" title="Permanent link">&para;</a></h2>
+<h3 id="send-the-params-as-a-tick-1-action">Send the params as a tick-1 action<a class="headerlink" href="#send-the-params-as-a-tick-1-action" title="Permanent link">&para;</a></h3>
+<p>Phoenix already delivers the roster this way: <code>StartingPlayers</code> become actions from the session on
+tick 1 (<code>Session.cpp:141-144</code>), so they are in the recording like any input. The host could do the
+same with a <code>SetMatchParams</code> action, and rejoin and replay would then be free: the action is in the
+recording, in the turns a rejoiner is sent, and in the state after it applies. This is the
+strongest alternative and it deserves a real answer.</p>
+<p>It does not remove the need, for three reasons:</p>
+<ol>
+<li><strong>The roster action is not delivered by the lockstep layer.</strong> The session makes it itself, from
+   <code>SessionCtorArgs::StartingPlayers</code>, which the game fills from the lobby's peer count
+   (<code>NetworkGameService.cpp:458</code>). A <code>SetMatchParams</code> made the same way would need its bytes
+   at session creation: the very gap this card names. Only an action a host <strong>submits through the
+   driver</strong> would carry them over the network.</li>
+<li><strong>A driver-submitted action cannot apply before tick <code>InputDelay + 1</code>.</strong> Tick 1 resolves every
+   world's seed (<code>Session.cpp:245</code>, <code>Worlds.cpp:486-496</code>), and the first <code>InputDelay</code> turns are
+   empty (<code>LockstepDriver.h</code>, <code>Start</code>). So the seed, anything read from the config at
+   <code>Create</code> or <code>OnWorldInitialize</code>, the tick rate (<code>Session.cpp:76</code>) and the choice of world
+   config would already be fixed to defaults. Everything the params could change would have to
+   change <strong>after</strong> world initialization: reseeding <code>World::Random</code> from a handler, rebuilding the
+   world's content when the action lands, and holding spawns for the first 8 ticks.</li>
+<li><strong>Authority.</strong> The action must be honored only from the host's seat, by a session feature that
+   checks the sender, and ignored from any other peer.</li>
+</ol>
+<p>Where it fits: params that change <strong>during</strong> a match, or a game that is content to delay its setup
+by <code>InputDelay</code> ticks. For those, the existing action path is the right tool and this proposal adds
+nothing to it. It is not a replacement for a lobby that decides the config before the session
+exists.</p>
+<h3 id="derive-the-seed-from-the-game-token">Derive the seed from the game token<a class="headerlink" href="#derive-the-seed-from-the-game-token" title="Permanent link">&para;</a></h3>
+<p>The host already makes a random 64-bit token at <code>Start()</code> (<code>ENetLobby.cpp:296</code>) and every joiner
+receives it (<code>ENetLobby.cpp:326</code>, stored at <code>ENetLobby.cpp:405</code>). It is in every rejoin ticket
+(<code>RejoinTicket.cpp:115</code>). A game can hash it into the world config's <code>"seed"</code> today, with <strong>no
+Phoenix change</strong>: all peers, including a rejoiner, derive the same seed.</p>
+<p>That solves the seed and only the seed. It gives the host no say (TotD's server <code>--seed S</code> for
+reproducing a match would still not work), carries nothing else the host chooses, and a replay still
+needs the token stored in its header. It is a sound <strong>stopgap for TotD's seed</strong> until this lands,
+and TotD can adopt it now. It is not what the card asks for.</p>
+<h3 id="send-the-params-over-the-transport-after-it-connects">Send the params over the transport after it connects<a class="headerlink" href="#send-the-params-over-the-transport-after-it-connects" title="Permanent link">&para;</a></h3>
+<p>The ENet transport exists before the session, and the FFI makes it from the lobby's options
+before the driver (<code>Phoenix.Net.FFI/LockstepDriver.cpp:152-154</code>). The host could send a params message to each peer
+over it. This reuses a connection that exists, at the cost of a new message in the transport or
+the driver for something the lobby is already carrying, a second place that decides when a game
+"has started", and no benefit for the Steam lobby or for tickets.</p>
+<h3 id="let-each-game-carry-it-outside-phoenix">Let each game carry it outside Phoenix<a class="headerlink" href="#let-each-game-carry-it-outside-phoenix" title="Permanent link">&para;</a></h3>
+<p>Each game can already send its own bytes over HTTP or its own socket. Every game would solve
+rejoin, replay and the size limit again, and Phoenix could not verify that peers agree. The reason to
+do it in Phoenix is exactly the determinism work in 3.5-3.7.</p>
+<h3 id="make-the-params-the-session-config-file">Make the params the session config file<a class="headerlink" href="#make-the-params-the-session-config-file" title="Permanent link">&para;</a></h3>
+<p>Instead of bytes, the host sends a JSON merge patch that Phoenix merges into <code>CustomConfig</code>. One
+source of truth, no mapping to get wrong, and the recording stores the patch. It also commits
+Phoenix to JSON and to config keys as a wire format, and keeps a game from sending binary. Left
+as an option on top of this one (open decision 1).</p>
+<h2 id="7-phases">7. Phases<a class="headerlink" href="#7-phases" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>C++ core.</strong> <code>GameParams</code> helpers, the lobby field and message (version 4), the <code>ENetLobby</code> and
+   <code>ENetTransportOptions</code> fields, <code>SessionCtorArgs::GameParams</code> and <code>GameParamsHash</code>, the state
+   header check. Tests for all of it.</li>
+<li><strong>Recording and replay.</strong> Header version 10, the reader, <code>ReadRecordingGameParams</code>, the
+   playback check, and a replaying host using them.</li>
+<li><strong>Steam key.</strong> <code>phoenix_params</code> in PhoenixEngine's <code>SteamLobby</code>, after checking Steam's value
+   limit.</li>
+<li><strong>FFI and C#.</strong> The lobby entry points, <code>SetCustomConfig</code>, <code>SetGameParams</code>, <code>NetLobby.GameParams</code>.
+   TotD adopts it: a seed in the params, the server's <code>--seed S</code> becoming the host's bytes.</li>
+<li><strong>PhoenixEngine demo.</strong> The rejoin ticket keeps the params; an optional <code>--seed</code> on <code>--host</code>
+   as the demo's use.</li>
+</ol>
+<p>The estimate is a day of agent work for phases 1 and 2, and under an hour each for the others,
+mostly builds and the ENet tests.</p>
+<h2 id="8-open-decisions-for-the-ceo">8. Open decisions for the CEO<a class="headerlink" href="#8-open-decisions-for-the-ceo" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Opaque bytes, or a JSON patch Phoenix merges?</strong> <em>Recommend opaque bytes,</em> as on the card:
+   Phoenix stays game-agnostic and a game may send binary. The cost is that the game maps bytes to
+   <code>CustomConfig</code> itself and can get it wrong, which the hash only partly catches (3.5). A
+   <code>GameParams</code>-as-merge-patch option can sit on top later.</li>
+<li><strong>The size limit: 4 KiB?</strong> <em>Recommend 4096.</em> It fits in one lobby message, in Steam's lobby data
+   once encoded (to be checked), and covers a seed plus a handful of options. A map or a mod list is
+   too big and should not travel this way. Raising it later is a one-line change, lowering it is not.</li>
+<li><strong>Hash the params into the session, or check them in the lobby only?</strong> <em>Recommend hashing.</em> It
+   catches a stale ticket and a forgetful joiner, and it is what lets a rejoiner refuse a game it
+   cannot take up. The cost is one <code>u64</code> in the session buffer and a layout change that
+   invalidates existing recordings, which the version bump already does.</li>
+<li><strong>Should a playing peer hand the params to a rejoiner that lost its ticket?</strong> <em>Recommend not now.</em>
+   A rejoiner needs the ticket for the token and addresses anyway, so it has the params with it.</li>
+<li><strong>May the host change the params until the game starts?</strong> <em>Recommend yes</em> (<code>SetGameParams</code> until
+   <code>Start()</code>): a match that depends on who joined needs it. Joiners cannot see them early.</li>
+<li><strong>Should TotD take the token-derived seed now?</strong> <em>Recommend yes, as a stopgap.</em> It removes the
+   interim "online plays the stock seed" with no Phoenix change, and drops out when the host's own
+   params arrive.</li>
+<li><strong>Who owns the Steam lobby key?</strong> The SteamLobby is demo code. <em>Recommend</em> documenting the key
+   and offering the helpers, not moving the lobby into a module as part of this card.</li>
+<li><strong>Is the card done when TotD reads the seed on a phone, or after phases 1 and 2?</strong>
+   <em>Recommend</em> phases 1 to 4: the card is not done until a phone reads the
+   seed.</li>
+</ol>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Phoenix at <code>84e60dcd</code>:</li>
+<li><code>modules/Phoenix.Net/Phoenix.Net.ENet/</code>: <code>ENetLobby.{h,cpp}</code>, <code>ENetTransport.{h,cpp}</code> (probe
+    answer), <code>ENetProbe.cpp</code></li>
+<li><code>modules/Phoenix.Net/Phoenix.Net.Sim/LockstepDriver.{h,cpp}</code></li>
+<li><code>modules/Phoenix.Net/Phoenix.Net.FFI/LockstepDriver.{h,cpp}</code></li>
+<li><code>modules/Phoenix.Net/Phoenix.Net.Unity/NetLobby.cs</code></li>
+<li><code>modules/Phoenix.Net/Phoenix.Net.ENet.Tests/</code>: <code>test_lobby.cpp</code>, <code>test_ffi.cpp</code></li>
+<li><code>modules/Phoenix.Sim/Phoenix.Sim/</code>: <code>Session.{h,cpp}</code>, <code>Worlds.cpp</code>,
+    <code>Determinism/{Recording.h,SessionRecorder.cpp,PlaybackTransport.cpp,SessionState.{h,cpp}}</code></li>
+<li><code>modules/Phoenix.Sim/Phoenix.Sim.FFI/Sessions/SessionInstance.{h,cpp}</code>,
+    <code>modules/Phoenix.Sim/Phoenix.Sim/Sessions/SessionInstance.cpp</code></li>
+<li><code>demos/RTS/PhoenixEngine/src/</code>: <code>Sessions/{NetworkGameService.cpp,RejoinTicket.{h,cpp},SteamLobby.cpp}</code>,
+    <code>Launch/LaunchOptions.cpp</code></li>
+<li>The FR-149 card: https://trello.com/c/RHthcQtc</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../browser-multiplayer/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Browser Multiplayer">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Browser Multiplayer
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lds-polymorphic-inline-objects/" class="md-footer__link md-footer__link--next" aria-label="Next: Polymorphic Inline Objects in LDS">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Polymorphic Inline Objects in LDS
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

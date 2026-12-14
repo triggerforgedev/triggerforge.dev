@@ -1,0 +1,4026 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/projects/rts-demo/">
+      
+      
+        <link rel="prev" href="../cinder/">
+      
+      
+        <link rel="next" href="../unity/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>RTS Demo - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-rts-demo" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RTS Demo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it is">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-app-module-what-actually-gets-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app module: what actually gets registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#launch-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Launch options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network games
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network games">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steam-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam games
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pathfinding-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pathfinding maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scale-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scale maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-layout-demosrtsphoenixenginesrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source layout (demos/RTS/PhoenixEngine/src/)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-whats-in-the-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content: what's in the box
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it exercises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-and-running-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building and running it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unity-host-demosrtsunity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unity host (demos/RTS/Unity)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unreal-host-demosrtsunreal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unreal host (demos/RTS/Unreal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it is
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="What it is">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-app-module-what-actually-gets-registered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The app module: what actually gets registered
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#launch-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Launch options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#network-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network games
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Network games">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#steam-games" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Steam games
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pathfinding-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pathfinding maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#scale-maps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scale maps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-layout-demosrtsphoenixenginesrc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source layout (demos/RTS/PhoenixEngine/src/)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#content-whats-in-the-box" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Content: what's in the box
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-it-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it exercises
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#building-and-running-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Building and running it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unity-host-demosrtsunity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unity host (demos/RTS/Unity)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-unreal-host-demosrtsunreal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Unreal host (demos/RTS/Unreal)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="the-rts-demo">The RTS Demo<a class="headerlink" href="#the-rts-demo" title="Permanent link">&para;</a></h1>
+<p>The RTS demo (<code>demos/RTS</code>) is one game built on <code>Phoenix.RTS</code>, shown on each engine Phoenix has glue
+for. Its simulation (<code>demos/RTS/RTSDemo.Sim</code>: the Features and handlers it runs, in one order) and
+its data (<code>demos/RTS/Data</code>: catalogs, worlds, sessions, Lua) are shared, so every host runs the same
+game, and each engine is a host of its own beside them. This page is about the Phoenix Engine host, <code>RTSDemo</code>
+(<code>demos/RTS/PhoenixEngine</code>): the custom-engine case, showing what a studio with its own engine
+writes to put Phoenix in it. Its <a href="#the-unity-host-demosrtsunity">Unity</a> and
+<a href="#the-unreal-host-demosrtsunreal">Unreal</a> hosts are below.</p>
+<p>RTSDemo is a playable RTS sandbox built on the Phoenix stack: a real executable with a sim, a HUD, a minimap, unit selection, an editor, network games and Lua-scriptable content, all wired through the same public APIs a third-party host would use. <a href="../">Integration Projects</a> frames it as the question <em>"Does all of this actually work together, in a real playable game?"</em></p>
+<hr />
+<h2 id="what-it-is">What it is<a class="headerlink" href="#what-it-is" title="Permanent link">&para;</a></h2>
+<p><code>demos/RTS/PhoenixEngine/CMakeLists.txt</code> builds the app through <code>phx_add_game(RTSDemo SOURCES ...)</code> - the shared helper documented in <a href="../phoenix-engine/#how-a-game-builds-on-it">Phoenix Engine</a>, not a bespoke <code>main()</code>. On top of that it links:</p>
+<div class="highlight"><pre><span></span><code>Phoenix.Sim
+Phoenix.Blackboard.Sim
+Phoenix.Events.Sim
+Phoenix.Debug.Sim
+Phoenix.Tasks.Sim
+Phoenix.ECS.Sim
+Phoenix.LDS.Sim
+Phoenix.Nav.Sim
+Phoenix.NavGrid.Sim
+Phoenix.Strings.Sim
+Phoenix.Physics.Sim
+Phoenix.Steering.Sim
+Phoenix.Actor.Sim
+Phoenix.Lua.Sim
+Phoenix.RTS.Sim
+Phoenix.Script.Sim
+RTSDemo.Sim
+Phoenix.Tracy / Tracy::TracyClient
+Phoenix.ECS.Engine
+Phoenix.Debug.Engine
+Phoenix.Actor.Engine
+Phoenix.RTS.Engine
+</code></pre></div>
+<p>That's most of the <code>Phoenix.*.Sim</code> feature stack in one binary: ECS, LDS, physics, steering, navigation, events, scripting, RTS gameplay, and Tracy-backed profiling (<code>TRACY_ENABLE</code> / <code>PHX_PROFILE_ENABLE</code> are compiled in) - plus the runtime glue of the modules whose entities it renders. The modules' editor glue (<code>Phoenix.ECS.Engine.Editor</code>, <code>Phoenix.Blackboard.Engine.Editor</code>, <code>Phoenix.Tasks.Engine.Editor</code>, <code>Phoenix.RTS.Engine.Editor</code>) is linked with <code>phx_force_load</code>, since each registers its panels and inspector sections from static initializers.</p>
+<p><code>Phoenix.Engine</code> is always, and <code>Phoenix.Sim</code>, <code>Phoenix.Actor.Sim</code> and <code>Phoenix.RTS.Sim</code> are, in a static build, linked with <code>/WHOLEARCHIVE</code> (MSVC) / <code>-force_load</code> (Apple) / <code>--whole-archive</code> (else) (a shared build loads those DLLs whole anyway). These libraries rely on static self-registration - component factories, reflected types, ability/effect handlers - that runs via global constructors. A normal link only pulls in object files that satisfy an unresolved symbol, so a translation unit whose only job is "register myself in a static map" gets dead-stripped; whole-archiving forces every object file in, at the cost of a larger binary. This is the same reason <code>tests/</code> targets that touch RTS content need the equivalent linker flags.</p>
+<p>The app also drives shader compilation (<code>Phoenix.Engine.ShaderGen</code>, gated by <code>PHX_BUILD_SHADERTOOLS</code>) and a Lua-to-WASM content build (<code>add_lua_wasm_script</code>, feeding <code>modules/Phoenix.Lua/Phoenix.Lua.Sim/Phoenix.d.lua</code>) as part of its own build, and stages the game's modules' data (<code>phx_stage_module_data</code>) into <code>demos/RTS/Data/Modules</code>. The ENet and Steam network games are compiled in only where those transports exist (see <a href="#network-games">Network games</a>).</p>
+<h3 id="the-app-module-what-actually-gets-registered">The app module: what actually gets registered<a class="headerlink" href="#the-app-module-what-actually-gets-registered" title="Permanent link">&para;</a></h3>
+<p><code>demos/RTS/PhoenixEngine/src/RTSDemoModule.cpp</code> is the <code>IAppModule</code> root. Its <code>Register()</code> is short and concrete - this is the real service list, not a paraphrase:</p>
+<div class="highlight"><pre><span></span><code><span class="n">builder</span><span class="p">.</span><span class="n">RegisterModule</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">SDLAppServiceModule</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTSGame</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">PlayerControllerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">OrderMarkerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">PlayerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">PlayerSelectionService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">SelectionRingService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">MinimapService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">StartupLoadService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RefusalMessageService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="c1">// with network support: NetworkGameService, NetworkStallService, NetworkStatusService</span>
+<span class="c1">// with ENet: RejoinPromptService;  with Steam: SteamService</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">Logger</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"./Phoenix.log"</span><span class="p">).</span><span class="n">As</span><span class="o">&lt;</span><span class="n">ILogger</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="cp">#ifndef __EMSCRIPTEN__</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">TaskPoolExecutorService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">AppProfilerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="cp">#endif</span>
+</code></pre></div>
+<p><code>SDLAppServiceModule</code> (from the <a href="../phoenix-engine/">Phoenix Engine</a>) pulls in windowing, SDL_GPU rendering, Cinder, and the Dear ImGui editor; everything after it is game-specific: the <code>RTSGame</code> (<code>Phoenix::Engine::SDLGame</code> subclass) driving the console/HUD/minimap/portrait wiring, player and selection tracking, order markers, refusal messages, the minimap render service, and the startup loading screen. <code>TaskPoolExecutorService</code>/<code>AppProfilerService</code> are registered - and destroyed - around the sim thread's lifetime deliberately: a code comment on the registration calls out that <code>PhoenixMain</code> resolves <code>IParallelExecutor</code>/<code>IProfiler</code> before <code>Application</code> specifically so the reverse-resolution-order teardown in <code>ServiceContainer</code> tears them down <em>after</em> every session's sim thread has stopped submitting work or emitting profiling zones - a real lifetime hazard the app had to get right, not a hypothetical one.</p>
+<p>A second <code>IAppModule</code>, <code>SessionModule</code> (<code>src/Sessions/SessionModule.cpp</code>), sets <code>SessionDriverService::SetSessionArgsFactory</code> so every session the game makes is built the same way: <code>RTSDemo::RegisterFeatures</code> (<code>demos/RTS/RTSDemo.Sim/RTSDemoFeatures.cpp</code>, the one place the game's Features, ability handlers, effect handlers and response handlers are registered, shared by every host of the demo) and the session config and map the command line names (see <a href="#launch-options">Launch options</a>). Unless a network game or a rejoin offer comes first, it then starts a local game: one human seat (player 1), started on its sim thread, and plays the <code>--replay</code> recording if one is given. A third module, <code>SceneModule</code>, registers <code>SDLSceneManager</code> and the game's <code>WorldInstanceSceneFactory</code>, which gives each world's <code>Phoenix::Engine::SDLScene</code> its systems - the modules' sync systems, the engine's actor/scene-graph/animation systems, and the game's own presentation and selection systems (the order is in <a href="../phoenix-engine/#the-scene-factory">Phoenix Engine</a>).</p>
+<h3 id="launch-options">Launch options<a class="headerlink" href="#launch-options" title="Permanent link">&para;</a></h3>
+<p><code>PhoenixMain</code> keeps the command line (<code>Phoenix::Engine::CommandLine</code>). The game reads its options once, into <code>LaunchOptions</code> (<code>src/Launch/</code>), which <code>SessionModule</code> and <code>NetworkGameService</code> start from; the engine reads its own:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--map &lt;name&gt;</code></td>
+<td>Starts on that map: the world config <code>Data/Worlds/&lt;name&gt;.json</code>, in place of the one the session config names. The name's case doesn't matter. A name that isn't a map logs the maps there are and quits.</td>
+</tr>
+<tr>
+<td><code>--replay &lt;file&gt;</code></td>
+<td>Opens a recording once the session is up, and plays it at normal speed. The path is relative to the working directory, e.g. <code>Replays/NavMaze.phxr</code>.</td>
+</tr>
+<tr>
+<td><code>--edit</code></td>
+<td>Starts with the editor showing rather than the game, the session running. F10 swaps them either way.</td>
+</tr>
+<tr>
+<td><code>--session &lt;config&gt;</code></td>
+<td>Starts from <code>Data/&lt;config&gt;.json</code> instead of <code>DefaultSession</code>: a session's features and their settings.</td>
+</tr>
+<tr>
+<td><code>--automation [port]</code></td>
+<td>Serves the app's automation tools to an agent, as an MCP server on <code>127.0.0.1</code> (port 8765 by default).</td>
+</tr>
+<tr>
+<td><code>--host &lt;port&gt; --players &lt;n&gt;</code></td>
+<td>Hosts a network game: waits on the port until <code>n</code> players in all are in, then starts.</td>
+</tr>
+<tr>
+<td><code>--join &lt;host&gt;:&lt;port&gt;</code></td>
+<td>Joins the network game hosted there.</td>
+</tr>
+<tr>
+<td><code>--steam-host --players &lt;n&gt;</code></td>
+<td>Hosts a Steam game: opens a Steam lobby, shows its id, and starts once <code>n</code> players in all are in.</td>
+</tr>
+<tr>
+<td><code>--steam-join &lt;lobby&gt;</code></td>
+<td>Joins the Steam game in that lobby.</td>
+</tr>
+<tr>
+<td><code>--input-delay &lt;ticks&gt;</code></td>
+<td>In a network game, the ticks from a click to the tick it applies on to start with (default 8, an eighth of a second); the game then fits it to the players' round trips.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="network-games">Network games<a class="headerlink" href="#network-games" title="Permanent link">&para;</a></h3>
+<p>With <code>--host</code> or <code>--join</code>, the game doesn't start alone: <code>NetworkGameService</code> (<code>src/Sessions/NetworkGameService.cpp</code>) opens an <code>ENetLobby</code>, and the loading screen counts the players in. Once all are, every peer makes the same session - a human seat per player, in the order they joined, the host's first - and hands it to a <code>LockstepDriver</code> over an <code>ENetTransport</code> on the port it used for the lobby, before the session takes a step. Each plays the seat the lobby gave it. The game's tools need nothing new: they queue input through <code>SessionInstance::EnqueueAction</code>, which hands it to the driver. Only builds with the ENet transport and its LAN parts (<code>PHX_BUILD_ENET</code> with <code>PHX_NET_LAN</code>, both on in the native presets) have these direct games, and rejoining them.</p>
+<p>Two on one machine, each from <code>demos/RTS/PhoenixEngine</code>, on the map made for it - a squad each, player 1 in the west and player 2 in the east:</p>
+<div class="highlight"><pre><span></span><code>RTSDemo --session DuelSession --host 27015 --players 2
+RTSDemo --session DuelSession --join 127.0.0.1:27015
+</code></pre></div>
+<p>Each window shows the game as its own player sees it: its squad as the player's, the other as an enemy, and selection rings for its own selection only. The default map gives player 1 only the tower, the waves going to players 2 to 10, so there is little there to order about.</p>
+<p>Peers must run the same session and the same simulation data - everything under <code>demos/RTS/Data</code> - and a joiner whose differ is turned away. Orders apply an input delay late, but the game answers a click at once: a ring marks where an order was given - green to go, red to attack - and a selection shows as soon as it's made, held until the simulation's agrees (<code>OrderMarkerService</code>, <code>PlayerSelectionService::PredictPrimarySelection</code>).</p>
+<p>Lockstep steps a tick only once every player's turn for it is in, so one player's hang holds everyone. <code>NetworkStallService</code> (<code>src/Hud/NetworkStall/</code>) says so: after a second of waiting it names the players waited for and counts the wait, and after five it offers a button to go on without them, which drops them for every player left (30 seconds for a player still loading, before the first tick). It also tells a player the game is over for them - the others went on without them, or their game went out of sync - where the game used to just stop. A peer unheard from for ten seconds is dropped without anyone asking, by the transport.</p>
+<p>That cuts both ways: a player whose game hung for longer than that comes back to a transport that has given up on everyone else too. The driver is told the transport's limit (<code>LockstepConfig::AwayMicros</code>), and one not updated for that long takes itself for the one dropped rather than the others for the ones who left, so that player is told the game went on without them.</p>
+<h4 id="steam-games">Steam games<a class="headerlink" href="#steam-games" title="Permanent link">&para;</a></h4>
+<p>With <code>--steam-host</code> or <code>--steam-join</code>, players are gathered in a Steam lobby rather than at an address, and the game goes through Valve's relays, so anyone can join anyone behind any NAT. The host's loading screen shows the lobby's id; a joiner gives it to <code>--steam-join</code>, or picks <strong>Join Game</strong> on a Steam friend who is hosting - Steam then launches RTSDemo with <code>+connect_lobby &lt;lobby&gt;</code>. A joiner whose build or simulation data differs from the host's leaves the lobby again. Once the lobby is full, the host writes down every player's Steam user in order, and each peer plays over a <code>SteamTransport</code> (<code>modules/Phoenix.Net/Phoenix.Net.Steam/</code>) made from that list; everything else is as above. Steam games keep no rejoin ticket yet.</p>
+<p>The Steam client must be running and signed in, and each player needs an account of their own: two players on one machine need a second machine or a virtual one, such as Windows Sandbox, signed in to another account. Only builds with the Steamworks SDK have Steam games (see <a href="../../getting-started/#steam-optional">Getting Started</a>); they run as Valve's test app, Spacewar (480).</p>
+<p>A player can come back into a game they left - after a crash, or after being dropped and closing the window - by launching RTSDemo again. Every network game keeps a rejoin ticket under the user's preferences directory (<code>Rejoin/</code> in SDL's pref path for <code>Phoenix/RTSDemo</code>), held while the game is played. A launch that starts nothing else - no <code>--host</code>, <code>--join</code>, <code>--map</code>, <code>--replay</code> or <code>--edit</code> - has <code>RejoinPromptService</code> (<code>src/Sessions/RejoinPromptService.cpp</code>) ask each ticket's peers, while the assets load, whether the game still runs. If one does, the player is asked: <strong>Rejoin</strong> makes the session as the game made it and takes it up as the peer they were, behind the loading screen until their seat is back; <strong>Abandon</strong> forgets the game, which is never offered again. The players left see the seat play again; its units stood idle meanwhile. A game nobody answers for, or one this build or its data can't play, is forgotten without asking. The seat is held as long as the others play on.</p>
+<p>A recording opens only into a world whose block layout matches the one it was recorded from. The log (<code>Phoenix.log</code>) records whether the replay opened, and why not if it didn't.</p>
+<p>A running game can open recordings too, each in a session of its own with its own editor tab, leaving the game's session alone:</p>
+<ul>
+<li><strong>File &gt; Open Replay...</strong> in the editor picks a <code>.phxr</code> file with the system's file dialog.</li>
+<li><strong>Drop a <code>.phxr</code> file on the window.</strong> If the game is showing, the editor opens, since that's where the replay's tab is.</li>
+</ul>
+<p>These sessions are built the way the game builds its own (<code>SessionDriverService::SetSessionArgsFactory</code>, which <code>SessionModule</code> sets), and are driven only by their recording. Each holds a full world until the app exits: their tabs can't be closed.</p>
+<h3 id="pathfinding-maps">Pathfinding maps<a class="headerlink" href="#pathfinding-maps" title="Permanent link">&para;</a></h3>
+<p>Each is a world config and script under <code>Data/Worlds/</code>, started with <code>--map</code>, e.g. <code>--map NavMaze</code>. A map changes only which world config the session's one world type, <code>DefaultWorld</code>, loads (<code>SessionCtorArgs::CustomConfig</code>, merged over the session config), so a recording made on one of them opens in the game however it was started. The headless harness takes <code>--map</code> too. The maps are:</p>
+<table>
+<thead>
+<tr>
+<th>Map</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NavWalls</code></td>
+<td>Two squads swap sides through gaps in staggered walls, each sharing one planned path.</td>
+</tr>
+<tr>
+<td><code>NavMaze</code></td>
+<td>A closed serpentine walked end to end by infantry and cavalry.</td>
+</tr>
+<tr>
+<td><code>NavForest</code></td>
+<td>Walkers wander between random points in a forest of round trees. Points inside a tree give partial paths.</td>
+</tr>
+<tr>
+<td><code>NavGates</code></td>
+<td>A wall whose gates open and close on a cycle. When every gate is shut, paths go partial and walkers stop at the wall.</td>
+</tr>
+<tr>
+<td><code>NavSizes</code></td>
+<td>A slot only infantry fit through. Cavalry go the long way round, on the same grid.</td>
+</tr>
+<tr>
+<td><code>NavCrossing</code></td>
+<td>Units getting out of each other's way: opposing squads walking through each other, pairs passing in a corridor, and a column whose own side steps aside for it.</td>
+</tr>
+</tbody>
+</table>
+<p>Record one headless with the harness, then play it in the game:</p>
+<div class="highlight"><pre><span></span><code>Phoenix.Harness --data demos/RTS/Data --map NavMaze --ticks 7680 --record demos/RTS/PhoenixEngine/Replays/NavMaze.phxr --record-state --snapshot-every 320
+RTSDemo --replay Replays/NavMaze.phxr        # working directory demos/RTS/PhoenixEngine
+</code></pre></div>
+<p><code>--record-state</code> stores the state each tick, so the game restores it rather than re-simulating, and can seek. Without it, the recording holds only actions and opens only in a session that hasn't ticked.</p>
+<p>The world's debug drawing (obstacles, the grid's blocked cells, each walker's next two waypoints) is drawn into the scene by <code>Phoenix.Debug.Engine</code>'s <code>DebugRenderSystem</code>, live and in replays alike.</p>
+<h3 id="scale-maps">Scale maps<a class="headerlink" href="#scale-maps" title="Permanent link">&para;</a></h3>
+<p>For measuring what a tick costs as the unit count grows. Each puts two armies on either side of a long wall with seven gaps in it, on a 1024 by 1024 grid (512 units across) with a 2048-path cache. One script, <code>Worlds/Scale/script.lua</code>, serves them all; each map sets its army size and mode through <code>FeatureLua</code>'s globals.</p>
+<table>
+<thead>
+<tr>
+<th>Map</th>
+<th>Units</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Scale300</code>, <code>Scale1k</code>, <code>Scale2k</code>, <code>Scale5k</code>, <code>Scale10k</code>, <code>Scale20k</code></td>
+<td>300 to 20,000</td>
+<td>Both armies are one player's. A second in, and every minute after, each marches to the other's side through the gaps: pathfinding, steering and avoidance at scale.</td>
+</tr>
+<tr>
+<td><code>Scale300CoarseToFine</code>, <code>Scale300KeepHeading</code>, <code>BattleCoarseToFine</code>, <code>BattleKeepHeading</code></td>
+<td>300, <code>Battle</code>'s</td>
+<td><code>Scale300</code> and <code>Battle</code> with <code>FeatureSteering</code>'s <code>avoidance_sweep</code> set, for measuring the heading sweeps and checking they replay the same on every platform.</td>
+</tr>
+<tr>
+<td><code>ScaleBattle2k</code>, <code>ScaleBattle10k</code></td>
+<td>2,000 and 10,000</td>
+<td>The armies are enemies and find each other across the field, with no orders, as in <code>Battle</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Measure one headless in Release, with timings and, for where the time goes, a profile:</p>
+<div class="highlight"><pre><span></span><code>Phoenix.Harness --data demos/RTS/Data --map Scale10k --ticks 640 --workers 8 --timings
+Phoenix.Harness --data demos/RTS/Data --map Scale1k --ticks 400 --workers 8 --profile scale.phxcap
+python build/phxcap.py ticks scale.phxcap --slowest 3
+</code></pre></div>
+<p><code>demos/RTS/Data/Modules</code> is staged by a build that includes the demo (<code>PHX_BUILD_ENGINE</code>). A build
+without it, such as <code>linux-ci</code>, has none there: the harness refuses such a <code>--data</code>, because a run
+against it differs from every platform that has the modules. Point <code>--data</code> at the <code>Data/</code> beside
+the harness, or at a copy of <code>demos/RTS/Data</code> with <code>Modules/</code> copied in.</p>
+<hr />
+<h2 id="source-layout-demosrtsphoenixenginesrc">Source layout (<code>demos/RTS/PhoenixEngine/src/</code>)<a class="headerlink" href="#source-layout-demosrtsphoenixenginesrc" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Cinder/</code></td>
+<td>Cinder view-models for the debug/dev tooling - <code>EntityVM</code> (ECS entity inspector), <code>LDSObjectVM</code>/<code>LDSRecordVM</code> (browse LDS objects and records by path)</td>
+</tr>
+<tr>
+<td><code>Editor/</code></td>
+<td><code>RTS2EditorModule</code>, <code>SpawnEntityTool</code> - the game's own editor additions</td>
+</tr>
+<tr>
+<td><code>Game/</code></td>
+<td><code>RTSGame</code> (the <code>SDLGame</code> subclass driving console, minimap-drag, command-slot clicks), <code>PlayerController</code>, <code>PlayerControllerService</code>, <code>OrderMarkerService</code>, and <code>Tools/</code> (<code>SelectTool</code>, <code>IssueCommandTool</code>, <code>PlayerTool</code> and their behaviors)</td>
+</tr>
+<tr>
+<td><code>Hud/</code></td>
+<td>The in-game console, one view-model/widget pair per panel - <code>Console/</code>, <code>Portrait/</code>, <code>SelectionPanel/</code>, <code>FocusedUnit/</code>, <code>CommandPanel/</code>, <code>Commands/</code>, <code>Unit/</code>, <code>Vitals/</code>, <code>Minimap/</code>, <code>Tooltip/</code>, <code>Icon/</code> - plus <code>Minimap/MinimapService</code>, and the network and notice overlays <code>NetworkStall/</code>, <code>NetworkStatus/</code>, <code>RefusalMessage/</code> and <code>RejoinPrompt/</code></td>
+</tr>
+<tr>
+<td><code>Launch/</code></td>
+<td><code>LaunchOptions</code> - the command-line options the game reads</td>
+</tr>
+<tr>
+<td><code>Loading/</code></td>
+<td><code>StartupLoadService</code> - drives the splash/loading screen and async content preload</td>
+</tr>
+<tr>
+<td><code>Players/</code></td>
+<td><code>PlayerService</code></td>
+</tr>
+<tr>
+<td><code>Profiler/</code></td>
+<td><code>AppProfilerService</code> (Tracy wiring)</td>
+</tr>
+<tr>
+<td><code>Scene/</code></td>
+<td><code>SceneModule</code>, <code>WorldInstanceSceneFactory</code> - bridges a sim <code>WorldInstance</code> into a renderable <code>Phoenix::Engine::SDLScene</code>; <code>UnitPresentationSystem</code> (each unit's team color, selection ring, and minimap blip), <code>UnitMinimapProxy</code></td>
+</tr>
+<tr>
+<td><code>Selection/</code></td>
+<td><code>SelectionComponent</code>, the ring decal under a selected or hovered unit, and <code>SelectionRingService</code>, which keeps its per-player bits current from <code>PlayerSelectionService</code> (<code>Phoenix.RTS.Engine</code>)</td>
+</tr>
+<tr>
+<td><code>Sessions/</code></td>
+<td><code>SessionModule</code> (session args and the local game), <code>NetworkGameService</code>, <code>RejoinTicket</code> and <code>RejoinPromptService</code>, <code>SteamService</code> and <code>SteamLobby</code></td>
+</tr>
+</tbody>
+</table>
+<p>The console is the WC3-style bottom-center HUD: a live minimap, an animated portrait of the primary selected unit, a row of selected-unit icons and vitals, and a command grid wired to issue orders. <code>RTSGame</code> owns the <code>ConsoleVM</code>/<code>ConsoleWidget</code> pair at the root and handles the interactions that cross into gameplay - portrait click, minimap drag, command-slot clicks - while each panel below it is its own view-model/widget pair. The portrait is an isolated single-actor scene rendered to a dedicated viewport and sampled into the console via a <code>Cinder::ViewportWidget</code> - a render-target-into-UI composition, not a sprite. Vitals bars, command-grid enabled state, and portrait animation are all ticked live against sim state read through the world view. This is a full HUD built on Cinder (<a href="../cinder/">Cinder UI</a>) driving a real game loop, not a mockup.</p>
+<hr />
+<h2 id="content-whats-in-the-box">Content: what's in the box<a class="headerlink" href="#content-whats-in-the-box" title="Permanent link">&para;</a></h2>
+<p><code>Data/DefaultSession.json</code> points <code>FeatureLDS</code> at <code>./Catalogs/Core/Catalog.json</code>; the single world (<code>DefaultWorld</code>) loads from <code>./Worlds/DefaultWorld.json</code>, whose script spawns a tower and then waves of units from the roster. The sessions are <code>DefaultSession</code>, <code>DuelSession</code>, <code>BattleSession</code>, and one per pathfinding map. The demo's catalog (<code>Data/Catalogs/Core/</code>) depends on the <code>Phoenix.RTS</code> catalog, so its <code>Objects/</code> holds only what the demo adds: <code>Units/</code> (one folder per unit with its weapon, actor, projectile and effect objects) and <code>Projectiles/</code>. The LDS types (<code>Unit</code>, <code>Buff</code>, <code>Cooldown</code>, <code>TagFilter</code>, <code>TargetFilter</code>, the <code>Effect*</code> and <code>Ability</code> types, ...) and the shared objects (the move, stop, hold-position and attack abilities and their buttons, the health vital, the stats, the base weapons, minimap icons) come from <code>modules/Phoenix.RTS/Phoenix.RTS.Data</code>.</p>
+<p><strong>The unit roster is 26 units</strong> under <code>Objects/Units/</code>:</p>
+<div class="highlight"><pre><span></span><code>Archer, Commander, Crossbowman, Halberdier, HeavyCavalry, HeavyInfantry,
+HeavySwordsman, HighPriest, King, LightCavalry, LightInfantry, Mage,
+MountedKing, MountedKnight, MountedMage, MountedPaladin, MountedPriest,
+MountedScout, Paladin, Peasant, Priest, Scout, Settler,
+Spearman, Swordsman, Tower
+</code></pre></div>
+<p>It is a medieval-fantasy roster: worker units (<code>Peasant</code>, <code>Settler</code>), a static defensive structure (<code>Tower</code>), a leader unit with a mounted variant (<code>King</code>/<code>MountedKing</code>), and light and heavy infantry, cavalry, ranged and caster lines. Each unit is a small LDS object inheriting from <code>Unit</code> with <code>armor</code>, <code>movement</code>, <code>placement</code>, a <code>vitals</code> entry (<code>starting</code>/<code>max</code>/<code>regen</code>), a <code>weapons</code> list, and a <code>commands</code> array binding abilities to HUD grid slots. For example <code>Peasant.json</code> is 50 HP and <code>King.json</code> is 250 HP with 20 armor, each with the same move, stop, hold, attack and patrol commands. The shipped units' weapons use <code>EffectDamage</code> and <code>EffectLaunchProjectile</code> objects (for example <code>Archer_Weapon_EffectDamage.json</code> and <code>Archer_Weapon_EffectLaunchProjectile.json</code>) that run every time a unit attacks. The shipped content has no per-unit ability kits, resources or level data.</p>
+<p><code>RTSDemo::RegisterFeatures</code> registers more than the shipped content uses: the buff, stats, weapons, auto-fire, resources, unlocks, events and expression features, and the staged-ability, research and effect handlers (<code>EffectApplyBuff</code>, <code>EffectSearchArea</code>, <code>EffectHeal</code>, <code>EffectPersistent</code>, <code>EffectSwitch</code>, ...) described in <a href="../../sim/gameplay-rts/">RTS Gameplay</a> and <a href="../../sim/abilities-and-effects/">Abilities and Effects</a>. A game authors content against them as data.</p>
+<hr />
+<h2 id="what-it-exercises">What it exercises<a class="headerlink" href="#what-it-exercises" title="Permanent link">&para;</a></h2>
+<p>Unit tests validate a subsystem in isolation. RTSDemo exercises the seams between subsystems in a real, interactive game:</p>
+<ul>
+<li><strong>Sim to host bridge under a live game loop.</strong> <code>WorldInstanceSceneFactory</code> and the module glue's sync systems pull ECS and selection state from a running <code>WorldInstance</code> into an EnTT-backed render scene every frame.</li>
+<li><strong>A full HUD</strong>, built on Cinder, reading live vitals and selection state off the sim and issuing orders back into it (<code>FeatureOrders</code>) via UI clicks.</li>
+<li><strong>Lua scripting end to end</strong>: <code>FeatureLua</code> and <code>FeatureScript</code> are registered on the session, and the build compiles Lua content to WASM (<code>add_lua_wasm_script</code>) as part of the app's own CMake target.</li>
+<li><strong>Dev tooling in the same binary</strong>: the <code>Cinder/</code> view-models (<code>EntityVM</code>, <code>LDSObjectVM</code>, <code>LDSRecordVM</code>) browse live ECS entities and LDS catalog objects and records by path while the game runs, and the editor's panels and the <code>--automation</code> MCP server run against the same app.</li>
+<li><strong>Tracy profiling compiled in</strong> (<code>TRACY_ENABLE</code>, <code>AppProfilerService</code>), with a lifetime ordering around sim-thread shutdown that only a real app tearing down a real sim thread exercises.</li>
+</ul>
+<hr />
+<h2 id="building-and-running-it">Building and running it<a class="headerlink" href="#building-and-running-it" title="Permanent link">&para;</a></h2>
+<p>See <a href="../../getting-started/">Getting Started</a> for prerequisites and build steps. Short version:</p>
+<div class="highlight"><pre><span></span><code><span class="p">.\</span><span class="n">build</span><span class="p">\</span><span class="n">build_cli</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Target</span> <span class="n">RTSDemo</span> <span class="n">-Config</span> <span class="n">Release</span>
+<span class="nb">cd </span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span>
+<span class="p">..\..\..\.</span><span class="n">build</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">RTSDemo</span><span class="p">.</span><span class="n">exe</span>
+</code></pre></div>
+<p>The <code>windows</code> CMake preset enables <code>PHX_BUILD_ENGINE</code>, and <code>PHX_BUILD_DEMOS</code> defaults on, so <code>RTSDemo</code> builds by default alongside the library targets.</p>
+<h2 id="the-unity-host-demosrtsunity">The Unity host (<code>demos/RTS/Unity</code>)<a class="headerlink" href="#the-unity-host-demosrtsunity" title="Permanent link">&para;</a></h2>
+<p>The same game in Unity 6000.5: the same data, read from <code>demos/RTS/Data</code> in the Editor, with
+Unity doing the rendering, input and UI through the <a href="../unity/">Unity glue</a>. Before it opens:</p>
+<ol>
+<li><strong>Deploy the plugin.</strong> It isn't committed (it's built, not authored):
+   <code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unity --manifest demos/RTS/Unity/phoenix-manifest.json --deploy demos/RTS/Unity</code>.</li>
+<li><strong>Link the art.</strong> The models and animations are a licensed pack (<code>ToonyTinyPeople</code>), never
+   committed. The Unity host needs the pack as the old Unity demo project (<code>PhoenixTestProject</code>)
+   edited it - stripped prefabs, cavalry root-motion fixes, generated animator controllers - so
+   link that project's <code>Assets/ToonyTinyPeople</code> in at <code>Assets/ToonyTinyPeople</code> (<code>mklink /J</code>). A
+   fresh import from the Asset Store lacks those edits, and the Phoenix Engine host's copy has no
+   <code>.meta</code> files, so every reference to it would break.</li>
+</ol>
+<p>A player build carries the game's data in <code>StreamingAssets/PhoenixData</code>
+(<code>Assets/Scripts/Editor/GameDataBuild.cs</code> copies it before each build), and opens on Unity's
+splash screen: Unity's logo, then the Phoenix Engine host's splash art (<code>Assets/PhoenixSplash.png</code>)
+on that host's loading backdrop. <code>Assets/Tests</code> holds a play-mode smoke test: the scene plays, the
+waves spawn, and every unit gets a GameObject.</p>
+<h2 id="the-unreal-host-demosrtsunreal">The Unreal host (<code>demos/RTS/Unreal</code>)<a class="headerlink" href="#the-unreal-host-demosrtsunreal" title="Permanent link">&para;</a></h2>
+<p>The same game in Unreal Engine 5.5, through the <a href="../../proposals/unreal/">Unreal glue</a>: its session
+registers the demo's simulation (<code>RTSDemo::RegisterFeatures</code>, which the Phoenix SDK carries into
+the plugin) on <code>demos/RTS/Data</code>. To open it, deploy the plugin first; it isn't committed:
+<code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unreal --manifest demos/RTS/Unreal/phoenix-manifest.json --deploy demos/RTS/Unreal</code>.</p>
+<p>A packaged game, or one run with <code>-game</code>, opens on the Phoenix Engine host's splash art while
+Unreal starts: <code>Content/Splash/Splash.bmp</code>, made by <code>Scripts/MakeSplash.py</code> (plain Python with
+Pillow) from that host's <code>PhoenixSplash.png</code>, flattened onto its loading screen's backdrop, since
+Unreal's splash window draws no transparency and packaging stages only the <code>.bmp</code>.</p>
+<p><strong>Playing it.</strong> The project opens on <code>Maps/Duel</code> (ground, light and a player start, made from
+engine content by <code>Scripts/MakeDemoContent.py</code> and committed with its two materials in
+<code>Content/Presentation</code>, and the Phoenix Engine host's icons in <code>Content/Icons</code>; name the parts to
+remake, <code>-script="...\MakeDemoContent.py icons"</code>, so as not to lose changes made to the map in
+the editor). Play starts <code>RTSDemoGameMode</code>, the project's default: it starts the duel's
+session, draws each entity with <code>URTSDemoActorMapper</code>, moving it smoothly between sim ticks (the
+glue's interpolation, up to a tick behind the sim), and ends the session with play. The controls
+are the other hosts':</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left click / drag</td>
+<td>Selects a unit / the units in the box. Shift adds, Ctrl removes; a click on the ground clears.</td>
+</tr>
+<tr>
+<td>Right click</td>
+<td>The smart command: attack an enemy, follow a friend, move to the ground. Shift queues.</td>
+</tr>
+<tr>
+<td>Right drag</td>
+<td>Pans, holding the ground under the cursor.</td>
+</tr>
+<tr>
+<td>Wheel</td>
+<td>Zooms, 3 to 40 m.</td>
+</tr>
+<tr>
+<td>A / M, then left click</td>
+<td>Attacks or moves to the target or the ground. Shift keeps picking; right click or Esc cancels (in the editor's Play, Esc ends play instead).</td>
+</tr>
+<tr>
+<td>S / H</td>
+<td>Stop / hold position. The <code>StopAbility</code> and <code>HoldPositionAbility</code> objects and their HUD buttons exist, but <code>Phoenix.RTS.Sim</code> registers no command handler for either (<code>FeatureOrders</code> skips a command with no handler), so neither does anything on any host.</td>
+</tr>
+<tr>
+<td>Tab</td>
+<td>Plays the session's next seat: in the duel, the other squad.</td>
+</tr>
+</tbody>
+</table>
+<p>Along the bottom is the Unity host's panel, built in Slate (<code>SRTSDemoPanel</code>): the minimap, units
+as dots in their owners' colors and the camera's view outlined, a press or drag moving the camera;
+the focused unit's icon, name and health; a card for each selected unit, a click focusing its type;
+and the focused type's command card from the catalog (<code>commands</code>: ability, button icon, grid
+slot), a click issuing a command or picking its target, greyed where the units can't use it. A
+type without an icon shows its name.</p>
+<p>Selected units have a ring in their relationship's color, green for the local player's own and red
+for anyone else's, and a health bar; hurt units have one too. An order leaves a ring on the ground
+that shrinks away, green for a move and red for an attack. The camera looks along +Y from 56
+degrees up, showing the map as the Phoenix Engine host does, north up and east on the left: the
+glue maps the sim's x and y to Unreal's unflipped, and both are left-handed. Unity shows it
+mirrored, east on the right.</p>
+<p><strong>The art.</strong> <code>Scripts/ImportToony.py</code> imports the licensed pack from the Phoenix Engine host's
+copy (<code>demos/RTS/PhoenixEngine/Data/Content/ToonyTinyPeople</code>) into <code>Content/</code>, never committed,
+as the Phoenix Engine host's content uses it: each <code>Actors/*.asset</code> becomes a
+<code>URTSDemoActorVisual</code> at <code>/Game/Actors/&lt;name&gt;</code> (its mesh, team-colored material and clips),
+each model a skeletal mesh of its submeshes on one skeleton per FBX, or a static mesh. Clips
+have their travel taken out, so they play in place, and walks play at the pace the unit moves. Run it
+headless with the editor closed, from the repository root (both paths absolute: Unreal resolves
+relative ones against its own binaries):</p>
+<div class="highlight"><pre><span></span><code><span class="p">&amp;</span> <span class="s2">"C:\Program Files\Epic Games\UE_5.5\Engine\Binaries\Win64\UnrealEditor-Cmd.exe"</span> <span class="s2">"$PWD\demos\RTS\Unreal\RTSDemo.uproject"</span> <span class="n">-run</span><span class="p">=</span><span class="n">pythonscript</span> <span class="n">-script</span><span class="p">=</span><span class="s2">"$PWD\demos\RTS\Unreal\Scripts\ImportToony.py"</span> <span class="n">-unattended</span> <span class="n">-nullrhi</span>
+</code></pre></div>
+<p><code>--force</code> re-imports meshes, clips and textures as well; <code>--only Archer,Tower</code> limits it to some
+actors. Both go inside the script's quotes: <code>-script="...\ImportToony.py --only Archer,Tower"</code>.
+<code>URTSDemoActorMapper</code> finds an entity's visual by its catalog actor's <code>asset</code> path
+(<code>Actors/Archer.asset</code> is <code>/Game/Actors/Archer</code>); without the import, units are placeholder
+cylinders. Each skinned visual has a <code>chest</code> on its spine, where the data's arrows land
+(<code>impact.socket</code>). The mounted scout has no clips: its animation set names a <code>cavalry_archer</code> folder the
+pack lacks, on the Phoenix Engine too.</p>
+<p>Its automation tests (<code>RTSDemo.*</code>) play the <code>Duel</code> map in Play In Editor, play the duel, check a
+projectile's arc, and check that each arrow is last drawn where the sim last had it. The map test
+runs the game mode, camera, HUD and the controller's own key bindings: the camera starts over the
+local squad, Tab plays the other seat, A picks a target and Escape puts it down, and the squad,
+selected, has rings and walks where it's sent, leaving a marker. It checks the panel is on screen
+and what it shows (the selection, the focused type, its commands from the catalog, their icons),
+but drives no clicks at it. In the duel both
+squads spawn from Lua, each unit with its visual, chest and idle clip when the art is imported,
+the local player selects a unit and orders it across the field, and it walks there, facing the way
+it goes, its walk clip at its pace, drawn between ticks and never ahead of the sim.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../cinder/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Cinder UI">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Cinder UI
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../unity/" class="md-footer__link md-footer__link--next" aria-label="Next: Unity Integration">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Unity Integration
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

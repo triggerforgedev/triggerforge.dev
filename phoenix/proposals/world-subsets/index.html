@@ -1,0 +1,4196 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/world-subsets/">
+      
+      
+        <link rel="prev" href="../internet-safe-networking/">
+      
+      
+        <link rel="next" href="../vital-thresholds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Simulating a Subset of Worlds - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#simulating-a-subset-of-worlds" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simulating a Subset of Worlds
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-worlds-a-peer-doesnt-simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Worlds a peer doesn't simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-session-scope-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The session-scope rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-per-world-input-streams-in-the-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Per-world input streams in the driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-the-clock-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 The clock problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-entering-and-leaving-a-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Entering and leaving a world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-at-least-two-simulators-per-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 At least two simulators per world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-cross-world-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Cross-world events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-what-tower-of-the-dead-would-gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 What Tower of the Dead would gain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-the-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. The design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. The design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-worlds-a-peer-doesnt-simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 Worlds a peer doesn't simulate
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-session-scope-rule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The session-scope rule
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-per-world-input-streams-in-the-driver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Per-world input streams in the driver
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-the-clock-problem" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 The clock problem
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-entering-and-leaving-a-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Entering and leaving a world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#26-at-least-two-simulators-per-world" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.6 At least two simulators per world
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#27-cross-world-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.7 Cross-world events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#28-recordings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.8 Recordings
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#29-what-tower-of-the-dead-would-gain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.9 What Tower of the Dead would gain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="simulating-a-subset-of-worlds">Simulating a Subset of Worlds<a class="headerlink" href="#simulating-a-subset-of-worlds" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: not started</p>
+<p>Design only (#381), with a recommendation not to build it yet. Every peer simulates every world of its session.</p>
+</div>
+<p>Researched 2026-10-20 against Phoenix <code>origin/main</code> <code>4569a276</code> and Tower of the Dead <code>main</code>
+<code>82c5b66</code> (<code>docs/tech/m3-plan.md</code>, <code>docs/tech/hosted-multiplayer.md</code>, <code>docs/tech/linux-server.md</code>).</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A new page, not a section of <a href="../async-world-lifecycle/">Asynchronous World Lifecycle</a>.</strong> That
+  page is about when a world comes into existence and starts stepping, the same on every machine.
+  This one is about which machines step it, which is a lockstep-driver question. It depends on that
+  page for a world a peer starts simulating mid-session. It also depends on #296 (hosts creating N
+  worlds) and on #337 (a session with two worlds crashes today), and designs neither.</li>
+<li><strong>A world a peer doesn't simulate is address-only.</strong> It has an id, a type and its config, but no
+  buffer, no layout and no initialization. It isn't stepped, is sent no actions, and is not hashed,
+  recorded or captured. Creating a world stays session-scope, so world ids match on every peer.</li>
+<li><strong>Seats have a world scope, and the scope can change mid-game.</strong> A player walks from the
+  overworld into a dungeon that is world 2. The change is a lockstep input, applied on an agreed
+  tick. The entering peer gets the world's state from a peer that simulates it, or makes the world
+  fresh if nobody does yet. A peer that no longer needs a world drops its buffer.</li>
+<li><strong>The lockstep driver carries a turn stream per world.</strong> A seat's turns go to the peers that
+  simulate a world in its scope, and a peer waits only for the seats that reach its worlds. Hashes
+  are compared per world. There is one input delay for the whole session.</li>
+<li><strong>Every world is simulated by at least two peers.</strong> That is the anti-cheat rule. A server
+  counts as one. Without a server, another peer simulates a solo player's dungeon.</li>
+<li><strong>Session state depends on no world and on no action a peer might not receive.</strong> So the
+  session's handlers see only session-targeted actions. This is a correctness rule: today every
+  action passes through them (<code>Session::ApplySessionActions</code>). And a world's layout,
+  initialization and shutdown, which run only on the peers whose set changes, write nothing in the
+  session.</li>
+<li><strong>Cross-world events are inputs everywhere.</strong> A peer can't derive an event from a world it
+  doesn't simulate, so FR-47's <code>session</code> delivery mode is unusable in a subset session.</li>
+<li><strong>The finding that decides it: one session has one clock.</strong> A peer that simulates several
+  worlds steps a tick only when all their turns are in, and closes its own turns only as it steps
+  (<code>CloseTurns</code> runs after <code>HasAllTurns</code> in <code>LockstepDriver::Step</code>). So a server, or a keeper,
+  couples every world it holds to the slowest link among them (section 2.4, worked through for
+  Tower of the Dead).</li>
+<li><strong>Recommendation: don't build it now.</strong> Instanced areas are a real need for a general engine,
+  and the strongest case for the idea. But a session per instance, with late join and a host that
+  runs several sessions, gives instancing with the driver unchanged and a clock and a delay per
+  instance (section 2.10). TotD needs neither: its session per world already gives each world its
+  own input stream, clock, memory and recording.</li>
+</ul>
+<h2 id="1-what-exists-today">1. What exists today<a class="headerlink" href="#1-what-exists-today" title="Permanent link">&para;</a></h2>
+<p><strong>Key files:</strong> <code>Phoenix.Sim/Session.{h,cpp}</code>, <code>Worlds.{h,cpp}</code>, <code>Sessions/SessionInstance.cpp</code>,
+<code>BlockBuffer/BlockBuffer.{h,cpp}</code>, <code>Determinism/{Recording.h,SessionRecorder.h,SessionState.h,PlaybackTransport.cpp}</code>;
+<code>Phoenix.Net.Sim/LockstepDriver.{h,cpp}</code>.</p>
+<p><strong>A session and its worlds.</strong></p>
+<ul>
+<li><code>WorldManager</code> holds every world in <code>std::vector&lt;WorldSharedPtr&gt; Worlds</code>, in creation order.
+  <code>NewWorld</code> lays the world out through every feature's <code>OnWorldLayout</code>, constructs it, and stamps
+  <code>WorldBufferBlock::CreationTick</code>. A generated id comes from <code>SessionBufferBlock::WorldIdGen</code>.</li>
+<li><strong>A world's memory is allocated as it is created.</strong> <code>World</code>'s constructor builds its
+  <code>BlockBuffer</code> from the layout, which allocates the whole buffer. There is no world without one.</li>
+<li><strong>Features keep per-world state outside the buffer,</strong> keyed by world id and filled as a world
+  initializes. For example, <code>FeatureECS::WorldData</code> holds job schedulers, and <code>FeatureLDS</code> holds
+  <code>WorldViews</code>, <code>StaticWorldCatalogs</code> and <code>WorldQueryContexts</code>. <code>FeatureScript</code> creates a wasm3
+  runtime per world, with its own linear memory.</li>
+<li><strong><code>SessionInstance</code> creates exactly one world,</strong> from the session config's <code>initialWorld</code>
+  (#296). Worlds are shut down only when the session shuts down.</li>
+<li><strong>Two worlds in one session crash</strong> on the first update after the second initializes:
+  <code>SteeringSystem</code> keeps its Update-phase jobs as members, and the second world replaces them
+  (#337, FR-119, open).</li>
+</ul>
+<p><strong>A step</strong> (<code>Session::Step</code>):</p>
+<ol>
+<li><code>++SessionBufferBlock::SimTime</code>.</li>
+<li><code>TakeDueActions</code>, then <code>ApplySessionActions</code>: every due action, whatever its target, goes
+   through <code>Players::ApplyAction</code> and the session's <code>PreHandleAction</code>/<code>HandleAction</code>/<code>PostHandleAction</code>
+   channels. <code>FeatureECS</code> forwards those to its systems.</li>
+<li><code>InitializeWorlds</code>, then <code>ApplyWorldActions</code>: an action whose target is <code>None</code> goes to every
+   world, and one whose target no world has goes nowhere, silently.</li>
+<li><code>UpdateSession</code>: the session's <code>PreUpdate</code>/<code>Update</code>/<code>PostUpdate</code> channels. <code>FeatureECS</code>,
+   <code>FeatureEvents</code>, <code>FeatureTimers</code>, <code>FeatureScript</code> and <code>FeatureBlackboard</code> all run there.</li>
+<li><code>WorldManager::Step</code> updates every world in creation order, one after another on the stepping
+   thread (<code>// TODO (jfarris): parallelize</code>).</li>
+</ol>
+<p><code>SessionStepArgs</code> has a <code>WorldName</code> ("Optionally only step this world"), but <code>Session::Step</code>
+never reads it: every step steps every world at the session's one tick.</p>
+<p><strong>The lockstep driver</strong> steps one session and knows nothing of worlds:</p>
+<ul>
+<li>A turn is one seat's actions for one tick. Each action carries a world target
+  (<code>TurnAction::Target</code>), and every turn is broadcast to every peer (<code>SendTurn</code>, <code>Transport-&gt;Broadcast</code>).</li>
+<li><strong>A tick waits on every seat.</strong> <code>HasAllTurns(tick)</code> is true only when every seat whose turn is
+  due has one in. Only then does <code>Step</code> close this peer's own seats' turns for
+  <code>tick + InputDelay</code> (<code>CloseTurns</code>), apply the turns, step the session and hash it.</li>
+<li><strong>The hash is the whole session's.</strong> <code>HashTick</code> folds the session buffer's Dynamic hash with
+  each world's, sorted by stream id. One differing world parts the peers.</li>
+<li><strong>Delay adaptation, departures, settlement and rejoin are whole-session.</strong> The delay is the
+  largest any playing peer needs. The coordinator is the lowest-numbered peer still driving seats.
+  A returning peer receives <code>CaptureSessionState</code>: the session buffer and every world's.</li>
+<li><strong>A seat can already move at an agreed tick.</strong> A gone peer's computer seat moves to another
+  peer on the tick after its last turn, and its turns are empty for two input delays. A returning
+  peer's seats come back on a tick put in a turn, with their turns due two input delays after.
+  Scope changes reuse that shape.</li>
+<li><strong>There is no late join for a new peer.</strong> Rejoin is for a peer taking back seats it had. A new
+  peer joining a running game is unbuilt (<a href="../networking/">Networking</a>).</li>
+</ul>
+<p><strong>Recordings are already per stream.</strong> The session buffer is stream 0 and each world is a stream
+under its id. <code>WorldCreated</code>, <code>WorldActivated</code> and <code>WorldDestroyed</code> are records, and hashes,
+keyframes and deltas each name their stream (<code>Recording.h</code>). <code>TryGetHash(stream, tick)</code> reads one
+stream's hash, and <code>TryGetCombinedHash</code> folds them all.</p>
+<p><strong>Cross-world actions</strong> (FR-47, #371, claimed by studio; the design is
+<a href="../cross-world-actions/">Cross-World Actions</a>, merged in #232). A world posts a record into an
+outbox ring in its own buffer. In <code>session</code> mode, the session delivers it at the start of the next
+tick. In <code>host</code> mode, a host reads the ring up to its confirmed tick and routes it, as TotD's
+match server does.</p>
+<p><strong>Tower of the Dead today</strong> (<code>m3-plan.md</code>, "The finding that shapes the plan"; <code>hosted-multiplayer.md</code> 1;
+<code>linux-server.md</code>):</p>
+<ul>
+<li><strong>Each world is its own session,</strong> played as a two-peer <code>LockstepDriver</code> game between the
+  world's phone (seat 1) and the match server (the match seat, <code>Reserved(0)</code>).</li>
+<li>The server runs one <code>SessionInstance</code> per world and simulates every world. A coordinator turns
+  each world's outbound records into match-seat actions for the target worlds. Worlds step in
+  parallel on <code>TOTD_WORLD_WORKERS</code> threads, by default <code>min(worlds, hardware threads - 1, 4)</code>: one
+  thread on a 2-vCPU host.</li>
+<li>"<strong>Each world keeps its own clock.</strong> A stall in world A delays A's 18:00 and A's rotations, not
+  B's."</li>
+<li>This is #302's per-world input authority, met with the existing driver: the plan found no
+  second driver was needed.</li>
+<li>A world costs the server 4.5 ms a tick on average over an 18-minute match, 14% of a core at 32 Hz.
+  A phone drops after <code>--phone-timeout-ms</code> without a word: 5 s by default, and 15 s on the hosted
+  image (<code>hosted-ops.md</code>).</li>
+<li>A phone holds one session: its own world. A TotD world buffer is about 12 MB (12,361,696 bytes,
+  <code>world-buffer.md</code>). The web build runs at about 370 MB of a 1 GB cap with one world (#381).</li>
+</ul>
+<h2 id="2-the-design">2. The design<a class="headerlink" href="#2-the-design" title="Permanent link">&para;</a></h2>
+<h3 id="21-worlds-a-peer-doesnt-simulate">2.1 Worlds a peer doesn't simulate<a class="headerlink" href="#21-worlds-a-peer-doesnt-simulate" title="Permanent link">&para;</a></h3>
+<p><strong>Which worlds a peer simulates follows from the seat table.</strong> A peer simulates:</p>
+<ul>
+<li>every world in the scope of a seat it drives;</li>
+<li>every world if it is the session's server (<code>LockstepConfig::Server</code>, a new field: the config has
+  no server today);</li>
+<li>the worlds the two-simulator rule hands it (section 2.6);</li>
+<li>the worlds it asked to watch, as a spectator (a scope change for a seat that sends nothing).</li>
+</ul>
+<p>Every peer holds the seat table, which changes only as a tick is applied. So every peer works out
+every peer's set, the same way, with no message. The set is not in a hashed buffer, because peers
+differ in it by design. On the wire it is a bitmask over worlds' creation indices. Creation order
+is session-scope, so every peer numbers the worlds the same way.</p>
+<p><strong>Creating a world stays session-scope.</strong> Every peer calls <code>NewWorld</code> for every world, on the same
+tick, so <code>WorldIdGen</code> advances the same everywhere. A world outside the peer's set is made with
+<code>NewWorldArgs::Simulated = false</code>.</p>
+<p><strong>An address-only world</strong> is a <code>World</code> with its id, type and config, an <code>EWorldFlags::Remote</code> flag,
+and no buffer:</p>
+<ul>
+<li><code>NewWorld</code> skips the layout. No feature's <code>OnWorldLayout</code> runs, and <code>World</code>'s buffer stays the
+  default-constructed <code>BlockBuffer</code> (size 0, no allocation).</li>
+<li><strong><code>World</code> keeps <code>CreationTick</code> itself.</strong> <code>NewWorld</code> stamps it into <code>WorldBufferBlock</code> today, and
+  <code>InitializeWorld</code> reads it from there to seed the world's generator. A remote world has no
+  buffer, so <code>World</code> holds the tick as a member, and when the world is first laid out on a peer,
+  the tick is written into the new buffer before <code>InitializeWorld</code> reads it. Every peer stamps the
+  same tick, since creation is session-scope.</li>
+<li><code>InitializeWorlds</code>, <code>Step</code>, <code>PreStep</code>, <code>PostStep</code> and <code>SendAction</code> skip it. No feature's
+  <code>OnWorldInitialize</code> runs, so nothing is added to <code>FeatureECS::WorldData</code>, <code>FeatureLDS::WorldViews</code>
+  and the like, and no script runtime is made.</li>
+<li><code>World::GetBuffer</code> on a remote world asserts. <code>WorldManager</code> gains <code>ForEachSimulatedWorld</code>, and
+  every caller that walks <code>GetWorlds()</code> to reach buffers uses it: <code>LockstepDriver::HashTick</code>,
+  <code>SessionRecorder</code>, <code>CaptureSessionState</code>/<code>RestoreSessionState</code> and <code>PlaybackTransport</code>.</li>
+<li><code>SessionInstance</code> makes no <code>WorldInstance</code> and no views for it, and raises no
+  <code>WorldInstanceCreated</code>. A host that wants to show a remote world's name asks <code>WorldManager</code>.</li>
+</ul>
+<p>What a remote world costs is the <code>World</code> object and its <code>WorldJsonConfig</code>: no buffer, no views,
+and none of the features' per-world state. Section 2.5 covers a world moving in or out of a
+peer's set.</p>
+<h3 id="22-the-session-scope-rule">2.2 The session-scope rule<a class="headerlink" href="#22-the-session-scope-rule" title="Permanent link">&para;</a></h3>
+<p>On a peer that doesn't simulate a world, nothing in the session may differ for its absence:</p>
+<ol>
+<li><strong>The session's state depends on no world.</strong> No session feature's update may read a world's
+   buffer. No Phoenix session feature does today (the <code>GetWorlds()</code> walks are all in determinism
+   tooling and the driver). But nothing enforces it, and a game's session feature might.</li>
+<li><strong>The session's handlers see only session-targeted actions.</strong> This is a correctness rule, not
+   a preference. A peer that doesn't simulate world 2 never receives world 2's actions. Session
+   state fed by them would differ between the peers that heard them and the peers that didn't, and
+   the session stream would part on the first one. Today <code>ApplySessionActions</code> hands every action
+   to the session's handlers, world-targeted ones included; it would hand them only actions
+   targeted at the session. <code>Players::ApplyAction</code> still checks each action against the roster,
+   but only roster verbs from <code>None</code> change the roster, and those reach every peer. <code>FeatureECS</code>'s
+   session-level system handlers, and any game's session handler, need auditing.</li>
+<li><strong>No target no longer means every world.</strong> An untargeted action from a seat that reaches only
+   world A would reach world B on the server and not on B's phone. In a subset session, a seat's
+   action must name a world in its scope, and <code>None</code> means every world in that scope.</li>
+<li><strong>A world's lifecycle writes only the world.</strong> A world is laid out and initialized on a peer
+   when it enters that peer's set, and shut down when it leaves (2.5), so only the peers that
+   changed scope run those hooks. <code>OnWorldLayout</code>, <code>OnWorldInitialize</code> and <code>OnWorldShutdown</code> may
+   write the world's own buffer and features' per-world state, and nothing in the session: no
+   session block, no session-scope event that changes session state. <code>WorldInitialized</code> and
+   <code>WorldShuttingDown</code> are session-scope events today. In a subset session they become this peer's
+   news only, and a session listener must not change session state on hearing them. A feature that
+   breaks the rule parts the session stream on exactly the peers that changed scope.</li>
+</ol>
+<p><strong>What a game loses to rule 2:</strong> session-level code can't observe world actions. A session-wide
+"actions per minute" stat, a session command log, a session feature that reacts to an order in any
+world: each moves into the worlds as world state, or the game submits a separate session-targeted
+action that every peer receives.</p>
+<p><strong>Detection comes almost free.</strong> The session buffer is already its own stream (0) in recordings.
+With per-stream hashes (2.3), every peer compares it, and a peer that broke the rule parts on the
+session stream, not on a world's. That names the cause.</p>
+<h3 id="23-per-world-input-streams-in-the-driver">2.3 Per-world input streams in the driver<a class="headerlink" href="#23-per-world-input-streams-in-the-driver" title="Permanent link">&para;</a></h3>
+<p><strong>Seats get a scope.</strong> <code>LockstepSeat</code> gains <code>Worlds</code>, a bitmask of the worlds its actions may
+target. All bits set (the default) is today's seat. The initial scopes are config, the same on
+every peer, like the seats. Later changes are inputs (2.5).</p>
+<table>
+<thead>
+<tr>
+<th>Today</th>
+<th>In a subset session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SendTurn</code> broadcasts every turn</td>
+<td>A turn goes to the peers whose set meets the seat's scope</td>
+</tr>
+<tr>
+<td><code>HasAllTurns(tick)</code> waits on every seat</td>
+<td>It waits on the seats whose scope meets this peer's set</td>
+</tr>
+<tr>
+<td><code>Submit</code> takes any target</td>
+<td>It refuses a target outside the seat's scope</td>
+</tr>
+<tr>
+<td><code>HashTick</code> folds every stream into one hash</td>
+<td>Each peer sends a hash per simulated world, plus the session stream's. A peer compares the streams both peers simulate</td>
+</tr>
+<tr>
+<td>The delay is the largest any playing peer needs</td>
+<td>Unchanged: one delay for the session (below)</td>
+</tr>
+<tr>
+<td>Departures settle with the lowest-numbered seat-driving peer</td>
+<td>The coordinator for a gone peer's turns is the lowest-numbered peer that received them: one whose set meets the gone seats' scopes</td>
+</tr>
+<tr>
+<td>A rejoin receives the whole session</td>
+<td>It receives the session stream and its own worlds' streams</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The tick is still the session's.</strong> Every peer steps the same tick numbers. A peer steps tick T
+once the turns of the seats that reach its worlds (and any session-scope seats) are in. It no
+longer waits on seats it never hears from.</p>
+<p><strong>One input delay for the session (decided).</strong> The delay stays the largest any playing peer needs,
+as today. It is the simple choice, and its cost is real: the delay is paid by everyone, for the
+worst link anywhere in the session. A dungeon party on good links plays with the delay the
+overworld's worst phone needs, though no turn of that phone ever reaches the dungeon. A delay per
+world would close each seat's turns with the delay of the peers that simulate its scope. That is
+fairer, but it makes a seat's delay change whenever its scope does, and the delay protocol is
+already the subtlest part of the driver after departures. If it is ever needed, it is a later
+change on its own.</p>
+<h3 id="24-the-clock-problem">2.4 The clock problem<a class="headerlink" href="#24-the-clock-problem" title="Permanent link">&para;</a></h3>
+<p>This is the cost the issue doesn't list, and it decides the recommendation.</p>
+<p>A peer that simulates several worlds waits, at each tick, for the turns of every seat that reaches
+any of them. Today's driver closes that peer's own seats' turns for <code>T + InputDelay</code> only as it
+steps T. So a stall on one of those seats stops the peer's own turns, and through them every
+other peer that waits on that peer. A server simulates every world, so it is that peer for the
+whole match.</p>
+<p><strong>The scenario, for Tower of the Dead in one session.</strong> Eight phones, one per world, and the
+server simulating all eight. Phone 7's cellular link goes quiet for 4 s, under the drop timeout
+(5 s by default, 15 s on TotD's hosted image).</p>
+<ol>
+<li>The server stops at tick T, waiting for phone 7's turn for T.</li>
+<li><strong>Today's driver:</strong> the server closes no more match-seat turns, for any world. The other seven
+   phones use up their input delay of slack (2 to 16 ticks, 62 to 500 ms) and then freeze, all of
+   them, for the rest of the 4 s. One player's tunnel stops the whole match. That is what one
+   session per world avoids today.</li>
+<li>
+<p><strong>Fix (a): the server closes its turns on the clock</strong>, as real time says they are due, whether
+   or not it has stepped. The seven phones play on. But the server's copies of every world now lag
+   phone 7:</p>
+<ul>
+<li><strong>A cross-world event from a fast world is late by the lag.</strong> Phone 3 sends a Zealotry
+  prophecy at T + 40. The server derives the record only when its copy of world 3 reaches
+  T + 40, after phone 7 is back and the server has caught up. World 5 gets its 3-second warning
+  about 4 s later than it would today. A Black Market claim waits the same: both claimants see
+  "pending" for 4 s. The first-claim order is still fair, by session tick, but its result is
+  late.</li>
+<li><strong>Every hash check is late by the lag.</strong> A phone lying about its world is caught 4 s later.</li>
+<li><strong>The catch-up is heavy.</strong> Back from the stall, the server has 128 ticks × 8 worlds to step:
+  1,024 world-ticks at about 4.5 ms is 4.6 s of CPU. One session steps its worlds one after
+  another on one thread. Eight TotD worlds cost about 36 ms a tick, more than a 32 Hz tick's
+  31 ms, so one session can't keep the server up to real time at all until its worlds step in
+  parallel. That much isn't specific to subsets: TotD's server steps its sessions on one thread
+  on a 2-vCPU host (<code>TOTD_WORLD_WORKERS</code>), and misses the tick the same way there. What is
+  specific is that eight sessions can step on several threads today, and one session's worlds
+  can't.</li>
+<li><strong>Phone 7 dropping bounds the lag</strong> at the drop timeout: 15 s on TotD's hosted image. A phone
+  that keeps going quiet for just under that keeps the whole match's cross-world events up to
+  15 s late.</li>
+<li><strong>Fix (b): a clock per world inside one session.</strong> The server steps world 3 without world 7.
+   But then there is no session tick. Session state would have to advance on some rule of its own,
+   and every session feature would have to cope. That is N sessions sharing a config and a roster:
+   what TotD has now, with more bookkeeping.</li>
+</ul>
+</li>
+</ol>
+<p><strong>The answer for TotD: no.</strong> Its cross-world channels are slow, so (a)'s lag would be survivable.
+A prophecy already carries a 3-second warning, and the Black Market rotates every 30 s. But it is
+strictly worse than what TotD has today. Now, world 3's events reach world 5 within an input delay
+whatever phone 7 does, and each world's hash is checked every tick. Under (a), all of that rides on
+the worst phone, and the server needs parallel world stepping inside a session to keep up at all.</p>
+<p>The same coupling hits any peer that simulates two worlds whose seats don't overlap: a keeper
+(2.6), or a spectator. It waits on both worlds' seats, so its own seats' turns stall when either
+world's slowest seat does.</p>
+<h3 id="25-entering-and-leaving-a-world">2.5 Entering and leaving a world<a class="headerlink" href="#25-entering-and-leaving-a-world" title="Permanent link">&para;</a></h3>
+<p><strong>The case.</strong> A player in world 1, the overworld, walks into a dungeon that is world 2. Players
+who won't go in shouldn't simulate it, and the player inside shouldn't keep simulating the
+overworld unless something else needs them to. So a seat's scope has to change mid-game. This is
+instanced areas, and it is the strongest general use of the whole idea.</p>
+<p><strong>The change is a lockstep input.</strong></p>
+<ol>
+<li>
+<p><strong>Requested on tick A.</strong> A session-targeted action, <code>set_seat_worlds(seat, worlds)</code>, in a turn
+   like any other. It reaches every peer (2.2), so every peer's seat table changes the same way.
+   Who may send it is the trust question:</p>
+<ul>
+<li>with a server, the server sends it from its own seat, after its copy of world 1 says the
+  player stood in the portal;</li>
+<li>without one, the seat's own peer sends it, and world 1's other simulator (2.6) can check it
+  against its copy of world 1 (open question 1).</li>
+<li><strong>Effective on tick E = A + 2 × delay.</strong> The same lead a moved computer seat and a returning
+   seat use. By the time anyone closes a turn for E + 1, every peer has applied A and knows the new
+   scope, so the seat's turns for E + 1 on go to world 2's simulators. Its turns up to E still go
+   to world 1's.</li>
+<li><strong>Every peer works out the new sets at E</strong> from the new seat table and the two-simulator rule.
+   A peer whose set gains a world, and one whose set loses one, act at E.</li>
+</ul>
+</li>
+</ol>
+<p><strong>A peer gaining a world.</strong></p>
+<ul>
+<li><strong>Someone simulates it already:</strong> the lowest-numbered of them sends the world's stream as it
+  stands after E. That is one stream, the way <code>CaptureSessionState</code> sends all of them for a rejoin.
+  The gaining peer lays the world out, initializes it, restores the stream, and steps it from
+  E + 1. Until the state is in, it can't step E + 1 at all, because the tick is the session's.
+  So the entering player stalls for one state transfer, a loading screen: about a world's
+  keyframe, which deflates to roughly 110 KB for RTSDemo. The world's other simulators wait on the
+  entering seat's turns once their slack runs out, so the dungeon party waits for the player
+  joining it. The overworld does not, because the seat no longer reaches it.</li>
+<li><strong>Nobody simulates it yet:</strong> every gaining peer makes it fresh at E. The world's seed comes from
+  its id and the <code>CreationTick</code> its <code>World</code> kept (2.1), both the same on every peer, and it
+  initializes on tick E. So every gaining
+  peer builds the same world without a transfer. This is
+  <a href="../async-world-lifecycle/">Asynchronous World Lifecycle</a>'s activation, applied to the peers that
+  will step it. Its open questions (an off-thread layout, a load not finished by E) are the same
+  ones.</li>
+</ul>
+<p><strong>A peer losing a world.</strong> After stepping E, it shuts the world down: each feature's
+<code>OnWorldShutdown</code>, the views released, the buffer freed. The world becomes address-only again.
+This needs a real mid-session <code>ShutdownWorld</code>, which is #296's destroy path. The turns of the
+world's seats stop coming after E.</p>
+<p><strong>A world nobody's seat reaches.</strong> The two-simulator rule still holds while the world exists. So
+either its keepers keep stepping it (a dungeon that persists for a party to return to), or the game
+destroys it (#296).</p>
+<p><strong>Recordings</strong> follow: a peer gaining a world keyframes it at E, as a newly activated world is
+keyframed today. A peer losing one writes a record saying so (2.8).</p>
+<h3 id="26-at-least-two-simulators-per-world">2.6 At least two simulators per world<a class="headerlink" href="#26-at-least-two-simulators-per-world" title="Permanent link">&para;</a></h3>
+<p><strong>Rule (decided):</strong> every world is simulated by at least two peers, always. A world one peer
+simulates is checked by nobody: that peer could do anything in it and no hash would part. The
+server counts as one simulator, so server plus one player satisfies the rule, which is TotD's shape
+today.</p>
+<p><strong>Who the second simulator is.</strong> It is worked out from the seat table, the same way on every peer,
+like <code>AddComputerSeats</code> deals computer seats:</p>
+<ol>
+<li>the peers whose seats reach the world;</li>
+<li>then the server, if there is one;</li>
+<li>then, while fewer than two, the peer simulating the fewest worlds, ties to the lowest peer id.</li>
+</ol>
+<p>It is recomputed whenever a scope changes (2.5) or a peer goes.</p>
+<p><strong>What it costs without a server.</strong> A solo player's dungeon is simulated by another peer that
+isn't in it. That peer pays:</p>
+<ul>
+<li>the dungeon world's memory: about 12 MB of buffer in TotD, its two host views if the host keeps
+  them, and the features' per-world state;</li>
+<li>its CPU: about 4.5 ms a tick on a TotD server core, more on a phone;</li>
+<li>the bandwidth of the dungeon seat's turns;</li>
+<li>the coupling of 2.4. It now waits on the solo player's link, so the solo player's stall becomes
+  its own.</li>
+</ul>
+<p>Two peers colluding in one world defeat the rule. It stops one cheat, not two.</p>
+<h3 id="27-cross-world-events">2.7 Cross-world events<a class="headerlink" href="#27-cross-world-events" title="Permanent link">&para;</a></h3>
+<p>A peer can't derive an event from a world it doesn't simulate. So:</p>
+<ul>
+<li><strong>Every cross-world event is injected as an input,</strong> a turn targeted at the receiving world,
+  from a peer that simulates the sender. Every peer that simulates the receiver applies it on the
+  same tick, the sender's own copy included. With a server, the server sends it. Without one, a
+  simulator of the sending world sends it, and the receiver's simulators have only that peer's
+  word for it (open question 2).</li>
+<li><strong>FR-47's <code>session</code> mode is unusable</strong> in a subset session, even on the server. If the server's
+  copy of world B took a delivery from the ring at T + 1, while phone B took the same event as an
+  input at <code>T + delay</code>, the two copies of B would part. A subset session is a <code>host</code>-mode session
+  on every peer. That is TotD's mode already.</li>
+<li><strong>What remains of "real target worlds"</strong> is naming: a target is a world id in the one session,
+  rather than a session the coordinator maps. The coordinator's work (checking, first claim wins,
+  fanning out) is game logic either way.</li>
+</ul>
+<h3 id="28-recordings">2.8 Recordings<a class="headerlink" href="#28-recordings" title="Permanent link">&para;</a></h3>
+<p>The format needs little: it is already stream-structured.</p>
+<ul>
+<li><strong>A peer records what it simulates:</strong> the session stream, its own worlds' streams, and the
+  actions it applied. The server's recording is the whole match in one file. A phone's covers its
+  own worlds.</li>
+<li><strong><code>WorldCreated</code> gains a flag for a remote world,</strong> with no state. Playback creates the world
+  address-only, and <code>PlaybackTransport</code> skips it.</li>
+<li><strong>The combined hash</strong> (<code>TryGetCombinedHash</code>) folds only the streams the recording holds. A check
+  against another peer's recording compares streams one by one, with <code>TryGetHash</code>.</li>
+<li><strong>A world that comes into simulation mid-recording</strong> gets a keyframe the first tick the recorder
+  sees it, as a newly activated world does today. One that leaves gets a record saying so. The
+  format reaches the next version.</li>
+</ul>
+<h3 id="29-what-tower-of-the-dead-would-gain">2.9 What Tower of the Dead would gain<a class="headerlink" href="#29-what-tower-of-the-dead-would-gain" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>The idea's gain (#381)</th>
+<th>TotD today</th>
+<th>With subsets</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One session per match, shared world ids, config and tick</td>
+<td>A session per world, made from one <code>Match.json</code> and a lobby merge patch</td>
+<td>One session. But the tick is shared only if the server's copies lag the slowest phone (2.4)</td>
+</tr>
+<tr>
+<td>Real target worlds for messages</td>
+<td>The coordinator maps a slot to a world's match seat</td>
+<td>A world id. Every event is still an injected input (2.7)</td>
+</tr>
+<tr>
+<td>The server simulates every world and routes in-session</td>
+<td>It simulates every world, routing through the coordinator</td>
+<td>It can't route in-session (2.7)</td>
+</tr>
+<tr>
+<td>One recording per match</td>
+<td>None yet: the server writes a hash log and a match log, and a <code>SessionRecorder</code> per world is planned</td>
+<td>One file on the server</td>
+</tr>
+<tr>
+<td>Spectators, area-of-interest, a headless judge</td>
+<td>A watcher or judge would open one session per world</td>
+<td>One session with a scope, changed as in 2.5</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What it would cost:</strong></p>
+<ol>
+<li>
+<h1 id="337-fixed-296s-host-api-and-mid-session-destroy-built-and-worlds-stepping-in-parallel">337 fixed, #296's host API and mid-session destroy built, and worlds stepping in parallel<a class="headerlink" href="#337-fixed-296s-host-api-and-mid-session-destroy-built-and-worlds-stepping-in-parallel" title="Permanent link">&para;</a></h1>
+   inside a session (2.4). TotD's model needs none of them.</li>
+<li>Address-only worlds through <code>WorldManager</code>, <code>World</code>, <code>SessionInstance</code> and every tool that walks
+   worlds.</li>
+<li>The session-scope rule: <code>ApplySessionActions</code> and untargeted actions change behaviour, and
+   session handlers are audited.</li>
+<li>Per-world streams in <code>LockstepDriver</code>: send, wait, hash, settle and rejoin, scope changes with a
+   per-world state transfer, the two-simulator rule, and the clock-closed turns of 2.4. This is a
+   2,128-line file whose departure and settlement protocol is the subtle part, and every rule there
+   would gain a "which peers have this world" clause.</li>
+<li>Memory on a phone stays what it is today: one world, if the phone simulates one. Subsets save
+   nothing over TotD's current phone, which never holds the other worlds at all.</li>
+</ol>
+<h3 id="210-verdict-re-weighed-for-instanced-areas">2.10 Verdict, re-weighed for instanced areas<a class="headerlink" href="#210-verdict-re-weighed-for-instanced-areas" title="Permanent link">&para;</a></h3>
+<p><strong>For TotD, the costs outweigh the gains.</strong> Its one session per world is the subset model, done
+by the host instead of by Phoenix:</p>
+<ul>
+<li>each world's input stream is its driver's;</li>
+<li>each world has its own clock and its own delay;</li>
+<li>a phone's memory is its own world's;</li>
+<li>each world can have its own recording.</li>
+</ul>
+<p>It needs no change in Phoenix, and it already runs (two worlds against the server, every tick
+checked, <code>m3-plan.md</code>). The gains that remain are a single recording file and a single id space,
+and those come cheaper another way: a match recording that bundles each world's <code>.phxr</code> with the
+coordinator's log under one match id.</p>
+<p><strong>For a general engine, instanced areas are a real need.</strong> Dungeons, battle instances, a lobby
+handing players to a match: a party leaves the shared world and plays alone in its own. Most
+licensees of an RTS-and-RPG engine will want it. So the question is not whether to support
+instancing, but how. There are two paths:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Subsets of one session (this page)</th>
+<th>A session per instance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entering an instance</td>
+<td>A scope-change input and one world's state (2.5)</td>
+<td>Joining the instance's running session as a new peer: late join, unbuilt, and wanted anyway for drop-in play</td>
+</tr>
+<tr>
+<td>Leaving</td>
+<td>Drop the world's buffer</td>
+<td>Leave that session; its driver goes on without the peer</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>One for the session: keepers and servers couple their worlds (2.4)</td>
+<td>One per instance, for free</td>
+</tr>
+<tr>
+<td>Input delay</td>
+<td>One for the session: the dungeon pays the overworld's worst link</td>
+<td>One per instance, for free</td>
+</tr>
+<tr>
+<td>Driver</td>
+<td>Every rule gains a world clause</td>
+<td>Unchanged</td>
+</tr>
+<tr>
+<td>Cross-instance events</td>
+<td>Inputs, injected by a simulator of the sender</td>
+<td>Inputs into the other session, through a host that is in both, or a server (FR-47 <code>host</code> mode)</td>
+</tr>
+<tr>
+<td>Roster, ids, recording</td>
+<td>One each</td>
+<td>One per session; a host maps players, and a bundle gathers recordings</td>
+</tr>
+<tr>
+<td>Two-simulator rule</td>
+<td>Needed, with a keeper per solo instance</td>
+<td>The same need: a session with one peer is checked by nobody</td>
+</tr>
+</tbody>
+</table>
+<p>A session per instance needs late join and a host that runs several sessions. Phoenix wants both
+regardless, and neither touches the driver's protocols. The subset path needs everything in 2.9,
+and still pays one clock and one delay across instances that have nothing to do with each other.</p>
+<p><strong>So the verdict stands, for a general engine too: don't build subsets now.</strong> When a licensee
+needs instancing, build late join and multi-session hosting first. Reconsider subsets only if a
+game's instances trade events so densely that a shared tick, and one roster, are worth the clock
+and delay coupling. That would be a mode where cross-instance timing is the gameplay, not a
+dungeon door.</p>
+<p><strong>Worth doing now regardless, because both paths want them:</strong> #337 (two worlds in one session),</p>
+<h1 id="307-small-worlds-and-removing-sessionstepargsworldname-nothing-reads-it-and-the-obvious">307 (small worlds), and removing <code>SessionStepArgs::WorldName</code>. Nothing reads it, and the obvious<a class="headerlink" href="#307-small-worlds-and-removing-sessionstepargsworldname-nothing-reads-it-and-the-obvious" title="Permanent link">&para;</a></h1>
+<p>way to "implement" it is to forward it from <code>Session::Step</code> to <code>WorldManager</code>, which already honours
+<code>WorldStepArgs::WorldName</code>. That would step one world while the session still advances its tick,
+runs its update and sends that tick's actions to every world: a world taking actions on a tick it
+never steps, and falling behind the session's tick. That is the clock per world inside one session
+that 2.4 (b) rejects. Removing the field keeps anyone from relying on it.</p>
+<h2 id="3-phases-if-it-is-built">3. Phases, if it is built<a class="headerlink" href="#3-phases-if-it-is-built" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Prerequisites:</strong> #337; #296's create and destroy; a real mid-session <code>ShutdownWorld</code>; worlds
+   stepping in parallel within a session.</li>
+<li><strong>Address-only worlds,</strong> with no driver change: a session whose host simulates a subset and is
+   fed only its worlds' inputs by hand, as a test. <code>ForEachSimulatedWorld</code> everywhere; recordings
+   and playback with remote worlds.</li>
+<li><strong>The session-scope rule:</strong> session handlers see only session-targeted actions; a scoped
+   <code>None</code>; world lifecycle hooks and the session's <code>WorldInitialized</code>/<code>WorldShuttingDown</code>
+   listeners write nothing in the session. Audit and tests.</li>
+<li><strong>Per-world streams in the driver:</strong> scopes, routed turns, per-stream hashes, scoped
+   settlement and rejoin, and the two-simulator rule.</li>
+<li><strong>Clock-closed authority turns</strong> (2.4 (a)), tested against a stalled phone with the other
+   phones stepping on.</li>
+<li><strong>Scope changes</strong> (2.5): the input, the per-world state transfer, a fresh world, dropping a
+   world. Tests: a player entering a dungeon others simulate, one entering a fresh one, leaving the
+   last seat's world, a keeper chosen for a solo dungeon.</li>
+</ol>
+<h2 id="4-decisions">4. Decisions<a class="headerlink" href="#4-decisions" title="Permanent link">&para;</a></h2>
+<p>The CEO, 2026-10-20.</p>
+<ol>
+<li><strong>A server lagging the slowest phone.</strong> Posed as a scenario (2.4): it delays every cross-world
+   event and every hash check by the worst phone's stall. For TotD the answer is no. The lag would
+   be survivable on its slow channels, but it is strictly worse than its session per world.</li>
+<li><strong>One input delay per session.</strong> Kept simple. The cost is recorded in 2.3: everyone pays the
+   worst link anywhere in the session.</li>
+<li><strong>A seat's scope changes mid-game.</strong> It has to, for instanced areas: designed in 2.5 as an
+   input applied at an agreed tick, with the world's state from a peer that simulates it, or a
+   fresh world, and the buffer dropped on leaving. The verdict was re-weighed with it (2.10).</li>
+<li><strong>Session handlers see only session-targeted actions.</strong> A correctness rule: a peer that
+   doesn't simulate a world never receives its actions, so session state fed by them would
+   diverge. What a game loses is in 2.2.</li>
+<li><strong>At least two simulators per world,</strong> whatever else happens, to catch cheating. A server
+   counts as one. Without a server, another peer simulates a solo player's world, at the cost in
+   2.6.</li>
+</ol>
+<h2 id="5-open-questions">5. Open questions<a class="headerlink" href="#5-open-questions" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Trusting a scope change without a server.</strong> The seat's own peer asks to enter world 2, and
+   only world 1's simulators can tell whether it stood at the door. If the other simulator of
+   world 1 disagrees, what happens: the change is refused on every peer (which needs world 1's
+   verdict to become a session input), or the game treats the disagreement as a cheat and drops
+   the peer?</li>
+<li><strong>Trusting a cross-world event without a server.</strong> The same question for an event one
+   simulator of the sending world injects. Should the receiving world wait for both simulators of
+   the sender to inject the same event?</li>
+<li><strong>The entering player's stall.</strong> Is a loading-screen stall, with the instance's party waiting
+   on it once their slack runs out, acceptable? The alternative is stepping the new world alone
+   to catch up, which is the per-world clock 2.4 (b) rejects.</li>
+<li><strong>Keeping a world nobody is in.</strong> Who decides, the game or a rule, whether an empty dungeon is
+   destroyed or kept by keepers who aren't in it?</li>
+</ol>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Phoenix <code>origin/main</code> <code>4569a276</code>: the files listed in section 1; <code>SessionStepArgs</code> in
+  <code>Session.h</code>; <code>WorldManager::Step</code> in <code>Worlds.cpp</code>; <code>HasAllTurns</code>, <code>CloseTurns</code>, <code>Step</code>,
+  <code>SendTurn</code> and <code>HashTick</code> in <code>LockstepDriver.cpp</code>, and the seat moves and returns described in
+  <code>LockstepDriver.h</code>.</li>
+<li>
+<h1 id="381-the-idea-296-302-307-337-371-pr-232">381 (the idea), #296, #302, #307, #337, #371, PR #232.<a class="headerlink" href="#381-the-idea-296-302-307-337-371-pr-232" title="Permanent link">&para;</a></h1>
+</li>
+<li>Tower of the Dead <code>main</code> <code>82c5b66</code>: <code>docs/tech/m3-plan.md</code> ("The finding that shapes the plan",
+  "1. The match model", "What a drop does now"), <code>docs/tech/hosted-multiplayer.md</code> (section 1),
+  <code>docs/tech/linux-server.md</code> (step cost per world, <code>TOTD_WORLD_WORKERS</code>),
+  <code>docs/tech/world-buffer.md</code> (the buffer size), <code>docs/design/gdd.md</code> (the prophecy's 3-second
+  warning, the Black Market).</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../internet-safe-networking/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Internet-Safe Lockstep">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Internet-Safe Lockstep
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../vital-thresholds/" class="md-footer__link md-footer__link--next" aria-label="Next: Vital Thresholds">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Vital Thresholds
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

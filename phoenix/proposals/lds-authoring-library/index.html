@@ -1,0 +1,5430 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/lds-authoring-library/">
+      
+      
+        <link rel="prev" href="../lds-editor/">
+      
+      
+        <link rel="next" href="../../spec/lds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>An LDS Authoring Library - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#an-lds-authoring-library" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              An LDS Authoring Library
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-is-a-separate-library-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Is a separate library needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Is a separate library needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-what-the-runtime-cannot-give" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 What the runtime cannot give
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-what-the-runtime-does-that-must-not-be-redone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 What the runtime does that must not be redone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-doesnt-the-editor-proposals-model-already-do-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Doesn't the editor proposal's model already do this?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-610-as-written-against-this-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 #610 as written, against this library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-is-lds-storage-agnostic-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Is LDS storage-agnostic today?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-one-implementation-or-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. One implementation or two
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. One implementation or two">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-decided-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Decided: (d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-costs-and-how-each-is-contained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 The costs and how each is contained
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-spikes-and-what-happens-if-one-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 The spikes, and what happens if one fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-authoring-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The authoring specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The authoring specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-where-it-lives-and-how-it-is-versioned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Where it lives and how it is versioned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Scopes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-the-object-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 The object model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-the-catalog-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 The catalog tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-projection-and-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Projection and resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-transactions-and-undo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Transactions and undo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-change-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Change observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#410-invalidation-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Invalidation and cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#411-diagnostics-and-lints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Diagnostics and lints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#412-the-json-file-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 The JSON file binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#413-the-api-sketched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 The API, sketched
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#414-extension-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Extension points
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-editor-suite-on-top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The editor suite on top
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. The editor suite on top">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-each-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Each piece
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-who-produces-the-catalog-a-session-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Who produces the catalog a session runs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-what-this-changes-in-lds-editormd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 What this changes in lds-editor.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-phases-for-the-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Phases for the library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-proposed-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Proposed issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-the-question" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. The question
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-is-a-separate-library-needed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Is a separate library needed?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Is a separate library needed?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-what-the-runtime-cannot-give" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 What the runtime cannot give
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-what-the-runtime-does-that-must-not-be-redone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 What the runtime does that must not be redone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-doesnt-the-editor-proposals-model-already-do-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Doesn't the editor proposal's model already do this?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-610-as-written-against-this-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 #610 as written, against this library
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-is-lds-storage-agnostic-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Is LDS storage-agnostic today?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-one-implementation-or-two" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. One implementation or two
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. One implementation or two">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 The options
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-decided-d" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 Decided: (d)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-the-costs-and-how-each-is-contained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 The costs and how each is contained
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-the-spikes-and-what-happens-if-one-fails" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 The spikes, and what happens if one fails
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-the-authoring-specification" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. The authoring specification
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. The authoring specification">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-where-it-lives-and-how-it-is-versioned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 Where it lives and how it is versioned
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Scopes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43-the-object-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 The object model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#44-identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Identity
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#45-the-catalog-tree" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 The catalog tree
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#46-projection-and-resolution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Projection and resolution
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#47-provenance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Provenance
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#48-transactions-and-undo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.8 Transactions and undo
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#49-change-observation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.9 Change observation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#410-invalidation-and-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.10 Invalidation and cost
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#411-diagnostics-and-lints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.11 Diagnostics and lints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#412-the-json-file-binding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.12 The JSON file binding
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#413-the-api-sketched" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.13 The API, sketched
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#414-extension-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.14 Extension points
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-editor-suite-on-top" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The editor suite on top
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. The editor suite on top">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-each-piece" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 Each piece
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-who-produces-the-catalog-a-session-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 Who produces the catalog a session runs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-what-this-changes-in-lds-editormd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 What this changes in lds-editor.md
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-phases-for-the-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Phases for the library
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-proposed-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Proposed issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="an-lds-authoring-library">An LDS Authoring Library<a class="headerlink" href="#an-lds-authoring-library" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: not started</p>
+<p>Nothing on this page is built. There is no <code>Phoenix.LDS.Authoring</code> library in the tree.</p>
+</div>
+<p>The design is #609, with the CEO's decisions of 2026-10-28 recorded in section 8. The CEO asked whether the
+editor suite should stand on an LDS library made for authoring rather than for the game. It would
+be separate from the runtime library, conform to the same specification, and add specified
+authoring behaviour: catalogs, types and objects as classes; a tree of catalogs flattened by scope;
+changes made through transactions that tooling can observe; and the source of every value. This
+page tests that idea, answers whether there should be one implementation or two, and specifies
+what the library is. It also lists what it changes in
+<a href="../lds-editor/">LDS Authoring in Unity</a> (<code>lds-editor.md</code>, PR #610).</p>
+<p>Researched 2026-10-28 against Phoenix <code>origin/main</code> <code>8b9633f0</code>, <code>lds-editor.md</code> at <code>96bb8afc</code>
+(merged unchanged as <code>687c16a3</code>) and Tower of the Dead's reference checkout at <code>dcc4ee3b</code>.
+Rule ids are LDS v1.1 draft. Where a statement is inferred rather than read, it says so; section
+9 lists both.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A library, but not a second LDS (decided).</strong> Authoring needs things the runtime cannot hold:
+  the text of files, the source of each value, tolerance of broken data, transactions, undo and
+  change events. It does not need a second loader or resolver. The library keeps the documents
+  and runs the reference code, <code>Phoenix.LDS.Sim</code>'s own builders and query contexts, to work out
+  what they mean.</li>
+<li><strong>One implementation, in C++ (decided).</strong> <code>Phoenix.LDS.Authoring</code> is a native library that
+  depends on <code>Phoenix.LDS.Sim</code>. In Unity it is an editor-only library, never in a player. Unity
+  reaches it through a hand-written C interface that passes only data: operations in, change sets
+  and answers out, no callbacks into C#. A C# mirror of its classes polls for change sets and
+  re-reads. Unreal can call the C++ directly when it needs to; that is deferred.</li>
+<li><strong>Scopes are generic in the data model.</strong> The model knows scopes as named layers in a tree,
+  narrower over wider, supplied by whoever opens the workspace. "Session" and "world" are only how
+  the runtime configures two of them. The runtime's query context does hard-code those two, so a
+  small adapter maps scopes onto it, and nothing else in the library names them (section 4.2).
+  That adapter takes a root and its children only. A deeper tree can be described but is never
+  projected, read or checked, and the rules for it are informative until something can check them.</li>
+<li><strong>It checks itself.</strong> Whenever the runtime loads a catalog that conforms to LDS, every read
+  through the library must equal the same read through the runtime. Tests enforce this after every
+  edit. A duplicate or missing id inside one catalog is a hard error, as LDS says and the CEO
+  ruled; the runtime's leniency there (D-13) is a divergence to fix (issue R1).</li>
+<li><strong>Format-neutral by design (decided).</strong> LDS today is JSON on a file system in its loader and
+  its specification, though its records, views and contexts are neutral (section 2.5). The
+  library's model, C interface, C# mirror, provenance and change sets never expose JSON, file
+  paths or text spans. Lossless JSON text is the first binding of a source interface, not the
+  model. The runtime's JSON-only loading is proposed for refactor as issue R2.</li>
+<li><strong>A specification of its own (decided).</strong> It goes in <code>docs/spec/lds-authoring/</code>, with rule ids
+  <code>LDSA-&lt;chapter&gt;.&lt;section&gt;.&lt;rule&gt;</code>. Each version names the LDS version it builds on. LDSA never
+  changes what a catalog means.</li>
+<li><strong>The data is small.</strong> Tower of the Dead's catalogs are 1,504 files, 307 KB and 11,363 JSON
+  values. The baseline is to reproject a whole scope after each commit. Incremental work is an
+  optimisation, to be made only if measurement asks for it.</li>
+<li><strong>Two spikes first.</strong> S1 drives the reference builders from in-memory text and reads the result
+  (C++). S2 loads an editor-only native library in Unity beside the sim plugin, survives a script
+  compile and a redeploy, and times reads across P/Invoke. Phase L1 starts only after both pass. If
+  either fails, the choice of implementation goes back to the CEO.</li>
+<li><strong>The editor suite moves onto it.</strong> The C# document model, resolver, structural checks and undo
+  stack of <code>lds-editor.md</code> phase 1 become this library. Its UI, graph, preview and hot reload stay
+  as written, over the C# mirror. Section 5.3 lists the change for each section.</li>
+</ul>
+<h2 id="1-the-question">1. The question<a class="headerlink" href="#1-the-question" title="Permanent link">&para;</a></h2>
+<p><code>lds-editor.md</code> already proposes an authoring model: a C# tree of the files that loses nothing,
+with its own resolver following chapter 1. It sits inside <code>Phoenix.LDS.Unity.Editor</code>, unspecified
+and Unity-only. The CEO's idea goes further in three ways:</p>
+<ol>
+<li><strong>Specified.</strong> The authoring behaviour (object model, provenance, transactions, events) is a
+   specification, as LDS is, so that every tool agrees on it.</li>
+<li><strong>Engine-neutral.</strong> A native library for Unreal and a C# one for Unity, "maybe the C# one wraps
+   the C++ one".</li>
+<li><strong>A first-class API</strong>, not UI internals: <code>Catalog</code>, <code>Type</code> and <code>Object</code> classes; catalogs that
+   know their dependencies; a tree of open catalogs, flattened by scope and kept current as it
+   changes; and the source of any value.</li>
+</ol>
+<p>Everything else in the editor suite will be built on this, so it is settled first.</p>
+<h2 id="2-is-a-separate-library-needed">2. Is a separate library needed?<a class="headerlink" href="#2-is-a-separate-library-needed" title="Permanent link">&para;</a></h2>
+<h3 id="21-what-the-runtime-cannot-give">2.1 What the runtime cannot give<a class="headerlink" href="#21-what-the-runtime-cannot-give" title="Permanent link">&para;</a></h3>
+<p>The runtime library is built to answer reads quickly and deterministically. Each item below is
+something it drops on purpose, or never had.</p>
+<table>
+<thead>
+<tr>
+<th>Authoring needs</th>
+<th>Why <code>Phoenix.LDS.Sim</code> cannot give it</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The text of the files: key order, number text, spacing, byte order mark</td>
+<td>Files are parsed into <code>nlohmann::json</code>, whose objects are <code>std::map</code> (keys sorted) and whose numbers are binary. The tree is dropped after registration.</td>
+<td><code>Json/JsonFile.h:6,15</code>, <code>JsonFile.cpp:95</code></td>
+</tr>
+<tr>
+<td>The source of each value (catalog, file, place in the file)</td>
+<td>A record is 16 bytes: an id hash, a path hash and a value. The data source keeps a file per id only while the catalog loads.</td>
+<td><code>LDSRecord.h</code> (<code>static_assert</code> 16 bytes); LDS-4.2.1; <code>JsonDataSource.h</code> <code>FindObjectSourcePath</code>; terms, <em>data source</em></td>
+</tr>
+<tr>
+<td>What a dependent catalog replaced</td>
+<td>Flattening keeps only the nearest declaration of an id and skips the others (LDS-1.6.8, 2.3.4). The replaced declaration leaves no record.</td>
+<td>LDS-1.6.8, LDS-2.3.4</td>
+</tr>
+<tr>
+<td>Reads of data that does not load</td>
+<td>A load stops at the first failing step (LDS-2.6.1). A refused type stops every object (LDS-8.2.3), and a refusal ends its declaration (LDS-8.2.2).</td>
+<td>chapter 8</td>
+</tr>
+<tr>
+<td>Changes</td>
+<td>Static layers and views are built once and never rebuilt (LDS-1.7.5). The only writes are the dynamic layer, which is runtime state (LDS-6.1).</td>
+<td>chapters 1, 6</td>
+</tr>
+<tr>
+<td>Names</td>
+<td>Ids and paths are hashes. Two strings with one hash are one id, and nothing notices (LDS-4.1.3, D-30).</td>
+<td>chapter 4</td>
+</tr>
+<tr>
+<td>Diagnostics as data</td>
+<td>A refusal is a log line and a <code>false</code> (LDS-8.1.1). The proposed sink (LDS-8.1.5, <code>lds-editor.md</code> section 4) is not built.</td>
+<td>chapter 8</td>
+</tr>
+<tr>
+<td>A stable handle across a rename</td>
+<td>The id is the only identity, and a key that is not a declared property is refused (LDS-2.5.3), so an object cannot carry a GUID without a spec change.</td>
+<td>LDS-2.1.7, 2.5.3</td>
+</tr>
+</tbody>
+</table>
+<p>None of these can be added to the runtime without making it bigger, slower or less deterministic
+for every game that ships it. The runtime should stay read-only.</p>
+<h3 id="22-what-the-runtime-does-that-must-not-be-redone">2.2 What the runtime does that must not be redone<a class="headerlink" href="#22-what-the-runtime-does-that-must-not-be-redone" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>The grammar</strong> (chapter 2): turning a declaration into records, every refusal, enum and flag
+  values, formulas, <code>Object#X</code> embedding, interfaces, with the 68 logged refusals and warnings
+  under <code>Json/</code> (<code>lds-editor.md</code> section 2.2). The builders' per-declaration entry points are
+  public: <code>JsonCatalogTypeBuilder::RegisterType</code> and <code>JsonCatalogObjectBuilder::RegisterObject</code>. A
+  <code>JsonDataSource</code> can be filled in memory with <code>RegisterType</code> and <code>RegisterObject</code>, each taking a
+  JSON value and a source path, and chained with <code>SetParent</code> (<code>JsonDataSource.h</code>).</li>
+<li><strong>Resolution</strong> (chapter 1): chains, defaults, layers, redeclaration. A <code>LDSFeatureQueryContext</code>
+  built from catalogs alone walks them by the same rule its views use
+  (<code>LDSFeatureQueryContext.h</code>, the comment above the struct; LDS-1.7.1).</li>
+<li><strong>The inherited value under a value</strong>: <code>ExcludingRecord</code> gives what a read answers without a
+  given record, which is what a formula's <code>super</code> reads (LDS-1.3.1, 4.6). An editor's "revert to
+  inherited" preview is the same question.</li>
+<li><strong>Formulas</strong>: compiling them needs the game's features (<code>lds-editor.md</code> section 2.2, D-43). The
+  authoring library never evaluates one.</li>
+<li><strong>What a session loads</strong>: the preview and every match load the files through <code>LoadCatalog</code>, as
+  today.</li>
+</ul>
+<h3 id="23-doesnt-the-editor-proposals-model-already-do-this">2.3 Doesn't the editor proposal's model already do this?<a class="headerlink" href="#23-doesnt-the-editor-proposals-model-already-do-this" title="Permanent link">&para;</a></h3>
+<p>Mostly, yes. <code>lds-editor.md</code> section 3.3 already concludes that the native catalog cannot be the
+editing model, and builds a separate one. The difference is not whether there is an authoring
+model but where its meaning comes from. In #610 the C# model resolves values itself, "a second
+implementation of part of the specification, which is a drift risk" (its section 3.3). Here the
+model resolves nothing itself: it hands its declarations to the reference code.</p>
+<h3 id="24-610-as-written-against-this-library">2.4 #610 as written, against this library<a class="headerlink" href="#24-610-as-written-against-this-library" title="Permanent link">&para;</a></h3>
+<p>The CEO decided on 2026-10-28 to build the library (section 8). For the record, the two are
+compared here on the same terms.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>#610 as written</th>
+<th>This library</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Drift from the runtime</strong></td>
+<td>Its own C# resolver and structural checks. Two answers to drift: the conformance fixtures, and a differential test that resolves every declared path of every object in each scope of Phoenix's data in both C# and C++ (its issue B). That catches resolution drift on that data. Grammar drift is caught by C# twins of the loader's refusal tests.</td>
+<td>The resolver and grammar are the runtime's, so they cannot drift. Drift can still come from the projection's inputs and the mapping of records back to text (section 4.7), and the self-check covers that.</td>
+</tr>
+<tr>
+<td><strong>Unreal</strong></td>
+<td>Nothing. An Unreal tool would rebuild the model in C++.</td>
+<td>The C++ core can be called directly. No Unreal tool is planned (<code>unreal.md</code>'s later phases are a PIE toolbar and a details panel), and Unreal is deferred (decision 7).</td>
+</tr>
+<tr>
+<td><strong>Unity hazards</strong></td>
+<td>None new: managed code. Its undo stack dies with each domain reload unless it is serialised.</td>
+<td>A native library in the Editor, with the reload and process-state hazards of section 3.3.</td>
+</tr>
+<tr>
+<td><strong>Cost to the first window</strong></td>
+<td>Phase 1 (L, two to four weeks, windows included) plus issue B.</td>
+<td>S1 and S2 (S each), then L1 to L4 on a strict chain: L1 S to M, L2 M to L, L3 M, L4 M. That is about four to ten weeks of agent work, without the windows, which then take about one to two weeks (inferred).</td>
+</tr>
+</tbody>
+</table>
+<p>Summed honestly, the library costs about twice #610's route before Tower of the Dead edits a
+value in Unity. What it buys:</p>
+<ul>
+<li>no second reading of chapters 1 and 2 to keep in step with the runtime;</li>
+<li>a specified, engine-neutral API that the CEO wants;</li>
+<li>an undo history that survives script compiles.</li>
+</ul>
+<p>What would have settled the decision without the CEO's preference: an Unreal editor consumer, or
+a measured drift bug that #610's tests missed. Neither exists today.</p>
+<h3 id="25-is-lds-storage-agnostic-today">2.5 Is LDS storage-agnostic today?<a class="headerlink" href="#25-is-lds-storage-agnostic-today" title="Permanent link">&para;</a></h3>
+<p>The CEO asked whether LDS data could be written in any format, not only JSON. Today it cannot.
+The core of LDS is neutral, but the code that loads it, and the specification of that loading, are
+JSON on a file system.</p>
+<p><strong>Already neutral.</strong> <code>HeapLDSCatalog</code>, <code>LDSRecord</code>, <code>LDSValue</code>, the resolved views and the query
+contexts hold hashes and typed values, with no file and no JSON (<code>LDSRecord.h</code>, <code>LDSCatalog.h</code>,
+<code>LDSResolvedView.h</code>, <code>LDSFeatureQueryContext.h</code>). Ids and property paths are defined over strings
+and names, not files (LDS-4.1.1, 4.3.1), and a file's name and place already mean nothing
+(LDS-2.1.7). Key order means nothing either: the loader's objects are sorted maps.</p>
+<p><strong>Tied to JSON or to files.</strong></p>
+<ol>
+<li><code>JsonDataSource</code> stores each declaration as an <code>nlohmann::json</code>, and its <code>RegisterType</code> and
+   <code>RegisterObject</code> take one (<code>JsonDataSource.h</code>). <code>JsonFile.h</code>, a public header, includes
+   <code>nlohmann/json.hpp</code>.</li>
+<li>The builders turn JSON values into typed records: <code>JsonCatalogBuilderBase::GetValueFromJson</code>,
+   <code>GetPropertyValueFromJson</code> and the type and object builders' <code>Process*</code> functions all take
+   <code>const json&amp;</code> (<code>JsonCatalogBuilderBase.h:56-72</code>, <code>JsonCatalogObjectBuilder.h</code>,
+   <code>JsonCatalogTypeBuilder.h</code>).</li>
+<li>A catalog is a manifest file and folders of files. <code>LDSCatalogGraph</code> and
+   <code>JsonDataSource::LoadFromCatalog</code> open them with <code>std::ifstream</code> and
+   <code>recursive_directory_iterator</code> (<code>LDSCatalogGraph.cpp:56</code>, <code>JsonDataSource.cpp:18-98</code>).
+   <code>depends</code> entries are module ids or <code>./</code> and <code>../</code> paths (LDS-2.2.1). <code>FeatureLDS::LoadCatalog</code>
+   and <code>LDSStandaloneCatalog::Load</code> take a manifest path (<code>FeatureLDS.cpp:446-471</code>,
+   <code>LDSStandaloneCatalog.cpp:15</code>), and so does the package consumer test
+   (<code>tests/Phoenix.Package/Consumer/main.cpp:47</code>).</li>
+<li>The specification is written in JSON terms. Chapter 2 is a JSON grammar, with the accepted JSON
+   of each value type (LDS-2.5.4), duplicate keys (2.1.3) and JSON kinds (D-14). Chapter 3 says
+   "how the loader turns a JSON value into" a stored value. Chapter 9 leaves the step from a JSON
+   number's text to a double to the parser (LDS-9.3.3), before LDS scales the double (9.3.2). There
+   is no value model of which JSON is one form.</li>
+</ol>
+<p><strong>Two routes.</strong></p>
+<ul>
+<li><strong>(a) Convert upstream.</strong> Read any other format into an <code>nlohmann::json</code> tree per declaration
+  and hand it to <code>JsonDataSource</code>'s <code>RegisterType</code> and <code>RegisterObject</code>. The builders need no
+  change, but catalog discovery does: <code>LDSCatalogGraph</code> and <code>LoadFromCatalog</code> read only manifest
+  files and folders. So route (a) either keeps JSON manifests beside the other format, or
+  repeats <code>LoadCatalog</code>'s graph, flattening and registration steps outside the runtime. A second
+  format then reads only what JSON can say, and tools still write JSON.</li>
+<li><strong>(b) Neutral loading.</strong> A declaration-source interface lists catalogs, their dependencies and
+  their declarations, and yields each declaration as an abstract value tree with an opaque source
+  location. <code>JsonDataSource</code> becomes one implementation, the builders read the abstract value type,
+  and an in-memory source comes for free. LDS gains a value-model chapter with JSON as its first
+  binding. Catalog discovery (manifests, folders, <code>depends</code> paths) moves into that binding. Ids
+  and paths need no change, as they are already over strings.</li>
+</ul>
+<p><strong>Direction (decision 12).</strong> A neutral format is the goal and JSON is the first binding. The
+runtime follows by route (b), as issue R2 below proposes, sequenced after the spikes. The authoring
+library adopts it as a design constraint now (section 4.1), so it never has to be taken out of the
+library later.</p>
+<p><strong>Until R2 lands, the library's use of the runtime is JSON.</strong> The library feeds the runtime's
+builders through <code>RegisterType</code> and <code>RegisterObject</code>, which take <code>nlohmann::json</code>. So its runtime
+adapter converts value trees to JSON values, and the engine side stays tied to JSON until the
+declaration-source refactor exists. That conversion is in the adapter only, never in the model.</p>
+<h2 id="3-one-implementation-or-two">3. One implementation or two<a class="headerlink" href="#3-one-implementation-or-two" title="Permanent link">&para;</a></h2>
+<h3 id="31-the-options">3.1 The options<a class="headerlink" href="#31-the-options" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Drift</th>
+<th>Cost</th>
+<th>Hazards</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>(a)</strong> C++ core, C# wrapper made by the FFI generator</td>
+<td>none between engines</td>
+<td>The generator cannot do it. It takes static methods and value types only: no strings, collections, handles, lifetimes or callbacks, and "reference/class-type instance methods ... stay unsupported" (<code>PhoenixFFIGen.cpp:14-45</code>). Extending it for observable collections and callbacks is a project of its own.</td>
+<td>native callbacks into Mono across domain reloads</td>
+</tr>
+<tr>
+<td><strong>(b)</strong> C# only; Unreal gets nothing now</td>
+<td>none between engines, but a second resolver against the runtime</td>
+<td>Smallest for Unity.</td>
+<td>Unreal editor code is C++ (Slate) and cannot host it in-process.</td>
+</tr>
+<tr>
+<td><strong>(c)</strong> C++ and C#, each complete, held together by a shared conformance suite</td>
+<td>high: two resolvers and two grammars, plus the runtime, three readings of one spec</td>
+<td>every feature built twice</td>
+<td>the suite only catches what its fixtures cover; LDS's own <code>Tests: none</code> rules show how much that leaves</td>
+</tr>
+<tr>
+<td><strong>(d)</strong> One C++ core that <strong>reuses the runtime's builders and query contexts</strong>, behind a hand-written, data-only C interface, with a C# mirror</td>
+<td>none between engines, and none against the runtime for grammar and resolution</td>
+<td>the C interface, which encodes the whole object model as operations and answers, and the C# mirror over it</td>
+<td>native faults take the Editor down; plugin unload ends the core's state; a second copy of Phoenix in the Editor process (section 3.3)</td>
+</tr>
+<tr>
+<td><strong>(e)</strong> As (d), but out of process: an LDS server speaking a language-server-style protocol</td>
+<td>as (d)</td>
+<td>a process, a protocol, a client per host</td>
+<td>latency per call, process lifetime</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-decided-d">3.2 Decided: (d)<a class="headerlink" href="#32-decided-d" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>It is the only option with no second reading of chapters 1 and 2.</strong> The authoring library
+  owns documents, identity, transactions, events and provenance, which no LDS rule covers. What
+  the data means comes from the code that the game runs.</li>
+<li><strong>The runtime is the oracle, in-process.</strong> <code>lds-editor.md</code> issue B needs a native dump tool and a
+  C# comparison for every scope. Here the comparison is a C++ test in the same executable.</li>
+<li><strong>C++ hosts can call it directly.</strong> That means Unreal, when an Unreal licensee asks, and the
+  Phoenix Engine, where an ImGui panel (a <code>Phoenix.LDS.Engine.Editor</code>) would be a test bed without
+  Unity. Neither is in the phases.</li>
+<li><strong>The C interface carries data, not objects.</strong> C# sends a transaction as a list of operations and
+  gets a change set back. It asks for answers and gets copies. It drains change sets by polling
+  once per editor update; native code never calls into managed code. Handles are integers with a
+  generation, never pointers. This keeps the FFI generator out of it.</li>
+<li><strong>What that makes the C# side.</strong> The interface is in effect option (e)'s protocol run in
+  process: an encoding of every class and answer. The C# side is a mirror of <code>Catalog</code>, <code>Type</code>,
+  <code>Object</code>, <code>ResolvedValue</code> and <code>ChangeSet</code> that reads on demand. The CEO's "observable" classes
+  become, in C#, an event per change set followed by re-reads, not live objects that change under
+  the reader. L4 sizes the encoding and the mirror. Option (e) stays open, since the same messages
+  could later go over a pipe.</li>
+</ul>
+<h3 id="33-the-costs-and-how-each-is-contained">3.3 The costs and how each is contained<a class="headerlink" href="#33-the-costs-and-how-each-is-contained" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>An editor-only library (decided).</strong> <code>Phoenix.LDS.Authoring</code> is its own native library, loaded
+  only by the Unity Editor and never part of a runtime or player build. It is not in the sim
+  plugin, and it must not sit in the sim plugin's folder either. The loader loads every <code>*.dll</code> in
+  <code>Packages/com.phoenix.unity/Runtime/Plugins~/x86_64</code> (<code>NativePluginLoader.cs:271</code>, <code>:370</code>, <code>:668</code>).
+  For a Windows player, <code>PhoenixPlayerBuildPostprocessor</code> copies that whole folder into the build
+  (<code>CopyTree</code>, <code>PhoenixPlayerBuildPostprocessor.cs:64-67</code>). So the library lives in a folder of its
+  own under the package's <code>Editor</code> folder, also hidden from Unity's importer by a <code>~</code> suffix. It is
+  loaded from there by the C# mirror, which is editor code, with the same adoption after a domain
+  reload as the loader. Whether that means a directory parameter on <code>NativePluginLoader</code> or a small
+  loader of its own is settled in S2.</li>
+<li><strong>Its own copy of Phoenix.</strong> The library links <code>Phoenix</code> and <code>Phoenix.LDS.Sim</code> statically. It must
+  not import any Phoenix DLL by name: the plugin loader notes that Windows resolves a later DLL's
+  implicit import against a module of that name already loaded (<code>NativePluginLoader.cs:196</code>),
+  which would bind it to the sim plugin's copy. The Editor process then holds two copies of
+  Phoenix's process-wide state: the <code>FName</code> table, the logger and the type registry. The rules:</li>
+<li>Only UTF-8 strings and plain numbers cross between the library and anything else. No <code>FName</code>,
+    pointer, record or catalog passes between the two copies. An id hash is never compared across
+    them: the library works with id strings at its interface.</li>
+<li>The library installs its own logger in its copy (<code>SetLogger</code>, <code>Logging.h:95</code>). It turns the
+    loader's log lines into diagnostics and queues them for the C# side to drain into the Unity
+    console. The sim plugin's logger is untouched.</li>
+<li>Its type registry is never used to build a session, so its static registrations do no harm.
+    S2 confirms that loading it beside the sim plugin changes nothing in a running session.</li>
+<li><strong>Domain reload</strong> (every script compile). In the Editor the loader keeps native modules mapped
+  and re-adopts them after a reload wipes its statics (<code>NativePluginLoader.cs:200-204</code>, <code>:416</code>). So
+  the core, its undo history included, survives a compile. The C# side loses its handles. It
+  reopens through a process-wide registry in the library, keyed by the workspace's scope
+  description, which gives back the live workspace. That registry is designed in S2. A managed
+  model would lose its undo stack on every compile unless it serialised it.</li>
+<li><strong>Editor platforms.</strong> The loader's Editor path is Windows-only: it calls <code>kernel32</code>'s
+  <code>LoadLibrary</code> and <code>GetModuleHandle</code> and globs <code>*.dll</code> (<code>NativePluginLoader.cs:145-158</code>, <code>:271</code>).
+  A Mac or Linux Editor needs a loader before any Phoenix native plugin works there, the sim's
+  included. This library is Windows-first for that reason.</li>
+<li><strong>Plugin unload</strong> (<code>HotReloadWatcher</code> before a redeploy) frees the DLL, so the workspace dies.
+  The files hold every committed edit (save on commit, <code>lds-editor.md</code> decision 2), so reopening
+  costs a load. The undo history can be exported as data before the unload and imported after.
+  Each entry is a text splice checked against its file's hash, so it is refused if the file
+  changed in between.</li>
+<li><strong>Native faults.</strong> A fault in the core takes the Editor down. The core must never assert on
+  data. Its reader is fuzzed, and the Editor runs the Release build. The runtime's builders are
+  called only on text the core has already parsed and checked for well-formedness and duplicate
+  keys.</li>
+<li><strong>Unreal linking</strong> (later, decision 7). Phoenix is linked whole into <code>PhoenixSim</code> only, and its
+  libraries are never listed in another module's <code>Build.cs</code> (<a href="../unreal/">Unreal Integration</a>). An
+  Unreal editor module would get the core through <code>PhoenixSim</code> in editor builds, or as a
+  self-contained library like Unity's. That is designed when it is needed.</li>
+</ul>
+<h3 id="34-the-spikes-and-what-happens-if-one-fails">3.4 The spikes, and what happens if one fails<a class="headerlink" href="#34-the-spikes-and-what-happens-if-one-fails" title="Permanent link">&para;</a></h3>
+<p><strong>S1, the C++ half (S).</strong> In a C++ test, read Phoenix's harness and RTS demo catalogs as text, fill
+<code>JsonDataSource</code>s in memory, project the declarations through the builders into one
+<code>HeapLDSCatalog</code> per scope, and read through a walking <code>LDSFeatureQueryContext</code>. Then change one
+object's value, one type's property and one object's <code>base</code>, reproject the scope, and read again.
+Pass:</p>
+<ul>
+<li>every read equals the same read after a normal <code>LoadCatalog</code> of the same files, for the root
+  catalog and each world catalog of both;</li>
+<li>a whole-scope projection is timed, on Phoenix's data here and on Tower of the Dead's by hand.
+  Interactive editing needs a commit to show within a frame or two;</li>
+<li>the coupling found is written down: what of <code>JsonDataSource</code> and the builders assumes files, and
+  what replacing one declaration would take (section 4.10 says why it is not assumed).</li>
+</ul>
+<p><strong>S2, the Unity half (S).</strong> An editor-only DLL with three exports (<code>open</code>, <code>resolve</code>, <code>close</code>),
+statically linked to <code>Phoenix.LDS.Sim</code>, placed in its own editor-only folder (section 3.3) and
+loaded from there beside the sim plugin in the RTS demo's Unity project. Pass:</p>
+<ul>
+<li>it loads, and binds none of the sim plugin's exports (checked with <code>dumpbin /imports</code>);</li>
+<li>the sim plugin's loader does not load it, and a Windows player build of the RTS demo contains no
+  copy of it (its output folder is searched for the file);</li>
+<li>a script compile keeps the workspace, and the C# side finds it again through the registry;</li>
+<li>a plugin redeploy unloads it cleanly and it reopens;</li>
+<li><code>resolve</code> over a few hundred fields, copied out over P/Invoke, is timed;</li>
+<li>a running Play-mode session is unaffected, and the library's log lines reach the console;</li>
+<li>its target, preset and export handling are written down for L1.</li>
+</ul>
+<p><strong>Gate.</strong> L1 starts only when both pass. L0 can run at any time.</p>
+<p><strong>If one fails.</strong> If S1 shows the builders need a rewrite to be driven from memory, or a whole-scope
+projection is too slow, or S2 shows the editor-only native library cannot be made safe, the
+implementation question goes back to the CEO with the spike's findings: (b), (c) and (d)
+re-decided. A C++ projection of the library's own, checked against the runtime, is then one of the
+options. It is not a quiet continuation of this plan, because it is a second reading of chapters 1
+and 2, which is what this plan exists to avoid.</p>
+<h2 id="4-the-authoring-specification">4. The authoring specification<a class="headerlink" href="#4-the-authoring-specification" title="Permanent link">&para;</a></h2>
+<h3 id="41-where-it-lives-and-how-it-is-versioned">4.1 Where it lives and how it is versioned<a class="headerlink" href="#41-where-it-lives-and-how-it-is-versioned" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>docs/spec/lds-authoring/</code>, beside <code>docs/spec/lds/</code>, in the same style: numbered rules, evidence,
+  <code>Tests:</code> lines, divergences, and a terms page that adds to LDS's terms.</li>
+<li>Rule ids <code>LDSA-&lt;chapter&gt;.&lt;section&gt;.&lt;rule&gt;</code>, permanent as LDS's are.</li>
+<li>Versions <code>LDSA vN</code>, each naming the LDS version it builds on: "LDSA v1 requires LDS v1.1".</li>
+<li><strong>Guardrail.</strong> LDSA never changes what a catalog means. Anything that changes what a read
+  answers belongs in LDS, by an LDS spec diff, and reaches the library through the reused code.</li>
+<li><strong>Design constraint: format neutrality (decision 12).</strong> The model, the C interface, the C#
+  mirror, provenance and change sets never expose <code>nlohmann::json</code>, a file path or a JSON text
+  span. Those exist only behind the source interface: an <code>ISourceBinding</code> that finds catalogs and
+  reads their declarations, a <code>Document</code> per source that keeps its lossless form, and a writer
+  that applies value edits to it. Lossless JSON text (key order, number text, spans, formatting
+  policy) is one binding of that interface. A location is an opaque <code>SourceLocation</code> that the
+  binding renders, such as <code>Weapons/Objects/Bow.json:12:5</code> for JSON files. LDSA rules are written
+  against the value model of section 4.3. JSON-specific rules go in a binding chapter.</li>
+<li>Chapters: 1 Scopes and the workspace; 2 Sources, documents and writers (the binding interface);
+  3 Identity; 4 Projection and resolution; 5 Provenance; 6 Transactions and undo; 7 Change
+  observation; 8 Diagnostics and lints; 9 The C interface and the C# mirror (informative except the
+  data shapes); 10 The JSON file binding (lossless text, spans, formatting, catalog discovery by
+  manifest).</li>
+</ul>
+<h3 id="42-scopes">4.2 Scopes<a class="headerlink" href="#42-scopes" title="Permanent link">&para;</a></h3>
+<p><strong>What the LDS specification says.</strong> It names exactly two scopes: "There are two. The <em>session
+scope</em> is everything of one session. A <em>world scope</em> is one world of the session" (terms,
+<em>scope</em>; LDS-1.5.1). Chapter 1's layer list (1.3), ranking (1.5.2, 1.5.3), redeclaration (1.6),
+world views (1.7.3), the <code>WorldOnly</code> and <code>SessionOnly</code> flags (1.9.5, 1.9.6) and the contexts of
+chapter 5 (5.1) are all written for those two. Its writers take a world (LDS-6.1.1), and the
+dynamic layer is hashed state in the world's buffer (LDS-6.7.1, 9.1.1). So the specification is
+not scope-generic as written.</p>
+<p><strong>What its rules have in common.</strong> Read with "narrower" for world and "wider" for session, the
+rules have one shape:</p>
+<ol>
+<li>A read's static answer is a chain walk over the scopes' static layers, narrowest first
+   (LDS-1.3.1, 1.3.7).</li>
+<li>The answer ranks by which scope holds it, and each scope's dynamic layer ranks above its own
+   static answer (LDS-1.5.3, 1.5.5).</li>
+<li>A narrower scope's declaration of an id merges path by path with a wider one's (LDS-1.6.1).
+   Within one scope, a dependent catalog's declaration replaces its dependency's whole (LDS-1.6.8).</li>
+<li>A narrower static layer holds only the catalogs that no wider scope has flattened (LDS-1.6.9,
+   2.2.7).</li>
+<li>A narrower scope never changes what a wider scope, or a sibling, reads (LDS-1.5.1, 1.6.7).</li>
+</ol>
+<p>LDS-1.7.3, which has a world's view also cover session objects whose root type the world declares,
+is not a sixth rule. A view answers as a walk does (LDS-1.7.1). In a walk over the narrower layers
+first, such an object's default step reads the narrower scope's merged type (rule 3, LDS-1.6.4).
+An object the narrower scope declares with the type's id joins the object's chain (rule 1,
+LDS-1.6.6). So which ids a narrower view must cover follows from rules 1 and 3.</p>
+<p><strong>What the runtime code hard-codes.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Generic in name and shape</th>
+<th>Hard-coded to session and world</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeatureLDS::LoadCatalog(root, moduleDataDir, catalog, inherited, outFlattened)</code> names neither: <code>inherited</code> is "what a wider scope already holds" (<code>FeatureLDS.h:242-253</code>). It takes one wider scope, one catalog and its flattened ids (<code>LDSInheritedScope</code>, <code>:70-74</code>).</td>
+<td><code>LDSFeatureQueryContext</code> holds exactly four catalogs: session static and dynamic, world static and dynamic (<code>LDSFeatureQueryContext.h:39-43</code>), with <code>WorldOnly</code> and <code>SessionOnly</code> flags.</td>
+</tr>
+<tr>
+<td><code>LDSResolvedView::Build(layers, wider)</code> takes any number of static layers, most specific first, and one wider view (<code>LDSResolvedView.h</code>).</td>
+<td><code>LDSResolvedView::ForEachDescendant(worldView, sessionView, ...)</code>, and the views' comments.</td>
+</tr>
+<tr>
+<td>The tests' independent <code>ReferenceResolver</code> takes a list of static layers (<code>test_lds_resolution_shipped.cpp:149</code>).</td>
+<td><code>FeatureLDS</code> loads the session's catalog in <code>Initialize</code> and each world's in <code>OnWorldInitialize</code>, from their configs (LDS-2.1.1). It keeps a dynamic layer per world and none for the session (D-5).</td>
+</tr>
+</tbody>
+</table>
+<p>A third level would need either a wider scope merged into one <code>LDSInheritedScope</code> catalog or a
+change to the query context (inferred, not tried).</p>
+<p><strong>The authoring model.</strong> Nothing in the model is called a session or a world.</p>
+<ul>
+<li>A <strong>scope</strong> has a name, a root manifest (or none, which gives an empty static layer, as
+  LDS-1.5.6 says for a world) and a parent, the next wider scope, or none for the root.</li>
+<li>The scopes form a <strong>tree</strong>. A read names one scope and goes up through its parents. Siblings
+  never see each other, which is rule 5.</li>
+<li>Rules 1 to 5 are the authoring model's reading of chapter 1. LDSA chapter 1 states them as
+  normative for a root and its children, where the library must read exactly what LDS reads and
+  the self-check proves it. For deeper trees they are <strong>informative</strong>: nothing projects, reads or
+  checks such a tree yet, so a normative rule there would have no test and no oracle. They become
+  normative when the runtime reads more levels. LDS itself is to state its scopes generically
+  (decision 10, issue G1).</li>
+<li><strong>The host supplies the tree.</strong> A host that mirrors the runtime reads the game's session config
+  and gives a root scope from its catalog and one child per world config. The editor simulates
+  those two layers this way: it has no session and no world. A helper that builds this tree from
+  a session config lives in the runtime adapter, not in the model.</li>
+<li><strong>Static layers only.</strong> The library has no dynamic layer. Rule 2 is used only for its static
+  part.</li>
+</ul>
+<p><strong>The runtime adapter.</strong> One component maps scopes onto the runtime: the root scope onto
+<code>LoadCatalog</code> with no inherited scope and the query context's session slots, and a child onto
+<code>LoadCatalog</code> with the root as its <code>LDSInheritedScope</code> and the world slots. That is how
+<code>test_lds_resolution_shipped.cpp:137-151</code> loads a world scope with no <code>Session</code> or <code>World</code> object.
+Because the runtime's context has two levels, the adapter supports a root and its children. A
+deeper tree can be described in the model, but the adapter refuses it with a diagnostic. The
+scopes below the second level are then not projected, read or self-checked, until LDS specifies
+them and the runtime reads them. The model is generic; what it can answer today is two levels.</p>
+<p><strong>Decided: LDS states its scopes generically (decision 10).</strong> Session and world are not special
+to LDS. They are the two layers the runtime configures, and in the editor the two layers the
+runtime adapter supplies. A later LDS spec version restates chapter 1 over a tree of scopes: the
+terms define a scope by its parent and its layers, the five rules above become the rules of
+chapter 1, and the flags become "this scope only" (<code>WorldOnly</code>) and "wider scopes only"
+(<code>SessionOnly</code>). Session and world stay only where the runtime's configuration names them:
+<code>FeatureLDS</code> loading a session's and each world's catalog, and its writers and dynamic layers. No
+read of a two-level tree changes. Because LDS describes LDS as it is, the reference
+implementation's two levels become a limit in chapter 10, not a rule. That is issue G1, a spec
+edit with no code change. This page changes no spec text.</p>
+<h3 id="43-the-object-model">4.3 The object model<a class="headerlink" href="#43-the-object-model" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Is</th>
+<th>Holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Workspace</code></td>
+<td>an open set of scopes and their catalogs</td>
+<td>the scope tree, catalogs, undo history, diagnostics, change sequence</td>
+</tr>
+<tr>
+<td><code>Scope</code></td>
+<td>one named layer of the tree</td>
+<td>name, parent, root catalog reference (binding-specific: for JSON files, a manifest path), the catalogs its static layer holds, its projection, and a walking query context over its path to the root</td>
+</tr>
+<tr>
+<td><code>Catalog</code></td>
+<td>one catalog, as its binding presents it</td>
+<td>id, its own source (for JSON files, the manifest), <code>depends</code> (each resolved to a catalog, or missing), dependents, read-only flag, origin (module data or the game), types, objects, sources</td>
+</tr>
+<tr>
+<td><code>Value</code></td>
+<td>the value model</td>
+<td>null, bool, number (its value, plus an optional lexeme the binding owns, such as a JSON number's text, which section 2.1 shows the runtime drops), string, array, or object of named members in order; each node with a <code>SourceLocation</code></td>
+</tr>
+<tr>
+<td><code>Source</code>, <code>Document</code></td>
+<td>one unit of storage and its lossless form, owned by the binding</td>
+<td>for JSON files: a file, its text, syntax tree, line ending, indentation and byte order mark; for any binding: a content hash and a dirty flag</td>
+</tr>
+<tr>
+<td><code>Declaration</code>, with <code>Type</code> and <code>Object</code></td>
+<td>one type or object declaration</td>
+<td>handle, id, catalog, source, its value tree, <code>base</code>, whether a nearer catalog replaces it</td>
+</tr>
+<tr>
+<td><code>ResolvedValue</code></td>
+<td>the answer to a read in a scope</td>
+<td>value (typed, and as a <code>Value</code>), <code>ValueSource</code>, and the inherited answer under it</td>
+</tr>
+<tr>
+<td><code>ValueSource</code></td>
+<td>where an answer came from</td>
+<td>section 4.7</td>
+</tr>
+<tr>
+<td><code>Transaction</code>, <code>ChangeSet</code>, <code>Diagnostic</code></td>
+<td>sections 4.8, 4.9 and 4.11</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>A <code>Reference</code> is not a class: it is a resolved value of kind ObjectRef, whose target id the scope
+answers for. The workspace indexes references both ways, by the strings in the value trees.</p>
+<h3 id="44-identity">4.4 Identity<a class="headerlink" href="#44-identity" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>declaration handle</strong> is stable for a workspace's life: across an id rename, a move of its
+  source, an undo and a redo. A delete that is undone gives back the same handle.</li>
+<li>Across openings of a workspace, identity is the id string, as in LDS. The library adds no key
+  to declarations: an object key that is not a declared property is refused (LDS-2.5.3), so a
+  GUID would need a spec change to LDS. Not proposed.</li>
+<li>Two declarations of one id in one catalog each have a handle. That is an error (LDS-2.3.3), never
+  a merge, and neither is projected until it is fixed (section 4.6).</li>
+<li>The library has every id's string, so it detects two strings with one hash (D-30) as an error.</li>
+<li><strong>Rename</strong> is one transaction: the id key, then every <code>base</code>, <code>ObjectRef</code> value, <code>Object#X</code> and
+  <code>ObjectRef#X</code> declaration that names it in the writable catalogs. Ids named in code or scripts
+  are not found, and the rename says so (as <code>lds-editor.md</code> does). Extensions hear a rename in the
+  change set (layout sidecars, for instance).</li>
+</ul>
+<h3 id="45-the-catalog-tree">4.5 The catalog tree<a class="headerlink" href="#45-the-catalog-tree" title="Permanent link">&para;</a></h3>
+<ul>
+<li>With the JSON file binding, the only one today, each scope's root manifest is read by LDS-2.1
+  and 2.2: <code>./</code> and <code>../</code> paths, module ids under the
+  module data directory, identity by the manifest's <code>id</code> (LDS-2.2.2), order by dependency with
+  <code>depends</code> visited as written (LDS-2.2.3), and a catalog reached twice read once. Tower of the
+  Dead's tree is such a diamond: the root depends on <code>Base</code>, <code>Deprecated</code> and <code>Weapons</code>;
+  <code>Deprecated</code> and <code>Weapons</code> depend on <code>Base</code>; and <code>Base</code> depends on the module <code>Phoenix.RTS</code>.</li>
+<li>A scope's static layer holds the catalogs its root manifest reaches, less those any wider scope
+  already holds (rule 4). A catalog reached by several scopes is one <code>Catalog</code> with one set of
+  documents, projected in the scope that holds it.</li>
+<li>Where LDS fails the load, the library keeps going and reports it (section 4.6): a missing
+  manifest, a cycle (LDS-2.2.4), a second manifest with an id already seen (LDS-2.3.5, D-19).</li>
+<li><strong>No version pins.</strong> A catalog carries no format version (LDS-11.1.1, D-51), and a <code>depends</code>
+  entry names no version. A module catalog's version is the Phoenix commit the game pins. Nothing
+  is proposed here.</li>
+<li>Catalogs from the module data directory are read-only by default (<code>lds-editor.md</code> decision 7).
+  The workspace refuses a transaction that touches one, unless the host turns that off.</li>
+<li>A manifest is a document like any other. Editing <code>depends</code>, <code>types</code> or <code>objects</code> is a
+  transaction, and it rebuilds the scopes whose catalogs it changes, and their narrower scopes.</li>
+</ul>
+<h3 id="46-projection-and-resolution">4.6 Projection and resolution<a class="headerlink" href="#46-projection-and-resolution" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <strong>projection</strong> is the records a scope's static layer would hold. It is made by the runtime's
+  builders from the workspace's documents, flattened as LDS-1.6.8 and 2.3.4 say: the nearest
+  declaration of an id wins whole.</li>
+<li>Reads go through the runtime adapter's walking query context over the projections, with the
+  static flags only. The library evaluates no formula; a formula reads as its source.</li>
+<li><strong>The principle (decided).</strong> Where the runtime loads a catalog that conforms to LDS, the library
+  must read exactly what the runtime reads, and the self-check enforces it. The library defines its
+  own behaviour only where LDS refuses or leaves the answer open. Each such case is its own
+  numbered LDSA rule with a diagnostic, decided case by case.</li>
+<li><strong>The cases.</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>LDS</th>
+<th>Authoring</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A refused declaration in a load that fails</td>
+<td>stops it; a refused type stops every object (LDS-8.2.2, 8.2.3)</td>
+<td>each declaration is projected on its own; a refused one keeps the records made before the refusal (as LDS-8.3.2); the scope reports that the runtime would fail to load it</td>
+</tr>
+<tr>
+<td>A file that does not parse, or has a duplicate key (JSON file binding)</td>
+<td>fails the load (LDS-2.1.2, 2.1.3)</td>
+<td>the file projects nothing, with an error at its span; its other errors are still found</td>
+</tr>
+<tr>
+<td>Two unordered catalogs declare one id</td>
+<td>fails the load (LDS-2.2.6)</td>
+<td>the catalog first in dependency order wins for display, with an error on both</td>
+</tr>
+<tr>
+<td>A dependency cycle</td>
+<td>fails the load (LDS-2.2.4)</td>
+<td>broken at the edge that closes it, with an error</td>
+</tr>
+<tr>
+<td>A catalog declares one id twice in one store, or has a declaration with no <code>id</code> (a type or object file, in the JSON file binding)</td>
+<td>an error (LDS-2.3.1, 2.3.3). The runtime logs it and loads anyway, the first file the file system returns winning (D-13). The CEO ruled on 2026-10-28 that a catalog contains only unique ids, so the rule stands and the runtime's leniency is the divergence.</td>
+<td>a hard error (code <code>duplicate-id</code> or <code>missing-id</code>) on each source involved. The workspace shows every declaration, and the catalog is marked invalid. Neither declaration of a duplicated id is projected, and a file with no <code>id</code> declares nothing.</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Reads in an invalid catalog.</strong> No projection is claimed for that catalog's duplicated ids
+  until they are fixed. A read of one answers absent (<code>Step</code> is <code>Missing</code>) with the error attached.
+  It is not a guessed winner. Its other declarations are projected as usual, so the rest of the
+  catalog stays editable. A declaration that needs the absent id, such as an object whose <code>base</code>
+  it is or an object of that type, is refused by the builders as for any missing id. That refusal
+  is its diagnostic, which points to the duplicate as its cause.</li>
+<li><strong>JSON-binding-only until R2.</strong> The runtime loads only JSON files from manifests (section 2.5).
+  So the self-check, the preview and every session load (section 5.2), and the log-text location
+  fallback (section 4.11) work only for catalogs in the JSON file binding until R2 gives the
+  runtime a declaration-source interface. A workspace over another binding is projected and read
+  as usual, but has no self-check until then, and says so.</li>
+<li><strong>The self-check</strong> (JSON file binding). The runtime adapter loads the same files through
+  <code>LoadCatalog</code>, per scope as section 4.2 describes, and compares every read of every declared path.
+  When the files on disk hold the workspace's state (save on commit), it loads them in place.
+  Otherwise it loads a temporary copy. So it needs no change to the loader. In tests it runs after
+  every commit, undo and reload, and must pass. In the Editor it may run after a commit, debounced,
+  as a check. Any difference is a bug in the library.</li>
+<li><strong>When the runtime would load a catalog the library calls invalid.</strong> Today that is the D-13 case:
+  a duplicate or missing id, which the runtime logs and loads past. The self-check then skips every
+  scope whose static layer holds that catalog, and every narrower scope, with a note naming the
+  catalog and D-13. Neither side's answer is the intended one there. Once the runtime refuses such
+  a load (issue R1), <code>LoadCatalog</code> fails too, and the self-check compares as for any failed load:
+  both report the catalog as not loading.</li>
+<li><strong>The temporary copy keeps the layout</strong> (JSON file binding). Manifests name dependencies by <code>./</code>
+  and <code>../</code> paths and by module ids under the module data directory (LDS-2.2.1), and list folders by
+  relative path (LDS-2.1.6). So the copy takes the deepest directory that contains every manifest
+  the scopes reach and the module data directory. Every file under the folders those manifests list
+  goes under one temporary root, at the same path relative to that directory, in the workspace's
+  current text. Each scope's root manifest and the module data directory are passed to <code>LoadCatalog</code>
+  at their copied paths. If no common directory exists (catalogs on two drives), the self-check runs
+  only on saved files in place and says so.</li>
+</ul>
+<h3 id="47-provenance">4.7 Provenance<a class="headerlink" href="#47-provenance" title="Permanent link">&para;</a></h3>
+<p>Every <code>ResolvedValue</code> carries a <code>ValueSource</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Step</code></td>
+<td><code>Own</code>, <code>Inherited</code> (the chain index of the object that states it), <code>TypeDefault</code>, <code>Missing</code></td>
+<td>the answering record's object id, read against the chain</td>
+</tr>
+<tr>
+<td><code>DeclaringId</code></td>
+<td>the object or type whose record answered</td>
+<td>the record (<code>LDSRecord::GetObjectId</code>)</td>
+</tr>
+<tr>
+<td><code>Scope</code></td>
+<td>the scope whose static layer holds the record: the read's own scope or a wider one</td>
+<td>which projection holds the record (by address; inferred)</td>
+</tr>
+<tr>
+<td><code>Catalog</code>, <code>Declaration</code>, <code>Source</code></td>
+<td>where the declaration was written</td>
+<td>the workspace's index of declarations</td>
+</tr>
+<tr>
+<td><code>Location</code></td>
+<td>an opaque <code>SourceLocation</code> of the value, rendered by the binding (for JSON files: file, byte offset, length, line and column)</td>
+<td>the value tree's node at the path</td>
+</tr>
+<tr>
+<td><code>Replaced</code></td>
+<td>declarations of the same id that a nearer catalog in the same scope replaced whole (LDS-1.6.8)</td>
+<td>the workspace's index</td>
+</tr>
+<tr>
+<td><code>AlsoDeclaredIn</code></td>
+<td>the wider scopes that also declare the id, which this scope's declaration merges over path by path (rule 3, LDS-1.6.1)</td>
+<td>the index</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The <strong>inherited answer</strong> is the same read excluding the answering record, through
+  <code>ExcludingRecord</code>. It is what "revert to inherited" would give. A context holds at most eight
+  exclusions (LDS-4.6.2), so a full stack of overrides is listed by walking the chain's own
+  records, not by excluding.</li>
+<li><strong>Locations for records the loader makes up.</strong> A path maps to a value node, and so to its
+  location, by the path rule of LDS-4.3.
+  Records with no text of their own (<code>/size</code>, <code>/id</code>, <code>/type</code>, <code>/default</code> suffixes, enum
+  <code>/items/i/key</code>) map to the nearest enclosing value. This is the one place the library re-derives
+  an LDS rule. A test checks that every record the builders make maps to a location.</li>
+<li>An inline literal of <a href="../lds-polymorphic-inline-objects/">FR-154</a>, if built, loads as an
+  anonymous object <code>&lt;owner&gt;$&lt;path&gt;</code>. Its records map to the literal's location by the same rule.</li>
+</ul>
+<h3 id="48-transactions-and-undo">4.8 Transactions and undo<a class="headerlink" href="#48-transactions-and-undo" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Workspace::Begin(label)</code> opens a transaction. Its operations: set a value (a <code>Value</code>, which
+  the binding writes in its own house style), insert or remove a property, insert, remove or move
+  an array item, create a declaration (catalog, a binding-specific placement such as a folder and
+  file name, and a value tree), delete one, move its source, rename an id, edit a catalog's own
+  source (for JSON files, the manifest).</li>
+<li><strong>Commit is atomic.</strong> Every operation applies, or none does. A commit fails only for a
+  malformed operation (a path that does not exist, a read-only catalog, a source taken), never
+  because the data becomes invalid. Invalid data is committed and reported.</li>
+<li><strong>Nesting.</strong> A <code>Begin</code> inside an open transaction joins it. One commit of the outer transaction
+  is one undo entry, as Unity groups its undo.</li>
+<li><strong>Atomic across objects and catalogs.</strong> A rename that rewrites forty sources is one entry.</li>
+<li><strong>Undo and redo</strong> belong to the workspace, one history for all its catalogs, since a rename
+  crosses them. An entry is the inverse edits its binding recorded for the commit (text splices,
+  for JSON), with each source's hash before and after. Undo applies the inverse and is itself
+  observed as a change set.</li>
+<li><strong>Saving</strong> is the host's choice. The core writes a commit's sources at commit or keeps them dirty
+  until <code>Save</code>. The editor saves on commit (<code>lds-editor.md</code> decision 2).</li>
+<li><strong>Outside changes.</strong> The host's watcher calls <code>Workspace::ReloadSources(ids)</code>; for JSON files
+  it is a file watcher, and a source id is a path. A source whose content matches the core's last
+  write is its own write and is dropped. Otherwise it is reloaded. Undo entries that touch it
+  are dropped. A transaction open on it is rolled back, and the change set says so. With save
+  on commit, no edit is pending outside a transaction.</li>
+</ul>
+<h3 id="49-change-observation">4.9 Change observation<a class="headerlink" href="#49-change-observation" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>One <code>ChangeSet</code> per commit, undo, redo or reload</strong>, with a sequence number and its origin. It
+  lists the sources changed and the declarations added, removed, renamed or modified. For each scope
+  it lists the ids whose answers may have changed: the edited ids, their descendants (LDS-1.8),
+  for a type the objects whose root type it is, and the same ids in every narrower scope. It also
+  says whether diagnostics changed.</li>
+<li><strong>Granularity is the id, not the value.</strong> A tool re-reads the ids it shows. At this data size a
+  re-read is cheap (inferred; S2 measures it across P/Invoke).</li>
+<li><strong>Thread affinity.</strong> A workspace belongs to the thread that opened it. Reads and transactions
+  from another thread are refused. The preview does not read the workspace; it loads files.</li>
+<li><strong>Delivery.</strong> C++ observers are called after the commit returns, in registration order. The C
+  interface queues change sets for <code>PollChanges</code>, and the C# mirror raises its events from its poll
+  on the main thread.</li>
+<li><strong>Re-entrancy.</strong> An observer may read. It may not begin a transaction; that is refused with an
+  error, so a change never runs inside another one's notification.</li>
+</ul>
+<h3 id="410-invalidation-and-cost">4.10 Invalidation and cost<a class="headerlink" href="#410-invalidation-and-cost" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Tower of the Dead's catalogs are 1,504 files and 307 KB of JSON holding 11,363 values. Phoenix's
+  RTS module data is 134 files and 125 KB, the RTS demo's 280 files, and the harness's 810 (counted
+  with a script over the checkouts). The text, its syntax trees and the projections fit in a few
+  megabytes (inferred).</li>
+<li><strong>The baseline: a commit reprojects every scope it touches, whole</strong>, and every narrower scope.
+  Projecting one declaration alone is not safe to assume. <code>RegisterType</code> registers its base type
+  first, or fails with "No base type registered" (<code>JsonCatalogTypeBuilder.cpp:66-73</code>). The object
+  builder reads its type's records for every key (<code>FindTypeRecordForObject</code>,
+  <code>JsonCatalogObjectBuilder.cpp:64-112</code>). So a type edit changes the records and validity of every
+  derived type and every object of it. <code>JsonDataSource</code> also refuses an id it already holds
+  (<code>JsonDataSource.cpp:162</code>, <code>:309</code>), and <code>RemoveRecord</code> removes one exact key. A scope's
+  projection is therefore rebuilt from a fresh data source.</li>
+<li><strong>Incremental</strong> reprojection is an optimisation, made only if S1's timings or later use ask for
+  it, and then held to the baseline by the edit-sequence test (L3).</li>
+<li>The query context walks, so there is no view to invalidate. If walking proves too slow for a
+  property editor, a view is built per scope after each commit (LDS-1.7).</li>
+</ul>
+<h3 id="411-diagnostics-and-lints">4.11 Diagnostics and lints<a class="headerlink" href="#411-diagnostics-and-lints" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A <code>Diagnostic</code> is data: severity, code, message, catalog, source location, declaration handle
+  and property path. Every node can list the diagnostics that touch it.</li>
+<li><strong>No spec citations in messages (decision 5).</strong> What the library and the editor show a user
+  never cites the specification: no <code>LDS-</code> or <code>LDSA-</code> rule id and no divergence id in a message.
+  A message says what is wrong and where, in plain words. Whether the implementation matches the
+  specification is a conformance question, answered by the conformance suite and its ledger, not
+  by message text.</li>
+<li><strong>Codes.</strong> A diagnostic carries a stable, machine-readable <code>code</code> for tools to filter and group
+  by: <code>duplicate-id</code>, <code>missing-id</code>, <code>dependency-cycle</code>, <code>unordered-duplicate</code>, <code>hash-collision</code>, a
+  lint's own code, and a game validator's codes under its own prefix. A code is a name, not a spec
+  citation. LDSA specifies the codes the library emits. The conformance fixtures map each code to
+  the rules it reflects, so that mapping lives in tests, never in messages. A message from the
+  runtime loader carries the code <code>loader</code>, until and unless the loader reports finer ones.</li>
+<li><strong>Getting the loader's messages.</strong> The library's copy of Phoenix has its own logger (section
+  3.3), so it captures every message of a projection cleanly. Without the proposed diagnostics
+  sink (LDS-8.1.5, <code>lds-editor.md</code> section 4), it reads the file from the message's trailing
+  <code>in &lt;file&gt;</code>, as #610's fallback does. That fallback names files, so it serves only the JSON
+  file binding until R2. It maps the id and path it can find to a location. With the sink, each
+  message arrives as fields.</li>
+<li><strong>Does the sink still earn its place without rule ids?</strong> Yes, but less than before, and it is not
+  needed first. What it buys is the file, id and path of every message as fields: the fallback loses
+  messages whose text names no file (such as a missing <code>id</code>), and it breaks when a message's wording
+  changes. The library's own logger already captures messages cleanly, so the sink is an improvement
+  to locating, not a prerequisite. It stays proposed, as #610's issue D, in its smaller form: level,
+  message, file, id and path, with no rule id and no per-call-site code. The 68 call sites move to
+  one reporting helper, as <code>lds-editor.md</code> section 3.4 proposes. It is worth building once the
+  log-text fallback misplaces messages in practice.</li>
+<li><strong>Lints</strong>, which LDS does not check (LDS-8.4.2): a reference to no object, a value outside <code>min</code>
+  and <code>max</code>, an array under <code>min_items</code>, a source no catalog lists (for JSON files, a file no
+  manifest lists), colliding hashes. These are warnings, specified in LDSA chapter 8.</li>
+</ul>
+<h3 id="412-the-json-file-binding">4.12 The JSON file binding<a class="headerlink" href="#412-the-json-file-binding" title="Permanent link">&para;</a></h3>
+<p>The first binding, and the one L1 builds. Everything in this section is specific to it, and LDSA
+chapter 10 specifies it.</p>
+<ul>
+<li>The reader keeps every byte: each token's text and span, whitespace, line endings (CRLF or LF
+  per file, as checked out), byte order mark and final newline. An unedited file is written back
+  byte for byte, because nothing rewrites it.</li>
+<li><strong>Every edit is a splice</strong> of the spans it changes. <code>lds-editor.md</code> makes span edits the
+  fallback; here they are the only way to write. A file is never reserialised.</li>
+<li><strong>New text follows the file:</strong> its indentation and line ending. A new key goes where the type
+  declares it, after its nearest declared neighbour. A number is written as the shortest text that
+  reads back to the same value. Strings use the escapes the file already uses.</li>
+<li>The reader also reports what the loader refuses, before any projection: malformed JSON with its
+  span, and duplicate keys with their path (LDS-2.1.3). It allows no comments, as the loader does
+  not.</li>
+<li>It finds catalogs as LDS-2.1 and 2.2 say: manifests, folders and <code>depends</code> paths.</li>
+</ul>
+<p><strong>What the interface must carry, so that a second binding needs no change to the model.</strong> A
+binding finds catalogs and their dependencies by id, reads each source into declarations as value
+trees with opaque locations, applies value edits to its documents and gives back their inverse,
+renders a location for people, and says whether a source changed. Two test cases:</p>
+<ul>
+<li><strong>YAML</strong> would keep its comments, anchors and styles in its own <code>Document</code>, as the JSON binding
+  keeps spacing. It maps to the same value trees, so the model does not change. Where YAML can say
+  more than the value model (tags, non-string keys), the binding refuses it with its own
+  diagnostic.</li>
+<li><strong>A binary form</strong> has no text spans. Its locations are offsets or record numbers, and its
+  writer re-encodes the changed declaration. Lossless means the same bytes for the same values.</li>
+</ul>
+<p>L1 builds the JSON binding and an in-memory binding, which tests need anyway. The in-memory
+binding is the proof: if any part of the model, the C interface or provenance needs something only
+the JSON binding has, it fails to build.</p>
+<h3 id="413-the-api-sketched">4.13 The API, sketched<a class="headerlink" href="#413-the-api-sketched" title="Permanent link">&para;</a></h3>
+<p>Names only; nothing here is built.</p>
+<p><strong>C++</strong>, namespace <code>Phoenix::LDS::Authoring</code>:</p>
+<ul>
+<li><code>Workspace</code>: <code>static std::unique_ptr&lt;Workspace&gt; Open(const WorkspaceDesc&amp;)</code>. The description
+  holds the binding (<code>std::shared_ptr&lt;ISourceBinding&gt;</code>; for JSON files, built from the module data
+  directory), the scopes (<code>ScopeDesc</code>: name, root catalog reference, parent name) and the
+  read-only catalog ids. Methods: <code>GetScopes()</code>, <code>FindScope(std::string_view name)</code>,
+  <code>GetCatalogs()</code>, <code>FindCatalog(std::string_view id)</code>, <code>FindDeclaration(DeclarationHandle)</code>,
+  <code>GetDiagnostics()</code>, <code>Begin(std::string_view label)</code>, <code>Undo()</code>, <code>Redo()</code>, <code>CanUndo()</code>,
+  <code>CanRedo()</code>, <code>ReloadSources(std::span&lt;const SourceId&gt;)</code>, <code>Save()</code>, <code>AddObserver(IObserver&amp;)</code>.</li>
+<li><code>Scope</code>: <code>GetName()</code>, <code>GetParent()</code>, <code>GetCatalogs()</code>, <code>Resolve(std::string_view id,
+  std::string_view path)</code>, <code>ResolveDeclared(std::string_view id)</code> (every path the type chain
+  declares, with answers), <code>GetChain(id)</code>, <code>GetRootType(id)</code>, <code>GetDescendants(id)</code>,
+  <code>GetReferencesTo(id)</code>.</li>
+<li><code>Catalog</code>: <code>GetId()</code>, <code>GetDependencies()</code>, <code>GetDependents()</code>, <code>IsReadOnly()</code>, <code>GetTypes()</code>,
+  <code>GetObjects()</code>, <code>GetSources()</code>.</li>
+<li><code>Declaration</code>, <code>Type</code>, <code>Object</code>: <code>GetHandle()</code>, <code>GetId()</code>, <code>GetCatalog()</code>, <code>GetSource()</code>,
+  <code>GetValue()</code>, <code>GetBaseId()</code>, <code>GetReplacedBy()</code>.</li>
+<li><code>ISourceBinding</code>: <code>FindCatalog(reference)</code>, <code>ReadSource(SourceId)</code> (declarations as <code>Value</code>
+  trees, with diagnostics), <code>ApplyEdits(SourceId, edits)</code> (answers the inverse), <code>Write(SourceId)</code>,
+  <code>Render(SourceLocation)</code>, <code>GetContentHash(SourceId)</code>. <code>JsonFileBinding</code> and <code>MemoryBinding</code> are
+  the first two.</li>
+<li><code>Transaction</code>: <code>SetValue</code>, <code>InsertProperty</code>, <code>RemoveProperty</code>, <code>InsertItem</code>, <code>RemoveItem</code>,
+  <code>MoveItem</code>, <code>CreateDeclaration</code>, <code>DeleteDeclaration</code>, <code>MoveSource</code>, <code>RenameId</code>, <code>EditCatalog</code>,
+  <code>Commit()</code>, <code>Rollback()</code>; the destructor rolls back.</li>
+<li><code>Value</code>, <code>ResolvedValue</code>, <code>ValueSource</code>, <code>SourceLocation</code>, <code>ChangeSet</code>, <code>Diagnostic</code> as above.</li>
+<li><code>RuntimeAdapter</code> (separate from the model): <code>ScopesFromSessionConfig(...)</code>, which builds a
+  <code>WorkspaceDesc</code> from a game's session config, and <code>CheckAgainstRuntime(const Workspace&amp;)</code>, the
+  self-check. These are the only names that know the runtime's session and world. The adapter
+  is also the only code that turns value trees into <code>nlohmann::json</code>, for the runtime's
+  <code>RegisterType</code> and <code>RegisterObject</code>, until issue R2.</li>
+</ul>
+<p><strong>C interface.</strong> The functions are few: <code>phx_ldsa_open</code> (finds a live workspace in the registry
+first), <code>phx_ldsa_close</code>, <code>phx_ldsa_apply</code> (a transaction as one operation list; answers the
+change set or an error), <code>phx_ldsa_undo</code>, <code>phx_ldsa_redo</code>, <code>phx_ldsa_reload_sources</code>,
+<code>phx_ldsa_poll_changes</code>, <code>phx_ldsa_poll_log</code>, <code>phx_ldsa_resolve</code>, <code>phx_ldsa_list</code> (scopes,
+catalogs, declarations, diagnostics), <code>phx_ldsa_export_history</code>, <code>phx_ldsa_import_history</code> and
+<code>phx_ldsa_free</code>. The size is in the data they carry, not their number: an encoding of every
+operation, answer, listing and change set, in UTF-8 buffers. Whether that wire encoding is JSON
+or a compact binary form is measured in L4. Either way it carries value-model values and opaque
+locations, never a source's text. Unity's runtime may lack <code>System.Text.Json</code> (<code>lds-editor.md</code>
+section 3.3, inferred there too).</p>
+<p><strong>C#</strong>, namespace <code>Phoenix.LDS.Authoring</code>: <code>LdsWorkspace : IDisposable</code> (<code>Open</code>, <code>Scopes</code>,
+<code>Catalogs</code>, <code>Begin(label)</code>, <code>Undo()</code>, <code>Redo()</code>, <code>Poll()</code>, event <code>Changed</code>), <code>LdsScope</code>,
+<code>LdsCatalog</code>, <code>LdsType</code>, <code>LdsObject</code>, <code>LdsResolvedValue</code>, <code>LdsValueSource</code>, <code>LdsTransaction :
+IDisposable</code>, <code>LdsChangeSet</code>, <code>LdsDiagnostic</code>. Each is a mirror that reads through the interface
+on demand. No <code>UnityEngine</code> use, so it is tested with <code>dotnet test</code> against the native library.</p>
+<h3 id="414-extension-points">4.14 Extension points<a class="headerlink" href="#414-extension-points" title="Permanent link">&para;</a></h3>
+<p>Core names no game's types. A game adds:</p>
+<ul>
+<li><strong>Validators</strong>: <code>IValidator</code> in C++ (given a scope, emits diagnostics) and <code>ILdsValidator</code> in C#
+  (<code>lds-editor.md</code>'s <code>ILDSCatalogRule</code>), each with its own rule-id prefix.</li>
+<li><strong>Type editors and drawers</strong>: unchanged from <code>lds-editor.md</code> section 3.5; they sit in the host's
+  UI, keyed by LDS type id.</li>
+<li><strong>Naming patterns</strong> for new declarations, and <strong>rename listeners</strong> for its own files (layout
+  sidecars), through the change set.</li>
+</ul>
+<h2 id="5-the-editor-suite-on-top">5. The editor suite on top<a class="headerlink" href="#5-the-editor-suite-on-top" title="Permanent link">&para;</a></h2>
+<h3 id="51-each-piece">5.1 Each piece<a class="headerlink" href="#51-each-piece" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Property editor</strong>: <code>ResolveDeclared</code> for the rows, <code>ValueSource</code> for "where from", the
+  inherited answer for "revert", one transaction per committed field. Its view selector picks a
+  scope of the tree the host supplied: the game's root catalog, or one of its world catalogs.</li>
+<li><strong>Node graph</strong>: nodes are declarations, wires are references, from the workspace's reference
+  index. Create, connect, disconnect and delete are transactions, so the graph has no undo of its
+  own. Layout sidecars stay outside the library, renamed by listening to change sets.</li>
+<li><strong>Validation</strong>: projection diagnostics replace the C# structural tier. The formula tier stays
+  native and game-specific (<code>lds-editor.md</code> section 3.4, item 2).</li>
+<li><strong>Hot reload</strong>: the watcher stays in the host. Own-write detection, conflicts and undo pruning
+  move into the core (<code>ReloadSources</code>).</li>
+<li><strong>Preview</strong>: unchanged. It writes its overlay catalog as files and starts a session.</li>
+</ul>
+<h3 id="52-who-produces-the-catalog-a-session-runs">5.2 Who produces the catalog a session runs?<a class="headerlink" href="#52-who-produces-the-catalog-a-session-runs" title="Permanent link">&para;</a></h3>
+<p><strong>The runtime loader, from files (decided: not the library's projection, for now).</strong> Then "a file
+the editor accepts is one the sim loads" holds by construction, the preview restarts the way a
+match starts, and in-place reload (<code>lds-editor.md</code> phase 6) reloads files too. Handing the
+library's projection straight to a session would save a load of a few hundred kilobytes, and it
+would let a session run data that is not on disk. It can be reconsidered if reading files proves
+too slow. Until R2, a session can load only JSON files, so a game whose catalogs live in another
+binding cannot run them yet (section 4.6).</p>
+<h3 id="53-what-this-changes-in-lds-editormd">5.3 What this changes in <code>lds-editor.md</code><a class="headerlink" href="#53-what-this-changes-in-lds-editormd" title="Permanent link">&para;</a></h3>
+<p>Each item is a change for the follow-up edit to #610.</p>
+<table>
+<thead>
+<tr>
+<th>Section of <code>lds-editor.md</code></th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Summary, bullet 2 ("A managed document model, the native loader as referee")</td>
+<td><strong>Superseded.</strong> The model is the native authoring library with a C# mirror; the loader's code is the resolver, not only the referee.</td>
+</tr>
+<tr>
+<td>Summary, bullet 3 ("Two tiers of validation")</td>
+<td><strong>Superseded</strong> by section 4.11: projection diagnostics, LDSA lints, then the native formula tier.</td>
+</tr>
+<tr>
+<td>3.1, rows "Document model, ..." and "Native diagnostics and validation entry points"</td>
+<td><strong>Refined.</strong> The model, reader, writer, resolver, checks and undo move to <code>modules/Phoenix.LDS/Phoenix.LDS.Authoring</code> (C++, an editor-only library) and a C# mirror in <code>Phoenix.LDS.Unity.Editor</code>. The validation entry point for formulas stays.</td>
+</tr>
+<tr>
+<td>3.3 "The model", "Why not the native catalog"</td>
+<td><strong>Refined.</strong> Still not the editing model, but now the resolver. A catalog set is opened as a tree of scopes the host supplies, not as a session. The model holds value trees from a binding; the JSON tree "that keeps, per value, its source text" is the JSON binding's document, not the model (decision 12).</td>
+</tr>
+<tr>
+<td>3.3 "The JSON library"</td>
+<td><strong>Superseded.</strong> The reader and writer are C++, as the JSON file binding of a format-neutral source interface (sections 4.1, 4.12).</td>
+</tr>
+<tr>
+<td>3.3 "Writes" and "The fallback: span edits"</td>
+<td><strong>Superseded.</strong> In the JSON binding, splices are the only write (section 4.12); the round-trip test stays.</td>
+</tr>
+<tr>
+<td>3.3 "Resolution", including the drift paragraph and the differential test</td>
+<td><strong>Superseded</strong> by sections 3.2, 4.2 and 4.6 to 4.7: no second resolver; the self-check instead; the view selector picks a scope. It no longer waits on a comparison.</td>
+</tr>
+<tr>
+<td>3.3 "References"</td>
+<td><strong>Refined.</strong> Rename is the library's transaction (section 4.4).</td>
+</tr>
+<tr>
+<td>3.3 "Undo and redo"</td>
+<td><strong>Superseded</strong> by section 4.8: the workspace's history, which survives a domain reload.</td>
+</tr>
+<tr>
+<td>3.3 "Phoenix's data is read-only by default"</td>
+<td><strong>Kept</strong>, as the workspace's read-only catalogs (section 4.5).</td>
+</tr>
+<tr>
+<td>3.4 table and "The native tier needs two things", item 1</td>
+<td><strong>Superseded</strong> by section 4.11. The table's "an error with the rule id, such as LDS-2.5.3" goes: by decision 5, messages carry no spec citations, only a machine-readable code. The log-text fallback is kept and used from L2. The sink stays proposed, without rule ids (section 4.11). Item 2 is kept.</td>
+</tr>
+<tr>
+<td>3.5</td>
+<td><strong>Kept.</strong> <code>ILDSCatalogRule</code> becomes <code>ILdsValidator</code>.</td>
+</tr>
+<tr>
+<td>3.6 "Mapping"</td>
+<td><strong>Refined.</strong> Built on the reference index; edits are transactions.</td>
+</tr>
+<tr>
+<td>3.8 "What changes on disk"</td>
+<td><strong>Refined.</strong> Own-write detection, conflicts and undo pruning move into the core; the watcher and coalescing stay in Unity. "In place" is unchanged, and still loads from files (section 5.2).</td>
+</tr>
+<tr>
+<td>4 Proposed spec diff</td>
+<td><strong>Kept as proposed.</strong> LDS-8.1.5 carries no rule id (decision 5). LDS-2.4.18 is unchanged.</td>
+</tr>
+<tr>
+<td>5 Phase 1</td>
+<td><strong>Split.</strong> Model, reader, writer, resolver, checks and undo become S1, S2 and L1 to L4 below. Phase 1 keeps the windows only, over the C# mirror. Its tests move to L1 to L4, except the Unity edit-mode test.</td>
+</tr>
+<tr>
+<td>5 Phase 2</td>
+<td><strong>Reduced</strong> to the formula validation entry point, the diagnostics panel, the watcher and <code>LDSDataChanged</code>. The sink (issue D) is no longer a prerequisite of anything here.</td>
+</tr>
+<tr>
+<td>6 Issues A and B</td>
+<td><strong>Superseded</strong> by S1, S2 and L1 to L4. <strong>C</strong> depends on L4. <strong>D</strong> is unchanged and still waits on the CEO. <strong>E</strong> and <strong>F</strong> are refined as above. G to L are unchanged.</td>
+</tr>
+<tr>
+<td>3.4, "Where the loader's behaviour is an open divergence, the tier warns and cites it", for a duplicate id in one catalog (D-13)</td>
+<td><strong>Superseded</strong> by decision 11: a duplicate or missing id in one catalog is an error, not a warning, and its id is not projected (section 4.6). The other divergences it lists stay warnings, which by decision 5 do not cite the divergence id in their text.</td>
+</tr>
+<tr>
+<td>8 Decisions, item 4 ("The spec diff stays proposed")</td>
+<td><strong>Still open.</strong> This page does not need the diff: L2 runs on the log-text fallback. Decision 5 keeps the diff to its original size: no rule ids, so no tagging of the 68 call sites.</td>
+</tr>
+<tr>
+<td>9 "Should the managed model ever evaluate formulas?"</td>
+<td><strong>Reworded</strong>: the library never evaluates formulas.</td>
+</tr>
+<tr>
+<td>10 "System.Text.Json is unavailable in Unity's runtime"</td>
+<td>Now matters only for the encoding choice of L4.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-phases-for-the-library">6. Phases for the library<a class="headerlink" href="#6-phases-for-the-library" title="Permanent link">&para;</a></h2>
+<p>Each phase ships on its own and is tested without Unity, except S2. Sizes as in <code>lds-editor.md</code>:
+S is under a week of agent work, M one to two weeks, L two to four.</p>
+<p><strong>S1 and S2. The spikes (S each).</strong> Section 3.4. Both must pass before L1.</p>
+<p><strong>L0. LDS conformance fixtures (M).</strong> The <code>Phoenix.LDS.Conformance</code> target the LDS index plans:
+fixtures as catalog directories with expected reads, each tagged with rule ids, run against the
+runtime. It starts with rules whose <code>Tests:</code> line says <code>none</code>. The fixture format allows a tree of
+scopes, scripted edits and expected change sets, so LDSA reuses it. Risk: low. It is useful to the
+runtime even if nothing else here is built, and can run at any time.</p>
+<p><strong>L1. The source interface, the JSON file binding and an in-memory binding (S to M).</strong> LDSA chapters
+2 and 10. The <code>ISourceBinding</code> interface and value model of sections 4.1 and 4.3; the JSON binding's
+C++ reader and writer of section 4.12, with spans, splices, duplicate-key and malformed-JSON
+reports; and the in-memory binding. Tests: the same data through both bindings gives the same value
+trees and declarations; every catalog file of Phoenix's module data, the RTS demo and the harness
+reads and writes back byte-identical; splices on each value kind; a fuzzer finds no crash. Tower of
+the Dead runs the same test on its catalogs as a game-side check.</p>
+<p><strong>L2. Workspace, scopes, projection, provenance and diagnostics (M to L).</strong> Sections 4.2 to 4.7
+and 4.11: the scope tree, the runtime adapter, whole-scope projection through the builders, the
+tolerance cases, provenance, the self-check, diagnostics through the log-text fallback, and the
+lints. Tests: for the harness's and the RTS demo's root catalogs and each of their world catalogs
+(<code>Abilities</code>, <code>DefaultWorld</code>, <code>Battle</code>), every declared path of every object reads the same as
+through a normal load; each tolerance case and each lint has a fixture; every record maps to a
+span; a scope tree three deep is refused by the adapter with its diagnostic; manifest edits
+(adding, removing and reordering a dependency) read the same as a fresh open and, when they load,
+as <code>LoadCatalog</code>. Risk: what S1 finds.</p>
+<p><strong>L3. Transactions, undo and change sets (M).</strong> Sections 4.8 and 4.9, rename, <code>ReloadSources</code>,
+history export. Tests: each operation and its undo leave the files byte-identical to before; a
+rename across catalogs is one entry; change sets list the right ids, in narrower scopes too;
+outside changes drop the right undo entries; re-entrant transactions are refused. <strong>The
+edit-sequence test:</strong> randomised sequences of operations (set, create, delete, rename, manifest
+edits, undo, redo, outside reloads), seeded and repeatable. After each step, every read equals a
+fresh open of the same files and, where the files load, <code>LoadCatalog</code>. This is the CEO's
+requirement that tooling shows the correct flattened value at any time.</p>
+<p><strong>L4. The C interface and the C# mirror (M).</strong> Section 4.13. It sizes the encoding and the mirror
+first, from S2's timings. Tests: a <code>dotnet test</code> project that loads the native library, opens the
+harness's catalogs, commits, undoes, polls and reads provenance; handles survive a reopen through
+the registry. In Unity, one edit-mode test survives a script compile with its undo history.</p>
+<p><strong>L5, optional. A command-line tool (S).</strong> <code>phoenix lds check | format | rename | where</code> over the
+core, for agents who edit JSON by hand and for a game's own checks. It covers the reference,
+uniqueness and manifest-listing checks of Tower of the Dead's <code>tools/check-catalogs.py</code>, not its
+game rules.</p>
+<p>Order: S1 and S2 first, in parallel; L0 and G1 at any time; then L1, L2, L3 and L4 in a strict
+chain. The Unity windows (<code>lds-editor.md</code> phase 1, now UI only) follow L4.</p>
+<h2 id="7-proposed-issues">7. Proposed issues<a class="headerlink" href="#7-proposed-issues" title="Permanent link">&para;</a></h2>
+<p>Not filed: the CEO decides. Each would be <code>Part of #609</code>.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Scope</th>
+<th>Acceptance</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td><code>spike(lds): project declarations through the reference builders</code></td>
+<td>Section 3.4, S1</td>
+<td>Reads equal a normal load for the root and world catalogs of the harness and the RTS demo; whole-scope projection timed; coupling written up in the PR</td>
+<td>none</td>
+</tr>
+<tr>
+<td>S2</td>
+<td><code>spike(lds-unity): an editor-only native library beside the sim plugin</code></td>
+<td>Section 3.4, S2</td>
+<td>Each pass condition of S2, with <code>dumpbin</code> output and timings in the PR</td>
+<td>none</td>
+</tr>
+<tr>
+<td>L0</td>
+<td><code>test(lds): Phoenix.LDS.Conformance, data fixtures tagged with rule ids</code></td>
+<td>Fixture format (scope trees, catalogs, reads, scripted edits, expected change sets), runner against the runtime, first fixtures for <code>Tests: none</code> rules of chapters 1 and 2</td>
+<td>Runs in the C++ test suite; each fixture names its rules</td>
+<td>none</td>
+</tr>
+<tr>
+<td>L1</td>
+<td><code>feat(lds): a format-neutral source interface, with JSON and in-memory bindings</code></td>
+<td><code>Phoenix.LDS.Authoring</code> target (editor-only, as S2 settles it), the value model, <code>ISourceBinding</code>, the JSON file binding (reader, writer, splices, fuzzer), the in-memory binding; LDSA chapters 2 and 10</td>
+<td>Both bindings give the same value trees for the same data; nothing outside the JSON binding and the runtime adapter includes a JSON header, where the adapter includes the projection code that calls the runtime's builders; every catalog file of Phoenix's module data, the RTS demo and the harness round-trips byte-identical; splice tests per value kind; fuzzing finds no crash</td>
+<td>S1, S2</td>
+</tr>
+<tr>
+<td>L2</td>
+<td><code>feat(lds): authoring workspace, scopes, provenance and diagnostics</code></td>
+<td>Sections 4.2 to 4.7 and 4.11; LDSA chapters 1, 3 to 5 and 8</td>
+<td>As phase L2</td>
+<td>L1</td>
+</tr>
+<tr>
+<td>L3</td>
+<td><code>feat(lds): authoring transactions, undo and change sets</code></td>
+<td>Sections 4.8 and 4.9; LDSA chapters 6 and 7</td>
+<td>As phase L3, the edit-sequence test included</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>L4</td>
+<td><code>feat(lds-unity): native authoring bridge and C# mirror</code></td>
+<td>Section 4.13; LDSA chapter 9</td>
+<td>As phase L4</td>
+<td>L3</td>
+</tr>
+<tr>
+<td>L5</td>
+<td><code>feat(build): phoenix lds command-line tool</code></td>
+<td>Section 6, L5</td>
+<td><code>check</code> reports a seeded dangling reference and a duplicate id in a copy of the harness catalogs, with file and line</td>
+<td>L2</td>
+</tr>
+<tr>
+<td>R1</td>
+<td><code>fix(lds): refuse a load whose catalog declares an id twice or has a file with no id (D-13)</code></td>
+<td>First, scan every known catalog for duplicate and missing ids: Phoenix's data, and each licensee's, which each licensee runs on its own catalogs. Then make <code>JsonDataSource::LoadFromCatalog</code> fail when <code>RegisterType</code> or <code>RegisterObject</code> refuses a file, instead of discarding the result (<code>JsonDataSource.cpp:73</code>, <code>:112</code>). The LDS spec diff in the same pull request: LDS-2.3.1, 2.3.3 and the chapter 8 table say the load fails; D-13 is retired (LDS-11.4.3).</td>
+<td>A catalog with two files declaring one id, and one with a file missing its <code>id</code>, each fail <code>LoadCatalog</code> with both files named; every shipped catalog of Phoenix still loads; the scan's result is in the PR</td>
+<td>the scan</td>
+</tr>
+<tr>
+<td>R2</td>
+<td><code>refactor(lds): a declaration-source interface for the runtime loader</code></td>
+<td>Route (b) of section 2.5: an interface that lists catalogs, their dependencies and their declarations as abstract value trees with source locations; <code>JsonDataSource</code> and <code>LDSCatalogGraph</code> as its JSON file implementation; the builders read the abstract value type instead of <code>nlohmann::json</code>; an in-memory source; then an LDS spec version with a value-model chapter and JSON as its first binding. After S1 and S2, which show what the interface needs.</td>
+<td>Every shipped catalog loads to the same records, text table and views as before, compared record by record, and <code>build/determinism.py</code> traces are unchanged; every number in the shipped catalogs reaches the same raw value through the new number path as through <code>nlohmann</code>'s <code>strtod</code> conversion today; an in-memory source loads the harness's data to the same records; the authoring library's self-check passes with its adapter feeding the interface instead of JSON</td>
+<td>S1, S2</td>
+</tr>
+<tr>
+<td>G1</td>
+<td><code>docs(spec): state LDS scopes generically</code></td>
+<td>Decision 10: an LDS spec version that restates chapter 1 and the terms over a tree of scopes, rules 1 to 5 of section 4.2 as chapter 1's rules, <code>WorldOnly</code> and <code>SessionOnly</code> as "this scope only" and "wider scopes only", session and world named only where <code>FeatureLDS</code> configures them, and the reference implementation's two levels as a chapter 10 limit. A spec diff by rule id, per "Changing LDS"; no code change.</td>
+<td>Every existing rule keeps its id or is retired with a successor; every existing <code>Tests:</code> line still holds; no read of a two-level tree changes; LDSA chapter 1 cites the new rules</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><strong>R1's risk.</strong> A licensee catalog with a duplicate or missing id loads today and would start
+failing. <code>FeatureLDS</code> ignores a failed load (LDS-8.6.1, D-17), and a load that fails in the file
+step registers nothing (LDS-8.3.1). So such a game would run on an empty static layer, with only an
+error in its log. That is why R1 starts with the scan, and why it should be weighed with D-17.</p>
+<p><strong>The scan, done for what this machine can read</strong> (2026-10-28, a script over the files each
+manifest's <code>types</code> and <code>objects</code> folders list, per store):</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Catalogs</th>
+<th>Files</th>
+<th>Duplicate ids</th>
+<th>Files with no <code>id</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phoenix: the harness, the RTS demo and every module's data</td>
+<td>13</td>
+<td>1,822</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Tower of the Dead's <code>sim/Data</code>, reference checkout at <code>dcc4ee3b</code> (it may lag the studio's machine)</td>
+<td>4</td>
+<td>1,499</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>No file under a listed folder failed to parse, and no id was empty. So R1 breaks no catalog found
+here. Tower of the Dead should run the same scan on its current tree before R1 lands.</p>
+<p><strong>R2's risk is determinism.</strong> Static records are not hashed (LDS-9.1.1), but every read depends on
+them, so a source that loads a different record, or a number to a different raw value, desyncs
+peers on different builds. Today the step from a number's text to a double is not the builders':
+<code>nlohmann</code> does it with <code>std::strtod</code> (LDS-9.3.3), and the builders only scale the double to a raw
+value (LDS-9.3.2). With a neutral value type, R2 has to decide where the text-to-double step
+lives: in each binding, so that every binding must round as <code>strtod</code> does, or in the builders, from
+the lexeme the value carries, so that one conversion serves every text binding and a binary
+binding hands over its double. The second keeps one conversion and is recommended. Either way the
+acceptance compares each binding's number path with today's <code>nlohmann</code>/<code>strtod</code> raw values, and
+compares records, not only reads. The authoring library's self-check then covers the same ground
+on every edit.</p>
+<h1 id="610s-issue-d-the-diagnostics-sink-stays-its-own-issue-without-rule-ids-decision-5-and">610's issue D (the diagnostics sink) stays its own issue, without rule ids (decision 5), and<a class="headerlink" href="#610s-issue-d-the-diagnostics-sink-stays-its-own-issue-without-rule-ids-decision-5-and" title="Permanent link">&para;</a></h1>
+<p>waits on #610's decision 4. Nothing above depends on it. If it lands, L2's log-text fallback is
+removed.</p>
+<h2 id="8-decisions">8. Decisions<a class="headerlink" href="#8-decisions" title="Permanent link">&para;</a></h2>
+<p><strong>Decided by the CEO on 2026-10-28.</strong></p>
+<ul>
+<li><strong>1. Build the authoring library.</strong> Yes. The CEO wants a specified, engine-neutral API, and its
+  reads must come from the runtime's own code. Section 2.4 states the cost against #610.</li>
+<li><strong>2. One implementation: option (d).</strong> A C++ core reusing the runtime's builders and query
+  contexts, a hand-written data-only C interface and a C# mirror. Engines then agree because they
+  run the same code, and it is the code the game runs.</li>
+<li><strong>3. A separate authoring specification (LDSA), not new LDS chapters.</strong> Kept separate,
+  authoring can evolve (transactions, provenance, tool behaviour) without bumping the LDS version
+  that licensees pin. The runtime specification stays small, read-only and about meaning. The cost
+  is two documents to keep aligned. The guardrail: LDSA never changes what a catalog means; anything
+  that does lands in LDS; each LDSA version names the LDS version it builds on.</li>
+<li><strong>4. Tolerance rules: case by case, under one principle.</strong> Where the runtime loads a catalog
+  that conforms to LDS, the library reads exactly what it reads, and the self-check enforces it.
+  The library defines behaviour only where LDS refuses or leaves the answer open, each case as its
+  own LDSA rule with a diagnostic (section 4.6).</li>
+<li><strong>6. Unity: an editor-only native library.</strong> It is not in the sim plugin and is never part of a
+  runtime or player build. Its own static copy of Phoenix is contained as section 3.3 describes.</li>
+<li><strong>7. Unreal: later</strong>, when an Unreal licensee asks.</li>
+<li><strong>8. Out of process: not now.</strong> The data-only C interface keeps it open.</li>
+<li><strong>9. A session running the library's projection: not now.</strong> Sessions keep loading files. It may be
+  revisited if reading files proves too slow (section 5.2).</li>
+<li>
+<p><strong>11. Catalog ids are unique.</strong> "A catalog should only contain unique ids." LDS already says so:
+  a duplicate or missing id inside one catalog is an error (LDS-2.3.1, 2.3.3). The runtime's
+  loading past it (D-13) is the divergence, to be fixed by issue R1. The library treats it as a
+  hard error and projects no guessed winner (section 4.6). This page does not change the
+  specification's text. The ruling is recorded in the specification, and D-13 retired
+  (LDS-11.4.3), by R1's pull request.</p>
+</li>
+<li>
+<p><strong>12. Format neutrality.</strong> LDS should not depend on JSON: neutral storage is the goal, and JSON
+  is its first binding. For the authoring library it is a design constraint from the start
+  (section 4.1). For the runtime it is issue R2, after the spikes. Until then the library's runtime
+  adapter converts value trees to JSON for the runtime's builders. This page changes no LDS rule;
+  a value-model chapter comes with R2.</p>
+</li>
+</ul>
+<p><strong>Decided by the CEO on 2026-10-30.</strong></p>
+<ul>
+<li><strong>5. No spec citations in user-facing messages.</strong> Diagnostics the library and the editor show
+  carry no <code>LDS-</code> or <code>LDSA-</code> rule id and no divergence id. Whether the implementation matches the
+  specification is a matter for the conformance suite and its ledger, not for message text. A
+  diagnostic keeps a stable, machine-readable code for tools (section 4.11). The proposed loader
+  sink (LDS-8.1.5, #610's issue D) stays proposed in its smaller form, without rule ids: it still
+  helps locate messages, but nothing waits on it.</li>
+<li><strong>10. LDS states its scopes generically.</strong> Session and world are not special to LDS; they are the
+  layers the runtime configures and the runtime adapter supplies. A later spec edit restates
+  chapter 1 over a tree of scopes, with the reference implementation's two levels as a limit
+  (section 4.2, issue G1). The library's rules for deeper trees stay informative until the runtime
+  reads more levels.</li>
+</ul>
+<h2 id="9-verified-and-inferred">9. Verified and inferred<a class="headerlink" href="#9-verified-and-inferred" title="Permanent link">&para;</a></h2>
+<p><strong>Read in code, specification or checkouts:</strong></p>
+<ul>
+<li>the loader's JSON library and parse call; the 16-byte record;</li>
+<li><code>JsonDataSource</code>'s in-memory registration, parent chain and source paths, and its refusal of an
+  id it already holds;</li>
+<li>the builders' public <code>RegisterType</code> and <code>RegisterObject</code>, and the object builder's reads of type
+  records; the files the loader opens directly;</li>
+<li>the walking <code>LDSFeatureQueryContext</code> and its four catalog slots; <code>LDSResolvedView::Build</code>'s layers
+  and wider view; <code>LoadCatalog</code>'s <code>LDSInheritedScope</code>; world scopes loaded without a session in
+  <code>test_lds_resolution_shipped.cpp</code>;</li>
+<li><code>ExcludingRecord</code>; the record store's <code>SetRecord</code>, <code>RemoveRecord</code> and <code>Sort</code>; <code>SetLogger</code>;</li>
+<li>the FFI generator's limits; the player build postprocessor copying the whole native plugin
+  folder into a Windows player; the plugin loader's Windows-only Editor path, its adoption of mapped
+  modules after a domain reload, and its note on implicit imports binding to a loaded module;</li>
+<li>the specification's two named scopes and every rule and divergence cited (D-13 among them);
+  <code>LoadFromCatalog</code> discarding the registration results; the duplicate and missing id scan;</li>
+<li>where the loader, the builders, <code>FeatureLDS</code>, <code>LDSStandaloneCatalog</code> and the package consumer
+  test depend on JSON or on files, and the JSON wording of chapters 2, 3 and 9;</li>
+<li>Tower of the Dead's catalog tree and its <code>depends</code>; the file, byte and value counts (a script over
+  the checkouts, Tower of the Dead at <code>dcc4ee3b</code>);</li>
+<li><code>unreal.md</code>'s later phases; every section of <code>lds-editor.md</code> that section 5.3 names.</li>
+</ul>
+<p><strong>Inferred, not verified:</strong></p>
+<ul>
+<li>how long a whole-scope projection takes, and whether the builders run from memory without
+  change (S1);</li>
+<li>whether an editor-only library with its own copy of Phoenix loads safely beside the sim plugin,
+  and how fast a read is across P/Invoke (S2);</li>
+<li>that the scope holding a record can be told from its address;</li>
+<li>that a few megabytes hold the workspace;</li>
+<li>that walking reads are fast enough for a property editor;</li>
+<li>what a third scope level would take in the runtime;</li>
+<li>the windows' cost after L4;</li>
+<li>how the core would link in Unreal;</li>
+<li>whether Unity's runtime has <code>System.Text.Json</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../lds-editor/" class="md-footer__link md-footer__link--prev" aria-label="Previous: LDS Authoring in Unity">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                LDS Authoring in Unity
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../spec/lds/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Overview
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

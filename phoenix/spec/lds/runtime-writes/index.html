@@ -1,0 +1,3733 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/spec/lds/runtime-writes/">
+      
+      
+        <link rel="prev" href="../queries-and-flags/">
+      
+      
+        <link rel="next" href="../formulas/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>6. Runtime writes - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-6-runtime-writes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Runtime writes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-the-writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 The writers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-what-a-write-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 What a write stores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Removal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-family-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Family writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Capacity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-reads-after-a-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Reads after a write
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-state-hashing-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 State, hashing and replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-what-lds-does-not-offer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 What LDS does not offer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#61-the-writers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.1 The writers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#62-what-a-write-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.2 What a write stores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#63-removal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.3 Removal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#64-family-writes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.4 Family writes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#65-capacity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.5 Capacity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#66-reads-after-a-write" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.6 Reads after a write
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#67-state-hashing-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.7 State, hashing and replay
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#68-what-lds-does-not-offer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6.8 What LDS does not offer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-6-runtime-writes">Chapter 6: Runtime writes<a class="headerlink" href="#chapter-6-runtime-writes" title="Permanent link">&para;</a></h1>
+<p>This chapter defines the write surface of LDS: the functions that put records into a world's
+<em>dynamic layer</em> while it runs, what a write stores and what it refuses, removal, writes down a
+family of objects, the capacity of the layer and what happens at its limit, and how the layer takes
+part in the world's state, hash and replay. It is normative except where a block is marked
+<em>Example</em> or <em>Note</em>. Terms in <em>italics</em> on first use are defined in <a href="../terms/">Terms</a>. See the
+<a href="../">index</a> for how rules are numbered and what <em>must</em>, <em>must not</em> and <em>may</em> mean.</p>
+<p>Where a write is seen by a read is already specified, and this chapter points to it instead of
+repeating it.</p>
+<ul>
+<li>The ranking of the dynamic layer against the static layers, that a dynamic record is exact, and
+  that a session dynamic layer has no writer are LDS-1.5 (D-5).</li>
+<li>That a write does not rebuild a view, and that a removal uncovers the static answer, is LDS-1.7.6.
+  Chains and descendants are read from static layers only: LDS-1.3.8, 1.8.4.</li>
+<li><code>DynamicOnly</code>, <code>StaticOnly</code>, <code>WorldOnly</code> and <code>SessionOnly</code> are LDS-1.9. Existence of an id that
+  only a dynamic layer knows is LDS-1.2.4 and 4.5.5.</li>
+<li>What a typed read does with a payload of the wrong tag is LDS-3.8.2 (D-23). A <code>Text</code> value has no
+  string in a dynamic layer: LDS-3.3.3.</li>
+<li>Formulas are chapter 7. Capacities of the other containers are chapter 10.</li>
+</ul>
+<p>Evidence abbreviations. Source files are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> unless a path
+says otherwise, tests under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim.Tests/</code>. A test is cited by the
+line of its <code>TEST_CASE</code>, with the line of a check in brackets where one check pins the rule. This
+chapter's abbreviations are below; they are not those of the other chapters.</p>
+<table>
+<thead>
+<tr>
+<th>Short</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FL</code></td>
+<td><code>FeatureLDS.cpp</code></td>
+</tr>
+<tr>
+<td><code>FH</code></td>
+<td><code>FeatureLDS.h</code></td>
+</tr>
+<tr>
+<td><code>RS</code></td>
+<td><code>LDSRecordStore.h</code></td>
+</tr>
+<tr>
+<td><code>LC</code></td>
+<td><code>LDSCatalog.h</code></td>
+</tr>
+<tr>
+<td><code>LR</code></td>
+<td><code>LDSRecord.cpp</code></td>
+</tr>
+<tr>
+<td><code>LV</code></td>
+<td><code>LDSValue.h</code></td>
+</tr>
+<tr>
+<td><code>FQ</code></td>
+<td><code>LDSFeatureQueryContext.cpp</code></td>
+</tr>
+<tr>
+<td><code>RV</code></td>
+<td><code>LDSResolvedView.cpp</code></td>
+</tr>
+<tr>
+<td><code>FSL</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/Containers/FixedSortedList.h</code></td>
+</tr>
+<tr>
+<td><code>FA</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/Containers/FixedArray.h</code></td>
+</tr>
+<tr>
+<td><code>BB</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/BlockBuffer/BlockBuffer.cpp</code></td>
+</tr>
+<tr>
+<td><code>BBC</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/BlockBuffer/BlockBufferConfig.h</code></td>
+</tr>
+<tr>
+<td><code>WM</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/Worlds.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-view</code></td>
+<td><code>test_lds_resolved_view.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-res</code></td>
+<td><code>test_lds_resolution.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-fire</code></td>
+<td><code>modules/Phoenix.RTS/Phoenix.RTS.Sim.Tests/test_auto_fire.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<p>Places where today's behaviour looks accidental, or where two code paths disagree, are not rules.
+They are listed in <a href="../divergences/">Divergences</a> and cited here as <code>D-n</code>.</p>
+<h2 id="61-the-writers">6.1 The writers<a class="headerlink" href="#61-the-writers" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.1.1"></a><strong>LDS-6.1.1</strong> <code>FeatureLDS</code> offers five <em>writers</em>, all static functions that take a <code>WorldRef</code>:
+<code>SetDynamicObjectRecord</code>, <code>RemoveDynamicObjectRecord</code>, <code>SetDynamicObjectRecordWithDescendants</code>,
+<code>SetDynamicTypeRecord</code> and <code>RemoveDynamicTypeRecord</code>. Each changes the dynamic layer of the named
+world and nothing else. No writer changes a static layer, and none addresses the session.
+<small>Evidence: FH 145-154; FL 372-435. Tests: t-view 231 (calls all five).</small></p>
+<p><a id="LDS-6.1.2"></a><strong>LDS-6.1.2</strong> A writer changes the dynamic layer held by the named world's own block. A world whose buffer
+has no such block, because <code>FeatureLDS</code> was not part of the session when the world was laid out,
+has no dynamic layer: its writers store nothing and answer false (the family writer, 0). Another
+world's layer, and the session's reads, are unchanged by the write.
+<small>Evidence: FL 267-283 (the block is registered when a world is laid out), 363-370, 372-435; FQ 41-51 (a world's context reads its own block). Tests: t-view 231 [318-319] (the session's context does not see the world's record of <code>Parent</code>). Another world and the missing block: none.</small></p>
+<p><a id="LDS-6.1.3"></a><strong>LDS-6.1.3</strong> A writer refuses only in the cases of 6.1.2 and 6.5.3. It does not check that it is called during
+the world's update (the header says it should be), that the id or the path is declared, or that
+the value's tag is the kind the property declares.
+<small>Evidence: FH 143; FL 363-435 (no check of any of these). Tests: none.</small></p>
+<p><em>Note.</em> Not normative. On <code>main</code> at <code>0d389ee1</code>, <code>git grep</code> for the five names finds their
+definitions, the tests of this module, <code>Phoenix.RTS.Sim.Tests</code> and documents, and no other code. The
+reflection registration of <code>FeatureLDS</code>, which scripts and the FFI use, lists reads only
+(FH 288-317).</p>
+<h2 id="62-what-a-write-stores">6.2 What a write stores<a class="headerlink" href="#62-what-a-write-stores" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.2.1"></a><strong>LDS-6.2.1</strong> <code>SetDynamicObjectRecord(world, id, path, value)</code> sets the world's dynamic object record of
+<code>id</code> at <code>path</code>: if the layer has a record at that key it takes the value's tag and payload,
+otherwise a record is added. It answers true. <code>SetDynamicTypeRecord</code> does the same in the type
+store. The two stores are separate: an object record and a type record of one id and path are two
+records (LDS-4.5.1).
+<small>Evidence: FL 372-381, 414-423; RS 131-139. Tests: t-view 231 [287, 294 (overwrites the record of 287), 306].</small></p>
+<p><a id="LDS-6.2.2"></a><strong>LDS-6.2.2</strong> When a writer returns, the layer's live records are in ascending order of key
+(LDS-4.2.1) and no removed record occupies a slot in the live range. A write may therefore move any
+record of the layer: a record address that a read returned must not be used after a writer has run.
+<small>Evidence: FL 379, 392, 410, 421, 433 (each writer sorts before it returns); FSL 731-784 (a sort drops invalid records and orders the rest by key; equal keys cannot occur among live records, LDS-4.2.2); RS 86-89. Tests: none.</small></p>
+<p><a id="LDS-6.2.3"></a><strong>LDS-6.2.3</strong> A set whose object or type id is none or empty answers true and stores nothing. The record
+is invalid (LDS-4.2.3) and the sort that ends the write drops it. D-36.
+<small>Evidence: RS 131-139 (no check of the id); FSL 221-240 (an invalid record is added, uncounted); LR 29-32; FSL 731-784. Tests: none. Read from the code, not run.</small></p>
+<p><a id="LDS-6.2.4"></a><strong>LDS-6.2.4</strong> Any path is accepted, nested and array paths included. The path of an array's size, the path of one
+of its items and the path of a field inside an item are each an exact record like any other. A
+record written at <code>/base</code> is stored and never followed (LDS-1.3.8). A value of any tag is stored as
+it is; nothing converts it to the declared kind (LDS-3.8.2, D-23). A value tagged <code>Expression</code> is
+stored as a record, and chapter 7 says what a read does with one.
+<small>Evidence: FL 372-381 (the path and the value go to the store as given); RS 131-139. Tests: partial. <code>t-fire</code> 319 writes an array's item field and its size and a consumer reads the new data; no test writes <code>/base</code>, writes a tag the property does not declare, or writes an <code>Expression</code>.</small></p>
+<p><a id="LDS-6.2.5"></a><strong>LDS-6.2.5</strong> A write declares nothing. No writer creates an object or a type: an id comes to be known to a
+dynamic layer by a record written for it, and ceases to be when its last record is removed. An id
+that only the dynamic layer knows exists (LDS-4.5.5), reads its dynamic records and, in object mode,
+the type defaults of an id read as a type (LDS-1.4.5), has no base chain (LDS-1.3.8) and is no
+object's descendant (LDS-1.8.4).
+<small>Evidence: FL 372-435 (only records are written); FQ 241-257. Tests: t-res 535 (a layer filled by hand, as in <code>LDSResolutionFixtures.h</code> <code>DynamicCatalog</code>). That the last removal ends the id's existence: none.</small></p>
+<h2 id="63-removal">6.3 Removal<a class="headerlink" href="#63-removal" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.3.1"></a><strong>LDS-6.3.1</strong> <code>RemoveDynamicObjectRecord(world, id, path)</code> removes the world's dynamic object record of <code>id</code>
+at <code>path</code>. It answers true if the layer had one, and false, changing nothing, if it had none. The
+slot is free for another record when the writer returns. <code>RemoveDynamicTypeRecord</code> does the same in
+the type store.
+<small>Evidence: FL 383-394, 425-435; RS 146-149; FSL 370-389 (an absent or already removed record answers false), 731-784. Tests: t-view 231 [305, 313]; 189 [198, 200] (a catalog's own removal, which answers false the second time). The false answer of the <code>FeatureLDS</code> writer, and the slot being free: none.</small></p>
+<p><a id="LDS-6.3.2"></a><strong>LDS-6.3.2</strong> A removal removes one exact record. It does not remove records of the id's other paths, of
+its descendants or of its ancestors, including records that a family write (6.4) made. A record
+removed from the dynamic layer lets the read fall to the ranks below (LDS-1.5.3, 1.7.6).
+<small>Evidence: FL 383-394; RS 146-149. Tests: partial. t-view 231 [305-308] removes the record of <code>Child</code> and reads <code>Child</code> at the static value; it does not read <code>Parent</code> or <code>Grandchild</code> afterwards.</small></p>
+<p><a id="LDS-6.3.3"></a><strong>LDS-6.3.3</strong> <code>FeatureLDS</code> has no writer that removes every record of an id, or empties the layer. Records go
+one key at a time.
+<small>Evidence: FL 363-435 (the only code in <code>FeatureLDS</code> that touches the block); the store has a <code>Reset</code> (RS 81-84), which <code>FeatureLDS</code> does not call on it. Tests: none.</small></p>
+<h2 id="64-family-writes">6.4 Family writes<a class="headerlink" href="#64-family-writes" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.4.1"></a><strong>LDS-6.4.1</strong> <code>SetDynamicObjectRecordWithDescendants(world, id, path, value)</code> makes the write of 6.2.1 to
+<code>id</code> and to each descendant of <code>id</code> in the world (LDS-1.8.2), and answers how many objects it set:
+a record a write replaces counts as one, like one it adds. The layer is sorted once, after the last
+write. There is no family writer for types.
+<small>Evidence: FL 396-412, 437-444; RV 267-287. Tests: t-view 231 [294 (returns 4: <code>Parent</code>, which already had a record, and three descendants), 301 (an object that is not a descendant is unchanged)].</small></p>
+<p><a id="LDS-6.4.2"></a><strong>LDS-6.4.2</strong> The descendants are those of the static layers (LDS-1.8.4). An id with no static
+declaration has none, so a family write to it writes that id alone. A family write is a set of
+exact writes made when it runs; the layer remembers no family, and a record written for one object
+is independent of the records of the others.
+<small>Evidence: FL 406-409, 437-444; RV 198-212. Tests: none for an id with no declaration.</small></p>
+<p><a id="LDS-6.4.3"></a><strong>LDS-6.4.3</strong> The writes are made in this order: the object itself, then the descendants as
+<code>ForEachDescendant</code> lists them. For the reference implementation that is the world view's
+descendants in ascending hash, then the session view's descendants that the world view does not cover,
+in ascending hash. LDS-1.8.3 leaves the order of descendants unspecified, and it decides which writes fail at the
+capacity limit (6.5.4).
+<small>Evidence: FL 405-409; RV 220-226, 267-287. Tests: none.</small></p>
+<h2 id="65-capacity">6.5 Capacity<a class="headerlink" href="#65-capacity" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.5.1"></a><strong>LDS-6.5.1</strong> A world's dynamic layer has two stores of fixed size, one for object records and one for type
+records, set when the world is laid out and never changed afterwards. The default is 8192 object
+records and 1024 type records. The size counts records, whatever their ids and paths.
+<small>Evidence: FL 19-28, 271-273, 282; LC 49-73; RS 34-42; FA 109. Tests: none.</small></p>
+<p><a id="LDS-6.5.2"></a><strong>LDS-6.5.2</strong> The sizes are overridden by the numbers <code>max_dynamic_object_records</code> and
+<code>max_dynamic_type_records</code> in the <code>FeatureLDS</code> entry of the world type's configuration, either or
+both. A key that is absent leaves the default. A value that is not a number makes the world's
+layout throw, and <code>NewWorld</code> has no handler for it. A negative or fractional number does not throw: it converts to the unsigned capacity (-1 asks for about four billion records). D-39.
+<small>Evidence: FL 275-281; WM 293-312 (the layout loop has no <code>try</code>). Tests: none. The throw is read from the code, not run.</small></p>
+<p><a id="LDS-6.5.3"></a><strong>LDS-6.5.3</strong> A set of a key that has no record, in a store that already holds its capacity of records,
+stores nothing. <code>SetDynamicObjectRecord</code> and <code>SetDynamicTypeRecord</code> answer false, and the family
+writer does not count the object. LDS logs nothing. The full container reports the drop: it logs one
+error per world and block, naming the block, its capacity and the tick, and counts later drops
+(<code>GetCapacityDrops</code>, <code>GetCapacityDropCount</code>). No other state changes. A set of a key that has a record replaces it, however full the store is.
+<small>Evidence: RS 239; FSL 198-201, 225-228 (a full list reports the drop and refuses before it adds), 104-107; <code>modules/Phoenix.Sim/Phoenix.Sim/CapacityDrops.h</code>; FL 383-394, 425-435. Tests: none for LDS; <code>modules/Phoenix.Sim/Phoenix.Sim.Tests/test_capacity_drops.cpp</code> for the report.</small></p>
+<p><a id="LDS-6.5.4"></a><strong>LDS-6.5.4</strong> A family write at the limit sets some of its objects and not others. It tries each object in the
+order of 6.4.3. An object with no record at the path is refused once the store is full, and an object
+with a record is replaced. The answer is how many were set; it does not say which. D-38.
+<small>Evidence: FL 405-410. Tests: none.</small></p>
+<p><a id="LDS-6.5.5"></a><strong>LDS-6.5.5</strong> A record's slot is reusable as soon as the removal that freed it returns, so a full store accepts a new
+key after any removal.
+<small>Evidence: FL 383-394, 425-435; FSL 731-784 (the sort shrinks the list to its live records). Tests: none.</small></p>
+<h2 id="66-reads-after-a-write">6.6 Reads after a write<a class="headerlink" href="#66-reads-after-a-write" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.6.1"></a><strong>LDS-6.6.1</strong> A write is seen by the next read through any context of the same world, including one obtained
+before the write. A context holds the world's dynamic layer, not a copy of it.
+<small>Evidence: FQ 41-51 (the context keeps the address of the block's catalog). Tests: partial. t-view 189 [195-199] shows a context made before a removal seeing it, but removes through the catalog, not a <code>FeatureLDS</code> writer. 231 [289, 299, 308, 315] reads through a fresh context each time, so it does not show a context obtained earlier seeing a writer's change.</small></p>
+<p><em>Note.</em> The ranks, flags and default step that decide whether a read finds a dynamic record are
+LDS-1.5.3, 1.4.1 and 1.9. A dynamic type record is read by an object whose root type is exactly that
+type (LDS-1.5.4).</p>
+<h2 id="67-state-hashing-and-replay">6.7 State, hashing and replay<a class="headerlink" href="#67-state-hashing-and-replay" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-6.7.1"></a><strong>LDS-6.7.1</strong> A world's dynamic layer is part of the world's state: its block is registered with type
+<code>Dynamic</code>, the type the state hash covers, and the buffer a snapshot or a full sync moves. A write
+changes the world's hash.
+<small>Evidence: FL 282; BBC 22-31; BB 56-57, 266-271, 334-372 (the hash of every <code>Dynamic</code> block, over every byte of the block); WM 535-543 (the comment says the buffer's size is every byte a hash, snapshot or full sync has to move); <code>modules/Phoenix.Net/Phoenix.Net.Sim/LockstepDriver.cpp</code> 1328-1338 (the recording's combined hash is each world buffer's <code>Dynamic</code> hash); <code>modules/Phoenix.Sim/Phoenix.Sim/Determinism/SessionRecorder.cpp</code> 96; <code>modules/Phoenix.Sim/Phoenix.Sim/Determinism/PlaybackTransport.cpp</code> 578. Tests: none for the layer.</small></p>
+<p><a id="LDS-6.7.2"></a><strong>LDS-6.7.2</strong> A live record is 16 bytes with no implicit padding: the two ids, the 4-byte payload, the tag and
+a 3-byte tail the type zeroes, and a record is built over its whole slot. For a value made by a
+typed constructor (<code>int32</code>, <code>uint32</code>, <code>FName</code>, <code>Value</code>, <code>Angle</code>, <code>Speed</code>) every payload byte is
+set. Two worlds whose layers hold the same such records therefore have the same live bytes, in
+the same order, whatever order the records were written in. A caller that builds an <code>LDSValue</code>
+itself and sets a member narrower than four bytes (<code>Bool</code>) answers for the rest of the payload.
+<small>Evidence: <code>LDSRecord.h</code> 62-67 (the <code>static_assert</code> on 16 bytes); LV 57-97; FSL 731-784; FA 177-187. Tests: partial. <code>test_lds_value_bytes.cpp</code> 49, 69 (a typed value's bytes, padding included, do not depend on the stack under it, for <code>int32</code> and an <code>FName</code>) and 84 (two records built on different stacks have the same bytes, in a <code>HeapLDSRecordStore</code>, not the fixed store of a dynamic layer). The order independence: none.</small></p>
+<p><a id="LDS-6.7.3"></a><strong>LDS-6.7.3</strong> The bytes of a removed record stay in the block, past the live count, until a later write
+overwrites them, and the hash reads them. Two worlds with the same live records can therefore hash
+differently when one has written and removed records the other never held. D-37.
+<small>Evidence: FSL 731-784 (the sort moves removed records to the back and only lowers the size); FA 324-327 (<code>SetSize</code> clears nothing), 177-187; BB 352-366. Tests: none. Read from the code, not run.</small></p>
+<p><a id="LDS-6.7.4"></a><strong>LDS-6.7.4</strong> A write is not an input. LDS records no action, event or log line for one, and no code re-derives
+the layer from static data. A world that makes the same writes at the same ticks in the same order
+has the same layer (6.7.2, 6.7.3), and the layer is the sim's own state: the code that writes must
+be as deterministic as the rest of the sim.
+<small>Evidence: FL 363-435 (a writer only changes the block). Tests: none.</small></p>
+<p><a id="LDS-6.7.5"></a><strong>LDS-6.7.5</strong> A dynamic layer lives as long as its world. It is not saved beside the catalog, and a world
+created again starts with an empty one.
+<small>Evidence: FL 267-283, 337-361 (shutdown erases the world's catalog, views and contexts and reads or writes no layer data); FL 19-22 (a block is constructed empty). Tests: none.</small></p>
+<p><em>Example.</em> A world's <code>FeatureLDS</code> configuration sets <code>max_dynamic_object_records</code> to 2. <code>Parent</code> has
+the descendants <code>Child</code> and <code>Grandchild</code>, and the world's layer holds one record, of <code>Other</code> at
+<code>/value</code>. <code>SetDynamicObjectRecordWithDescendants(w, Parent, /value, 5)</code> sets <code>Parent</code> first (the
+layer is now full) and answers 1: <code>Child</code> and <code>Grandchild</code> have no record at <code>/value</code>, so they are
+refused (6.5.4). Calling it again with 6 replaces <code>Parent</code>'s record and answers 1.</p>
+<h2 id="68-what-lds-does-not-offer">6.8 What LDS does not offer<a class="headerlink" href="#68-what-lds-does-not-offer" title="Permanent link">&para;</a></h2>
+<p><em>Note.</em> Not normative. Searched for in <code>Phoenix.LDS.Sim</code> and not found:</p>
+<ul>
+<li>A writer for the session's dynamic layer, or any registration of one (D-5, LDS-1.5.7).</li>
+<li>A writer for a static layer, or a reload of a catalog: the static layers are fixed once loaded
+  (LDS-1.7.5).</li>
+<li>A writer that creates, derives or re-bases an object or a type (LDS-6.2.4, 6.2.5).</li>
+<li>A query for the number of records a dynamic layer holds, or for how full it is. The store has
+  <code>GetNum</code> and <code>IsFull</code>; <code>FeatureLDS</code> exposes neither.</li>
+<li>A way to reserve capacity, or to learn which object of a family write was refused.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../queries-and-flags/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 5. Queries and flags">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                5. Queries and flags
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../formulas/" class="md-footer__link md-footer__link--next" aria-label="Next: 7. Formulas">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                7. Formulas
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

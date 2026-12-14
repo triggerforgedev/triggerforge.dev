@@ -1,0 +1,4282 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/vital-thresholds/">
+      
+      
+        <link rel="prev" href="../world-subsets/">
+      
+      
+        <link rel="next" href="../browser-multiplayer/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Vital Thresholds - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vital-thresholds" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vital Thresholds
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-not-a-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why not a Response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-counts-as-a-crossing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What counts as a crossing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-watching-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Watching a change
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Watching a change">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#net-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Net change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-event-and-the-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The event and the effect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-state-and-cost-per-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. State and cost per unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-writes-from-outside-featurevitals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Writes from outside FeatureVitals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-tower-of-the-deads-boss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Tower of the Dead's boss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-devils-advocate-does-this-earn-its-place-in-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Devil's advocate: does this earn its place in core?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Alternatives considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. What exists today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-why-not-a-response" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Why not a Response
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-counts-as-a-crossing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What counts as a crossing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-watching-a-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Watching a change
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Watching a change">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-scope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scope
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#net-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Net change
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Firing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-the-event-and-the-effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. The event and the effect
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-state-and-cost-per-unit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. State and cost per unit
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-writes-from-outside-featurevitals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Writes from outside FeatureVitals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-tower-of-the-deads-boss" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Tower of the Dead's boss
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-devils-advocate-does-this-earn-its-place-in-core" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Devil's advocate: does this earn its place in core?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-alternatives-considered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Alternatives considered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Phases
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        13. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="vital-thresholds">Vital Thresholds<a class="headerlink" href="#vital-thresholds" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: built</p>
+<p>Shipped on main (#417): a unit's <code>vitals</code> entry lists thresholds, and a crossing raises <code>UnitVitalThreshold</code> and runs the threshold's effect.
+Reference: <a href="../../sim/gameplay-rts/#vital-thresholds">Vital thresholds</a>. Code: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Vitals/</code>.</p>
+</div>
+<p>Researched 2026-10-20 against Phoenix <code>origin/main</code> <code>4569a276</code> and Tower of the Dead <code>main</code>
+<code>82c5b66</code> (<code>docs/design/final-boss.md</code>).</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>A unit's <code>vitals</code> entry gains <code>thresholds</code>.</strong> Each one has a <code>value</code>, <code>flags</code> and an optional
+  <code>effect</code>. The value is an amount of the vital (500 health), or with the <code>Fraction</code> flag a share
+  of its maximum (0.66). <code>Falling</code> and <code>Rising</code> say which way it fires, both for either way, and
+  <code>Falling</code> when neither is set. <code>Once</code> fires it once a life, and <code>AtSpawn</code> lets a unit's birth
+  fire it. The entry is the per-unit-type place for a vital's rules, where FR-84 (#258, open)
+  proposes <code>on_max_change</code> too.</li>
+<li><strong>A crossing compares the vital before and after a change</strong>, with exact integer arithmetic:
+  <code>Current</code> against the value, or <code>Current / Max</code> against the fraction. A falling crossing goes
+  from at-or-above the threshold to below it. A rising crossing goes from below to at-or-above.
+  Heals, regeneration and maximum changes count as well as damage.</li>
+<li><strong>Every write to a vital goes through one funnel.</strong> Each write site in <code>FeatureVitals</code>,
+  <code>EffectHealHandler</code>, <code>VitalsTask</code> and <code>AbilityCosts</code> opens a <code>VitalChangeScope</code> before it
+  writes. The crossings are judged when the outermost scope on that unit closes. A hit, and
+  whatever its <code>UnitDamaged</code> listeners do to the vital, therefore count as one net change.</li>
+<li><strong>Each crossing raises <code>UnitVitalThreshold</code>, then runs the threshold's effect</strong> on the unit,
+  one crossing at a time in the order they were crossed. The effect runs as the unit, for its
+  owner, with the change's cause (the attacker or the healer) as its target. A change that leaves
+  the unit dead fires none of them: the unit's death is the reaction.</li>
+<li><strong>Nothing fires during a unit's setup.</strong> With <code>AtSpawn</code>, a spawn or a revive counts as a fall
+  from full, judged once when setup ends, so a unit that starts its life below the threshold fires
+  it, exactly once. Without it, a birth sets the baseline and fires nothing.</li>
+<li><strong>A unit without thresholds pays one bit test per change.</strong> There is no per-tick work. Each
+  vital entry has up to 4 thresholds. The state is a bit per vital entry saying it has thresholds,
+  and a fired bit per threshold for <code>Once</code>. Both fit in the three bytes of padding
+  <code>VitalsComponent</code> already has, so no component grows.</li>
+<li><strong>It is not a <code>Response</code>.</strong> A response answers an effect node landing. Regeneration, maximum
+  changes and ability costs have no node, and a threshold has to see them.</li>
+</ul>
+<h2 id="1-what-exists-today">1. What exists today<a class="headerlink" href="#1-what-exists-today" title="Permanent link">&para;</a></h2>
+<p><strong>Key files:</strong> <code>Phoenix.RTS.Sim/Vitals/{FeatureVitals.h,FeatureVitals.cpp,VitalComponent.h,Vitals.h,VitalsTask.cpp}</code>,
+<code>Effects/{Responses.h,Responses.cpp,FeatureEffects.cpp,EffectHealHandler.cpp}</code>,
+<code>Abilities/AbilityCosts.cpp</code>, <code>Units/{FeatureUnit.cpp,UnitEvents.h}</code>, <code>Buffs/FeatureBuffs.{h,cpp}</code>,
+<code>Data/{DataVital.h,DataVitalStatsPair.h,DataResponse.h}</code>.</p>
+<p><strong>The state.</strong> A <code>Vital</code> is <code>Current</code>, <code>Max</code> and <code>Regen</code>, each a <code>Value</code> (32-bit, 12 fraction
+bits). <code>VitalsComponent</code> holds <code>PHX_RTS_MAX_VITALS</code> (3) entries of <code>{ FName Id; Vital Vital;
+Time RegenAt; }</code>, 20 bytes each, and a <code>uint8 VitalCount</code>. That is 61 bytes, padded to 64. The
+padding is always 3 bytes whatever <code>PHX_RTS_MAX_VITALS</code> is, because the entries are 4-byte
+aligned and a multiple of 4 long.</p>
+<p><strong>What changes a vital's current value</strong>, and what each change raises:</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Where</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A hit, after its shields</td>
+<td><code>FeatureVitals::DealDamage</code> → <code>DealDamageTo</code></td>
+<td><code>UnitDamaged</code>, then <code>FeatureUnit::OnUnitKilled</code> if lethal</td>
+</tr>
+<tr>
+<td>A shield's share of a hit</td>
+<td><code>HitShields</code>, inside <code>DealDamageTo</code></td>
+<td><code>UnitDamaged</code> for each shield</td>
+</tr>
+<tr>
+<td>Negative regeneration</td>
+<td><code>VitalsTask</code> → <code>FeatureVitals::Degenerate</code> → <code>DealDamageTo</code></td>
+<td><code>UnitDamaged</code></td>
+</tr>
+<tr>
+<td>Positive regeneration</td>
+<td><code>VitalsTask::OnUpdate</code>, once a second (<code>SetInterval(world, 1.0)</code>)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>A heal</td>
+<td><code>EffectHealHandler::Execute</code></td>
+<td><code>UnitHealed</code>, only if the vital rose</td>
+</tr>
+<tr>
+<td>A maximum change</td>
+<td><code>FeatureVitals::OnStatChanged</code> → <code>SetVitalMax</code>, by <code>on_max_change</code> (<code>KeepFraction</code>, <code>KeepMissing</code>, <code>Clamp</code>)</td>
+<td>none</td>
+</tr>
+<tr>
+<td>A vital cost</td>
+<td><code>AbilityCosts::Pay</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td>A revive</td>
+<td><code>FeatureUnit::ReviveUnit</code>: a share of the maximum, set again if the regranted buffs moved it</td>
+<td><code>UnitRevived</code></td>
+</tr>
+<tr>
+<td>Spawning</td>
+<td><code>FeatureUnit</code> spawn: <code>AddVital</code> with the entry's <code>starting</code></td>
+<td><code>UnitSpawned</code></td>
+</tr>
+<tr>
+<td>Game code</td>
+<td>anything holding <code>GetVital</code>'s pointer. Tower of the Dead's <code>FeatureTower</code> and <code>FeatureCrusade</code> write <code>Current</code> directly</td>
+<td>its own</td>
+</tr>
+</tbody>
+</table>
+<p>Lua can't write a vital. <code>Phoenix.Vitals</code> binds <code>ApplyDamage</code>, <code>GetArmor</code>, <code>EffectHasDamageTag</code>,
+<code>HasVital</code> and <code>GetVitalState</code>, which returns a copy.</p>
+<p><strong>Responses answer effects.</strong> <code>FeatureEffects::RespondToEffect</code> runs a node's <code>Pre</code> responses,
+then lands it (<code>FinalizeEffect</code>, where damage is dealt), then runs its <code>Post</code> responses. A
+<code>ResponseContext</code> is built around an <code>EffectNodeId</code>. The response's formulas see that node as
+<code>self</code>, and <code>on_kill</code> asks the node whether it was the killing blow
+(<code>FeatureEffects::IsEffectKillingBlow</code>). A unit's responses come from <code>FeatureEffects::RegisterResponse</code>
+and from its buffs' <code>responses</code> (<code>FeatureBuffs::ForEachGrantedResponse</code>), gathered per effect by
+<code>GetPrioritizedResponseHandlers</code>. Damage lands at the end of the tick from the deferred list, one
+hit at a time.</p>
+<p><strong>Validators run.</strong> Responses, buffs, effects, staged abilities, unlocks and weapons all call
+<code>Validators::Check</code>. Tower of the Dead's boss design says nothing runs them ("What is not here
+yet"). That is out of date.</p>
+<p><strong>FR-84 (#258), an open issue,</strong> proposes <code>on_max_change</code> on a unit's <code>vitals</code> entry, over the
+<code>Vital</code> object's own. It isn't built: on <code>main</code>, <code>VitalStatsPair</code> has only <code>vital</code> and <code>stats</code>, and
+<code>OnStatChanged</code> reads <code>OnMaxChange()</code> from the <code>Vital</code> object. <code>thresholds</code> would be the entry's
+first rule that differs per unit type, with FR-84's to follow in the same place.</p>
+<p><strong>Tower of the Dead's need.</strong> The Grand Paladin's phases change at 66% and 33% of his health
+(<code>final-boss.md</code> 2.3). "A phase is a pure function of his health at the moment (a Lua poll every
+4 ticks), not an edge trigger. So a killing Last Rites that skips straight from phase I to dead,
+or a burst that skips a phase, leaves nothing half-applied." Each phase is a buff.</p>
+<h2 id="2-why-not-a-response">2. Why not a Response<a class="headerlink" href="#2-why-not-a-response" title="Permanent link">&para;</a></h2>
+<p>The issue asks for a response "like other Responses". A response is the wrong host for this:</p>
+<ul>
+<li><strong>A response needs an effect node,</strong> and most crossings have none. Regeneration, a maximum
+  falling as a buff ends, and a vital cost all change the vital without one. A boss that
+  regenerates back over 66% would never be heard.</li>
+<li><strong>A response runs per effect, on both sides.</strong> <code>RunResponses</code> gathers the source's and the
+  target's responses for every effect node. A threshold response would be gathered on every
+  effect a unit deals or takes, and then do nothing for nearly all of them.</li>
+<li><strong>What a response reads is the node.</strong> <code>self.damage</code> and <code>self.killed</code> describe the hit. A
+  threshold is about the vital after every change, whatever made it.</li>
+</ul>
+<p>What responses do well is still reused: the threshold's <code>effect</code> runs as a buff's effects do
+(section 6), and data can use a validator or an <code>EffectSwitch</code> inside that effect.</p>
+<h2 id="3-the-data">3. The data<a class="headerlink" href="#3-the-data" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="nt">"vitals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"vital"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthVital"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">40000</span><span class="p">,</span><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="w"> </span><span class="mi">40000</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"thresholds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.66</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fraction|Falling|Rising"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.33</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fraction|Falling|Rising"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Once"</span><span class="p">,</span><span class="w"> </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Paladin_LastStand"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td>The threshold. An amount of the vital, above 0: <code>500</code> is 500 health. With <code>Fraction</code>, a share of the vital's maximum, above 0 and at most 1: <code>0.66</code>. A value outside its range is ignored, with a warning. Like any LDS value, it may be a formula, at no extra cost in the API (see below).</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td><code>EVitalThresholdFlags</code>, below. None given means <code>Falling</code>.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>Optional. Runs on the unit as each crossing fires (section 6).</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">PHOENIX_RTS_API</span><span class="w"> </span><span class="n">EVitalThresholdFlags</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">uint8</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">None</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+
+<span class="w">    </span><span class="c1">// `value` is a share of the vital's maximum, not an amount.</span>
+<span class="w">    </span><span class="n">Fraction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+
+<span class="w">    </span><span class="c1">// Fires going below the threshold; going back to it or above. Both set fires either way, and</span>
+<span class="w">    </span><span class="c1">// neither set means Falling.</span>
+<span class="w">    </span><span class="n">Falling</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Rising</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+
+<span class="w">    </span><span class="c1">// Fires at most once in the unit's life, whichever way it crosses. A revive starts a new life.</span>
+<span class="w">    </span><span class="n">Once</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+
+<span class="w">    </span><span class="c1">// A spawn or a revive counts as a fall from full, so a unit that starts its life below the</span>
+<span class="w">    </span><span class="c1">// threshold fires it (section 4). Unlike EStatModifierFlags::AtSpawn, which is spawn only.</span>
+<span class="w">    </span><span class="n">AtSpawn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>The names follow Phoenix's flag enums: a short word for what the flag makes true, as in
+<code>EStatModifierFlags::AtSpawn</code> and <code>EBuffFlags::RetryOnEmpty</code>. This <code>AtSpawn</code> covers a revive as
+well as a spawn, since both start a life; the stat modifier's covers spawning only. Data
+writes them as other flags fields are written, <code>"flags": "Fraction|Falling|Rising"</code>. Folding
+<code>direction</code> and <code>once</code> into one field leaves a threshold with three fields.</p>
+<p><strong>Neither direction set means <code>Falling</code>.</strong> So <code>"flags": "Fraction"</code> alone is a falling share, and
+a threshold with no <code>flags</code> at all is a falling amount: "below 500 health" needs only a <code>value</code>.
+That is the common case, a vital running down, and it saves every such threshold a flag. Load
+normalizes it once, setting <code>Falling</code> on a threshold with neither, so nothing downstream checks for
+the empty case. Load also warns on <code>AtSpawn</code> with <code>Rising</code> alone: a birth only ever falls, so that
+flag can never fire.</p>
+<p><strong>A vital entry holds up to 4 thresholds.</strong> Load refuses more, with a warning. Four covers a
+boss's phases with room to spare.</p>
+<p><strong><code>value</code> as a formula comes free.</strong> Any value property in LDS may hold a formula
+(<a href="../../sim/data-lds/#formulas">Formulas</a>), and a typed read evaluates it. The threshold declares no
+<code>expression_scope</code>, so its formula sees no unit: it can read constants, named formulas and
+whatever a context with no scope offers, such as a difficulty setting. A value per unit would
+need a scope type of its own, which isn't worth the API. The value is read each time crossings
+are judged, and the before and after of one judgment use the same reading. A value that moves
+past the vital, with no change to the vital, is a crossing missed, not deferred. With the vital
+at 0.6 and a fraction moved from 0.5 to 0.7, the next change, from 0.6 to 0.59, is below 0.7
+both before and after, so nothing fires. Data that wants a crossing when the line moves has to make
+the change itself, or not move the line past the vital.</p>
+<p>Thresholds belong to the unit's data and are read when the unit spawns. A dynamic record that
+adds thresholds later reaches units spawned after it, not the ones already there. A vital added
+with <code>FeatureVitals::AddVital</code> outside a unit's data has none.</p>
+<h2 id="4-what-counts-as-a-crossing">4. What counts as a crossing<a class="headerlink" href="#4-what-counts-as-a-crossing" title="Permanent link">&para;</a></h2>
+<p><strong>At or above.</strong> Both compares are exact, on raw values, so no rounding decides a crossing:</p>
+<ul>
+<li><strong>An amount <code>v</code>:</strong> the vital is at or above it when <code>Current.Value &gt;= v.Value</code>. Both are
+  <code>Value</code>s with the same 12 fraction bits, so this is a plain integer compare.</li>
+<li><strong>A fraction <code>f</code>:</strong> when <code>Current.Value * One &gt;= f.Value * Max.Value</code>, in 64-bit integers, with
+  <code>One</code> the raw value of 1. A vital with a maximum of 0 or less is below every fraction.</li>
+</ul>
+<p><strong>The fraction compared is the stored one.</strong> <code>value</code> is a <code>Value</code>, with 12 fraction bits, so
+<code>0.66</code> is stored as 2703/4096, about 0.65991. That is within 1/4096 of what was written. A
+40,000-health boss therefore crosses below 26,396.5, not 26,400. The compare uses the stored raw
+value exactly, so every machine crosses at the same health. Data that needs a crossing at an exact
+health writes a fraction that is exact in 4096ths, writes the amount instead, or lives with a
+0.025% difference. An amount has no such gap: <code>26400</code> is 26,400.</p>
+<p><strong>Exactly at the threshold counts as above.</strong> At exactly 66% the boss is still in phase I. The
+falling crossing fires at the first value below it.</p>
+<p><strong>Falling:</strong> before at or above, after below. <strong>Rising:</strong> before below, after at or above.</p>
+<p><strong>Every change counts:</strong></p>
+<ul>
+<li><strong>Damage, shields and negative regeneration</strong>, through <code>DealDamageTo</code>.</li>
+<li><strong>Heals and positive regeneration.</strong> A heal that tops out at the maximum counts for what it
+  restored.</li>
+<li><strong>A maximum change.</strong> For a fraction, it counts for the share it leaves. <code>KeepFraction</code> keeps
+  the share except for rounding: it computes <code>before * newMax / oldMax</code> and truncates, so a vital
+  sitting exactly on a threshold can drop one raw step below it and cross. <code>KeepMissing</code> and
+  <code>Clamp</code> move the share, and can cross either way: <code>Clamp</code> with the maximum doubling halves it.</li>
+<li><strong>An amount doesn't move with the maximum.</strong> A maximum change alone crosses it only through the
+  current value it moves. <code>KeepFraction</code> and <code>KeepMissing</code> move <code>Current</code> with the maximum, so
+  they can cross it either way. <code>Clamp</code> moves <code>Current</code> only when the maximum falls below it,
+  which can cross falling. A maximum rising under <code>Clamp</code> leaves <code>Current</code> where it is, and crosses
+  no amount. An amount above the maximum can still be reached once the maximum rises past it.</li>
+<li><strong>A vital cost</strong> paid by an ability.</li>
+</ul>
+<p><strong>Nothing fires during setup, and <code>AtSpawn</code> makes the birth count.</strong> While a unit is being set
+up, nothing about its vitals is watched. A spawn's at-spawn modifiers move its maximum
+(<code>FeatureStats::OnUnitSpawned</code> → <code>OnStatChanged</code> → <code>SetVitalMax</code>). A revive's regranted buffs and
+<code>ApplyBuffsFromData</code> move it too, and set health again. None of those are changes a threshold
+hears. Then the unit's life starts with one judgment:</p>
+<ol>
+<li><code>SpawnUnit</code> and <code>ReviveUnit</code> each hold a birth scope from their start until after they have
+   raised <code>UnitSpawned</code> or <code>UnitRevived</code>, so the event's listeners are inside it too.
+   <code>EUnitFlags::SettingUp</code> doesn't cover enough of the setup to do this job: a revive clears it
+   before <code>ApplyBuffsFromData</code> and before setting health the second time.</li>
+<li>While a birth scope is open on a unit, every <code>VitalChangeScope</code> opened on it is inert. A
+   <code>UnitSpawned</code> listener that sets the new unit to 50% writes inside the birth scope, so its write
+   folds into the one birth judgment instead of firing on its own and then again.</li>
+<li>A birth scope also resets every scope still open on the unit from before: it unlinks them from
+   the chain, so they fire nothing when they close, and every scope opened on the unit after the
+   birth is outermost. This is the case of a revive inside a killing hit. A <code>UnitDied</code> listener
+   revives the unit inside <code>DealDamageTo</code>'s scope. Without the reset, that scope would compare the
+   old life's 50% with the new life's 100%, and fire a <code>Rising</code> 66% for a life that has just
+   begun. Left linked but silenced, it would swallow every later write instead: the birth
+   judgment's effects run while it is still open further up the stack, and a phase effect that
+   heals across 66% would never be heard.</li>
+<li>A revive clears the unit's <code>Once</code> bits.</li>
+<li>When the birth scope closes, after the event's listeners have run, each <code>AtSpawn</code> threshold is
+   judged once, from full (<code>Current = Max</code>) down to the value the unit starts with. A threshold
+   without <code>AtSpawn</code> takes that value as its baseline and fires nothing.</li>
+</ol>
+<p>So a unit spawned or revived at 50% with a 66% falling <code>AtSpawn</code> threshold fires it, exactly once.
+Its phase buff is on from its first tick, with no special case in the data. A unit that starts
+full fires nothing, and a rising threshold never fires at birth, because the judgment only falls.
+An amount above the unit's maximum doesn't fire at birth either: full is already below it. There is no cause, so the effect's target is
+the unit itself (section 6).</p>
+<p><strong>A dead unit's vitals fire nothing.</strong> A body's vital can still change (a heal aimed at a corpse
+is refused, but game code can write one). Nothing fires until the unit lives again.</p>
+<h2 id="5-watching-a-change">5. Watching a change<a class="headerlink" href="#5-watching-a-change" title="Permanent link">&para;</a></h2>
+<h3 id="the-scope">The scope<a class="headerlink" href="#the-scope" title="Permanent link">&para;</a></h3>
+<p><code>FeatureVitals::VitalChangeScope</code> is opened before a write and closed after it:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="n">FeatureVitals</span><span class="o">::</span><span class="n">VitalChangeScope</span><span class="w"> </span><span class="nf">change</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="n">source</span><span class="p">);</span>
+<span class="w">    </span><span class="n">vital</span><span class="o">-&gt;</span><span class="n">Current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Min</span><span class="p">(</span><span class="n">Value</span><span class="p">(</span><span class="n">vital</span><span class="o">-&gt;</span><span class="n">Current</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">amount</span><span class="p">),</span><span class="w"> </span><span class="n">vital</span><span class="o">-&gt;</span><span class="n">Max</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Events</span><span class="o">::</span><span class="n">FeatureEvents</span><span class="o">::</span><span class="n">Raise</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">UnitHealed</span><span class="p">,</span><span class="w"> </span><span class="n">healed</span><span class="p">);</span>
+<span class="p">}</span><span class="w">   </span><span class="c1">// crossings judged here, if this is the outermost scope on the target</span>
+</code></pre></div>
+<p><code>source</code> is the change's cause: the hit's <code>SourceId</code>, or the healer. Negative regeneration goes
+through <code>Degenerate</code>, which deals the damage with the unit as its own <code>SourceId</code>, so its cause is
+the unit. That keeps <code>UnitDamaged</code>'s <code>Source</code> and the threshold's in agreement. For positive
+regeneration, a maximum change or a cost it is <code>Invalid</code>. When scopes nest, the outermost one's
+cause is the change's. The cause's player isn't needed: the effect acts for the unit's owner
+(section 6).</p>
+<p>On opening, it reads the unit's <code>VitalsComponent</code>. If no entry has thresholds, which is one bit
+test, the scope is inert and costs nothing more. Otherwise it snapshots <code>(Current, Max)</code> of each
+entry that has thresholds, at most three, and links itself into a chain of open scopes. The chain
+is held per thread, since a world steps on one thread and events are raised only there. Its links
+are the scope objects on the C++ stack, so the buffer holds nothing for it.</p>
+<p>On closing, a scope judges crossings only if no scope opened before it on the same unit and world
+is still open. The outermost scope compares its snapshot with the vital as it stands now.</p>
+<h3 id="net-change">Net change<a class="headerlink" href="#net-change" title="Permanent link">&para;</a></h3>
+<p>Inner scopes defer to the outermost, so a crossing is judged on the net change of everything that
+happened inside it. A hit takes the boss from 70% to 60%, and a <code>UnitDamaged</code> listener heals him
+back to 68% inside the hit's scope. Nothing fires. Judging each write on its own would fire "below
+66%" and then "back over 66%" for a dip no observer outside the hit saw.</p>
+<p><code>DealDamageTo</code> opens its scope before <code>HitShields</code> and closes it at the end, after the kill is
+decided and <code>OnUnitKilled</code> has run. So the order for a hit is: each shield's <code>UnitDamaged</code>, the
+vital's <code>UnitDamaged</code>, the death if there is one, then the crossings, then (back in
+<code>RespondToEffect</code>) the hit's <code>Post</code> responses. A <code>Post</code> response therefore sees a buff the
+threshold's effect applied.</p>
+<h3 id="firing">Firing<a class="headerlink" href="#firing" title="Permanent link">&para;</a></h3>
+<p>After judging, the scope lists the crossings and fires them one at a time:</p>
+<ol>
+<li><strong>In the order they were crossed.</strong> A falling change fires from the highest threshold down, a
+   rising one from the lowest up, by the vital each stands for: an amount as it is, a fraction
+   times the maximum after the change. Amounts and fractions are ordered with the same exact
+   64-bit compare as the crossing, an amount <code>v</code> against a fraction <code>f</code> as <code>v.Value * One</code> against
+   <code>f.Value * Max.Value</code>, so a tie is a true tie. A hit from 70% to 20% fires 66%, then 33%. Entries fire in
+   the order the unit has them, and thresholds that stand for the same vital fire in list order.</li>
+<li><strong>Not when the unit died of the change.</strong> If the unit is dead or released when the scope
+   closes, nothing fires. A Last Rites that takes the boss from phase I to dead applies no phase
+   II or III, which is what Tower of the Dead asks for. <code>on_kill</code> responses and death effects are
+   the reaction to a death, and there is no opt-in to fire anyway: data that wants "at 0,
+   explode" uses a death effect.</li>
+<li><strong>Each crossing raises <code>UnitVitalThreshold</code>, then runs its <code>effect</code>.</strong> A <code>Once</code> threshold sets
+   its bit before either, so a listener that changes the vital can't fire it again.</li>
+<li><strong>Each one is checked again just before it fires.</strong> It fires only if the vital is still on the
+   side it crossed to, and the unit is alive and valid. Say the 66% effect heals the boss to 50%:
+   the 33% falling crossing in the same list no longer holds, and doesn't fire.</li>
+</ol>
+<p>The firing runs after the outermost scope has closed. So anything the effects or listeners do to
+the vital opens a new outermost scope, judged on its own.</p>
+<p><strong>Loops.</strong> Take data where a falling effect heals across its own threshold, and the rising effect
+grants a buff whose maximum modifier crosses it back down. That recurses on the C++ stack, through
+effects alone. The events' nesting limit (32) doesn't catch it, because <code>UnitVitalThreshold</code> has
+returned before the effect runs. So the per-thread chain counts firing depth: how many judgments
+are firing, one inside another. Past 8, a judgment fires nothing. It logs an error once, naming the
+unit, the vital and the thresholds in the chain. 8 is far beyond any real chain: one crossing whose
+effect causes another is the deepest any design here needs.</p>
+<p>A loop through <code>EffectDamage</code> doesn't recurse. Damage is deferred to the end of the tick, so it
+crosses once per tick: down this tick, healed back up, down the next. That is one crossing per tick
+by design, and it is bounded, not a hang. It isn't reported, because every tick's crossing is real.
+A game that sees a threshold flicker has data that heals and hurts across it.</p>
+<h2 id="6-the-event-and-the-effect">6. The event and the effect<a class="headerlink" href="#6-the-event-and-the-effect" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">VitalThresholdEvent</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">UnitId</span><span class="w"> </span><span class="n">Unit</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">Source</span><span class="p">;</span><span class="w">   </span><span class="c1">// what made the change: the hit's source, the healer, the unit</span>
+<span class="w">                            </span><span class="c1">// itself for negative regeneration; Invalid for positive</span>
+<span class="w">                            </span><span class="c1">// regeneration, a maximum change, a cost, spawn or revive</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Vital</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">Threshold</span><span class="p">;</span><span class="w">        </span><span class="c1">// the threshold's value as its data has it: an amount, or a share</span>
+<span class="w">                            </span><span class="c1">// of the maximum with Fraction</span>
+<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">Current</span><span class="p">;</span><span class="w">          </span><span class="c1">// the vital as the crossing fires</span>
+<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">Max</span><span class="p">;</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">       </span><span class="c1">// the threshold's position in its vital entry's list</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Direction</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 1 falling, 2 rising</span>
+<span class="p">};</span>
+
+<span class="c1">// A unit's vital crossed one of its data's thresholds. Raised once for each crossing, before the</span>
+<span class="c1">// threshold's effect runs.</span>
+<span class="n">PHX_DECLARE_SIM_EVENT</span><span class="p">(</span><span class="n">UnitVitalThreshold</span><span class="p">,</span><span class="w"> </span><span class="n">VitalThresholdEvent</span><span class="p">,</span><span class="w"> </span><span class="s">"unit_vital_threshold"</span><span class="p">);</span>
+</code></pre></div>
+<p>The payload is 32 bytes and has no padding. It is raised in the unit's world. Lua hears it as
+<code>Phoenix.Events.UnitVitalThreshold.On(...)</code>, through the generated bindings.</p>
+<p>The <code>effect</code> runs as the unit, the way a buff's effects run on their host (<code>RunBuffEffect</code> in
+<code>FeatureBuffs.cpp</code>), through <code>ExecuteEffectArgs</code>, so it adds nothing to the API:</p>
+<ul>
+<li><strong><code>SourceId</code></strong> is the unit, and <strong><code>SourcePlayer</code></strong> its owner. The effect acts for the unit's
+  side. Its searches and target filters judge alliance by the unit's player (FR-100), a kill it
+  makes pays the unit's player (FR-102), and a buff it applies has the unit as its caster.</li>
+<li><strong><code>TargetId</code></strong> is the change's cause while that entity is still valid: the attacker or the
+  healer, and the unit itself for negative regeneration. When there is no cause (positive
+  regeneration, a maximum change, a cost, spawn, revive), or the cause is gone, it is the unit.</li>
+</ul>
+<p><strong>Why the target, not a scope value.</strong> A named scope value can be read by a formula, but nothing
+can aim at it: an effect's <code>target</code> data picks among its node's source, target and points, not a
+formula. With the cause as the target, "at 30%, stun whoever hit me" is an effect with the default
+aim. An effect that should act on the unit, or centre on it, aims at its source with one flag:
+<code>"target": { "flags": "Entity|Source" }</code> for a phase buff on the boss, <code>Location|Source</code> for a
+search around him. That is how Unholy Aura's heal already aims at the dealer. The cost is that the
+default aim is the cause, so data written for "on the unit" has to say so. Formulas read the unit as
+<code>source</code> and the cause as <code>target</code>.</p>
+<p><strong>Why not the cause as the source.</strong> The effect would then act for the attacker's player. Take a
+boss whose "at 30%, damage every enemy round me" searches with <code>alliance: Enemy</code>: run for the
+attacker's player, it finds the boss's allies, and a kill it makes pays the attacker a bounty.
+<code>GetEffectPlayer</code> falls back to the source's owner, so setting <code>SourcePlayer</code> alone fixes the
+alliance but still makes the attacker the caster of any buff the effect applies.</p>
+<p>There are both an event and an effect because games want both. A game that keeps a phase as a
+pure function of health listens to the event, which wakes it, and works the phase out again. A game
+that wants no script puts the reaction in data.</p>
+<h2 id="7-state-and-cost-per-unit">7. State and cost per unit<a class="headerlink" href="#7-state-and-cost-per-unit" title="Permanent link">&para;</a></h2>
+<p><strong>State.</strong> <code>VitalsComponent</code> gains two fields in its tail padding:</p>
+<div class="highlight"><pre><span></span><code><span class="n">VitalEntry</span><span class="w"> </span><span class="n">Vitals</span><span class="p">[</span><span class="n">PHX_RTS_MAX_VITALS</span><span class="p">];</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">VitalCount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">ThresholdVitals</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">      </span><span class="c1">// bit i: entry i has thresholds</span>
+<span class="n">uint16</span><span class="w"> </span><span class="n">ThresholdsFired</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">     </span><span class="c1">// bit 4i + j: entry i's threshold j, if `Once`, has fired</span>
+</code></pre></div>
+<p>The component stays 64 bytes. The padding is hashed today and has to be written as zero. These
+fields make it real state, hashed, recorded and restored like the rest. Four thresholds per entry
+make the fired bits a fixed 4 per entry: 12 of the 16 for the default 3 vitals. <code>RemoveVital</code>,
+which shifts entries down, shifts both fields with them. A build with more than 4 vitals per unit
+(<code>PHX_RTS_MAX_VITALS</code>) has no fired bits for the fifth entry on, and load refuses a <code>Once</code> threshold
+there. The flags are data, read with the threshold, so they cost no per-unit state: the budget is
+the same two fields as before. Repeating thresholds need no state: the snapshot taken at the change is all a crossing
+needs.</p>
+<p><strong>Fired bits are positions.</strong> The threshold list is read from data when crossings are judged, and
+bit <code>4i + j</code> means "the threshold at position j". The has-thresholds bit is set at spawn. So a
+dynamic record may change a threshold's fields, or append thresholds to a list. Inserting,
+removing or reordering thresholds of a unit type that has living units moves their fired bits onto
+other thresholds. That is unsupported. Freezing the numbering at spawn would need a per-unit copy
+of the list, which is the per-unit memory this design avoids.</p>
+<p><strong>Cost of a change on a unit without thresholds:</strong> one bit test, on a component every write site
+already looks up. This is every unit in a crowd game, and the case that matters.</p>
+<p><strong>Cost with thresholds:</strong> at most three <code>(Current, Max)</code> snapshots, and when the outermost scope
+closes, a read of the unit data's vitals entries. <code>OnStatChanged</code> already makes that read for
+every stat change. Only bosses and units like them pay it, per change. If profiling ever shows it,
+a feature-level cache keyed by unit data and vital takes the read away, without storing anything
+per unit.</p>
+<p><strong>No polling.</strong> Nothing runs per tick.</p>
+<h2 id="8-writes-from-outside-featurevitals">8. Writes from outside FeatureVitals<a class="headerlink" href="#8-writes-from-outside-featurevitals" title="Permanent link">&para;</a></h2>
+<p>A write through <code>GetVital</code>'s pointer outside a scope isn't watched. Phoenix's own write sites all
+open one (phase 1 changes <code>EffectHealHandler</code>, <code>VitalsTask</code>, <code>AbilityCosts</code>, <code>SetVitalMax</code> and
+<code>DealDamageTo</code>). For game code:</p>
+<ul>
+<li><strong><code>FeatureVitals::SetVitalCurrent(world, unit, vitalId, value, source)</code></strong> writes one value
+  inside a scope.</li>
+<li><strong><code>VitalChangeScope</code> is public</strong>, for code that writes several values, as Tower of the Dead's
+  <code>FeatureTower</code> does.</li>
+</ul>
+<p><code>GetVital</code>'s comment says so. Making <code>GetVital</code> return a const pointer would force the issue, but
+it would break every licensee's direct writes at once. That is a separate decision.</p>
+<h2 id="9-tower-of-the-deads-boss">9. Tower of the Dead's boss<a class="headerlink" href="#9-tower-of-the-deads-boss" title="Permanent link">&para;</a></h2>
+<p>Either way replaces the poll:</p>
+<ul>
+<li><strong>The event.</strong> Thresholds at 0.66 and 0.33, <code>Fraction|Falling|Rising</code>, with no effect. The mode's Lua listens to
+  <code>UnitVitalThreshold</code> for the boss, and applies <code>phase_of(health)</code> as the poll does today. This
+  keeps "a pure function of his health" exactly. The phase changes on the tick it is crossed, not
+  up to 4 ticks later, and the script runs only when he crosses one.</li>
+<li><strong>Data.</strong> The same thresholds, <code>Fraction</code>, falling by default, each with an effect that applies
+  its phase's buff and removes the one before, aimed at the boss with <code>Entity|Source</code>. A killing
+  blow fires neither, so nothing is half-applied. He has no healing, so <code>Rising</code> isn't needed. With
+  healing, <code>Falling|Rising</code> and an effect per direction gives the same bands. He always arrives
+  full, so <code>AtSpawn</code> changes nothing for him.</li>
+</ul>
+<h2 id="10-devils-advocate-does-this-earn-its-place-in-core">10. Devil's advocate: does this earn its place in core?<a class="headerlink" href="#10-devils-advocate-does-this-earn-its-place-in-core" title="Permanent link">&para;</a></h2>
+<p><strong>For Tower of the Dead alone, barely.</strong> The poll costs one Lua call every 4 ticks for one unit,
+is replay-safe, and is up to 125 ms late at 32 Hz. Nobody will feel that in a boss fight. The issue
+marks the request optional.</p>
+<p><strong>A UnitDamaged listener is no substitute.</strong> It looks like one: TotD could listen to <code>UnitDamaged</code>
+and <code>UnitHealed</code> today, with no core change. But that listener runs on every hit on every unit in
+the world, hundreds a tick in a crowd, to find the few that belong to the boss. It also misses
+regeneration and maximum changes, which raise nothing. A threshold costs a bit test per hit and a
+script call per crossing.</p>
+<p><strong>The general case is real.</strong> Boss phases, "berserk below 30%" passives, an AI that retreats at
+low health, a shield that breaks open at 0: Warcraft III, StarCraft II and Dota-likes all have
+them, and today each one polls. Data-driven, it needs no script at all.</p>
+<p><strong>The real cost is the funnel, not the threshold.</strong> Five Phoenix write sites change, and game code
+that writes directly has to opt in. The funnel pays for itself in a second way: today regeneration,
+maximum changes and vital costs raise no event at all, and a later "vital changed" signal for hosts
+or scripts would sit on the same seam.</p>
+<p><strong>Verdict:</strong> worth building, small, not urgent. Phase 1 is five write sites and two birth points,
+one data field, two component fields and one event.</p>
+<h2 id="11-alternatives-considered">11. Alternatives considered<a class="headerlink" href="#11-alternatives-considered" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Why not</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A <code>Response</code> kind on damage and heal effects</td>
+<td>Misses regeneration, maximum changes and costs, and is gathered on every effect (section 2)</td>
+</tr>
+<tr>
+<td>Bands: fraction ranges, each granting a buff while the vital is in it</td>
+<td>It handles skipped phases and needs no <code>Once</code> state, but ties the mechanism to buffs and can't say "once". Thresholds with both <code>Falling</code> and <code>Rising</code>, and effects, express bands</td>
+</tr>
+<tr>
+<td>A periodic check in core</td>
+<td>Per-tick cost per unit with thresholds, and the latency the poll already has</td>
+</tr>
+<tr>
+<td>Thresholds on the <code>Vital</code> object, for every unit with that vital</td>
+<td>Too broad: <code>HealthVital</code> is every unit's. The entry is per unit type, where FR-84 proposes <code>on_max_change</code></td>
+</tr>
+<tr>
+<td>Thresholds granted by buffs ("while Enraged, at 20%...")</td>
+<td>Useful, but costs a walk over the unit's buffs at every change unless a granting buff sets a flag. A later phase, if a licensee asks</td>
+</tr>
+<tr>
+<td>Judge each write on its own</td>
+<td>Fires for dips inside one hit that no observer outside saw (section 5)</td>
+</tr>
+<tr>
+<td>A <code>direction</code> enum and a <code>once</code> field, as the first draft had</td>
+<td>Three fields for what one flags field says, and no room for <code>Fraction</code> or <code>AtSpawn</code> without more. The CEO chose flags</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-phases">12. Phases<a class="headerlink" href="#12-phases" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>The funnel, the data and the event.</strong> <code>VitalChangeScope</code> at every Phoenix write site, the
+   judgment from full at spawn and revive,
+   <code>SetVitalCurrent</code>, <code>thresholds</code> on <code>VitalStatsPair</code> with its load checks, the two component
+   fields, and <code>UnitVitalThreshold</code> with its Lua binding and a row in the events table. Tests:
+   a crossing from each kind of write, several thresholds crossed by one hit in order, a killing
+   change firing nothing, a listener's heal inside a hit giving the net change, a unit spawned and
+   one revived below an <code>AtSpawn</code> threshold firing it and below a plain one not, an amount crossed
+   by damage and by a <code>KeepMissing</code> maximum change but not by a <code>Clamp</code> maximum rising, neither
+   direction flag meaning <code>Falling</code>, <code>Once</code> cleared by a revive, <code>KeepFraction</code>'s rounding
+   on a vital exactly at a threshold, a maximum change crossing, a recheck that drops a crossing an
+   earlier effect undid, a fifth threshold refused, a formula fraction, at-spawn modifiers and a
+   revive's regrants firing nothing during setup, a revive inside a killing hit's scope not firing
+   for the old life (and later writes on it still heard), a <code>UnitSpawned</code> listener's write firing
+   once, the firing-depth limit, and a replay that hashes the same.</li>
+<li><strong><code>effect</code>,</strong> run as the unit, as a buff's effects are, with the cause as its target. Tests: a
+   search with <code>alliance: Enemy</code> finding the unit's enemies, not the attacker's, and a kill it
+   makes paying the unit's player.</li>
+<li><strong>If asked:</strong> thresholds granted by buffs.</li>
+</ol>
+<h2 id="13-decisions">13. Decisions<a class="headerlink" href="#13-decisions" title="Permanent link">&para;</a></h2>
+<p>The CEO, 2026-10-20. The rule: keep it simple, and add nothing that complicates the API.</p>
+<ol>
+<li><strong>Spawn and revive fire a threshold only with <code>AtSpawn</code>.</strong> The first decision was that they
+   always fire it. The CEO's later inline comment made it a flag: with <code>AtSpawn</code>, a birth counts as
+   a fall from full (section 4), so a unit that starts its life hurt is in the right phase from its
+   first tick. Without it, a birth sets the baseline.</li>
+<li><strong>A killing change fires nothing, with no opt-in.</strong> A field to opt in would be one flag in the
+   data, but it would also mean running effects on a dying unit, between its death and its death
+   effects. Death effects and <code>on_kill</code> responses already cover "at 0, do X".</li>
+<li><strong>The effect sees the cause.</strong> The effect runs as the unit, for its owner, and the attacker or
+   healer is its target (section 6). A first draft made the cause the effect's source and player.
+   Review found that hands the effect's alliance, bounty and buff caster to the attacker, so the
+   coordinator set it this way, with no new API.</li>
+<li><strong>4 thresholds per vital entry</strong> ("4 is plenty and 8 is a lot"), with a fired bit for each, in
+   the existing padding (section 7).</li>
+<li><strong><code>value</code> may be a formula,</strong> because every LDS value already may be one. It has no unit
+   scope: a scope type of its own would complicate the API for little (section 3).</li>
+<li><strong><code>value</code> and <code>flags</code>, not <code>fraction</code> and <code>direction</code></strong> (the CEO, inline on #539). A threshold
+   is an amount by default, and a share of the maximum with <code>Fraction</code>. <code>Falling</code>, <code>Rising</code>, <code>Once</code>
+   and <code>AtSpawn</code> replace the direction and the <code>once</code> field (section 3).</li>
+</ol>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Phoenix <code>origin/main</code> <code>4569a276</code>: the files listed in section 1.</li>
+<li>Tower of the Dead <code>main</code>: <code>docs/design/final-boss.md</code> sections 2.3 and 4 (the phase poll and the
+  FR candidate), and <code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp</code> and
+  <code>Crusade/FeatureCrusade.cpp</code> (direct vital writes).</li>
+<li>
+<h1 id="258-fr-84-on_max_change-on-a-units-vitals-entry">258 (FR-84): <code>on_max_change</code> on a unit's vitals entry.<a class="headerlink" href="#258-fr-84-on_max_change-on-a-units-vitals-entry" title="Permanent link">&para;</a></h1>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../world-subsets/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Simulating a Subset of Worlds">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Simulating a Subset of Worlds
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../browser-multiplayer/" class="md-footer__link md-footer__link--next" aria-label="Next: Browser Multiplayer">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Browser Multiplayer
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

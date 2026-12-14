@@ -1,0 +1,3894 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/gameplay-rts/">
+      
+      
+        <link rel="prev" href="../navigation/">
+      
+      
+        <link rel="next" href="../combat-quick-start/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>RTS Gameplay - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phoenixrtssim-rtsmoba-gameplay" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RTS Gameplay
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#subfolder-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subfolder map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-the-layer-everything-else-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data — the layer everything else reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experience-death-and-revival" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experience, death and revival
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-trees-and-tech-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill trees and tech trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders-vs-abilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders vs. Abilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#effects-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects and Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vitals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vitals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vitals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vital-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vital thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weapons-projectiles-cooldown-timers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weapons, Projectiles, Cooldown, Timers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teams-targetfiltering-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teams, TargetFiltering, Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worked-example-attack-command-to-a-vitals-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: attack command to a vitals change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maturity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maturity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-moba-angle-precisely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The MOBA angle, precisely
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#subfolder-map" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Subfolder map
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#data-the-layer-everything-else-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data — the layer everything else reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#units" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Units
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Units">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#experience-death-and-revival" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Experience, death and revival
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-trees-and-tech-trees" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill trees and tech trees
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#orders-vs-abilities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Orders vs. Abilities
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#effects-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects and Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#vitals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vitals
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Vitals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#vital-thresholds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Vital thresholds
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#weapons-projectiles-cooldown-timers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Weapons, Projectiles, Cooldown, Timers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teams-targetfiltering-selection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Teams, TargetFiltering, Selection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#worked-example-attack-command-to-a-vitals-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worked example: attack command to a vitals change
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maturity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maturity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-moba-angle-precisely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The MOBA angle, precisely
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phoenixrtssim-rtsmoba-gameplay">Phoenix.RTS.Sim — RTS/MOBA Gameplay<a class="headerlink" href="#phoenixrtssim-rtsmoba-gameplay" title="Permanent link">&para;</a></h1>
+<p><code>Phoenix.RTS.Sim</code> is the flagship gameplay module — the layer a dota-like project would actually build a hero roster on top of. Everything below it (<code>Phoenix.Sim</code>, ECS, LDS, Tasks, Physics, Steering) is infrastructure; this is where units, abilities, combat, and death live as concrete, data-driven systems. It sits at the top of the module stack, linking Sim, Tasks, ECS, LDS, Expression, Physics, Steering and Actor; the RTS glue modules, the RTS demo, the harness and the code generators link it. It pulls those libraries together into unit-and-ability vocabulary: <code>Data::UnitPtr</code>, <code>FeatureOrders::StaticIssueCommand</code>, <code>FeatureEffects::AcquireEffectScope</code>, <code>FeatureVitals::ApplyDamage</code>.</p>
+<p>Source: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>, about 175 files outside <code>Data/</code> and about 85 headers in <code>Data/</code>, across the subfolders below.</p>
+<h2 id="subfolder-map">Subfolder map<a class="headerlink" href="#subfolder-map" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Data/</code></td>
+<td>LDS-backed data-object layer — <code>DataUnit</code>, <code>DataAbility</code>, <code>DataWeapon</code>, <code>DataEffect</code>, <code>DataBuff</code>, <code>DataCommand</code>, <code>DataProjectile</code>, and 40+ more. The largest subfolder; nearly every other system reads through it.</td>
+</tr>
+<tr>
+<td><code>Units/</code></td>
+<td><code>FeatureUnit</code> / <code>UnitComponent</code> — spawning, querying, and lifecycle state for the unit entity type.</td>
+</tr>
+<tr>
+<td><code>Abilities/</code></td>
+<td>Named unit capabilities implemented as <code>Phoenix.Tasks.Sim</code> state machines. Handlers exist for <code>Move</code> (move, patrol), <code>Attack</code> (attack, attack ground), <code>Staged</code> and <code>Research</code>; <code>HoldPosition</code> and <code>Stop</code> have data types but no handler; <code>IAbilityHandler</code> is also the <code>ICommandHandler</code> that resolves a player command into a queued order.</td>
+</tr>
+<tr>
+<td><code>Orders/</code></td>
+<td><code>FeatureOrders</code> — the per-unit order queue and the command → order dispatch that sits above abilities.</td>
+</tr>
+<tr>
+<td><code>Abilities/Staged/</code></td>
+<td><code>StagedAbilityHandler</code> — one handler for every data-defined ability: approach, face, then the data's stages. See <a href="../abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</td>
+</tr>
+<tr>
+<td><code>Effects/</code></td>
+<td>The double-buffered deferred effect/response pipeline — <code>EffectScope</code>, <code>IEffectHandler</code>/<code>IResponseHandler</code>, and the building-block effects (search area, bounce, persistent, heal, apply/remove buff).</td>
+</tr>
+<tr>
+<td><code>Buffs/</code></td>
+<td><code>FeatureBuffs</code> — timed state on a unit that runs effects, grants responses and tags, and modifies its stats; auras are built from it.</td>
+</tr>
+<tr>
+<td><code>Stats/</code></td>
+<td><code>FeatureStats</code> — named values of units, players and the world that modifiers change, written into steering, attacks, armor and vitals. See <a href="../stats/">Stats &amp; Modifiers</a>.</td>
+</tr>
+<tr>
+<td><code>Vitals/</code></td>
+<td><code>FeatureVitals</code> — health/shield-style vitals, damage application, death detection.</td>
+</tr>
+<tr>
+<td><code>Weapons/</code></td>
+<td>Static <code>Weapons::</code> API (usability, cooldown, range, facing arc, ammo, target-filter checks) plus <code>FeatureWeapons</code> (a unit's loadout and runtime changes) and <code>FeatureAutoFire</code> (entries that fire on their own). See <a href="../weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</td>
+</tr>
+<tr>
+<td><code>Projectiles/</code></td>
+<td><code>FeatureProjectiles</code> — physics-driven projectile entities (<code>ProjectileTask</code>, another Tasks consumer) and on-impact effect execution.</td>
+</tr>
+<tr>
+<td><code>Cooldown/</code></td>
+<td>Generic ability/response cooldowns keyed off <code>Data::Cooldown</code> (<code>ECooldownScope::Ability/Unit/Player/Global</code>), kept in <code>FeatureAbilities</code>' world block. Distinct from <code>Weapons</code>' own cooldown tracking.</td>
+</tr>
+<tr>
+<td><code>Unlocks/</code>, <code>Resources/</code>, <code>Owners/</code></td>
+<td><code>FeatureUnlocks</code> (skill and tech trees), <code>FeatureResources</code> (what ranks cost) and the <code>Owner</code> kinds (unit, player, world) they share. See <a href="../abilities-and-effects/#skill-trees-and-tech-trees">Abilities, Effects &amp; Buffs</a>.</td>
+</tr>
+<tr>
+<td><code>Events/</code></td>
+<td>The RTS event types raised through <code>Phoenix.Events</code> (<code>OrderIssued</code>, <code>WeaponFired</code>, <code>BuffApplied</code>, <code>StatChanged</code>, <code>TimerExpired</code>, ...). Unit and vital events are in <code>Units/UnitEvents.h</code>.</td>
+</tr>
+<tr>
+<td><code>Shapes/</code>, <code>Validation/</code></td>
+<td>Search shapes for area effects, and validators that gate abilities and weapons with formulas.</td>
+</tr>
+<tr>
+<td><code>Timers/</code></td>
+<td><code>FeatureTimers</code> / <code>FixedTimerManager</code> — session- and world-scoped named timers.</td>
+</tr>
+<tr>
+<td><code>TargetFiltering/</code></td>
+<td><code>TargetFiltering::PassesTagFilter/PassesTargetFilter</code> and <code>TargetScanner</code> — tag and alliance filtering plus target acquisition scans for weapons and abilities.</td>
+</tr>
+<tr>
+<td><code>Teams/</code></td>
+<td><code>Teams::AlliesOf/EnemiesOf</code> — team-mask helpers used by unit queries and target filters.</td>
+</tr>
+<tr>
+<td><code>Selection/</code></td>
+<td><code>FeatureSelection</code> — per-player selection groups (control groups).</td>
+</tr>
+<tr>
+<td><code>Actor/</code></td>
+<td><code>RTS::FeatureActor</code>, a thin RTS-specific extension of <code>Phoenix.Actor.Sim</code>'s <code>FeatureActor</code> for visual/actor binding.</td>
+</tr>
+<tr>
+<td><code>ECS/</code></td>
+<td>RTS-specific <code>ECS::Commands</code> payloads (<code>RequestAcquireOrder</code>, <code>ExecuteEffectCommand</code>) that ride the generic world action bus.</td>
+</tr>
+<tr>
+<td><code>Scripting/</code></td>
+<td><code>RTSScriptBindings</code> — exposes <code>Phoenix.Unit</code> methods to the WASM/Lua scripting layer.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="data-the-layer-everything-else-reads">Data — the layer everything else reads<a class="headerlink" href="#data-the-layer-everything-else-reads" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.RTS/Sim/Data/</code> is where a project actually authors content: unit stats, weapons, abilities, buffs, effects, responses, cooldowns, target filters, commands and command buttons. It's LDS all the way down — every <code>DataX</code> header is a thin <code>X</code> / <code>XPtr</code> pair (<code>XPtr : LDS::TLDSObjectPtr&lt;X&gt;</code>) whose accessors resolve lazily against a world's LDS query context. <code>Data::UnitPtr</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataUnit.h</code>) is representative: its <code>Unit</code> struct nests <code>UnitArmor</code>, <code>UnitMovement</code>, <code>UnitVision</code>, <code>UnitBuild</code>, <code>UnitCargo</code>, <code>UnitDeath</code>, <code>UnitEffects</code>, <code>UnitSupply</code>, plus arrays of <code>WeaponPtr</code>, <code>BuffPtr</code>, <code>TagPtr</code>, and <code>Command</code> — one root object touching nearly every other subfolder's data type.</p>
+<p>This page doesn't re-explain LDS itself — see <a href="../data-lds/">Phoenix.LDS.Sim</a> for the catalog, inheritance-chain resolution, and typed pointer family. What's specific to RTS is the breadth of the schema: about 85 headers in <code>Data/</code> covering everything from <code>DataProjectileMovement</code> to <code>DataCommandGridSlot</code> (UI hotkey/grid placement for a unit's command card).</p>
+<h2 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h2>
+<p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Units/FeatureUnit.h</code></p>
+<p>A unit is an ECS entity carrying a <code>UnitComponent</code>: <code>OwningPlayer</code> (<code>uint8</code>), <code>UnitData</code> (an <code>FName</code> back into the LDS catalog) and <code>Flags</code> (<code>EUnitFlags</code>: <code>Dead</code>, <code>Expires</code>, <code>ScanNow</code>, <code>SettingUp</code>, <code>Stunned</code>, <code>Decaying</code>). Level, experience, creator and timers live in the entity's blackboard. Everything else — physics body, steering state, vitals, abilities — lives in other components attached to the same entity.</p>
+<div class="highlight"><pre><span></span><code><span class="n">UnitId</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureUnit</span><span class="o">::</span><span class="n">SpawnUnit</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unitDataName</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">facing</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+
+<span class="n">FeatureUnit</span><span class="o">::</span><span class="n">UnitIsAlive</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="n">FeatureUnit</span><span class="o">::</span><span class="n">UnitCanMove</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="n">FeatureUnit</span><span class="o">::</span><span class="n">GetOwningPlayer</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w">   </span><span class="c1">// → uint8</span>
+<span class="n">FeatureUnit</span><span class="o">::</span><span class="n">GetOwningTeam</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w">     </span><span class="c1">// → uint8, the owning player: each player is its own team</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">UnitId</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nearby</span><span class="p">;</span>
+<span class="n">FeatureUnit</span><span class="o">::</span><span class="n">QueryUnitsInRange</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">range</span><span class="p">,</span><span class="w"> </span><span class="n">nearby</span><span class="p">,</span><span class="w"> </span><span class="n">UnitRangeQueryArgs</span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">TeamMask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teams</span><span class="o">::</span><span class="n">EnemiesOf</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ownerTeam</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p><code>SpawnUnits</code> (plural) batch-spawns <code>num</code> units in one call. Unit death, expiration timers (<code>SetExpirationTimer</code>/<code>HasExpired</code>), detection (<code>UnitIsDetected</code>), and target-scan level (<code>GetTargetScanLevel</code>/<code>SetTargetScanLevel</code>) are all tracked here too — <code>FeatureUnit</code> is the hub, not just a spawner. <code>SpawnUnitArgs</code> carries <code>Flags</code>, a <code>MaxRange</code> and a <code>Creator</code>; <code>GetCreator</code> reads it back, as does the <code>creator()</code> formula function.</p>
+<p>A spawn sets a unit up in this order: vitals and their thresholds, tags, stats (<code>FeatureStats::OnUnitSpawned</code>), unlock trees, abilities, the unlocks' granted buffs, the data's buffs, weapons (<code>FeatureWeapons::OnUnitSpawned</code>), scan level and actor, then the data's <code>Spawned</code> effect and the <code>UnitSpawned</code> event.</p>
+<p><code>FeatureUnit</code> raises <code>UnitSpawned</code>, <code>UnitDied</code>, <code>UnitDamaged</code>, <code>UnitDodged</code>, <code>UnitHealed</code>, <code>UnitVitalThreshold</code>, <code>UnitLeveled</code>, <code>UnitExpired</code>, <code>UnitDecaying</code>, <code>UnitRemoved</code>, <code>UnitRevived</code> and <code>BountyPaid</code> (<code>Units/UnitEvents.h</code>).</p>
+<h3 id="experience-death-and-revival">Experience, death and revival<a class="headerlink" href="#experience-death-and-revival" title="Permanent link">&para;</a></h3>
+<p><code>GetUnitLevel</code>/<code>SetUnitLevel</code>/<code>GetUnitExperience</code>/<code>AddUnitExperience</code> follow the unit data's <code>experience</code> (<code>level_xp</code>, <code>max_level</code>). A kill pays the killer's owner what the dying unit's <code>bounty</code> lists. <code>GetLifeState</code> reads <code>EUnitLifeState</code> (<code>Alive</code>, <code>Dead</code>, <code>Decaying</code>, <code>Removed</code>): a body is dead for <code>death_stats.expiration_time</code>, decays for <code>decay_time</code> (0 skips it) and is then removed, tagged <code>status_corpse</code> throughout. With <code>death_stats.keep_body</code> the body stays until <code>ReviveUnit(world, unit, healthFraction)</code> brings it back; <code>AdvanceDeath</code> and <code>RemoveCorpse</code> skip ahead or consume it. The effects, formulas and data fields are in <a href="../abilities-and-effects/#experience-death-and-revival">Abilities, Effects &amp; Buffs</a>.</p>
+<h3 id="skill-trees-and-tech-trees">Skill trees and tech trees<a class="headerlink" href="#skill-trees-and-tech-trees" title="Permanent link">&para;</a></h3>
+<p><code>FeatureUnlocks</code> attaches the <code>skill_tree</code> of a unit, the <code>tech_tree</code> of a player's faction, or a tree on any owner, and unlocks its entries rank by rank (<code>Unlock</code>, or the <code>unlock_skill</code> and <code>unlock_upgrade</code> actions), paid from <code>FeatureResources</code>. A skill's grants give commands, ability levels, buffs and stat modifiers. The data and rules are in <a href="../abilities-and-effects/#skill-trees-and-tech-trees">Abilities, Effects &amp; Buffs</a>.</p>
+<h2 id="orders-vs-abilities">Orders vs. Abilities<a class="headerlink" href="#orders-vs-abilities" title="Permanent link">&para;</a></h2>
+<p>The old mental model — "Command is intent, Order is execution, and abilities are a separate registry" — is close but understates how tightly the two are coupled in the real code. <code>IAbilityHandler</code> (<code>Abilities/AbilityHandler.h</code>) <strong>is-a</strong> <code>ICommandHandler</code> (<code>Orders/CommandHandler.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IAbilityHandler</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">ICommandHandler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* AddAbility/RemoveAbility/HasAbility, ScanForTarget */</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+<p>So there is one handler interface, registered in two places: <code>FeatureOrders::RegisterCommandHandler</code> (routes a <code>Command</code> to a handler via <code>GetCommandPriority</code>/<code>AcquireOrder</code>) and <code>FeatureAbilities::RegisterAbilityHandler</code> (tracks which units have which ability via <code>AbilityComponent</code>). <code>AttackAbilityHandler</code> and <code>MoveAbilityHandler</code> (<code>Abilities/Attack/</code>, <code>Abilities/Move/</code>) implement both roles at once: they decide whether they can fulfill a <code>Command</code>, turn it into an <code>Order</code>, and then execute that <code>Order</code> tick-by-tick.</p>
+<p><strong>The execution side is built on <code>Phoenix.Tasks.Sim</code>.</strong> <code>AttackAbilityTask</code> and <code>MoveAbilityTask</code> (<code>Abilities/Attack/AttackAbilityTask.h</code>, <code>Abilities/Move/MoveAbilityTask.h</code>) both derive from <code>Tasks::TaskBase</code> and declare <code>OnCreate</code>/<code>OnUpdate</code>/<code>OnFinish</code> — the handler's <code>ExecuteOrder</code> allocates the task, and the task's <code>OnUpdate</code> runs the actual state machine (<code>EAttackAbilityState</code>, a union of <code>AttackTargetState</code>/<code>AttackLocationState</code>/<code>AttackMoveState</code>/<code>FollowEntityState</code>). <code>FeatureVitals</code> and <code>FeatureProjectiles</code> follow the same pattern (<code>VitalsTask</code>, <code>ProjectileTask</code>). See <a href="../tasks-and-blackboard/">Tasks &amp; Blackboard</a> for the primitive itself — this module is its primary consumer.</p>
+<p><code>FeatureOrders</code> (<code>Orders/FeatureOrders.h</code>) owns the per-unit <code>FixedOrderQueue</code> and the command-resolution machinery:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Command</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span>
+<span class="n">cmd</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span><span class="w">   </span><span class="c1">// an ability id from the unit's `commands`</span>
+<span class="n">cmd</span><span class="p">.</span><span class="n">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enemyEntity</span><span class="p">;</span>
+<span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unitId</span><span class="p">,</span><span class="w"> </span><span class="n">cmd</span><span class="p">);</span>
+<span class="c1">// → among the unit's abilities, the one whose id is "AttackAbility" and whose handler bids highest</span>
+<span class="c1">// → builds an Order from the Command, enqueued or replacing per Command::Flags</span>
+<span class="c1">// → FeatureOrders::ExecuteHeadOrder ticks the active order's handler-&gt;ExecuteOrder each frame</span>
+</code></pre></div>
+<p>A command's <code>CommandId</code> names an ability the unit has, by id, not a handler: <code>AttackAbility</code> is the data object every attacking unit lists in its <code>commands</code>. <code>ICommandHandler::AcquireOrder</code> is the other way in: an idle unit's target scan asks its abilities for an order (<code>FeatureOrders::StaticRequestAcquireOrder</code>). See <a href="../combat-quick-start/">Combat Quick Start</a> for the whole path from registration to a crowd attacking one target.</p>
+<p>A player's command arrives as an action (<code>command</code>, <code>smart_command</code>, …) and goes to that player's selection. Who sent it is the action's <code>Sender</code>, not a field of <code>Command</code>, and <code>FeatureOrders</code> passes it only to the selected units that player controls (<code>FeatureUnit::PlayerControlsUnit</code>) — anyone can select an enemy to look at it, but only its controller commands it. Today a player controls the units they own, and the session (<code>Sender</code> of <code>PlayerIndex::None</code>) controls everything; shared control between allies belongs in that one predicate. <code>StaticIssueCommand</code> targets one unit directly and is for simulation code, which checks nothing.</p>
+<p><code>Order</code> (<code>Orders/Orders.h</code>) is deliberately small — <code>OrderId</code>, <code>TargetEntity</code>, <code>TargetLocation</code>, <code>Kind</code>, <code>OrderIndex</code>, <code>Serial</code>, <code>EOrderFlags</code> (<code>Replace</code>/<code>Queued</code>/<code>Acquire</code>/<code>Held</code>) — the handler owns whatever richer state it needs (in the Task).</p>
+<p>A stun holds a unit's head order through its handler's <code>PauseOrder</code> and carries it on with <code>ResumeOrder</code>; an order that reaches the head while its unit is stunned is <code>Held</code>, unstarted, until the stun ends. See <a href="../abilities-and-effects/#stuns">Stuns</a>.</p>
+<h2 id="effects-and-responses">Effects and Responses<a class="headerlink" href="#effects-and-responses" title="Permanent link">&para;</a></h2>
+<p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Effects/FeatureEffects.h</code></p>
+<p>Effects are gameplay consequences — damage, launching a projectile, applying a buff — dispatched through a scope/node tree and executed deferred, double-buffered within <code>FeatureEffectsScratchBlock::DeferredEffects[2]</code> (<code>OnPostWorldUpdate</code> drains one buffer while new effects can be queued into the other). <code>AcquireEffectScope</code> captures source/target context; <code>AcquireEffectNode</code>/<code>ExecuteEffect</code> build a small tree of effect nodes under that scope (an <code>EffectSetHandler</code> fans a single node out into several child effects — e.g. one weapon hit both damaging and knocking back).</p>
+<div class="highlight"><pre><span></span><code><span class="n">ExecuteEffectArgs</span><span class="w"> </span><span class="n">args</span><span class="p">;</span>
+<span class="n">args</span><span class="p">.</span><span class="n">EffectId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weaponId</span><span class="p">;</span>
+<span class="n">args</span><span class="p">.</span><span class="n">SourceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attacker</span><span class="p">;</span>
+<span class="n">args</span><span class="p">.</span><span class="n">TargetId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">target</span><span class="p">;</span>
+<span class="n">EffectScopeId</span><span class="w"> </span><span class="n">scope</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureEffects</span><span class="o">::</span><span class="n">AcquireEffectScope</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+<span class="n">FeatureEffects</span><span class="o">::</span><span class="n">StaticExecuteEffect</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">scope</span><span class="p">,</span><span class="w"> </span><span class="s">"Swordsman_WeaponEffectDamage"</span><span class="n">_n</span><span class="p">);</span>
+<span class="n">FeatureEffects</span><span class="o">::</span><span class="n">ReleaseEffectScope</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">scope</span><span class="p">);</span>
+</code></pre></div>
+<p>Two independently-registered handler interfaces keep execution and reaction decoupled:</p>
+<ul>
+<li><code>IEffectHandler</code> — <code>Execute</code>/<code>CanExecute</code>/<code>Finalize</code>. Built-ins: <code>EffectDamageHandler</code>, <code>EffectLaunchProjectileHandler</code>, <code>EffectSetHandler</code>.</li>
+<li><code>IResponseHandler</code> — a target reacts to an effect landing on it (<code>RegisterResponse</code>/<code>ForEachResponse</code> per entity). Built-in: <code>ResponseDamageHandler</code> (clamps, offsets and scales the damage, per <code>DataResponseDamage</code>).</li>
+</ul>
+<p><code>PeriodicEffectSystem</code> + <code>PeriodicEffectComponent</code> (<code>EffectNode</code>, <code>PeriodicEffectTime</code>, <code>NextPeriodicEffectTime</code>) re-fire an effect node on an interval — the DOT/HOT primitive a buff or channeled ability builds on.</p>
+<h2 id="vitals">Vitals<a class="headerlink" href="#vitals" title="Permanent link">&para;</a></h2>
+<p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Vitals/FeatureVitals.h</code></p>
+<p><code>VitalsComponent</code> holds up to <code>PHX_RTS_MAX_VITALS</code> (default 3) named <code>Vital{Current, Max, Regen}</code> entries per entity. <code>FeatureVitals</code> is a feature: register it so the world's <code>damage_rules</code> config is read. Damage flows through a <code>Damage</code> struct (<code>VitalId</code>, <code>SourceId</code>, <code>BaseAmount</code>, <code>Amount</code>, <code>ArmorMultiplier</code>, <code>EffectId</code>, <code>Player</code>), not a raw float:</p>
+<div class="highlight"><pre><span></span><code><span class="n">FeatureVitals</span><span class="o">::</span><span class="n">ApplyDamage</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">targetEntity</span><span class="p">,</span><span class="w"> </span><span class="n">damage</span><span class="p">);</span>
+</code></pre></div>
+<p>Armor is the unit's <code>Armor</code> stat, over its data's <code>armor.value</code> (<code>FeatureVitals::GetArmor</code>). <code>ApplyDamage</code> counts <code>ArmorMultiplier</code> of it against the hit. A world's <code>FeatureVitals</code> config can name a <code>DamageRules</code> object whose <code>armor_reduction</code> formula decides what share that takes off; without one, the amount is divided by <code>1 + 0.06 * armor</code> (<code>FeatureVitals::ArmorPercentPerPoint</code>): 10 armor takes 37.5% off, 20 takes 54.5%, and no amount of armor makes a unit immune.</p>
+<p>A vital can shield another: <code>{ "id": "Ward", "base": "Vital", "shields": "HealthVital", "regen_delay": 4 }</code>. A hit on the shielded vital, after armor, comes off the unit's shields of it first, in the order its data lists them, and the rest off the vital. Each vital the hit touches raises <code>UnitDamaged</code> with what it took and the whole hit as <code>Hit</code>, so a listener or a <code>Post</code> response still sees all of it. Only <code>HealthVital</code> kills when it empties (<code>FeatureVitals::LifeVital</code>): a shield, mana or any other vital emptied leaves the unit alive, and a shield's listener that kills the unit ends the hit before the rest lands. A vital with a <code>regen_delay</code> regenerates only once that long has passed without a hit on it or on the vital it shields; its own negative regeneration (<code>FeatureVitals::Degenerate</code>) passes shields by and restarts nothing. An <code>EffectDamage</code> takes from its <code>vital</code>, <code>HealthVital</code> without one, so burning a shield is an effect aimed at it.</p>
+<p>A vital's <code>max_stat</code> and <code>regen_stat</code> make its maximum and regeneration stats over the unit's data, and its <code>on_max_change</code> says what the current value does when the maximum changes. See <a href="../stats/#vitals">Stats &amp; Modifiers</a>. An <code>EffectDamage</code> sets the multiplier from its <code>armor_multiplier</code> (default 1; 0 for damage that ignores armor), negative regeneration uses 0, and a direct caller sets it on the <code>Damage</code> it passes.</p>
+<h3 id="vital-thresholds">Vital thresholds<a class="headerlink" href="#vital-thresholds" title="Permanent link">&para;</a></h3>
+<p>A unit's <code>vitals</code> entry can list up to 4 <code>thresholds</code>, lines its vital crosses. Each has a <code>value</code>, <code>flags</code> and an optional <code>effect</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"vitals"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span>
+<span class="w">    </span><span class="nt">"vital"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthVital"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">40000</span><span class="p">,</span><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="w"> </span><span class="mi">40000</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"thresholds"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.66</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fraction|Falling|Rising"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Once"</span><span class="p">,</span><span class="w"> </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Last_Stand"</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}]</span>
+</code></pre></div>
+<p><code>value</code> is an amount of the vital (<code>500</code> health), or with <code>Fraction</code> a share of its maximum above 0 and at most 1 (<code>0.66</code>). It may be a formula, which sees no unit. A value out of range, and any threshold past the fourth, is ignored with a warning when the unit spawns. <code>Falling</code> fires going below the line, <code>Rising</code> going back to it or above; both fire either way, and neither means <code>Falling</code>. <code>Once</code> fires at most once in the unit's life, and a revive starts a new one. <code>AtSpawn</code> counts a spawn or a revive as a fall from full, so a unit that starts below the line fires it exactly once; without it a birth sets the baseline and fires nothing. Exactly at the line counts as above. A fraction is compared as stored, in 4096ths (<code>0.66</code> is 2703/4096).</p>
+<p>A crossing compares the vital before and after a change with exact integer arithmetic. Damage, shields, heals, regeneration, maximum changes (an amount crosses only through the current value the change moves) and ability costs all count. Every write in Phoenix opens a <code>FeatureVitals::VitalChangeScope</code>, and the crossings are judged when the outermost scope on the unit closes, so a hit and whatever its <code>UnitDamaged</code> listeners do to the vital are one net change. Game code that writes through <code>GetVital</code>'s pointer is not watched: it uses <code>FeatureVitals::SetVitalCurrent</code> or opens a scope of its own. Nothing fires for a change that leaves the unit dead or released: the death is the reaction (a death effect or an <code>on_kill</code> response). Nothing fires while a unit is being set up (<code>VitalBirthScope</code>, held by <code>SpawnUnit</code> and <code>ReviveUnit</code> until after <code>UnitSpawned</code> or <code>UnitRevived</code>).</p>
+<p>Each crossing raises <code>UnitVitalThreshold</code> (the unit, the cause as <code>Source</code>, the vital, the threshold's <code>Value</code>, <code>Current</code>, <code>Max</code>, its <code>Index</code> in the list and <code>Direction</code>, 1 falling or 2 rising), then runs its <code>effect</code>, in the order they were crossed: a fall goes from the highest line down, a rise from the lowest up. A crossing is checked again just before it fires and is dropped if an earlier effect undid it. The effect runs as the unit, for its owner (so its searches judge alliance by the unit's side, and what it kills pays its player), with the change's cause, the attacker or the healer, as its target; the unit itself when there is none. Aim at the unit with <code>"target": { "flags": "Entity|Source" }</code>. Effects that cross thresholds back and forth stop at a firing depth of 8, logging an error.</p>
+<p>A unit without thresholds pays a bit test per change and nothing per tick. Each vital entry keeps a has-thresholds bit and a fired bit per threshold in <code>VitalsComponent</code>'s padding. The fired bits are positions: inserting, removing or reordering the thresholds of a unit type that has living units moves them onto other thresholds, which is unsupported.</p>
+<p><code>ApplyDamage</code> wraps <code>DealDamage</code>, which returns <code>DamageDealt</code> (<code>Applied</code>, <code>Killed</code>). <code>DealDamage</code> takes the hit from the vital, clamped at 0, raises <code>UnitDamaged</code>, and when the <code>HealthVital</code> is at 0 and no listener saved the unit calls <code>FeatureUnit::OnUnitKilled(world, target, source, player)</code>. <code>Degenerate</code> takes negative regeneration with no armor or shields. <code>VitalsTask</code> applies regeneration once a second. <code>EffectDamageHandler::Finalize</code> is the normal caller, so damage almost always flows command → order → effect → vitals rather than being applied directly.</p>
+<h2 id="weapons-projectiles-cooldown-timers">Weapons, Projectiles, Cooldown, Timers<a class="headerlink" href="#weapons-projectiles-cooldown-timers" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Weapons</strong> (<code>Weapons/Weapons.h</code>) is a static, stateless-call API layered over data + blackboard-style component state: <code>CanUseWeapon</code>, ammo (<code>GetAmmoRemaining</code>/<code>ExpendAmmo</code>), cooldown (<code>GetCooldownEndTime</code>/<code>StartCooldown</code>/<code>IsCoolingDown</code> — tracked as a sim-time end-time, fully implemented), range (<code>GetMinRange</code>/<code>GetMaxRange</code>/<code>TargetIsInRange</code>, all measured edge to edge: a weapon's range plus both units' outer radii is the centre-to-centre distance <code>GetCentreDistance</code> and <code>TargetIsWithin</code> test, melee and ranged alike, and against a point only the attacker's radius is added), facing arc (<code>GetWeaponArcMin</code>/<code>IsFacingTarget</code>), and target filtering (<code>TargetPassesFilter</code>/<code>TargetPassesAcquireFilter</code>). <code>FindBestEnabledWeapon</code> picks the best weapon for a target among a unit's loadout. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> add weapons that fire without an order, and loadout changes at runtime. The weapon-fire state machine (<code>Abilities/States/WeaponAbilityStates.h</code>) chains <code>WeaponCooldownState → WeaponPreSwingState → WeaponSwingState → WeaponExecuteState → WeaponBackSwingState</code>, then back to the cooldown. A weapon's <code>period</code> is the time from one hit to the next: the hit starts its cooldown (<code>StartCooldown</code>), and the unit stands ready (idle, stage <code>Cooldown</code>) until a wind-up of its pre-swing and swing started then would land as the cooldown ends (<code>CanStartAttack</code>), so a 1.0 s period with a 0.2 s swing strikes every second and waits 0.8 s minus the backswing in between. An attack longer than its period plays out whole, the next starting as its backswing ends, and a wind-up broken off before its hit owes nothing. <code>AttackSpeed</code> divides the period and each part of the attack.</li>
+<li><strong>Projectiles</strong> (<code>Projectiles/FeatureProjectile.h</code>) are physics-driven entities spawned by <code>EffectLaunchProjectileHandler</code>, tracked by <code>ProjectileTask</code> (Tasks-based), that execute an on-hit effect (<code>ImpactEffectId</code>) when they arrive. A projectile homes on a target entity, flies to a location, orbits its source or arcs; it can run effects on contact, pierce, and carry on to the target's last position when the target is lost (<code>on_target_lost</code>). See <a href="../abilities-and-effects/#projectiles">Abilities, Effects &amp; Buffs</a>.</li>
+<li><strong>Cooldown</strong> (<code>Cooldown/Cooldown.h</code>) is the <em>generic</em> cooldown for responses and staged abilities beyond weapon attack speed — <code>ECooldownScope::Ability/Unit/Player/Global</code>. <code>StartCooldown</code> records an end time; <code>IsCooldownActive</code> and <code>GetCooldownRemaining</code> read it.</li>
+<li><strong>Timers</strong> (<code>Timers/FeatureTimers.h</code>) keeps named timers in a <code>FixedTimerManager</code>, one for the session and one per world, ticked at the start of each update. A timer starts, stops, pauses, resumes and repeats; A one-shot timer stays expired until it is started again or released, so a caller that acts on <code>IsExpired</code> once has to restart or release it; a repeating timer is expired for the tick it runs out on, then runs again from when it ran out. Nothing else in Phoenix.RTS reads them: cooldowns and weapons record their own end times. A timer running out raises <code>TimerExpired</code>, and scripts reach world timers through <code>Phoenix.Timers</code> (<code>Start</code>, <code>Stop</code>, <code>IsRunning</code>, <code>GetTimeRemaining</code>). Capacity is <code>max_session_timers</code> (default 1024) and <code>max_world_timers</code> (default 8192) under <code>"FeatureTimers"</code>.</li>
+</ul>
+<h2 id="teams-targetfiltering-selection">Teams, TargetFiltering, Selection<a class="headerlink" href="#teams-targetfiltering-selection" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Teams</strong> (<code>Teams/Teams.h</code>) — <code>TeamMask</code> bit-mask helpers. <code>EnemiesOf</code> is a real bitwise complement; <code>AlliesOf</code> currently returns <code>Teams::All</code> unconditionally (<code>Teams.cpp</code>) — there's no team/alliance graph behind it yet, just per-unit team-equality checks elsewhere. A unit's team is its owning player.</li>
+<li><strong>TargetFiltering</strong> (<code>TargetFiltering/TargetFiltering.h</code>, <code>TargetScanner.h</code>) — <code>PassesTagFilter</code> (required/excluded tag lists) and <code>PassesTargetFilter</code> (tags, <code>state</code> flags and <code>ETargetFilterAllianceFlags</code>). <code>TargetScanner::ScanForTarget</code>/<code>ScanForAbilityTarget</code>/<code>ScanForWeaponTarget</code> drive auto-acquire for weapons and abilities.</li>
+</ul>
+<p>A scan is on the hot path - <code>UnitSystem</code> runs one for every unit that isn't under an order every 0.25 s (<code>ScanPeriod</code>), each unit in a tick slot its id picks - and is built to find nothing cheaply, which is what most scans do:</p>
+<ul>
+<li><strong>Who is near</strong> comes from steering's sorted entities (<code>FeatureSteeringScratchBlock::SortedEntities</code>): every unit has a place there, with where it stood and whose it was as the tick began. An ally in range costs a compare; nothing is asked of the catalog or the blackboard about it.</li>
+<li><strong>The nearest enemy wins.</strong> Enemies inside the scan range are ordered by distance, by entity id where two are as near, and tested nearest first - alive, not cargo, not hidden, then the weapon's target and acquire filters - and the first to pass is the target. At most 16 are tested, which bounds a scan among enemies it cannot attack. A unit's scan level is <code>Offensive</code> by default, <code>None</code> while it executes an order, and a weapon scan needs <code>Offensive</code> or higher. It looks as far as the largest <code>range_acquire</code> among the unit's weapons and acquires through <code>AcquireOrder</code> with the verb <code>Attack</code>.</li>
+<li><strong>A unit kind's weapons are resolved once per batch</strong>, not per scan: <code>TargetScanCache</code>, which the job clears before each batch, since data can change between ticks. <code>Weapons::CanUseWeapon</code> is still asked of the unit, when there is an enemy to test.</li>
+<li><strong>Abilities are asked only if one looks.</strong> <code>IAbilityHandler::ScansForTargets()</code> says whether a handler finds targets of its own; with none registered a scan skips abilities entirely.</li>
+<li><strong>Selection</strong> (<code>Selection/FeatureSelection.h</code>) — <code>FeatureSelection::GetOrCreatePlayerSelection</code>/<code>AddToPlayerSelection</code>/<code>GetNumSelected</code>, up to <code>MaxNumGroupsPerPlayer</code> (4) named groups per player. The <code>player_selection_clear</code>/<code>_add</code>/<code>_remove</code> actions change their sender's own selection — <code>Args[0]</code> is the group, <code>Args[1]</code> the entity — so a player can't touch anyone else's.</li>
+</ul>
+<h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">&para;</a></h2>
+<p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.h</code></p>
+<p><code>RTSScriptBindings</code> exposes a <code>Phoenix.Unit</code> class to Lua, inheriting <code>Phoenix.Entity</code>, with <code>IsAlive</code>, <code>IsStunned</code> and <code>IssueCommand</code>. <code>IssueCommand</code> is deliberately placed on <code>Unit</code> rather than under <code>Phoenix.Orders</code> for script ergonomics, though <code>Phoenix.Orders.IssueCommand</code> still exists via reflection for parity — <code>FeatureUnit</code> and <code>FeatureOrders</code> register their static methods under <code>Phoenix.Unit</code> and <code>Phoenix.Orders</code> via <code>PHX_DEFINE_TYPE</code>. See <a href="../scripting/">Scripting</a> for how <code>IScriptBindings</code> wires into the WASM/Lua runtime generally.</p>
+<h2 id="worked-example-attack-command-to-a-vitals-change">Worked example: attack command to a vitals change<a class="headerlink" href="#worked-example-attack-command-to-a-vitals-change" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>sequenceDiagram
+    participant P as Player/Script
+    participant O as FeatureOrders
+    participant H as AttackAbilityHandler
+    participant T as AttackAbilityTask
+    participant E as FeatureEffects
+    participant V as FeatureVitals
+
+    P-&gt;&gt;O: StaticIssueCommand(unit, AttackAbility, target)
+    O-&gt;&gt;H: GetCommandPriority(context, command)
+    O-&gt;&gt;O: Order{OrderId=AttackAbility, TargetEntity} enqueued
+    O-&gt;&gt;T: ExecuteHeadOrder → ExecuteOrder, OnUpdate ticks
+    Note over T: WeaponCooldown → PreSwing → Swing → Execute
+    T-&gt;&gt;E: AcquireEffectScope(source, target)&lt;br/&gt;StaticExecuteEffect(weapon effect)
+    E-&gt;&gt;E: EffectDamageHandler::Execute/Finalize
+    E-&gt;&gt;V: FeatureVitals::ApplyDamage(target, damage)
+    V--&gt;&gt;V: vital.Current -= amount;&lt;br/&gt;if the health vital is at 0 → FeatureUnit::OnUnitKilled</code></pre>
+<p>Each arrow is a real call verified against source: <code>FeatureOrders::StaticIssueCommand</code> → <code>ICommandHandler::GetCommandPriority</code> → <code>FeatureOrders::ExecuteHeadOrder</code> → <code>AttackAbilityTask::ExecuteOrder</code>/<code>OnUpdate</code> (via the weapon ability states) → <code>FeatureEffects::AcquireEffectScope</code>/<code>StaticExecuteEffect</code> → <code>EffectDamageHandler::Finalize</code> → <code>FeatureVitals::ApplyDamage</code> → <code>FeatureUnit::OnUnitKilled</code>.</p>
+<h2 id="maturity">Maturity<a class="headerlink" href="#maturity" title="Permanent link">&para;</a></h2>
+<p>This reads as the most complete, most exercised gameplay module in the codebase. Outside <code>Data/</code> there are few <code>TODO</code>s, and the overwhelming majority are design-refinement notes ("should this be event-driven instead of polled?", "spawn an fx actor here", "validate the effect") rather than stubs blocking a real feature. That impression holds up under a closer look — but one concrete gap is worth naming precisely, since it lands directly on MOBA-relevant ground:</p>
+<ul>
+<li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code> — it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema and never evaluated. <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than a real alliance graph.</li>
+</ul>
+<h2 id="the-moba-angle-precisely">The MOBA angle, precisely<a class="headerlink" href="#the-moba-angle-precisely" title="Permanent link">&para;</a></h2>
+<p>The underlying primitives genuinely map onto hero-kit design: <code>Abilities</code> gives you named, targeted (<code>EAbilityTargetType::Entity/Location/EntityOrLocation</code>, <code>SmartCast</code>) capabilities per unit; <code>Effects</code>/<code>EffectSetHandler</code> gives you composable spell payloads (a single cast triggering damage + a debuff + a projectile); <code>Data::Buff</code> + <code>IResponseHandler</code>/<code>PeriodicEffectSystem</code> gives you the DoT/HoT/aura primitives a status-effect system needs; <code>TargetFiltering</code> gives you ally/enemy/self/tag-scoped targeting for spell design. None of that is RTS-specific — it's genre-flexible by construction.</p>
+<p>What's <em>not</em> here yet is a MOBA content set exercising it. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster — <code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code> — using the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage, not hero kits with multiple active spells, cooldowns, and mana costs. That's a data-authoring and cooldown-wiring gap, not an architecture gap — but it means the MOBA case is unproven at the "four-ability hero kit" scale, though the staged abilities in the determinism harness's <code>Abilities</code> world show the pieces composing. See <a href="../../projects/rts-demo/">RTSDemo Demo</a> for what's actually shipped.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../navigation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Navigation">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Navigation
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../combat-quick-start/" class="md-footer__link md-footer__link--next" aria-label="Next: Combat Quick Start">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Combat Quick Start
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

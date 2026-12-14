@@ -1,0 +1,15 @@
+/* Hero button row: consistent gap + wrap behavior instead of
+   inline-text wrapping (default Markdown paragraph behavior). */
+/* The three button links have no blank line between them, so Markdown
+   wraps them all in a single <p> inside .hero-buttons rather than as
+   separate direct children — flex the <p> itself, not the wrapper. */
+.hero-buttons p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+
+.hero-buttons .md-button {
+  margin: 0;
+}

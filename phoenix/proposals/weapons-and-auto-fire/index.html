@@ -1,0 +1,5628 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/weapons-and-auto-fire/">
+      
+      
+        <link rel="prev" href="../projectile-motion/">
+      
+      
+        <link rel="next" href="../cross-world-actions/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Weapons and Auto-Fire - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#weapons-and-auto-fire" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Weapons and Auto-Fire
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-phoenix-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Phoenix today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-other-games-do-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How other games do it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-auto-fire-is-not-autocast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Auto-fire is not autocast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autofire-and-weapon-deriving-from-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AutoFire, and Weapon deriving from it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ceos-decisions-on-spread-and-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The CEO's decisions on spread and turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-loadout-in-the-units-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The loadout in the unit's data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-an-entrys-level-reaches-the-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How an entry's level reaches the effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-featureweapons-the-datas-loadout-plus-runtime-deltas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FeatureWeapons: the data's loadout plus runtime deltas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. FeatureWeapons: the data&#39;s loadout plus runtime deltas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entry-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-data-changes-under-a-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the data changes under a delta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-delta-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The delta row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordered-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordered entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-featureautofire-slots-and-their-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. FeatureAutoFire: slots and their scheduler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. FeatureAutoFire: slots and their scheduler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-and-overflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity and overflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#determinism-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Firing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Firing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-idle-entries-cheap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping idle entries cheap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-order-driven-attack-ability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The order-driven attack ability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stuns-status_stunned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stuns (status_stunned)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buffs-that-change-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buffs that change weapons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#death" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Death
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lua-and-ffi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lua and FFI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-tree-and-unlock-grants-phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill-tree and unlock grants (phase 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-what-it-replaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. What it replaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. What it replaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tower-of-the-deads-weapon-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tower of the Dead's weapon lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-tower-of-the-dead-deletes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Tower of the Dead deletes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-112-and-fr-142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-112 and FR-142
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-core-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Core fit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Core fit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-risks-and-open-questions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Risks and open questions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-phoenix-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Phoenix today
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-other-games-do-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How other games do it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-auto-fire-is-not-autocast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Auto-fire is not autocast
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Data
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#autofire-and-weapon-deriving-from-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AutoFire, and Weapon deriving from it
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-ceos-decisions-on-spread-and-turns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The CEO's decisions on spread and turns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-loadout-in-the-units-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The loadout in the unit's data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#how-an-entrys-level-reaches-the-effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How an entry's level reaches the effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-featureweapons-the-datas-loadout-plus-runtime-deltas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. FeatureWeapons: the data's loadout plus runtime deltas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. FeatureWeapons: the data&#39;s loadout plus runtime deltas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The model
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#entry-ids" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entry ids
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#when-the-data-changes-under-a-delta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When the data changes under a delta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-delta-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The delta row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ordered-entries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ordered entries
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-featureautofire-slots-and-their-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. FeatureAutoFire: slots and their scheduler
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. FeatureAutoFire: slots and their scheduler">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The row
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-it-costs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What it costs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-and-overflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity and overflow
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#determinism-and-rollback" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and rollback
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lifetime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lifetime
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-firing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Firing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Firing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-scheduler" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The scheduler
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keeping-idle-entries-cheap" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keeping idle entries cheap
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-order-driven-attack-ability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The order-driven attack ability
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stuns-status_stunned" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stuns (status_stunned)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#stats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stats
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#buffs-that-change-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Buffs that change weapons
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#death" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Death
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. API
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. API">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Events
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lua-and-ffi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lua and FFI
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#skill-tree-and-unlock-grants-phase-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Skill-tree and unlock grants (phase 2)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-host" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Host
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-what-it-replaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. What it replaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="10. What it replaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#tower-of-the-deads-weapon-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tower of the Dead's weapon lines
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-tower-of-the-dead-deletes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What Tower of the Dead deletes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-112-and-fr-142" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-112 and FR-142
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-core-fit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Core fit
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Core fit">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phasing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phasing
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-risks-and-open-questions-for-the-ceo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Risks and open questions for the CEO
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="weapons-and-auto-fire">Weapons and Auto-Fire<a class="headerlink" href="#weapons-and-auto-fire" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: partly built</p>
+<p>Built, phase 1: <code>FeatureWeapons</code> and <code>FeatureAutoFire</code>, with <code>spread</code> falling back instead of waiting and copies taking turns by default.
+Not built: phases 2 and 3, and the per-slot socket in the Unity glue.
+Reference: <a href="../../sim/weapons-and-auto-fire/">Weapons and Auto-Fire</a>. Code: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Weapons/</code>.</p>
+</div>
+<p>This page covers two things:</p>
+<ul>
+<li>a unit's <strong>weapons</strong> as a dynamic list: its data's loadout plus runtime changes;</li>
+<li><strong>auto-fire</strong>: a weapon or effect that fires on its own schedule, with no order, several per unit.</li>
+</ul>
+<p>Researched 2026-10-09 against Phoenix <code>origin/main</code> <code>346b60de</code> and Tower of the Dead <code>totd/ranks</code>
+<code>824f432</code> (<code>docs/design/ossuary-arsenal.md</code>, "How a beam is built" and "As built (weapon lines)").
+It supersedes FR-140 (an instance key on the ability API), which the CEO withdrew as too much
+complexity for an uncommon need, and it replaces the dummy-unit-per-weapon workaround.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>AutoFire</code> is the core data type.</strong> It holds what firing on its own needs:</li>
+<li>acquisition: a filter, a sort order such as lowest health, and a range;</li>
+<li>a period;</li>
+<li>an effect;</li>
+<li>a launch socket.</li>
+</ul>
+<p>A healing ward is a bare <code>AutoFire</code>: allies, lowest health first, every 2 s, Heal.
+- <strong><code>Weapon</code> derives from <code>AutoFire</code>.</strong> It is a richer implementation of the same core: it adds
+  ammo, the swing and backswing timings, facing arcs, and the order-driven attack ability's path.
+  An auto-fire slot fires either an <code>AutoFire</code> or a <code>Weapon</code>.
+- <strong><code>FeatureWeapons</code> keeps a unit's dynamic weapon list,</strong> as the data's defaults plus runtime
+  deltas.
+  - The unit's data is the default loadout. <code>FeatureWeapons</code> stores only what changed at runtime:
+    an add, a remove, a swap, a re-level.
+  - <code>GetWeapons</code> returns the data with the deltas applied, as <code>FeatureAbilities::GetAbilities</code>
+    returns the data's commands with the unlock grants applied.
+  - A unit nothing has changed stores nothing.
+  - Section 5 says what happens when the data changes under a delta.
+- <strong><code>FeatureAutoFire</code> fires the auto-fire entries.</strong>
+  - It keeps one 32-byte row for each auto-fire entry: the payload, its level, its next-fire
+    time, its target and flags.
+  - Its scheduler fires the rows deterministically, each tick.
+  - Ordered weapons keep their cooldowns in the attack ability, as today, and get no row.
+- <strong>Duplicates and levels.</strong> One weapon can be in a loadout several times, each copy with its own
+  timer, target and level. A level reaches formulas as <code>scope.level</code>. Tower of the Dead's stars
+  become levels, its weapon lines become copies, and an evolution is a swap.
+- <strong>Host.</strong> Projectiles and fx cues carry the slot that fired them (FR-142), and each slot can have
+  its own launch socket.
+- <strong>Tower of the Dead deletes about 920 catalog objects,</strong> its instance generator and its
+  instance code. FR-112 and FR-142 become unnecessary.
+- <strong>Auto-fire is not autocast</strong> (section 3). This design adds no autocast.</p>
+<h2 id="1-phoenix-today">1. Phoenix today<a class="headerlink" href="#1-phoenix-today" title="Permanent link">&para;</a></h2>
+<p><strong>Key files:</strong> <code>Phoenix.RTS.Sim/Abilities/Attack/</code>, <code>Weapons/Weapons.{h,cpp}</code>,
+<code>Data/DataWeapon.h</code>, <code>Phoenix.RTS.Data/Types/Weapons/Weapon.json</code>,
+<code>TargetFiltering/TargetScanner.cpp</code>, <code>Units/UnitSystem.cpp</code>, <code>Abilities/FeatureAbilities.cpp</code>.</p>
+<ul>
+<li><strong>A weapon is data.</strong> A <code>Weapon</code> holds <code>period</code>, <code>range_min</code>, <code>range_max</code>, <code>range_acquire</code>,
+  <code>range_slop</code>, <code>acquire_filter</code>, <code>target_filter</code>, <code>validator</code>, <code>effect</code>, the swing timings
+  (<code>preswing_*</code>, <code>swing_time</code>, <code>backswing_time</code>), <code>facing_arc_*</code>, <code>ammo</code> and <code>flags</code>.</li>
+<li><strong>A unit's <code>weapons</code> is a static list of references, with no level and no count.</strong> Nothing changes
+  it at runtime.</li>
+<li><strong>Weapons fire only through <code>AttackAbilityHandler</code>, and only for an order.</strong></li>
+<li>An idle unit's <code>UnitSystem</code> scan (every 0.25 s, in a slot from its id) finds a target with
+    <code>TargetScanner::ScanForWeaponTarget</code> and requests an acquire order.</li>
+<li>The order's <code>AttackTargetState</code> picks one weapon (<code>Weapons::FindBestEnabledWeapon</code>, the first
+    in range that passes its filters) and runs it: move, face, preswing, swing,
+    <code>WeaponExecuteState</code> (which executes the effect, starts the cooldown and raises
+    <code>WeaponFired</code>), then backswing.</li>
+<li>One weapon fires at a time, and only while the order runs.</li>
+<li><strong>The cooldown is keyed by weapon id, not by copy.</strong> It is a blackboard entry on the unit,
+  <code>UnitComponent::CooldownEndTime.For(weaponId)</code>, so two copies of one weapon share one cooldown.</li>
+<li><strong>Some weapon data is declared but never read.</strong></li>
+<li>No code reads <code>EWeaponFlags::Passive</code> or <code>ScanForNewTargets</code>; only <code>Melee</code> and <code>Channeled</code>
+    are read.</li>
+<li><code>period_rand_delay_min</code>/<code>_max</code> are not read either.</li>
+<li><code>ScanForNewTargets</code> is set in 51 data files (25 in <code>demos/RTS</code>, 25 in
+    <code>tests/Phoenix.Harness</code>, 1 in <code>Phoenix.RTS.Data</code>). <code>Passive</code> and <code>period_rand_delay_*</code>
+    appear only in <code>Weapon.json</code>.</li>
+<li><strong>A unit's abilities are already "data plus changes", computed on read.</strong>
+  <code>FeatureAbilities::GetAbilities</code> takes the unit data's <code>commands</code>, adds each <code>GrantAbility</code> that
+  reaches the unit from unlocked ranks, then takes away each <code>RemoveAbility</code>. Nothing is stored per
+  unit for it. <code>FeatureWeapons</code> follows the same shape (section 5).</li>
+<li><strong>Tower of the Dead fires its weapons without the attack ability.</strong> Each weapon is a
+  <code>StagedAbility</code> with no stages, granting one buff whose <code>RetryOnEmpty</code> periodic effect searches
+  and fires. Phoenix keeps one buff instance per (host, buff), with one <code>NextPeriodTime</code>, so two
+  copies of a weapon fire as one. Hence FR-140, and the generated <code>_I2</code> to <code>_I5</code> copies
+  (section 10).</li>
+</ul>
+<p>The pieces auto-fire needs mostly exist already:</p>
+<ul>
+<li><code>EffectSearch::FindUnits</code> and its orders (<code>Nearest</code>, <code>Farthest</code>, <code>LowestHealth</code>,
+  <code>HighestHealth</code>, <code>Random</code>, <code>Densest</code>), with ties broken by distance and then entity id.</li>
+<li><code>Weapons::ScaleByAttackSpeed</code>, <code>TargetIsWithin</code> (edge to edge) and <code>ValidateTarget</code>.</li>
+<li><code>AbilityCastState { AbilityId, Level }</code>, which every effect node and buff already carries, and
+  which formulas read as <code>scope.level</code>.</li>
+<li>The <code>WeaponFired</code> event.</li>
+<li>The sorted-list-in-a-world-block pattern that buffs use, which costs nothing for units without
+  buffs.</li>
+<li>LDS type inheritance (<code>"base"</code>), as <code>StagedAbility</code> derives from <code>Ability</code>.</li>
+</ul>
+<h2 id="2-how-other-games-do-it">2. How other games do it<a class="headerlink" href="#2-how-other-games-do-it" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Weapons per unit</th>
+<th>Fires without an order?</th>
+<th>Picking a target</th>
+<th>Copies of one weapon</th>
+<th>What Phoenix takes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>StarCraft II</strong></td>
+<td>Several on a unit (Thor, Battlecruiser ground and air batteries), each with its own <code>Period</code>, <code>Range</code>, <code>Target Filters</code>, <code>Arc</code> and <code>Effect</code></td>
+<td>Yes, unless <code>Only Fire While Attacking</code> is set. <code>Allowed Movement</code> lets it fire while moving (Diamondback; the Battlecruiser since patch 4.7.1)</td>
+<td>The unit's target priority and threat first, then the weapon's <code>Acquire Prioritization</code>: <code>Angle</code>, <code>Distance</code> or <code>Distance From Target</code>. With two weapons the unit "prefers" one; if both can hit, the stronger</td>
+<td>Allowed. <code>Linked Cooldown</code> makes copies share one cooldown, and they are otherwise apart. <code>Disabled</code> starts a weapon off until a behavior enables it</td>
+<td>Per-slot period, range, filters and effect; fires while moving by default; an enable flag. Turret aim (<code>Yaw Arc</code>, turn rates) is a separate object, so it can come later</td>
+</tr>
+<tr>
+<td><strong>Warcraft III</strong></td>
+<td>Two attacks, <code>Attack 1</code> and <code>Attack 2</code>, with <code>Attacks Enabled</code> choosing which are on</td>
+<td>No: one attack per target. Attack 1 is used if it can target the unit, otherwise Attack 2</td>
+<td><code>Targets Allowed</code> per attack</td>
+<td>No</td>
+<td>The order-driven attack ability stays as it is. Research enabling an attack (Flying Machine Bombs) is a later <code>GrantWeapon</code> unlock grant, a delta to the loadout</td>
+</tr>
+<tr>
+<td><strong>Dota 2</strong> (towers)</td>
+<td>One attack</td>
+<td>Yes: towers attack on their own</td>
+<td>By unit type (heroes and creeps, then siege, then buildings and wards), then threat, checked once when picking within 700, then distance. A tower keeps its target until it dies or leaves range</td>
+<td>No</td>
+<td><code>hold</code>, and later an ordered <code>priority</code> list of filters</td>
+</tr>
+<tr>
+<td><strong>League of Legends</strong> (turrets)</td>
+<td>One attack</td>
+<td>Yes</td>
+<td>A fixed list (pets, siege and super minions, melee, caster, ..., champions), closest first. It switches to an enemy champion who damages an allied champion within 1400. It keeps its target until that target dies, leaves range or is untargetable. "Warming Up" adds damage on each hit against the same champion</td>
+<td>No</td>
+<td><code>hold</code>; the priority list later. Damage that climbs on a held target is a formula or a stacking buff, as Withering Gaze's Wither is today</td>
+</tr>
+<tr>
+<td><strong>Bloons TD 6</strong></td>
+<td>Per tower</td>
+<td>Yes</td>
+<td>The player picks per tower: <code>First</code>, <code>Last</code>, <code>Close</code> or <code>Strong</code> (most layers, then <code>First</code>)</td>
+<td>Many towers, each with its own attacks</td>
+<td>An <code>order</code> per auto-fire entry, from the orders <code>EffectSearchArea</code> has</td>
+</tr>
+<tr>
+<td><strong>Brotato</strong> (a survivors-like)</td>
+<td>Usually six weapon slots (from 1 to 12 by character)</td>
+<td>Yes, each weapon on its own</td>
+<td>Nearest, per weapon</td>
+<td>Allowed and common. Two of the same tier combine into the next tier</td>
+<td>Duplicates with their own timers; a level per entry (tiers, TotD's stars)</td>
+</tr>
+</tbody>
+</table>
+<p>The pattern across them:</p>
+<ul>
+<li><strong>Towers and survivors-likes</strong> use per-weapon, order-free firing, with a target priority and
+  usually a hold.</li>
+<li><strong>RTS units</strong> keep an order-driven main attack, and SC2 adds independent weapons beside it.</li>
+<li><strong>Copies of one weapon</strong> are normal in SC2 and survivors-likes.</li>
+<li><strong>Loadouts change at runtime.</strong> WC3 research enables an attack, and survivors-likes buy and merge
+  weapons. In every case it is the unit type's loadout plus what the match changed.</li>
+</ul>
+<p>Nobody makes a weapon an instance of an ability, which FR-140 would have done, and nobody makes it
+a hidden unit except as a modding workaround.</p>
+<h2 id="3-auto-fire-is-not-autocast">3. Auto-fire is not autocast<a class="headerlink" href="#3-auto-fire-is-not-autocast" title="Permanent link">&para;</a></h2>
+<p><strong>Autocast is auto-ordering:</strong> a unit decides to issue itself an order (WC3's Heal, SC2's Medivac
+Heal), and the order then goes through the order and cast pipeline: approach, face, cost, cooldown,
+interruption. <strong>Auto-fire is a payload firing on its own schedule:</strong> no order, no approach, no
+cost. They stay separate, by the CEO's call.</p>
+<ul>
+<li><code>FeatureAutoFire</code> never issues orders, and nothing here changes abilities.</li>
+<li>An autocast system, when Phoenix wants one, belongs with <code>FeatureOrders</code> and the abilities.</li>
+<li>What it could share with this design is library code at most, such as the target search.</li>
+</ul>
+<h2 id="4-data">4. Data<a class="headerlink" href="#4-data" title="Permanent link">&para;</a></h2>
+<h3 id="autofire-and-weapon-deriving-from-it"><code>AutoFire</code>, and <code>Weapon</code> deriving from it<a class="headerlink" href="#autofire-and-weapon-deriving-from-it" title="Permanent link">&para;</a></h3>
+<p><code>AutoFire</code> is a new LDS type. It takes the core fields up from <code>Weapon</code> with their names and
+defaults unchanged, and <code>Weapon</code> gets <code>"base": "AutoFire"</code>. Every existing weapon object stays
+valid, and an <code>ObjectRef#AutoFire</code> accepts a <code>Weapon</code> as well as a bare <code>AutoFire</code>.</p>
+<table>
+<thead>
+<tr>
+<th><code>AutoFire</code> field</th>
+<th>Is</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acquire_filter</code></td>
+<td>Which units it picks from</td>
+<td>none: every unit</td>
+</tr>
+<tr>
+<td><code>target_filter</code>, <code>validator</code></td>
+<td>What a target must pass to be fired at</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>range_max</code>, <code>range_min</code></td>
+<td>Measured edge to edge, as the attack measures them</td>
+<td>3, 0</td>
+</tr>
+<tr>
+<td><code>range_slop</code></td>
+<td>Extra range a target keeps before it is dropped: an attack cancelled mid-swing, an auto-fire <code>hold</code> let go. Without it, a held target pacing at the edge of <code>range_max</code> is dropped and picked again shot after shot</td>
+<td>0</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td>The time from one shot to the next, divided by the unit's <code>AttackSpeed</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>What fires: a projectile launch, a search, a set or anything else</td>
+<td></td>
+</tr>
+<tr>
+<td><code>socket</code></td>
+<td>Presentation: the point on the unit its shots leave from. The sim never reads it</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>acquire</code></td>
+<td>How it picks and fires on its own (below)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>Weapon</code> adds what only the attack ability reads: <code>range_acquire</code>, the swing timings,
+<code>facing_arc_*</code>, <code>ammo</code>, <code>flags</code> and <code>icon</code>. <code>range_slop</code> moves up to <code>AutoFire</code> with its default of
+0, because a plain <code>AutoFire</code> with <code>hold</code> needs it too.</p>
+<p>In phase 1, a <code>Weapon</code> in an auto-fire slot fires as its <code>AutoFire</code> core. It ignores its swing
+timings, facing arcs and ammo, which phase 3 can honour. So a game can have one weapon object that a
+unit both orders (in <code>weapons</code>) and auto-fires (in <code>auto_fire</code>).</p>
+<p><strong>The <code>acquire</code> block:</strong></p>
+<table>
+<thead>
+<tr>
+<th><code>acquire.</code></th>
+<th>Is</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>One of three. <code>Unit</code>: acquire a unit and fire at it. <code>Self</code>: fire at the unit itself, but only while a unit passing <code>acquire_filter</code> is within <code>range_max</code> (a nova, a ring, Tower of the Dead's <code>RetryOnEmpty</code> weapons). <code>Always</code>: fire at the unit itself every period (an orbit that re-forms)</td>
+<td><code>Unit</code></td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>Which unit <code>Unit</code> picks: <code>Nearest</code>, <code>Farthest</code>, <code>LowestHealth</code>, <code>HighestHealth</code>, <code>Random</code> (from the world's random stream) or <code>Densest</code>, as in <code>EffectSearchArea</code>. Ties go to the nearer, then the lower entity id</td>
+<td><code>Nearest</code></td>
+</tr>
+<tr>
+<td><code>density_radius</code>, <code>max_candidates</code></td>
+<td>For <code>Densest</code>, as in <code>EffectSearchArea</code>: the radius within which neighbours count, and how many of the nearest units are counted</td>
+<td>2, 16</td>
+</tr>
+<tr>
+<td><code>spread</code></td>
+<td>How copies of this object on one unit divide the targets: <code>None</code> (each picks alone), <code>Share</code> or <code>Exclusive</code>. <code>Share</code>: each picks, in its own <code>order</code>, among units no other copy holds or last fired at, and takes one another copy has only when there is no other. With fewer targets than copies they share; with one target, all fire at it. No copy waits or skips a shot. <code>Exclusive</code>: a copy that finds only units other copies have waits instead of sharing one, for beams that hold a target</td>
+<td><code>None</code></td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td><code>Hold</code>: keep the target until it dies, is released, hides or boards cargo, fails <code>target_filter</code> or <code>validator</code>, or is farther than <code>range_max + range_slop</code>; then pick again (Dota and LoL towers hold; FR-112). <code>Together</code>: copies of this object on one unit fire on the same tick, in one volley, and a copy added joins their timer (orbits spaced by <code>scope.copy</code>); without it they take turns (below). <code>FiresStunned</code>: it fires through a stun (an autonomous turret, a ward); it fires whether its unit moves or stands, and never while the unit is dead, hidden, in cargo or dormant</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>A new entry can fire on its first tick if it has a target.</p>
+<h3 id="the-ceos-decisions-on-spread-and-turns">The CEO's decisions on spread and turns<a class="headerlink" href="#the-ceos-decisions-on-spread-and-turns" title="Permanent link">&para;</a></h3>
+<p>Two decisions came after the review, and phase 1 builds them:</p>
+<ul>
+<li><strong><code>spread: Share</code> distributes and falls back; it never waits.</strong> Within its own <code>order</code>, a copy prefers
+  units the other copies haven't picked recently: the targets they hold or last fired at. With
+  <code>Farthest</code>, copy k gets about the k-th farthest. With fewer targets than copies, copies share them,
+  and with one target all copies hit it. The strict "wait" mode stays only as <code>spread: Exclusive</code>,
+  for beams that hold a target.</li>
+<li><strong>Copies take turns.</strong> Copies of one object on a unit fire at distinct times rather than in one
+  volley: copy k of n fires <code>period * k / n</code> after copy 0, so a rank V line of a 1 s weapon fires every
+  0.2 s.</li>
+<li>The turns are set again deterministically, around the oldest copy, whenever a copy is added or
+    removed. A re-level or a swap keeps them.</li>
+<li>A copy that fires after waiting for a target re-spaces its copies around its shot, so the turns
+    hold once a target arrives.</li>
+<li>On time, the next shot is <code>NextFire + period</code>, so the scheduler doesn't drift.</li>
+<li>The <code>Together</code> flag opts back into one volley.</li>
+</ul>
+<p>A healing ward is a bare <code>AutoFire</code>. A beam eye is the same core with other fields:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealingWard_Pulse"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AutoFire"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"range_max"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"acquire_filter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"alliance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ally|Player"</span><span class="p">,</span><span class="w"> </span><span class="nt">"state"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Injured"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"acquire"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="s2">"LowestHealth"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealingWard_Heal"</span><span class="w"> </span><span class="p">}</span>
+
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AutoFire"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="p">,</span><span class="w"> </span><span class="nt">"range_max"</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"acquire_filter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"alliance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enemy"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"target_filter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"alliance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enemy"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"range_slop"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"acquire"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"order"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HighestHealth"</span><span class="p">,</span><span class="w"> </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hold"</span><span class="p">,</span><span class="w"> </span><span class="nt">"spread"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Share"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Tick"</span><span class="p">,</span><span class="w"> </span><span class="nt">"socket"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eye"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Formulas on the core's numbers.</strong> <code>period</code>, <code>range_max</code> and <code>range_min</code> may be formulas. For an
+auto-fire entry they are read through the <code>AbilityCast</code> scope:</p>
+<ul>
+<li>the unit as <code>source</code>, and its owner as <code>player</code>;</li>
+<li>the object as <code>data</code>;</li>
+<li>the entry's level as <code>scope.level</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=choose(scope.level, 1.0, 0.9, 0.8)"</span>
+</code></pre></div>
+<p><code>AutoFire</code> then declares that scope. The attack ability keeps reading its weapons as literals,
+because <code>TargetScanCache</code> resolves ranges once per unit type and a per-unit formula would break it.
+A <code>Weapon</code> with formula ranges works in auto-fire, and the attack ability reads it at its default
+(section 12).</p>
+<h3 id="the-loadout-in-the-units-data">The loadout in the unit's data<a class="headerlink" href="#the-loadout-in-the-units-data" title="Permanent link">&para;</a></h3>
+<p>Two lists in the unit's data make its default loadout:</p>
+<ul>
+<li><strong><code>weapons</code></strong> is the ordered list, which the attack ability picks from. It is unchanged.</li>
+<li><strong><code>auto_fire</code></strong> is new: the entries that fire on their own. Each names an <code>AutoFire</code> or a
+  <code>Weapon</code>, with a level, a count and sockets.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unit"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"weapons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"Bastion_Cannon"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"auto_fire"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion_Ballista"</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"sockets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"ballista_l"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ballista_r"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealingWard_Pulse"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th><code>auto_fire</code> entry</th>
+<th>Is</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>object</code></td>
+<td>The <code>AutoFire</code> or <code>Weapon</code> it fires</td>
+<td></td>
+</tr>
+<tr>
+<td><code>level</code></td>
+<td>Its level, 1 or more, read as <code>scope.level</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td>How many entries of it, each its own copy</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>sockets</code></td>
+<td>The launch socket of each copy, in order. Copies past the end take the last, and without any, the object's <code>socket</code></td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Duplicates are allowed.</strong> <code>count: 5</code>, or five <code>AddWeapon</code> calls with the same object, give five
+entries, each with its own timer, target and level.</p>
+<h3 id="how-an-entrys-level-reaches-the-effects">How an entry's level reaches the effects<a class="headerlink" href="#how-an-entrys-level-reaches-the-effects" title="Permanent link">&para;</a></h3>
+<p>An auto-fire entry fires its effect as a <strong>cast of its object at the entry's level</strong>. The scope it
+begins has <code>Cast = { object id, level }</code>, the <code>AbilityCastState</code> every node and buff already
+carries. So:</p>
+<ul>
+<li>An effect formula reads the level as <code>scope.level</code>: <code>"amount": "=21 * choose(scope.level, 1, 1.75, 3)"</code>.</li>
+<li>A buff the effect applies keeps the level it was applied at, as an ability's does.</li>
+<li>A level changed between shots changes the next shot, not the one in flight.</li>
+</ul>
+<p>This needs no change to the code that reads a cast. On <code>main</code>:</p>
+<ul>
+<li><code>EffectFormulaScope::FindCast</code> and <code>FeatureEffects</code>' <code>ReadEffectLevel</code> use <code>Cast.AbilityId</code> only
+  as "there is a level", so <code>scope.level</code> works unchanged.</li>
+<li><code>AbilityCastScope</code> uses it to default <code>data</code> to the cast's object. Here that is the
+  <code>AutoFire</code> or <code>Weapon</code>, which is what formula <code>period</code> and <code>range_*</code> want.</li>
+<li><code>StagedAbilityHandler::RefreshGrantedBuffCast</code>, the only caller of <code>FeatureBuffs::SetBuffCast</code>,
+  never reads a buff's <code>Cast.AbilityId</code>. It walks the unit's abilities' <code>buffs</code> lists and overwrites
+  the cast of each buff they grant.</li>
+<li>No Unity glue and no Tower of the Dead code reads <code>Cast.AbilityId</code>.</li>
+</ul>
+<p><strong>One edge.</strong> A buff that one of the unit's staged abilities grants and that an auto-fire effect
+also applies is one buff instance. On the ability's next level change, <code>RefreshGrantedBuffCast</code>
+overwrites that buff's cast with the ability's. Its effects then read the ability's level, not the
+entry's. A game that wants the two apart gives the auto-fire its own buff.</p>
+<p>Formula functions in <code>FeatureAutoFire</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scope.slot</code></td>
+<td>The entry that fired, by its slot id. Absent outside an auto-fire tree</td>
+</tr>
+<tr>
+<td><code>scope.copy</code></td>
+<td>This entry's place among the source's auto-fire entries of the same object, from 0, by slot id</td>
+</tr>
+<tr>
+<td><code>scope.copies</code></td>
+<td>How many auto-fire entries of that object the source has</td>
+</tr>
+<tr>
+<td><code>weapon_count(e, object)</code></td>
+<td>How many entries of <code>object</code> the unit <code>e</code>'s loadout has, 0 for none: <code>source.weapon_count('BoneSpear')</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>scope.copy</code> and <code>scope.copies</code> are read from the rows when asked. Nothing stores them. A projectile
+reads its movement once as it spawns, so an orbit's phase is fixed at launch:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"orbit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"center"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span><span class="w"> </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">3.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"angular_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">225</span><span class="p">,</span>
+<span class="w">           </span><span class="nt">"phase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=360 * scope.copy / scope.copies"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong><code>scope.copy</code> can reshuffle after the added-id counter wraps.</strong> Copies are numbered by slot id. Ids
+count up from 65 and wrap from 255 back to 65 (section 5). An entry added after the wrap can then
+take a lower id than older copies of its object, so it sorts before them, and their <code>scope.copy</code>
+values move up by one. The next skulls launched take the new phases, so a ring of orbits may jump
+once. That needs about 190 adds on one unit; Tower of the Dead's tower makes at most 40 lines in a
+match.</p>
+<h2 id="5-featureweapons-the-datas-loadout-plus-runtime-deltas">5. <code>FeatureWeapons</code>: the data's loadout plus runtime deltas<a class="headerlink" href="#5-featureweapons-the-datas-loadout-plus-runtime-deltas" title="Permanent link">&para;</a></h2>
+<h3 id="the-model">The model<a class="headerlink" href="#the-model" title="Permanent link">&para;</a></h3>
+<p>A unit's weapons are <strong>its data's loadout with the runtime deltas applied</strong>. <code>FeatureWeapons</code>
+stores only the deltas, and <code>GetWeapons</code> works the list out on read:</p>
+<ol>
+<li><strong>The data's entries,</strong> in order: <code>weapons</code> (ordered), then <code>auto_fire</code> with each <code>count</code>
+   expanded. Each data entry is named by its object and which occurrence of that object it is: "the
+   second <code>BoneSpear</code> in the data", <code>(BoneSpear, 1)</code>.</li>
+<li><strong>Overrides of data entries.</strong> Each override changes one data entry: it removes it, swaps its
+   object, or changes its level.</li>
+<li><strong>Grants</strong> from unlocked ranks (phase 2): <code>GrantWeapon</code> adds entries and <code>RemoveWeapon</code> takes
+   them away, worked out on read exactly as <code>GetAbilities</code> works out <code>GrantAbility</code> and
+   <code>RemoveAbility</code>. They are not stored.</li>
+<li><strong>Added entries,</strong> in the order they were added.</li>
+</ol>
+<p>This is <code>FeatureAbilities::GetAbilities</code> with one more layer. Abilities are data plus grants, and
+weapons are data plus grants plus deltas, because weapons also change from code and script: a shop,
+an evolution, a pickup.</p>
+<p>A delta is one of four writes:</p>
+<table>
+<thead>
+<tr>
+<th>Write</th>
+<th>On a data entry</th>
+<th>On an added entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Add</strong></td>
+<td>(n/a)</td>
+<td>A new added entry: object, mode, level, socket</td>
+</tr>
+<tr>
+<td><strong>Remove</strong></td>
+<td>An override that marks it removed</td>
+<td>The added entry is deleted. No tombstone is kept</td>
+</tr>
+<tr>
+<td><strong>Swap</strong></td>
+<td>An override with the new object</td>
+<td>The added entry's object changes in place</td>
+</tr>
+<tr>
+<td><strong>Re-level</strong></td>
+<td>An override with the new level</td>
+<td>The added entry's level changes in place</td>
+</tr>
+</tbody>
+</table>
+<p>So a unit holds at most one delta row per data entry it changed, plus one per entry added. A unit
+nothing changed holds none. <code>ResetWeapons(unit)</code> drops every delta, and the unit is back to its
+data.</p>
+<h3 id="entry-ids">Entry ids<a class="headerlink" href="#entry-ids" title="Permanent link">&para;</a></h3>
+<p>Every entry, ordered or auto-fire, from data or added, has a <strong>slot id</strong> (<code>uint8</code>), the handle the
+API, the rows, projectiles and cues use.</p>
+<ul>
+<li><strong>Data entries</strong> are 1 to 64, by their place in the data's expanded loadout. A unit type whose
+  loadout expands past 64 is cut at 64 when the catalog loads, with a warning.</li>
+<li><strong>Added entries</strong> take 65 to 255 from a per-unit counter that counts up, skips ids still in use,
+  and wraps from 255 back to 65. The counter is a blackboard entry on the unit
+  (<code>UnitComponent::NextWeaponSlot</code>), written only once something is added, so it rolls back with
+  the world.</li>
+<li><strong>A unit can hold 191 added entries at once,</strong> ids 65 to 255. Once all 191 are in use,
+  <code>AddWeapon</code> returns 0 and adds nothing, and the refusal is counted like an overflow.</li>
+<li><strong>A freed id comes back only after the counter has gone round</strong> (190 adds). That matters for
+  hosts, which anchor what an entry started at that entry's socket for as long as it lives:</li>
+<li>Withering Gaze in slot 70 applies its tether buff, and the host anchors the tether's caster
+    end at (unit, 70)'s socket each frame. The buff outlives the entry.</li>
+<li>The entry is removed, and a Bone Spear is added.</li>
+<li>Reusing the lowest free id would give the spear 70, and the still-living tether would jump to
+    the spear's socket. Counting up gives it 71, and the tether stays where it was.</li>
+<li>Projectiles also carry their object (<code>SourceObject</code>, section 9), so a host can check (slot,
+    object) for them. Cues carry no object, which is why the ids count up.</li>
+</ul>
+<h3 id="when-the-data-changes-under-a-delta">When the data changes under a delta<a class="headerlink" href="#when-the-data-changes-under-a-delta" title="Permanent link">&para;</a></h3>
+<p>Data entries are matched by (object, occurrence), not by position. A delta therefore follows its
+entry when the data is reordered or entries are added around it. Unit data changes mid-match only
+in a few ways: a hot reload, an edit to the world's dynamic catalog, or a unit whose data id
+changes. For each:</p>
+<table>
+<thead>
+<tr>
+<th>The change</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The data still has the entry (the k-th X)</td>
+<td>The override applies, wherever the entry now is</td>
+</tr>
+<tr>
+<td>The data no longer has the entry: an override removes, swaps or re-levels a weapon the data has dropped</td>
+<td>The override is <strong>orphaned</strong> and does nothing. A remove has nothing to remove. A swap or re-level has nothing to apply to, so the swapped-in weapon does <strong>not</strong> appear. Orphans are pruned at the unit's next delta write and counted (<code>GetOrphanedWeaponDeltas</code>), with a warning the first time</td>
+</tr>
+<tr>
+<td>The data is reordered</td>
+<td>Overrides follow their entries. Data entries' slot ids follow their new places, so a host holding a data entry's id across such a change may find another entry there</td>
+</tr>
+<tr>
+<td>The data's loadout is reordered mid-match (a hot reload, a catalog edit, a changed unit type)</td>
+<td>Reconcile matches rows by slot id, so it reads an id that now names another object as a swap: the row keeps its <code>NextFire</code>, and a timer can carry over to an unrelated weapon. Its target is cleared, and its level becomes the new entry's. The cost is one early or late shot after an edit that is rare in a match. Matching data rows by (object, occurrence) instead would avoid it, at the cost of storing the key in every row</td>
+</tr>
+<tr>
+<td>The data gains entries</td>
+<td>They appear with their data's defaults. No delta touches them</td>
+</tr>
+<tr>
+<td>The unit's data id changes</td>
+<td>Overrides are matched against the new data by (object, occurrence). Those with a match carry over, such as a re-level of a weapon both types have; the rest are orphaned. Added entries stay</td>
+</tr>
+<tr>
+<td>Any change at all</td>
+<td>Added entries are untouched: they never depended on the data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why an orphaned swap doesn't become an add.</strong> A swap means "this entry of the data, as another
+weapon". If the designer took the entry out of the data, keeping its swapped-in weapon would grant a
+weapon the data no longer offers, silently. Code that wants a weapon whatever the data says adds
+it. This is how a <code>RemoveAbility</code> grant behaves for an ability the data doesn't list: it removes
+nothing.</p>
+<p><code>FeatureWeapons</code> reconciles a unit whenever its list can change:</p>
+<ul>
+<li>as it spawns;</li>
+<li>on every delta write;</li>
+<li>when a grant reaching it changes (phase 2);</li>
+<li>when its data id changes;</li>
+<li>through <code>FeatureWeapons::Refresh(unit)</code>, which a game that edits unit data mid-match calls.</li>
+</ul>
+<p>To reconcile is to recompute the unit's list and hand its auto-fire entries to <code>FeatureAutoFire</code>
+(section 6).</p>
+<h3 id="the-delta-row">The delta row<a class="headerlink" href="#the-delta-row" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="c1">// In FeatureWeaponsDynamicBlock, sorted by Unit. Only for units changed at runtime.</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">WeaponDelta</span><span class="w">                  </span><span class="c1">// 24 bytes, no padding</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">Unit</span><span class="p">;</span><span class="w">             </span><span class="c1">// the key</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                </span><span class="c1">// Added: its id, 65..255. Override: 0</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Kind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                </span><span class="c1">// Added, Override</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                </span><span class="c1">// Added: Ordered or AutoFire</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">               </span><span class="c1">// Override: Removed, Swapped, Leveled</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">  </span><span class="n">Key</span><span class="p">;</span><span class="w">                     </span><span class="c1">// Override: the data entry's object</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">  </span><span class="n">Object</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Added: its object. Override with Swapped: the new object</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">Occurrence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">          </span><span class="c1">// Override: which of Key in the data, from 0</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">Level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">               </span><span class="c1">// Added, or Override with Leveled</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">  </span><span class="n">Socket</span><span class="p">;</span><span class="w">                  </span><span class="c1">// Added: its socket</span>
+<span class="p">};</span>
+<span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">WeaponDelta</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">24</span><span class="p">);</span>
+</code></pre></div>
+<ul>
+<li><strong>Capacity</strong> is <code>max_weapon_deltas</code> in <code>FeatureWeapons</code> config (<code>PHX_RTS_MAX_WEAPON_DELTAS</code>,
+  default 1024, 24 KiB per world).</li>
+<li><strong>On a full block,</strong> a write is refused, returns 0 or false, and is counted, with a warning the
+  first time. Nothing is evicted.</li>
+</ul>
+<h3 id="ordered-entries">Ordered entries<a class="headerlink" href="#ordered-entries" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>GetWeapons</code> lists ordered entries too, so tooltips and UI see the whole loadout.</li>
+<li>In phase 1 the attack ability keeps reading <code>weapons</code> from the data. So delta writes to ordered
+  entries are refused until phase 2.</li>
+<li>In phase 2, <code>FindBestEnabledWeapon</code> and the scan read <code>GetWeapons</code> for units with deltas or
+  grants. Units with neither keep <code>TargetScanCache</code>'s per-unit-type fast path. That phase gives
+  WC3's research that enables an attack.</li>
+<li>Ordered weapons keep their cooldowns in the attack ability as today: a blackboard entry per
+  (unit, weapon), so two ordered copies of one weapon still share a cooldown.</li>
+</ul>
+<h2 id="6-featureautofire-slots-and-their-scheduler">6. <code>FeatureAutoFire</code>: slots and their scheduler<a class="headerlink" href="#6-featureautofire-slots-and-their-scheduler" title="Permanent link">&para;</a></h2>
+<h3 id="the-row">The row<a class="headerlink" href="#the-row" title="Permanent link">&para;</a></h3>
+<p>Each auto-fire entry of each unit gets a row: a firing cache of the resolved entry, plus the state
+firing needs. <code>FeatureWeapons</code> stays the truth about which entries exist. The row only caches what
+the scheduler reads every tick, so it never resolves the loadout.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// One per auto-fire entry, in FeatureAutoFireDynamicBlock, sorted by (Unit, Slot).</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">AutoFireRow</span><span class="w">                  </span><span class="c1">// 32 bytes, no padding</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">Unit</span><span class="p">;</span><span class="w">             </span><span class="c1">// the key, with Slot</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">                </span><span class="c1">// the entry's id</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">  </span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">               </span><span class="c1">// Disabled</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">Level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">  </span><span class="n">Object</span><span class="p">;</span><span class="w">                  </span><span class="c1">// the AutoFire or Weapon it fires</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">  </span><span class="n">Socket</span><span class="p">;</span><span class="w">                  </span><span class="c1">// presentation: where the host launches from; the sim never reads it</span>
+<span class="w">    </span><span class="n">Time</span><span class="w">   </span><span class="n">NextFire</span><span class="p">;</span><span class="w">                </span><span class="c1">// fires at or after this</span>
+<span class="w">    </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">Target</span><span class="p">;</span><span class="w">           </span><span class="c1">// the held or last target; Invalid for none</span>
+<span class="w">    </span><span class="n">EffectScopeId</span><span class="w"> </span><span class="n">Active</span><span class="p">;</span><span class="w">           </span><span class="c1">// phase 2: the scope wait_for_effect waits on; Invalid otherwise</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Reserved</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">            </span><span class="c1">// zeroed: padding is hashed</span>
+<span class="p">};</span>
+<span class="k">static_assert</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">AutoFireRow</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">32</span><span class="p">,</span><span class="w"> </span><span class="s">"mirrored by hosts"</span><span class="p">);</span>
+</code></pre></div>
+<p><strong>Reconcile</strong> compares a unit's auto-fire entries against its rows, by slot id:</p>
+<table>
+<thead>
+<tr>
+<th>The entry</th>
+<th>The row</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>New</td>
+<td>A row is added, firing as soon as it has a target, or with <code>Together</code> on the timer of its copies</td>
+</tr>
+<tr>
+<td>Gone</td>
+<td>Its row goes</td>
+</tr>
+<tr>
+<td>Swapped</td>
+<td><code>Object</code> changes. <code>NextFire</code> stays, so a swap gives no free shot and loses no time, and <code>Target</code> is cleared</td>
+</tr>
+<tr>
+<td>Re-levelled</td>
+<td><code>Level</code> changes</td>
+</tr>
+</tbody>
+</table>
+<h3 id="what-it-costs">What it costs<a class="headerlink" href="#what-it-costs" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A unit with no auto-fire entries</td>
+<td>Nothing: no row, no component, no field on <code>UnitComponent</code></td>
+</tr>
+<tr>
+<td>A unit whose loadout nothing changed</td>
+<td>Its auto-fire rows only. No deltas</td>
+</tr>
+<tr>
+<td>An auto-fire entry from data</td>
+<td>32 bytes (its row)</td>
+</tr>
+<tr>
+<td>An auto-fire entry added at runtime</td>
+<td>56 bytes: its delta (24) and its row (32)</td>
+</tr>
+<tr>
+<td>An ordered weapon</td>
+<td>Nothing new: its cooldown is the attack ability's, as today</td>
+</tr>
+<tr>
+<td>Tower of the Dead's tower, 8 lines at rank V, all bought in the match</td>
+<td>40 added entries: 40 × 56 = 2,240 bytes. Today each weapon is a 40-byte <code>BuffInstance</code> plus an ability on the unit</td>
+</tr>
+<tr>
+<td>A world</td>
+<td><code>max_auto_fire</code> rows (<code>PHX_RTS_MAX_AUTO_FIRE</code>, default 1024): 32 KiB. Plus <code>FeatureWeapons</code>' 24 KiB of deltas. Each feature allocates only in worlds that register it, and a unit with no entries costs nothing per tick</td>
+</tr>
+<tr>
+<td>A 10,000-unit battle with 2,000 units of two data auto-fire entries</td>
+<td>4,000 rows, 125 KiB with <code>max_auto_fire</code> at 4096, and no deltas</td>
+</tr>
+<tr>
+<td>Per tick, no entry due</td>
+<td>One compare of <code>NextFire</code> per row, over contiguous 32-byte rows</td>
+</tr>
+<tr>
+<td>Per tick, a unit with due entries</td>
+<td>One query over steering's team-sorted entities for the nearest possible target (section 7)</td>
+</tr>
+<tr>
+<td>Per tick, a due entry holding a valid target</td>
+<td>A re-check of that target: alive, filters, range. No search</td>
+</tr>
+<tr>
+<td>Per tick, a due entry with no target</td>
+<td>No search if its <code>range_max</code> doesn't reach the nearest possible target. Otherwise one <code>FindUnits</code>, shared with its copies</td>
+</tr>
+</tbody>
+</table>
+<p>What idle entries still pay: while a unit stands within reach but fails the finer tests (a tag the
+filter excludes, a validator, <code>spread</code> excluding it), that entry's group searches every tick. That
+is the cost of Tower of the Dead's <code>RetryOnEmpty</code> buffs today, paid only by entries that could fire,
+once per object and level rather than once per copy.</p>
+<h3 id="capacity-and-overflow">Capacity and overflow<a class="headerlink" href="#capacity-and-overflow" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Per unit:</strong> 255 entries at most, ordered and auto-fire together: 64 from data and the rest
+  added.</li>
+<li><strong>Per world:</strong> <code>max_auto_fire</code> rows.</li>
+<li><strong>On overflow,</strong> an entry that gets no row is in the loadout but doesn't fire.
+  <code>GetAutoFireOverflows</code> counts it, with a warning the first time, and <code>AddWeapon</code> returns 0 and
+  adds nothing when the row can't be had.</li>
+<li><strong>Nothing is evicted.</strong> Evicting a weapon would change gameplay silently. This matches capped
+  units and projectile contacts.</li>
+</ul>
+<h3 id="determinism-and-rollback">Determinism and rollback<a class="headerlink" href="#determinism-and-rollback" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All state is in the two <code>Dynamic</code> blocks and the unit's blackboard. They are hashed, snapshotted
+  and restored with the world, so a rollback takes loadouts, timers and held targets back.</li>
+<li>Times and ranges are fixed point. Distances compare squared.</li>
+<li>Nothing is kept between ticks outside the blocks, only per-tick scratch that is cleared each
+  tick, as <code>TargetScanCache</code> is.</li>
+<li>Rows run in (unit id, slot id) order, on one thread, in <code>OnWorldUpdate</code>.</li>
+<li>Searches order by distance and then entity id. <code>Random</code> draws from the world's stream, in row
+  order.</li>
+<li>A row added while the rows run waits for the next tick. A row removed leaves an invalid row that
+  is skipped. Indices stay put, as in <code>FeatureBuffs::OnWorldUpdate</code>.</li>
+<li>Hosts change loadouts only through actions that a game feature handles, so every peer changes
+  them on the same tick.</li>
+</ul>
+<h3 id="lifetime">Lifetime<a class="headerlink" href="#lifetime" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Spawn.</strong> <code>FeatureWeapons</code> reconciles the unit, and its data's auto-fire entries get rows.</li>
+<li><strong>Death.</strong> Rows and deltas stay. A dead unit's entries don't fire, and their held targets are
+  cleared. A revived unit fires again, with its timers as they were.</li>
+<li><strong>Release.</strong> Rows and deltas go, on <code>EntityReleasing</code>, as <code>FeatureUnlocks</code> drops its entries.</li>
+<li><strong>No feature.</strong> <code>FeatureAutoFire</code> needs <code>FeatureWeapons</code>. A unit whose data names <code>auto_fire</code> in
+  a world without them spawns without them, and the first such unit logs a warning.</li>
+<li><strong>Owner change.</strong> Nothing changes. The entries fire for the new owner, because an effect acts for
+  its source's owner.</li>
+</ul>
+<h2 id="7-firing">7. Firing<a class="headerlink" href="#7-firing" title="Permanent link">&para;</a></h2>
+<h3 id="the-scheduler">The scheduler<a class="headerlink" href="#the-scheduler" title="Permanent link">&para;</a></h3>
+<p><code>FeatureAutoFire::OnWorldUpdate</code> runs each tick:</p>
+<ol>
+<li><strong>Skip the row</strong> if it is invalid or <code>Disabled</code>, or if <code>now &lt; NextFire</code>. Also skip it if the unit
+   is dead, hidden, in cargo or dormant, or stunned without <code>FiresStunned</code>.</li>
+<li><strong>Read the object</strong> (<code>AutoFire</code> or <code>Weapon</code>, through the same core reader) through the entry's
+   cast scope, at its level.</li>
+<li><strong>Find the target.</strong></li>
+<li><code>Unit</code>: a <code>Hold</code> target that still qualifies is kept. Otherwise one <code>EffectSearch::FindUnits</code>
+     runs: a circle of <code>range_max</code> from the unit's edge, <code>acquire_filter</code> plus <code>target_filter</code> and
+     <code>validator</code>, never the unit itself, <code>order</code>, at most one unit. With <code>spread</code>, it prefers units
+     that aren't the <code>Target</code> of the unit's other entries of this object, and falls back to one that
+     is (or waits, with <code>spread: Exclusive</code>).</li>
+<li><code>Self</code>: the same search, asking only whether any unit qualifies.</li>
+<li><code>Always</code>: no search.</li>
+<li>When nothing is found, the entry doesn't fire and asks again next tick. This is
+     <code>RetryOnEmpty</code>'s behaviour: it fires the tick a target steps in. The next part keeps that
+     cheap.</li>
+<li><strong>Fire.</strong></li>
+<li><code>FeatureEffects::AcquireEffectScope</code> with the object as name and effect id, the unit as source,
+     the target as target (the unit itself for <code>Self</code> and <code>Always</code>), and <code>Cast = { object, level }</code>.</li>
+<li>The scope records the slot.</li>
+<li>Then <code>StaticExecuteEffect(effect)</code>.</li>
+<li><strong>Schedule the next shot:</strong> <code>NextFire + ScaleByAttackSpeed(period)</code> when it fired on time, so the
+   schedule doesn't drift, or <code>now + ScaleByAttackSpeed(period)</code> after waiting for a target, which
+   also re-spaces its copies' turns around this shot.</li>
+<li><strong>Raise <code>WeaponFired</code></strong> with the slot.</li>
+</ol>
+<h3 id="keeping-idle-entries-cheap">Keeping idle entries cheap<a class="headerlink" href="#keeping-idle-entries-cheap" title="Permanent link">&para;</a></h3>
+<p>Step 3 runs only where a target could be. It takes two steps, both inside one tick, so a target is
+still fired at the tick it steps in.</p>
+<p><strong>One query per unit: how near is the nearest possible target?</strong></p>
+<ul>
+<li>The query runs once per tick for a unit with due <code>Unit</code> or <code>Self</code> entries that hold no valid
+  target.</li>
+<li>It is built from those entries' own <code>acquire_filter</code>s. Each filter's <code>alliance</code> (<code>Enemy</code>, <code>Ally</code>,
+  <code>Player</code>, <code>Neutral</code>) decides which of the units found count for it.</li>
+<li>As built, it is the same unit range query the search itself makes (<code>FeatureUnit::QueryUnitsInRange</code>,
+  out to the farthest due entry's reach), not a walk of steering's team-sorted entities. Reading the
+  positions the search reads, it can never skip a search that would have found a unit.</li>
+<li>A healing ward whose entry picks <code>"alliance": "Ally|Player"</code> therefore finds its wounded allies
+    with no enemy near.</li>
+<li>A filter that names no <code>alliance</code> passes every alliance, and so walks every team.</li>
+<li>It keeps the cheap tests every entry shares: a unit entity, alive or matching a <code>Dead</code> filter,
+  not hidden or in cargo, not the unit itself. It returns the nearest edge-to-edge distance per
+  alliance class: one for enemies, one for allies and the unit's own player, one for neutrals.</li>
+<li>An entry whose <code>range_max</code> is less than the nearest distance for every alliance its filter
+  accepts can't have a target, and it skips step 3 without searching.</li>
+<li>A tower with forty idle entries and nothing near costs one query, not forty.</li>
+<li>A tower with a 12-range line and an enemy at 11 doesn't search for its 8-range lines.</li>
+</ul>
+<p><strong>Copies share a failed search.</strong></p>
+<ul>
+<li>Copies of one object at one level search the same circle with the same filters and order.
+  Copies at different levels may not, because a formula range can depend on the level. Copies
+  whose <code>range_max</code>, <code>range_min</code> or validator (or one beneath it) reads <code>scope.copy</code> or <code>scope.slot</code>
+  don't share it either: their searches can differ.</li>
+<li>When one such copy's search finds nothing, the rest of them skip step 3 for this tick.</li>
+<li>That holds for <code>spread</code> copies too: a search finds nothing only when no unit qualifies at all,
+  whatever the other copies hold, so one failure stands for all of them.</li>
+<li>A search that finds a target isn't shared. The next copy searches again: with <code>spread</code> it
+  prefers what the first didn't take, and with <code>Random</code> it draws its own unit.</li>
+<li><strong>A per-copy search isn't shared.</strong> The key (object, level) holds only while every input to the
+  search is the same for each copy. A formula among those inputs could read something that differs
+  by copy: <code>scope.copy</code> or <code>scope.slot</code> in <code>range_max</code>, <code>range_min</code>, <code>acquire_filter</code>,
+  <code>target_filter</code> or <code>validator</code>. Then one copy's empty search says nothing about another's. The
+  rule:</li>
+<li>When the catalog loads, <code>FeatureAutoFire</code> asks the expression compiler which functions each of
+    those formulas calls. An object whose formulas call <code>copy</code> or <code>slot</code> is marked per-copy.
+    Phase 1 adds that query to <code>Phoenix.Expression</code> if the compiled form doesn't expose it.</li>
+<li>The copies of a per-copy object never share a failed search. Each searches for itself, as if
+    it were alone.</li>
+<li><code>scope.copies</code> and <code>weapon_count</code> are the same for every copy, so they don't make an object
+    per-copy. Formulas in the effects are read after the search, so they don't either.</li>
+</ul>
+<h3 id="the-order-driven-attack-ability">The order-driven attack ability<a class="headerlink" href="#the-order-driven-attack-ability" title="Permanent link">&para;</a></h3>
+<p>They are independent:</p>
+<ul>
+<li>The attack ability fires the ordered entries; <code>FeatureAutoFire</code> fires the auto-fire entries.</li>
+<li>Orders, acquire scans and the command card don't see auto-fire.</li>
+<li>Auto-fire fires while the unit walks, casts or attacks.</li>
+<li>Their timers are separate. A <code>Weapon</code> in both <code>weapons</code> and <code>auto_fire</code> fires both ways, twice as
+  often. The docs say so, and the editor can warn about it.</li>
+</ul>
+<h3 id="stuns-status_stunned">Stuns (<code>status_stunned</code>)<a class="headerlink" href="#stuns-status_stunned" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A stunned unit's entries don't fire, unless <code>flags</code> includes <code>FiresStunned</code> (an autonomous
+  turret, a ward).</li>
+<li>Timers keep running, as an attack's cooldowns do through a stun.</li>
+<li>A held target is kept, and checked again when the stun ends.</li>
+<li>The check reads <code>EUnitFlags::Stunned</code>, one byte, which <code>FeatureUnit</code> keeps in step with the tag.</li>
+</ul>
+<h3 id="stats">Stats<a class="headerlink" href="#stats" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Attack speed</strong> divides <code>period</code> as each next shot is scheduled, through
+  <code>Weapons::ScaleByAttackSpeed</code>, exactly as the attack's cooldown does. A change reaches the next
+  shot.</li>
+<li><strong>Damage and anything else</strong> come from formulas in the effects, which read stats as they do
+  today, for example <code>"=21 * source.stat('BoneDamage') * choose(scope.level, 1, 1.75, 3)"</code>.
+  Tower of the Dead's <code>&lt;Weapon&gt;_Power</code> world stats keep working.</li>
+<li><strong>Phase 2:</strong> <code>AutoFire.attack_speed_stat</code> names the stat that divides that object's period
+  (default <code>AttackSpeed</code>), so a buff can hasten only bone weapons with a <code>BoneAttackSpeed</code> stat.</li>
+</ul>
+<h3 id="buffs-that-change-weapons">Buffs that change weapons<a class="headerlink" href="#buffs-that-change-weapons" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Phase 1.</strong> Through stats, as above, and through tags that formulas or <code>validator</code>s read. Code
+  can switch an entry off (<code>SetAutoFireEnabled</code>), and change its object or level through
+  <code>FeatureWeapons</code>.</li>
+<li><strong>Phase 2.</strong> <code>Buff.weapons</code>: entries added while the buff lasts, worked out on read as grants are
+  (section 5), like the buff's <code>tags</code> and <code>responses</code>. An example is ten seconds of a flamethrower.</li>
+</ul>
+<h3 id="death">Death<a class="headerlink" href="#death" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A dead unit's entries stop and keep their rows (section 6).</li>
+<li>Effects already under way finish: projectiles in flight still land. Their scopes act for the
+  source's owner even after the source dies, as now.</li>
+</ul>
+<h2 id="8-api">8. API<a class="headerlink" href="#8-api" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="c1">// Phoenix.RTS.Sim/Weapons/FeatureWeapons.h: the loadout.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureWeapons</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IFeature</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="c1">// Deltas. Each returns 0 or false, and changes nothing, when refused (counted).</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">AddWeapon</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">object</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">socket</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FName</span><span class="o">::</span><span class="n">None</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">RemoveWeapon</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">SwapWeapon</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">object</span><span class="p">);</span><span class="w">   </span><span class="c1">// keeps id, socket, timer</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">SetWeaponLevel</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">level</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ResetWeapons</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">);</span><span class="w">                             </span><span class="c1">// back to the data</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Refresh</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">);</span><span class="w">                                  </span><span class="c1">// after a data edit</span>
+
+<span class="w">    </span><span class="c1">// Reads: the data with the deltas applied.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetWeapons</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">WeaponEntry</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetWeaponCount</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w">  </span><span class="nf">GetWeaponAt</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">index</span><span class="p">);</span><span class="w">        </span><span class="c1">// its slot id</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">FName</span><span class="w">  </span><span class="nf">GetWeaponObject</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="nf">GetWeaponLevel</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w">  </span><span class="nf">GetWeaponMode</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span><span class="w">        </span><span class="c1">// Ordered, AutoFire</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">CountWeapon</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">object</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetOrphanedWeaponDeltas</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+<span class="p">};</span>
+
+<span class="c1">// WeaponEntry { uint8 Slot; uint8 Mode; uint16 Level; FName Object; FName Socket; bool FromData; }</span>
+
+<span class="c1">// Phoenix.RTS.Sim/Weapons/FeatureAutoFire.h: firing.</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureAutoFire</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IFeature</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">SetAutoFireEnabled</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">enabled</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">ResetAutoFireTimer</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="nf">GetAutoFireTarget</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Time</span><span class="w">   </span><span class="nf">GetAutoFireNextTime</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="w">    </span><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">Fn</span><span class="o">&gt;</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">ForEachAutoFire</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">EntityId</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">Fn</span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">fn</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetAutoFireOverflows</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// For the scope an auto-fire effect began: the slot, or 0.</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="nf">GetEffectScopeSlot</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">EffectScopeId</span><span class="w"> </span><span class="n">scope</span><span class="p">);</span>
+<span class="p">};</span>
+</code></pre></div>
+<ul>
+<li><strong><code>AddWeapon</code> adds an auto-fire entry in phase 1.</strong> Ordered adds come in phase 2 (section 5).
+  It returns 0 when all 191 added ids (65 to 255) are in use on the unit. It refuses an object that
+  isn't an <code>AutoFire</code> or <code>Weapon</code>, a dead or released unit, and a level of
+  0.</li>
+<li><strong>Every write runs in the sim</strong> with a world that may change. Hosts send a game action.</li>
+<li><strong>Reads take a const world,</strong> so tooltips, jobs and hosts can call them.</li>
+<li><strong>Returns are scalars,</strong> so generated FFI bridges carry them. That rule comes from the FFIGen
+  struct-return bug. <code>GetWeapons</code> and <code>ForEachAutoFire</code> are C++ only, and scripts use the indexed
+  reads.</li>
+</ul>
+<h3 id="events">Events<a class="headerlink" href="#events" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Payload</th>
+<th>Raised</th>
+<th>Phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WeaponFired</code> (exists)</td>
+<td><code>WeaponEvent { UnitId Attacker; EntityId Target; FName Weapon; uint32 Slot; }</code>. <code>Slot</code> is new, 0 for the attack ability</td>
+<td>After the effect executes</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>WeaponsChanged</code></td>
+<td><code>WeaponsEvent { UnitId Unit; uint32 Slot; FName Object; uint32 Level; FName PreviousObject; uint32 PreviousLevel; }</code></td>
+<td>After an add, remove, swap or re-level</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Every payload field is 32 bits.</strong> <code>PHX_DECLARE_SIM_EVENT</code> asserts
+  <code>std::has_unique_object_representations</code>, so a payload can have no padding.</li>
+<li><code>WeaponEvent</code> grows from 12 to 16 bytes.</li>
+<li>The events go to sim code and Lua listeners. Hosts read state, not events, following the rule
+  against a host event journal: the rows, and the slot on projectiles and cues (section 9).</li>
+</ul>
+<h3 id="lua-and-ffi">Lua and FFI<a class="headerlink" href="#lua-and-ffi" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Both features register their statics under <code>.Namespace("Phoenix.Weapons")</code>, as <code>FeatureUnlocks</code>
+  does under <code>Phoenix.Unlocks</code>. That generates Lua bindings, <code>Phoenix.d.lua</code> typings and FFI
+  bridges.</li>
+<li><code>WeaponFired</code> is <code>weapon_fired</code> in Lua, and in phase 2 <code>WeaponsChanged</code> is <code>weapons_changed</code>.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">AddWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="s2">"BoneSpear"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SetWeaponLevel</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">          </span><span class="c1">-- a second star</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SwapWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="s2">"Impaler"</span><span class="p">)</span><span class="w">      </span><span class="c1">-- evolves, keeps its socket and timer</span>
+</code></pre></div>
+<h3 id="skill-tree-and-unlock-grants-phase-2">Skill-tree and unlock grants (phase 2)<a class="headerlink" href="#skill-tree-and-unlock-grants-phase-2" title="Permanent link">&para;</a></h3>
+<p>Three new <code>UnlockGrant</code> kinds, beside <code>GrantAbility</code> and <code>GrantBuff</code>. They are worked out on read
+inside <code>GetWeapons</code> (section 5), so they store nothing:</p>
+<table>
+<thead>
+<tr>
+<th><code>grant</code></th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GrantWeapon</code></td>
+<td>Adds <code>count</code> entries of <code>weapon</code> in <code>mode</code> while the rank is unlocked, with <code>sockets</code>. Their level is <code>levels</code> per rank, or the rank itself without it, as <code>SetAbilityLevel</code> works. Flying Machine Bombs is an ordered <code>GrantWeapon</code></td>
+</tr>
+<tr>
+<td><code>RemoveWeapon</code></td>
+<td>Takes away the unit's entries of <code>weapon</code> while the rank is unlocked</td>
+</tr>
+<tr>
+<td><code>ReplaceWeapon</code></td>
+<td>While unlocked, the unit's entries of <code>weapon</code> are <code>replacement</code> instead</td>
+</tr>
+</tbody>
+</table>
+<p>On a player's tech tree they reach units through <code>applies_to</code>, as other grants do, and units
+spawned later get them.</p>
+<h2 id="9-host">9. Host<a class="headerlink" href="#9-host" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Which slot fired (FR-142).</strong></li>
+<li>The effect scope records its slot beside its object id.</li>
+<li><code>ProjectileComponent</code> gains FR-142's <code>FName SourceObject</code> (the root scope's object, here the
+    <code>AutoFire</code> or <code>Weapon</code>) and a <code>uint32 SourceSlot</code>, both filled as the projectile spawns.</li>
+<li>The component lives in hashed archetype storage and is 36 bytes today. The two 32-bit fields
+    make it 44 with no padding. A <code>uint8</code> slot would leave three padding bytes in hashed state,
+    which member-wise copies on GCC fill with stack bytes (the <code>Order</code> padding bug).</li>
+<li><code>FxCue.Reserved</code> becomes <code>Slot</code>, set for the cues an auto-fire tree writes: those written while
+    its effect runs (a launch, a tether buff it applies) and those of the projectiles it launched.
+    It replaces a <code>uint8</code> with a <code>uint8</code>, so <code>FxCue</code> stays 48 bytes, and its <code>static_assert</code> stands.</li>
+<li>So a host tells one copy's shot from another's with no sim lookup. Tower of the Dead's
+    first-shot flash for a line's new weapon becomes this: the host sees a new slot, or a slot whose
+    object changed, in the rows, then flags the first projectile or cue with that (unit, slot).</li>
+<li><strong>A launch socket per slot.</strong></li>
+<li>A row's <code>Socket</code> names the point on the unit its shots leave from. It comes from the entry's
+    <code>sockets</code>, <code>AddWeapon</code>'s argument, or the object's <code>socket</code>.</li>
+<li><code>ProjectileSyncSystem</code> uses it in place of the projectile's <code>launch.socket</code> when the projectile
+    came from a slot that has one. <code>launch.offset</code> applies in the socket's frame, as #195 does.</li>
+<li><code>FxSpawner</code> does the same for fx at the source.</li>
+<li>A tower with five spears names five sockets (<code>spear_1</code> to <code>spear_5</code>) on its prefab, and each
+    weapon is a visible thing on it.</li>
+<li>Aiming a turret at its row's <code>Target</code> is presentation and stays in the game. The glue only
+    exposes the rows.</li>
+<li><strong>Reading the loadout and the rows.</strong></li>
+<li>Through FFI reads (section 8).</li>
+<li>Or, for no per-frame calls, the Unity glue maps the <code>FeatureAutoFire</code> block, as <code>FxCueReader</code>
+    maps the cue ring (<code>AutoFireReader</code>). The row layout is <code>static_assert</code>ed for that.</li>
+<li><strong>Beams (FR-131).</strong></li>
+<li><strong>Before FR-131,</strong> Withering Gaze is an <code>AutoFire</code> with period 0.25, the <code>Hold</code> flag and <code>spread: Exclusive</code>, whose
+    effect is the tick plus the renewed tether buff it applies today. The hold buffs, the switch,
+    the seek and the tags go.</li>
+<li><strong>With FR-131,</strong> its effect launches a <code>movement.beam</code> projectile anchored at the source unit.
+    The host anchors it at the slot's socket, because the projectile carries <code>SourceSlot</code>.</li>
+<li>A phase 2 <code>acquire.wait_for_effect</code> keeps the entry from firing again while its beam lives: the
+    row's <code>Active</code> holds the scope, and the entry fires once the tree has ended and the period is
+    over. So one eye is one beam, held until it breaks.</li>
+</ul>
+<h2 id="10-what-it-replaces">10. What it replaces<a class="headerlink" href="#10-what-it-replaces" title="Permanent link">&para;</a></h2>
+<h3 id="tower-of-the-deads-weapon-lines">Tower of the Dead's weapon lines<a class="headerlink" href="#tower-of-the-deads-weapon-lines" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Today (<code>totd/ranks</code>)</th>
+<th>On this design</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A line's weapon: a <code>StagedAbility</code> granting a <code>RetryOnEmpty</code> periodic buff, plus <code>_I2</code> to <code>_I5</code> generated copies for places 2 to 5</td>
+<td>An <code>AutoFire</code> object. A line of rank N is N entries of it</td>
+</tr>
+<tr>
+<td>Stars ★ to ★★★, each its own ability, buff, search, launch and damage objects</td>
+<td>The entry's level, 1 to 3. One set of objects, with <code>choose(scope.level, ...)</code> where stars differ in numbers. Stars that differ in shape keep their own effect, picked by an <code>EffectSwitch</code> on <code>scope.level</code></td>
+</tr>
+<tr>
+<td>The tower's starting weapons, granted by <code>FeatureTower</code></td>
+<td>The tower's unit data lists them in <code>auto_fire</code>: its default loadout, with no code</td>
+</tr>
+<tr>
+<td>A purchase: <code>FeatureTower::GrantWeapon</code> and <code>InstanceOf</code></td>
+<td><code>AddWeapon(tower, object, stars)</code>: a delta</td>
+</tr>
+<tr>
+<td>A star: regranting the next star's ability</td>
+<td><code>SetWeaponLevel(tower, slot, stars)</code></td>
+</tr>
+<tr>
+<td>An evolution: revoking the ability and granting the evolution's</td>
+<td><code>SwapWeapon(tower, slot, 'Impaler')</code>. It keeps the socket and timer</td>
+</tr>
+<tr>
+<td>A sale</td>
+<td><code>RemoveWeapon</code> per weapon of the line</td>
+</tr>
+<tr>
+<td><code>FirstShotTick</code> worked out from the buff's period</td>
+<td>The first shot is in the rows and the projectiles</td>
+</tr>
+<tr>
+<td><code>sync_line</code>: regrant the whole line on one tick</td>
+<td>the <code>Together</code> flag</td>
+</tr>
+<tr>
+<td>An orbit's places: <code>_P2</code> to <code>_P5</code> skulls with <code>phase = 360 * (place - 1) / rank</code></td>
+<td>One skull with <code>phase: "=360 * scope.copy / scope.copies"</code></td>
+</tr>
+<tr>
+<td>A beam's eyes A to E: a hold buff, an apply and release, a switch, a seek, a tagged beam buff and a tag each</td>
+<td>The <code>Hold</code> flag plus <code>spread: Exclusive</code> on one <code>AutoFire</code></td>
+</tr>
+<tr>
+<td>The rank III trait: <code>EffectSwitch</code> on the <code>&lt;Weapon&gt;_Rank</code> world stat</td>
+<td>Unchanged, or <code>source.weapon_count('BoneSpear') + source.weapon_count('Impaler') &gt;= 3</code></td>
+</tr>
+<tr>
+<td>The presentation table walking <code>EffectParent</code> to a buff to a weapon (FR-142's interim)</td>
+<td><code>ProjectileComponent.SourceSlot</code>, <code>SourceObject</code> and <code>FxCue.Slot</code></td>
+</tr>
+</tbody>
+</table>
+<p>Three things don't change:</p>
+<ul>
+<li>the shop, and the rules for copies, ranks and stars (<code>TowerRules</code>);</li>
+<li><code>WriteWeaponRecords</code> and the tower's bonuses;</li>
+<li>the tuning numbers.</li>
+</ul>
+<h3 id="what-tower-of-the-dead-deletes">What Tower of the Dead deletes<a class="headerlink" href="#what-tower-of-the-dead-deletes" title="Permanent link">&para;</a></h3>
+<p>Counted on <code>totd/ranks</code> <code>824f432</code>:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Objects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Weapons/Objects/Instances</code>, all generated: 640 <code>_I2</code> to <code>_I5</code> abilities and buffs, 48 orbit places, 96 beam-eye objects (24 beams, 16 switches, 28 hold buffs with their apply and release, 16 seeks, 8 tethers, 4 tags)</td>
+<td>784 (the card says 788; 784 is the count today)</td>
+</tr>
+<tr>
+<td>The periodic weapon buffs (<code>*_N_Buff</code>) and the <code>StagedAbility</code> wrappers that grant them: 80 + 80, replaced by 40 <code>AutoFire</code> objects</td>
+<td>−120 net</td>
+</tr>
+<tr>
+<td>Eye A's hold machinery: the hold buffs with their apply and release, the switches and seeks (15), and the <code>gaze_a</code> tag</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>about 920</strong></td>
+</tr>
+<tr>
+<td>If star variants become <code>scope.level</code> formulas: the remaining <code>_2</code>/<code>_3</code> searches, launches, damages and the like</td>
+<td>about 257 more, about 1,180 in all</td>
+</tr>
+</tbody>
+</table>
+<p>It also deletes:</p>
+<ul>
+<li><code>tools/gen-weapon-instances.py</code>;</li>
+<li>the instance code in <code>FeatureTower</code>: <code>InstanceOf</code>, <code>BuffOf</code>, the period arithmetic in
+  <code>GrantWeapon</code>, and <code>IsSyncLine</code>;</li>
+<li>the "run the generator after changing a star" step.</li>
+</ul>
+<p>The Weapons catalog goes from 1,716 objects (932 hand-written and 784 generated) to about 800, or
+about 540 with level formulas. Eye A's beam sets and the two tether effects stay until FR-131, as
+the tick and the renewed tether buff.</p>
+<h3 id="fr-112-and-fr-142">FR-112 and FR-142<a class="headerlink" href="#fr-112-and-fr-142" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>FR-112 (a search that holds its unit) is not needed.</strong> Its one user, Withering Gaze, is
+  auto-fire, and the <code>Hold</code> flag holds per entry. FR-131 holds a beam's target too. A hold on
+  <code>EffectSearchArea</code> for casts that aren't weapons has no customer. Recommend closing FR-112 as
+  covered by FR-143 and FR-131.</li>
+<li><strong>FR-142 (which instance fired) folds into phase 1.</strong> That covers the slot on the scope,
+  <code>ProjectileComponent.SourceSlot</code> and <code>SourceObject</code>, and <code>FxCue.Slot</code>. Its general form, an
+  ability's or buff's object id on projectiles, comes free with <code>SourceObject</code>. Recommend closing
+  FR-142 into FR-143.</li>
+<li><strong>FR-140 stays withdrawn.</strong></li>
+</ul>
+<h2 id="11-core-fit">11. Core fit<a class="headerlink" href="#11-core-fit" title="Permanent link">&para;</a></h2>
+<p><strong>Does it belong in Phoenix? Yes, in Phoenix.RTS, as two features</strong> next to <code>Weapons/</code>,
+which a game registers like <code>FeatureUnlocks</code>.</p>
+<ul>
+<li><strong><code>FeatureWeapons</code></strong> is the loadout: data plus deltas, and the queries.</li>
+<li><strong><code>FeatureAutoFire</code></strong> is the rows and the scheduler, and needs <code>FeatureWeapons</code>.</li>
+</ul>
+<p>Nothing goes into Phoenix.Sim or ECS, and the attack ability is unchanged in phase 1. A game that
+registers neither pays nothing.</p>
+<p>The cases against, and why they don't hold:</p>
+<ul>
+<li><strong>Tower of the Dead could build it in its own sim.</strong> It could: a game feature that searches and
+  fires per mount. But the slot on scopes, projectiles and cues (FR-142), the formula functions,
+  and the Lua and FFI surface all touch Phoenix anyway. The next game with turrets would build it
+  again. Phoenix-first applies.</li>
+<li><strong>The attack ability could fire several weapons.</strong> It is an order: it moves, faces and swings one
+  weapon at one target. Making it fire several weapons at several targets, while moving, without an
+  order, would rewrite it into <code>FeatureAutoFire</code> with order baggage.</li>
+<li><strong>Dummy units, one per weapon (the CEO rejected this).</strong> Each would be a whole entity
+  (transform, unit, steering) kept in step with its host. That is far more than 32 bytes, and it
+  leaks into selection, scans and kills.</li>
+<li><strong>Instance keys (FR-140, rejected).</strong> These would change the ability and buff APIs that every game
+  uses, to serve this one need.</li>
+</ul>
+<p><strong>Who else wants it:</strong></p>
+<ul>
+<li>Any tower-defence or survivors-like game: per-tower and per-character weapons, duplicates,
+  levels, buying and merging.</li>
+<li>MOBA towers: hold and priority.</li>
+<li>SC2-style units: a Thor's or Battlecruiser's independent batteries, weapons that fire while
+  moving, and healing wards and turrets as bare <code>AutoFire</code>.</li>
+<li>PhoenixRTS2: towers and multi-weapon units.</li>
+<li>Warcraft III research that adds an attack, through the phase 2 grant.</li>
+</ul>
+<h3 id="phasing">Phasing<a class="headerlink" href="#phasing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Contents</th>
+<th>Tower of the Dead after it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td><strong>Data:</strong> the <code>AutoFire</code> type with <code>Weapon</code> deriving from it, <code>acquire</code> (<code>mode</code>, <code>order</code> with <code>density_radius</code>/<code>max_candidates</code>, <code>flags</code> of <code>Hold</code>, <code>Together</code> and <code>FiresStunned</code>, <code>spread</code>), and the unit's <code>auto_fire</code> loadout with duplicates and levels. Formula <code>period</code>/<code>range_*</code>; <code>scope.level</code>, <code>scope.slot</code>, <code>scope.copy</code>, <code>scope.copies</code> and <code>weapon_count</code>. <strong><code>FeatureWeapons</code>:</strong> <code>GetWeapons</code> (data plus deltas); add, remove, swap and re-level deltas on auto-fire entries; the data-change rules and orphans; <code>ResetWeapons</code>, <code>Refresh</code>; slot ids. <strong><code>FeatureAutoFire</code>:</strong> rows, reconcile, the scheduler with its per-unit query and shared failed searches. The API in Lua and FFI. <code>WeaponFired.Slot</code>. The scope's slot, <code>ProjectileComponent.SourceSlot</code>/<code>SourceObject</code> and <code>FxCue.Slot</code>. The per-slot socket in <code>ProjectileSyncSystem</code> and <code>FxSpawner</code>. <strong>Tests:</strong> a harness world with a loadout from data, duplicates, levels, each delta, a delta orphaned by a data edit, hold, spread, together, an ally-targeting ward, stun, death and revive, overflow, id wrap, and rollback through <code>determinism.py</code></td>
+<td>Its tower's loadout from data, its lines as deltas. Deletes the ~920 objects, the generator and the instance code. FR-112 and FR-142 close</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Ordered-weapon deltas (the attack ability and scan read <code>GetWeapons</code> for units with deltas or grants); <code>GrantWeapon</code>, <code>RemoveWeapon</code> and <code>ReplaceWeapon</code> grants; <code>Buff.weapons</code>; the <code>WeaponsChanged</code> event; <code>flags</code> of <code>FiresDead</code>, <code>acquire.stationary</code> and <code>acquire.initial_delay</code>; <code>acquire.priority</code> (an ordered list of target filters: the LoL and Dota lists); <code>AutoFire.attack_speed_stat</code>; <code>acquire.wait_for_effect</code> (with FR-131); the Unity <code>AutoFireReader</code></td>
+<td>Beams become one FR-131 projectile per eye</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>A <code>Weapon</code>'s extras in auto-fire: wind-up and swing timing, ammo, facing arc and turret turn rate (SC2's turret arc, broadsides); <code>acquire.focus</code> (prefer the attack order's target); acquisition in a parallel read-only job, with firing kept sequential</td>
+<td>Nothing it needs</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-risks-and-open-questions-for-the-ceo">12. Risks and open questions for the CEO<a class="headerlink" href="#12-risks-and-open-questions-for-the-ceo" title="Permanent link">&para;</a></h2>
+<p><strong>Decisions:</strong></p>
+<ol>
+<li><strong><code>AutoFire</code> as a base type that <code>Weapon</code> derives from.</strong> Recommend it.</li>
+<li>The core fields move up from <code>Weapon</code> with their names and defaults, so existing data stays
+     valid.</li>
+<li>An <code>ObjectRef#AutoFire</code> takes either type.</li>
+<li>The alternative is an LDS interface (<code>"implements"</code>, as <code>Unit</code> and <code>Upgrade</code> implement <code>Tech</code>).
+     It gives reference compatibility but no shared fields, so each type would declare the core
+     again.</li>
+<li><strong>An entry's level as <code>scope.level</code>,</strong> by making the cast's ability id the object's. Recommend
+   taking it.</li>
+<li>Every reader of <code>Cast.AbilityId</code> on <code>main</code> treats it as "has a level" or as the default
+     <code>data</code>, which here is the object (section 4).</li>
+<li>The one edge to document: a buff that a staged ability grants and that an auto-fire effect
+     also applies reads the ability's level after the ability's next level change.</li>
+<li><strong>Data changing under a delta (section 5).</strong> An override whose data entry is gone is orphaned:
+   it does nothing, it is pruned, and it is counted. An orphaned swap does not turn into an add.
+   Recommend this. The alternative, keeping a swapped-in weapon the data no longer offers, would
+   grant weapons silently.</li>
+<li><strong>Defaults.</strong></li>
+<li>Copies of one object take turns, <code>period * k / n</code> apart; <code>Together</code> fires a volley (decided
+     after the review).</li>
+<li>Fires while the unit moves: always, in phase 1.</li>
+<li>Fires while stunned: no, unless <code>FiresStunned</code>.</li>
+<li>Fires while dead: never, in phase 1.</li>
+<li><code>Hold</code>: off (Tower of the Dead's weapons pick afresh each shot).</li>
+<li><code>mode</code>: <code>Unit</code>.</li>
+<li>An idle entry that could have a target asks every tick, with the per-unit query and shared
+     failed searches keeping that cheap. The alternative, the units' 0.25 s scan period, would fire
+     up to 0.25 s late. Recommend every tick.</li>
+<li><strong>Phase 1's scope</strong> is what Tower of the Dead uses. Without <code>spread</code>, <code>Together</code> and the copy
+   formulas, it would delete the 640 <code>_I</code> objects but keep the 144 orbit and beam ones. Ordered
+   deltas, grants and the change event wait for phase 2.</li>
+<li><strong>Overflow refuses and never evicts,</strong> with 1024 rows and 1024 deltas per world by default.</li>
+<li><strong>Slot ids:</strong> data entries 1 to 64, and added entries counting up from 65, wrapping at 255 and
+   skipping ids in use. Recommend this over reusing the lowest free id, which would let a tether
+   that outlives its entry jump to a new weapon's socket (section 5).</li>
+<li><strong>The unread weapon flags.</strong> Recommend:</li>
+<li>removing <code>Passive</code> and <code>period_rand_delay_*</code> in the phase 1 PR, which touches only
+     <code>Weapon.json</code> (<code>Passive</code> is the last bit, so no other flag moves);</li>
+<li>keeping <code>ScanForNewTargets</code>, described as unread, rather than stripping it from 51 data files,
+     the determinism harness's among them.</li>
+<li><strong>Close FR-112 and FR-142</strong> as covered (section 10).</li>
+</ol>
+<p><strong>Risks:</strong></p>
+<ul>
+<li><strong>Formula ranges and the scan cache.</strong> <code>TargetScanCache</code> assumes a weapon's ranges are per unit
+  type. Auto-fire evaluates per row, and the attack ability keeps literals. A <code>Weapon</code> used both ways
+  with a formula range is read at its default by the attack. This needs a load-time warning.</li>
+<li><strong>The scan cache in phase 2.</strong> Once the attack ability reads <code>GetWeapons</code>, units with deltas or
+  grants leave the per-type fast path. Measure on the 10k scale map before turning it on.</li>
+<li><strong>Search cost at scale.</strong> A due entry without a target searches each tick while a unit it might
+  take is within its range. The per-unit query and the shared failed searches bound that to one
+  search per (object, level) that could fire. A dense battle with thousands of entries needs the
+  phase 3 parallel acquisition.</li>
+<li><strong>A runtime-added entry costs 56 bytes</strong> (delta and row), because the loadout and the firing
+  cache are separate features. Merging them would save 24 bytes per added entry, at the cost of the
+  split the CEO asked for.</li>
+<li><strong>Padding in hashed state and payloads.</strong> Every new field on <code>ProjectileComponent</code> and in event
+  payloads is 32 bits, and the rows have explicit zeroed spare bytes. The build <code>static_assert</code>s the
+  sizes.</li>
+<li><strong>One <code>Weapon</code> in both lists fires twice as often.</strong> This is documented, and the editor can warn
+  about it.</li>
+<li><strong>Rows hold <code>EffectScopeId</code>s (phase 2's <code>Active</code>).</strong> A scope reference that is never released
+  would leak a scope. A row's removal must drop it, and the tests check scope counts after removal
+  and release.</li>
+</ul>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<p><strong>StarCraft II</strong></p>
+<ul>
+<li><a href="https://sc2mapster.wiki.gg/wiki/Data/Weapons/Legacy">SC2Mapster wiki: Weapons (Legacy)</a>: <code>Period</code>, <code>Range</code>, <code>Minimum Scan Range</code>, <code>Arc</code>, <code>Allowed Movement</code>, <code>Effect</code>, <code>Target Filters</code>, <code>Acquire Prioritization</code>, and the options <code>Only Fire While Attacking</code>, <code>Linked Cooldown</code>, <code>Continuous Scan</code> and <code>Disabled</code>.</li>
+<li><a href="https://sc2mapster.wiki.gg/wiki/Data/Turrets">SC2Mapster wiki: Turrets</a>: yaw arc and rates, idle actions, the turret actor.</li>
+<li><a href="https://liquipedia.net/starcraft2/Automatic_Targeting">Liquipedia: Automatic Targeting</a> (via search excerpt; the page returns 403 to fetches): priority and threat before <code>Acquire Prioritization</code>; the Thor's weapon preference.</li>
+<li><a href="https://news.blizzard.com/en-us/article/22771167/starcraft-ii-4-7-1-patch-notes">StarCraft II 4.7.1 patch notes</a> and <a href="https://liquipedia.net/starcraft2/Battlecruiser">Liquipedia: Battlecruiser</a> (via search excerpt): ATS and ATA Laser Batteries; it can now move while shooting.</li>
+</ul>
+<p><strong>Warcraft III</strong></p>
+<ul>
+<li><a href="https://liquipedia.net/warcraft/Attack_Index">Liquipedia: Attack Index</a> (via search excerpt): Attack 1 is used whenever it can target the unit, otherwise Attack 2.</li>
+<li><a href="https://us.forums.blizzard.com/en/warcraft3/t/attacks-enabled-bug-on-heroes/25695">Blizzard forums: "Attacks Enabled" bug on heroes</a> and <a href="https://xgm.guru/files/100/233178/comments/430433/UnitEdit.html">The Unit Editor</a>: <code>Attacks Enabled</code>, <code>Targets Allowed</code>.</li>
+<li><a href="https://warcraft.wiki.gg/wiki/Flying_Machine_(Warcraft_III)">Warcraft Wiki: Flying Machine</a> and <a href="https://warcraft.wiki.gg:443/wiki/Ancient_Protector_(Warcraft_III)">Ancient Protector</a> (via search excerpt): an air attack, and a ground attack once Flying Machine Bombs is researched; attacks per rooted state.</li>
+</ul>
+<p><strong>Dota 2</strong></p>
+<ul>
+<li><a href="https://liquipedia.net/dota2/Tier_3_tower">Liquipedia: Tower (Tier 3)</a> (via search excerpt): unit-type priority, threat checked once within 700, then distance; the target sticks once chosen.</li>
+<li><a href="https://steamcommunity.com/app/570/discussions/0/828934424276131227">Steam discussion on tower aggro</a>: towers keep a target until it dies or leaves range.</li>
+</ul>
+<p><strong>League of Legends</strong></p>
+<ul>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Turret">League of Legends Wiki: Turret</a>: the target priority list, the champion-aggro switch within 1400, keeping a target until it dies, leaves range or is untargetable, and Warming Up.</li>
+</ul>
+<p><strong>Tower defence and survivors-likes</strong></p>
+<ul>
+<li><a href="https://www.bloonswiki.com/Targeting_option">Bloons Wiki: Targeting option</a>: First, Last, Close, Strong.</li>
+<li><a href="https://fantasywarden.com/games/brotato-beginners-guide">Fantasy Warden: Brotato beginner's guide</a> and <a href="https://www.trueachievements.com/game/Brotato/walkthrough">TrueAchievements: Brotato walkthrough</a> (via search excerpts): six weapon slots (1 to 12 by character), duplicates, two of a tier combining into the next.</li>
+</ul>
+<p><strong>Phoenix and Tower of the Dead (read at the commits above)</strong></p>
+<ul>
+<li>Phoenix: <code>Abilities/FeatureAbilities.cpp</code> (<code>GetAbilities</code>), <code>Abilities/Attack/AttackAbilityHandler.cpp</code>, <code>AttackAbilityStates.{h,cpp}</code>, <code>AttackAbilityTask.cpp</code>, <code>Abilities/States/WeaponAbilityStates.cpp</code>, <code>Weapons/Weapons.{h,cpp}</code>, <code>Data/DataWeapon.h</code>, <code>Phoenix.RTS.Data/Types/Weapons/Weapon.json</code>, <code>Types/Units/Unit.json</code>, <code>Types/Unlocks/UnlockGrant.json</code>, <code>TargetFiltering/TargetScanner.{h,cpp}</code>, <code>Units/UnitSystem.cpp</code>, <code>Buffs/FeatureBuffs.{h,cpp}</code>, <code>Abilities/AbilityCastState.h</code>, <code>Effects/Effects.h</code>, <code>Effects/FxCue.h</code>, <code>Projectiles/ProjectileComponent.h</code>, <code>Events/RTSEvents.h</code>, <code>Unlocks/FeatureUnlocks.h</code>.</li>
+<li>Phoenix docs: <a href="../../sim/abilities-and-effects/">Abilities, Effects and Buffs</a>, <a href="../../sim/stats/">Stats and Modifiers</a>, <a href="../projectile-motion/">Projectile Motion</a> (FR-131), and PR #195 (sockets in the Unity glue).</li>
+<li>Tower of the Dead: <code>docs/design/ossuary-arsenal.md</code> ("How a beam is built", "As built (weapon lines)"), <code>tools/gen-weapon-instances.py</code>, <code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp</code>, and <code>sim/Data/Catalog/Weapons/Objects/</code>.</li>
+<li>Phoenix board: FR-140 (withdrawn), FR-112, FR-131, FR-142, FR-143.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../projectile-motion/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Projectile Motion">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Projectile Motion
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../cross-world-actions/" class="md-footer__link md-footer__link--next" aria-label="Next: Cross-World Actions">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Cross-World Actions
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

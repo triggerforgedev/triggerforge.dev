@@ -1,0 +1,5127 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/lds-polymorphic-inline-objects/">
+      
+      
+        <link rel="prev" href="../lobby-game-params/">
+      
+      
+        <link rel="next" href="../lds-editor/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Polymorphic Inline Objects in LDS - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#polymorphic-inline-objects-in-lds" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Polymorphic Inline Objects in LDS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-two-property-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why two property kinds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current behaviour
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current behaviour">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#records-and-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records and paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-and-the-type-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types and the type key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaces-implements-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces, implements and references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedded-objects-are-flattened" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedded objects are flattened
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inheritance-and-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inheritance and reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lazy-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lazy pointers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shape-fr-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shape (FR-153)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generators-scripts-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generators, scripts, editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proposal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading-a-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading a value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseof-one-rule-for-an-objects-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BaseOf: one rule for an object's base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inheritance-resolved-per-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inheritance, resolved per view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overriding-a-referenced-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overriding a referenced object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formulas-and-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas and errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory-and-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory and reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and hashing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-two-property-kinds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why two property kinds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#non-goals" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Non-goals
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#current-behaviour" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Current behaviour
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Current behaviour">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#records-and-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Records and paths
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#types-and-the-type-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Types and the type key
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#interfaces-implements-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interfaces, implements and references
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#embedded-objects-are-flattened" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedded objects are flattened
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#objects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Objects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inheritance-and-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inheritance and reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lazy-pointers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lazy pointers
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#shape-fr-153" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shape (FR-153)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generators-scripts-editor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Generators, scripts, editor
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#proposal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Proposal
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Proposal">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#declaring-types" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Declaring types
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#loading-a-value" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Loading a value
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseof-one-rule-for-an-objects-base" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BaseOf: one rule for an object's base
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#inheritance-resolved-per-view" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inheritance, resolved per view
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#overriding-a-referenced-object" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overriding a referenced object
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#reading" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reading
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#formulas-and-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formulas and errors
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#memory-and-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Memory and reads
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#determinism-and-hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Determinism and hashing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Migration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="polymorphic-inline-objects-in-lds">Polymorphic Inline Objects in LDS<a class="headerlink" href="#polymorphic-inline-objects-in-lds" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: not started</p>
+<p>Building it is not scheduled. <code>ObjectRef#X</code> takes an object id only, and the loader refuses an inline literal.
+Reference: <a href="../../sim/data-lds/">LDS and data</a>.</p>
+</div>
+<p>The design is FR-154, revised to two property kinds at the CEO's direction and checked in as the design on record on 2026-10-22. Its open questions are answered before it is built. It proposes that <code>ObjectRef#X</code> hold either a <strong>reference</strong> to a standalone
+object, as today, or, new, an <strong>inline literal</strong>. X may be abstract, and each value names the
+concrete kind it is. <code>Object#X</code> does not change.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="nt">"BigRing"</span>
+<span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Circle"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">7.5</span><span class="w"> </span><span class="p">}</span>
+<span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Box"</span><span class="p">,</span><span class="w"> </span><span class="nt">"extents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">2.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">4.0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>Researched 2026-10-12, revised 2026-10-22 against Phoenix <code>origin/main</code> <code>64b25bf</code> and Tower of the
+Dead <code>main</code> <code>9c28c4b</code>. Paths below are relative to <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> unless
+they say otherwise. Earlier revisions are in this PR's history: option A (inline objects with
+load-time bases), option B (kind-gated fields) and a single-kind model.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong><code>Object#X</code> stays exactly as it is today.</strong> It is always inline and flattened into the owner, of
+  one concrete type, and it inherits field by field. Small value types such as <code>Vector2</code>, <code>Color</code>
+  and <code>CollisionFlags</code> keep their records, their paths and their readers, and they never go
+  through a reference.</li>
+<li><strong><code>ObjectRef#X</code> becomes the polymorphic kind.</strong> Its value is an object id, as today, or an inline
+  literal. The loader turns a literal into an anonymous object, <code>&lt;owner&gt;$&lt;path&gt;</code>, which the owner
+  references. X may be <code>abstract</code> (new) with a <code>default_type</code>. A referenced object, or a literal's
+  <code>type</code>, must derive from X or implement it through LDS's existing <code>implements</code> lists.</li>
+<li><strong>Shape becomes <code>ObjectRef#Shape</code></strong>, with <code>Shape</code> abstract and <code>Circle</code>, <code>Box</code> and so on as its
+  kinds.</li>
+<li><strong>A partial literal builds on what its parent holds, resolved when each view is built.</strong> When a
+  derived object writes <code>"shape": { "max_radius": 9 }</code>, its anonymous object's base is what the
+  derived object's parent holds at <code>/shape</code>. That base is worked out by the same view build that
+  resolves every other base, per scope, and never at load. So worlds and redeclarations answer as
+  they do today. A reference value replaces the inherited value whole.</li>
+<li><strong>A literal can name a base object and override some of its fields.</strong> For example,
+  <code>"weapon": { "base": "Foo", "health": 300 }</code> points at <code>Foo</code> and overrides <code>health</code>. It becomes an
+  anonymous object based on <code>Foo</code>, and later changes to <code>Foo</code> flow through. A tool can therefore
+  offer "reference Foo" and "override this field" in one panel. This works for any <code>ObjectRef#X</code>,
+  not only Shape: weapons, abilities, buffs, effects.</li>
+<li>Reads stay a constant number of searches: 7 for <code>AreaShape::Read</code>, against 6 today. Nothing new
+  reaches hashed state. Existing data loads unchanged: no <code>ObjectRef#</code> value is a JSON object
+  today, and today's loader refuses one.</li>
+</ul>
+<h2 id="why-two-property-kinds">Why two property kinds<a class="headerlink" href="#why-two-property-kinds" title="Permanent link">&para;</a></h2>
+<p>The CEO's reasons:</p>
+<ul>
+<li><strong>Small value types stay forced inline.</strong> A <code>Vector2</code>, a <code>Color</code> or a set of flags is a value. It
+  has no identity, no kinds and no reason to be shared, so it should never go through a reference
+  or an anonymous object.</li>
+<li><strong>Two kinds are clearer for a human.</strong> <code>Object#X</code> means "these fields, here". <code>ObjectRef#X</code> means
+  "an object of kind X: a shared one by name, or one written here". A reader of a type file knows
+  which one a property is without knowing how its type is stored.</li>
+</ul>
+<p>What keeping them separate removes, compared with the single-kind revision:</p>
+<ul>
+<li><strong>No storage flag</strong>, and no value-type rules or inference.</li>
+<li><strong>No string-versus-literal dispatch on <code>Object#X</code>.</strong> In the single-kind model a string in
+  <code>Object#X</code> had to be a reference for some X and a value for others, as with
+  <code>collision: "Ground|Air"</code>. That was the review's P1-1 there.</li>
+<li><strong>No collision between a storage default and an <code>ObjectRef#X</code> alias.</strong> In the single-kind model a
+  type such as <code>Effect</code>, with 16 subtypes, became a "value type" by default once its references
+  were spelled <code>Object#Effect</code>. That was P1-2.</li>
+<li><strong>No rule about subtypes of value types.</strong> Refusing literals of a type with subtypes let a
+  licensee's <code>SpecialVector2 : Vector2</code> break core's literals. That was the last P2.</li>
+<li><strong>No migration of <code>Object#</code> data</strong>, and no alias.</li>
+</ul>
+<p>Every one of those findings came from merging the two kinds. The machinery that held up under
+review (bases resolved per view, the owner's own records first, the <code>Inline</code> list, the cases
+table, the oracle) now applies to <code>ObjectRef#X</code> literals only.</p>
+<h2 id="the-data">The data<a class="headerlink" href="#the-data" title="Permanent link">&para;</a></h2>
+<p>A scan of every catalog read the type and object files the catalog manifests list. It covered
+Phoenix's modules, its harness and its RTS demo, and Tower of the Dead's <code>sim/Data</code>. It followed
+type chains, flattened embeds as the type builder does, and counted each object file once.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Phoenix (modules, harness, demo)</th>
+<th>Tower of the Dead</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ObjectRef#X</code> properties (plus array items)</td>
+<td>86 (+21)</td>
+<td>10 (+1)</td>
+</tr>
+<tr>
+<td>Reference values written: single properties / array items</td>
+<td>420 / 264</td>
+<td>1,016 / 347</td>
+</tr>
+<tr>
+<td>...that are a JSON object, not a string</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>...naming something that neither derives from nor implements X (single properties)</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>...naming a type id rather than an object (<code>required_effect: EffectDamage</code>)</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td><code>Object#X</code> properties (plus array items), unchanged</td>
+<td>67 (+17)</td>
+<td>4 (+4)</td>
+</tr>
+<tr>
+<td>Inline <code>Object#X</code> values written, unchanged</td>
+<td>571</td>
+<td>442</td>
+</tr>
+<tr>
+<td>...that leave some of an ancestor's fields to inheritance (a partial override)</td>
+<td>8</td>
+<td>42</td>
+</tr>
+<tr>
+<td>World catalogs redeclaring a session object</td>
+<td>2 objects (demo's <code>Battle</code>)</td>
+<td>none: no world catalogs</td>
+</tr>
+</tbody>
+</table>
+<p>What the numbers decide:</p>
+<ul>
+<li><strong>Literals in <code>ObjectRef#X</code> are purely additive.</strong> No reference value in either repo is a JSON
+  object. Today's loader refuses one: <code>ProcessObjectRef</code> logs "Expected object reference to be a
+  string value" and fails the object (<code>Json/JsonCatalogObjectBuilder.cpp:175-178</code>). So accepting
+  literals changes no existing load.</li>
+<li><strong>References already obey the rule</strong> the model makes explicit, so checking them at load breaks
+  no data. The type-id references (<code>EffectDamage</code>, which derives from <code>Effect</code>) pass as well.</li>
+<li><strong>Partial overrides are real.</strong> There are 50 in shipped data, all on <code>Object#X</code> value types
+  (<code>ProjectileLaunch</code>, <code>ProjectileImpact</code> and the like), which this design does not touch. The
+  model keeps partial overrides for <code>ObjectRef#X</code> literals too (see
+  <a href="#inheritance-resolved-per-view">Inheritance</a>).</li>
+<li><strong>Shape has no inherited overrides.</strong> <code>RP_Ring</code>, <code>RP_Quadrant</code>, <code>RP_Sector</code> and Tower of the
+  Dead's <code>BlightBulbs_Scatter</code> all base on the <code>EffectRandomPoint</code> type. Moving <code>shape</code> from
+  <code>Object#Shape</code> to <code>ObjectRef#Shape</code> touches four values.</li>
+<li><strong>Cross-scope redeclaration is rare in shipped data</strong>, but it is supported and tested
+  (<code>test_lds_resolution.cpp:242</code>, :285; <code>test_lds_catalog_load.cpp:405-445</code>). It is where every
+  earlier design went wrong, so the model is judged on it.</li>
+</ul>
+<p>The scan's limits: it resolves ids in one namespace per app, and its counts of array reference
+items cover string items only.</p>
+<h2 id="goals">Goals<a class="headerlink" href="#goals" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ObjectRef#X</code> holds a shared object by id or a value written in place, and a tool offers both.</li>
+<li>One property can hold one of several kinds, each with its own fields, defaults, validation and
+  type inheritance.</li>
+<li>The discriminator key in data is <code>type</code>, as the FR asks.</li>
+<li>Object inheritance works inside a value: a derived object can override one field of its parent's
+  value, or replace it.</li>
+<li>Every answer LDS gives today across sessions, worlds, redeclarations, the dynamic layer and query
+  flags stays the same.</li>
+<li>Typed, checked readers in C++, and the same data reachable from Lua, FFI and C# by path.</li>
+<li>Reads at a constant number of searches, and memory close to today's.</li>
+<li><code>Object#X</code> and existing <code>ObjectRef#X</code> data load unchanged.</li>
+</ul>
+<h2 id="non-goals">Non-goals<a class="headerlink" href="#non-goals" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Any change to <code>Object#X</code>.</li>
+<li>Bounds checks. <code>minimum</code> is not read and <code>min</code>/<code>max</code> are not checked
+  (<code>Json/JsonCatalogTypeBuilder.cpp:440-453</code>). That gap affects every property and gets its own FR.</li>
+<li>An LDS-aware editor. None exists yet. This page says what one would offer, not how it is built.</li>
+</ul>
+<h2 id="current-behaviour">Current behaviour<a class="headerlink" href="#current-behaviour" title="Permanent link">&para;</a></h2>
+<h3 id="records-and-paths">Records and paths<a class="headerlink" href="#records-and-paths" title="Permanent link">&para;</a></h3>
+<p>Every value is an <code>LDSRecord</code> of <code>(ObjectId, PropertyId, LDSTypedValue)</code>, 16 bytes
+(<code>LDSRecord.h:67</code>). A nested property's id is its slash-joined path as one <code>FName</code>, such as
+<code>/shape/max_radius</code>. <code>FName</code> is a streaming FNV-1A hash, so appending a string segment to a path's
+hash gives the hash of the joined string (<code>FeatureLDS.h:183-187</code>). Two consequences matter below.
+<strong>A path cannot be split at read time</strong>: a reader holding <code>/shape/max_radius</code> cannot tell that
+<code>/shape</code> is its parent. And appending needs the segment's <strong>string</strong>, not its hash.</p>
+<h3 id="types-and-the-type-key">Types and the <code>type</code> key<a class="headerlink" href="#types-and-the-type-key" title="Permanent link">&para;</a></h3>
+<p><code>JsonCatalogTypeBuilder::ProcessJsonObject</code> reads each property's <code>"type"</code> string and dispatches
+on it (<code>Json/JsonCatalogTypeBuilder.cpp:114-203</code>). Every property writes its value type to
+<code>&lt;path&gt;/type</code> in the type store: an inline object at :211-212, a reference at :310-312, an array at
+:379, a value at :482 and an enum at :537.</p>
+<p>FR-153 chose <code>kind</code> because "the catalog keeps a property's value type at its type path"
+(<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Shapes/Shape.json:5-13</code>). Read against the code,
+that clash does not happen:</p>
+<ul>
+<li>Every type record a property writes is its path plus a suffix (<code>/type</code>, <code>/default</code>,
+  <code>/formula_only</code>, <code>/items/...</code>, <code>/underlying_type</code>; every <code>EmplaceTypeRecord</code> in
+  <code>JsonCatalogTypeBuilder.cpp</code>). No property writes a record at its own path.</li>
+<li>So a child property named <code>type</code> of <code>/shape</code> writes <code>/shape/type/type</code>, <code>/shape/type/default</code>
+  and so on, while <code>/shape/type</code> stays the parent's value type. Paths are whole hashes, and no
+  lookup reads by prefix.</li>
+<li>The object builder looks up <code>&lt;typePath&gt;/type</code> per key, which for the key <code>type</code> is
+  <code>/shape/type/type</code> (<code>Json/JsonCatalogObjectBuilder.cpp:96</code>). <code>GetPropertyValueFromJson</code> steps
+  through <code>/shape/type</code> (Object) to <code>/shape/type/type</code> (:318-333). The fallback for an unset value
+  reads <code>{rootType, "/shape/type/default"}</code> (<code>LDSFeatureQueryContext.cpp:256</code>).</li>
+<li>Object values live in the object store, which holds no <code>/type</code> records. Catalog files list
+  <code>types</code> and <code>objects</code> separately (<code>Json/JsonDataSource.cpp:39</code>, :78), so no root <code>type</code> key
+  classifies anything.</li>
+</ul>
+<p>No test loads a property named <code>type</code>, so the rule below does not depend on this reading. In the
+proposal, a literal's <code>type</code> key names its kind, and a kind may not declare a property called
+<code>type</code>.</p>
+<h3 id="interfaces-implements-and-references">Interfaces, <code>implements</code> and references<a class="headerlink" href="#interfaces-implements-and-references" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A type may list interfaces: <code>"implements": [ "Tech" ]</code> (<code>Unit.json:4</code>, <code>Upgrade.json:5</code>).
+  <code>JsonDataSource</code> records the list (<code>Json/JsonDataSource.cpp:172-182</code>). The type builder writes
+  it as <code>/implements/size</code> and <code>/implements/&lt;n&gt;</code> (<code>Json/JsonCatalogTypeBuilder.cpp:88-102</code>).</li>
+<li>An interface has no declaration of its own. It exists only by being named in some type's list
+  (<code>Json/JsonDataSource.h:63-66</code>), so it has no fields and no defaults.</li>
+<li><code>ObjectRef#X</code> accepts X when X is a type or an interface (<code>HasTypeOrInterface</code>, :302), as
+  <code>ObjectRef#Tech</code> does (<code>UnitTech.json:8</code>, :14).</li>
+<li>The object builder does not check what a reference names (<code>JsonCatalogObjectBuilder.cpp:170-189</code>),
+  and no runtime code outside the builder reads <code>/implements</code>.</li>
+<li>LDS has no <code>abstract</code> key and no notion of a type without instances.</li>
+</ul>
+<h3 id="embedded-objects-are-flattened">Embedded objects are flattened<a class="headerlink" href="#embedded-objects-are-flattened" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>Object#X</code> takes the path at :164. <code>ProcessEmbeddedObject</code> finds X's JSON and runs it through
+  <code>ProcessJsonObject</code> again under the owning property's path (:323-357). X's schema is copied into
+  the <strong>owner's</strong> type records: <code>EffectRandomPoint</code> holds <code>/shape/max_radius/default</code>. No record
+  keeps the name <code>X</code>.</li>
+<li>X's own <code>base</code> is handled only by <code>RegisterType</code> (:55-78), not by <code>ProcessJsonObject</code>. So an
+  embedded <code>Object#X</code> misses the properties X inherits. No shipped <code>Object#X</code> embeds a type that
+  has a base (the review checked all 55 in Phoenix and 4 in Tower of the Dead).</li>
+<li><code>ProcessEmbeddedObject</code> reads only X's JSON (:344-351). Keys on the property itself are
+  ignored. For example, <code>Ability.json</code>'s <code>smart_cast</code> property writes <code>"default": { "priority": 0 }</code>
+  and nothing reads it. That is harmless there, because SmartCast's own default is also 0.</li>
+</ul>
+<h3 id="objects">Objects<a class="headerlink" href="#objects" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>JsonCatalogObjectBuilder::ProcessJsonObject</code> looks up <code>&lt;typePath&gt;/type</code> for every key it meets.
+  It fails with "Could not find type of object" when there is none
+  (<code>Json/JsonCatalogObjectBuilder.cpp:96-101</code>).</li>
+<li>It silently skips <code>base</code> and <code>id</code> at any depth (:155).</li>
+<li><code>RegisterObject</code> registers an object's base before the object itself when the base is in the
+  same catalog (:64-73).</li>
+<li>Scalars go through <code>GetPropertyValueFromJson</code> (<code>Json/JsonCatalogBuilderBase.cpp:307-375</code>). It
+  rebuilds the value's type from the object's own chain by JSON path (:321) and ignores
+  <code>TypeIdOverride</code>. Of the object builder's lookups, only <code>FindTypeRecordForObject</code> (:387-397) and
+  <code>ProcessEnumFlags</code> (:290-298) honour <code>TypeIdOverride</code>. <code>ProcessEnum</code> (:256) and the enum branch of
+  <code>ProcessFormula</code> (:369) use the object's chain.</li>
+<li>A formula stores <code>DefaultPath = typePath + "/default"</code> (:364). <code>ResolveFormula</code> reads it against
+  the object's <strong>root</strong> type (<code>LDSFeatureQueryContext.cpp:179-185</code>). <code>CollectFormulas</code> takes a
+  formula's <code>expression_scope</code> from the same root type (:211-215).</li>
+</ul>
+<h3 id="inheritance-and-reads">Inheritance and reads<a class="headerlink" href="#inheritance-and-reads" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>LDSFeatureQueryContext</code> reads in a fixed order (<code>LDSFeatureQueryContext.h:14-31</code>): the world's
+  dynamic layer, the world's static data, the session's dynamic layer, the session's static data,
+  and last the type default through the same order. <code>QueryObjectRecord</code> (:230-257) asks the static
+  catalogs for the chain's answer and passes it to <code>ReadInScopeOrder</code> (:275-294). Only when all of
+  that misses does it read <code>{rootType, path + "/default"}</code> (:256), unless the read passed
+  <code>IgnoreDefaultValue</code>. An id no object has reads as a type, so its defaults answer (:241-243).</li>
+<li>A dynamic record applies to exactly the object or type it names. Chains read <code>/base</code> from the
+  static catalogs only (:489), and the views are built from static catalogs.</li>
+<li>There are three ways to read the static catalogs. Each walks an object's chain and ends at a
+  type default:<ul>
+<li><strong>The views.</strong> <code>LDSResolvedView::Build</code> merges records path by path, an object's own
+  records before its base's (<code>LDSResolvedView.cpp:178-220</code>). A read is one search for the
+  object's entry and one for the path (:102-114). A world's view rebuilds only the ids its
+  catalog declares, plus the session's objects whose chains pass through one of them
+  (:133-168).</li>
+<li><strong>Walking the chain.</strong> Reads restricted to the world or session scope walk it instead
+  (<code>ResolveObjectChain</code>, <code>LDSFeatureQueryContext.cpp:479-508</code>, chosen at :407-415).</li>
+<li><strong><code>LDSCatalog::FindObjectRecord</code>.</strong> It has its own walk and its own <code>/default</code> fallback
+  (<code>LDSCatalog.h:102-130</code>). It is read by <code>LDSCatalogQueryContext</code>
+  (<code>LDSCatalogQueryContext.cpp:29-30</code>), which the builders and the heap-catalog tests use.</li>
+</ul>
+</li>
+<li><code>LDSFeatureQueryContext::GetRootType</code> (<code>LDSFeatureQueryContext.cpp:127-154</code>) is one search in a
+  view.</li>
+</ul>
+<h3 id="lazy-pointers">Lazy pointers<a class="headerlink" href="#lazy-pointers" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>LDSRecordPtr</code> is a path plus flags. <code>LDSObjectPtr::Property</code> appends a segment
+  (<code>ObjectModel/LDSObjectPtr.inl:19-23</code>).</li>
+<li>A reference pointer's <code>ResolveObject</code> reads the id and returns a pointer at that object
+  (<code>ObjectModel/LDSObjectRefPtr.h:29-39</code>, <code>.inl:21-31</code>).</li>
+<li><code>LDSRecordPtr::As&lt;T&gt;()</code> is an <strong>unchecked</strong> re-wrap (<code>ObjectModel/LDSRecordPtr.h:44-46</code>,
+  <code>.inl:13-17</code>). <code>PHX_LDS_DECLARE_OBJECT_PTR</code> declares a <strong>non-explicit</strong> converting constructor
+  from any <code>LDSRecordPtr</code> (<code>LDSObjectModel.h:26-29</code>). Pointers have <code>IsValid()</code> but no
+  <code>operator bool</code>.</li>
+<li><code>LDSCatalog::IsType</code> never advances <code>currBaseId</code>, so it never returns when the first base does
+  not match (<code>LDSCatalog.h:387-399</code>). It has no callers.</li>
+</ul>
+<h3 id="shape-fr-153">Shape (FR-153)<a class="headerlink" href="#shape-fr-153" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>EShapeKind { Circle }</code> and a <code>ShapePtr</code> with <code>Kind()</code> plus all five fields
+  (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataShape.h:8-30</code>).</li>
+<li><code>AreaShape::Read</code> copies them into a sim struct, with the defaults repeated
+  (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Shapes/AreaShape.cpp:43-61</code>).</li>
+<li><code>EffectRandomPoint.shape</code> is <code>Object#Shape</code>
+  (<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Effects/EffectRandomPoint.json:12-17</code>). It is read
+  at <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Effects/EffectRandomPointHandler.cpp:38</code>.</li>
+<li>Users of the data:<ul>
+<li>Phoenix's harness: <code>RP_Ring.json:4</code>, <code>RP_Quadrant.json:4</code> and <code>RP_Sector.json:4</code>, the last
+  with no <code>kind</code>. <code>test_effect_random_point.cpp</code> runs all three from the harness's Abilities
+  world (:76-196). Only its <code>Draw</code> helper builds an <code>AreaShape</code> directly (:55-64).</li>
+<li>Tower of the Dead: <code>sim/Data/Catalog/Weapons/Objects/BlightBulbs/BlightBulbs_Scatter.json:5</code>.</li>
+</ul>
+</li>
+<li><code>EffectSearchArea.shape</code> is a second, older enum of the same kind (<code>Circle</code>, <code>Line</code>, <code>Arc</code>,
+  <code>Ring</code>), with flat fields beside it
+  (<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Effects/EffectSearchArea.json:6-26</code>). Tower of the
+  Dead reads it at <code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp:422</code>.</li>
+</ul>
+<h3 id="generators-scripts-editor">Generators, scripts, editor<a class="headerlink" href="#generators-scripts-editor" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>No generator reads LDS type JSON.</strong> LuaGen and FFIGen build their bridges from reflected C++.
+  FFIGen already returns an <code>FName</code> through an out-parameter
+  (<code>src/Phoenix.Build.FFIGen/PhoenixFFIGen.cpp:366-393</code>). The Unity packager copies
+  <code>&lt;module&gt;.Data/</code> without parsing it (<code>src/Phoenix.Build.Orchestrator/Unity/UnityBuilder.Package.cs:195-225</code>).</li>
+<li><strong>Scripts and hosts read by path.</strong> <code>FeatureLDS</code> reflects untyped getters over
+  <code>(world, objectId, path)</code> (<code>FeatureLDS.h:176-229</code>, registration from :288). Lua sees them as
+  <code>Phoenix.LDS.Get*</code>. C# wraps them in <code>LDSRecord</code>, whose <code>Follow(world, segment)</code> already reads a
+  reference and moves to the object it names (<code>modules/Phoenix.LDS/Phoenix.LDS.Unity/LDSRecord.cs:59</code>).
+  No Lua, C# or C++ outside the tests reads <code>/shape</code> by path.</li>
+<li><strong>No LDS-aware editor.</strong> The engine's property grid builds from bare JSON with no schema
+  (<code>engine/src/Phoenix.Engine/Editor/PropertyGrid/Model/Json/JsonModelDescriptorBuilder.cpp</code>).</li>
+<li>No object id in Phoenix or Tower of the Dead contains <code>$</code>.</li>
+</ul>
+<h2 id="proposal">Proposal<a class="headerlink" href="#proposal" title="Permanent link">&para;</a></h2>
+<h3 id="declaring-types">Declaring types<a class="headerlink" href="#declaring-types" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shape"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span><span class="w"> </span><span class="nt">"abstract"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nt">"default_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Circle"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"relative_to_facing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Boolean"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Circle"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shape"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"min_radius"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"max_radius"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Distance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"min_angle"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Degrees"</span><span class="p">,</span><span class="w">  </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"max_angle"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Degrees"</span><span class="p">,</span><span class="w">  </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mf">360.0</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Box"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Shape"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"extents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object#Vector2"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BigRing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Circle"</span><span class="p">,</span><span class="w"> </span><span class="nt">"min_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">6.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">12.0</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>The owner declares <code>"shape": { "type": "ObjectRef#Shape" }</code> in place of today's <code>Object#Shape</code>
+(<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Effects/EffectRandomPoint.json:12-17</code>). <code>BigRing</code> is
+an ordinary standalone object, in an <code>objects</code> directory. Box's <code>extents</code> stays <code>Object#Vector2</code>,
+flattened into the Box.</p>
+<ul>
+<li><strong><code>abstract</code></strong> is new. An abstract type has no instances: no object may be based on it, and a
+  value of it must name a kind.</li>
+<li><strong><code>default_type</code></strong> names the kind a value takes when nothing names one, read up the type chain.
+  The type builder writes it on the owner as <code>&lt;path&gt;/default</code>, a reference to that kind, when it
+  meets an <code>ObjectRef#X</code> whose X has one. A property may also give its own <code>"default"</code> id, which
+  wins. Today <code>ProcessObjectRef</code> writes no <code>/default</code> (:282-321), so no record conflicts.</li>
+<li><strong>Kinds</strong> derive from X with <code>base</code>, which inherits X's fields (Shape's <code>relative_to_facing</code>).
+  They can also name X in <code>implements</code>, LDS's existing interface list
+  (<code>Json/JsonCatalogTypeBuilder.cpp:88-102</code>, <code>Json/JsonDataSource.cpp:172-182</code>), the way <code>Unit</code>
+  and <code>Upgrade</code> implement <code>Tech</code> (<code>Unit.json:4</code>, <code>Upgrade.json:5</code>). An interface has no
+  declaration and no fields (<code>Json/JsonDataSource.h:63-66</code>), so a kind that only implements X
+  inherits nothing from it. Either form passes the check below. Shape's kinds use <code>base</code>.</li>
+<li><strong>X need not be abstract.</strong> An <code>ObjectRef#Effect</code> may take a literal of any <code>Effect</code> kind, such as
+  <code>{ "type": "EffectDamage", "amount": 5 }</code>. With no <code>type</code> and nothing to inherit, a literal of a
+  concrete X is an X.</li>
+</ul>
+<p>Rules checked when types load:</p>
+<ul>
+<li>An object may not be based on an abstract type.</li>
+<li><code>default_type</code> names a non-abstract type that derives from or implements X.</li>
+<li>A literal whose kind declares a property named <code>type</code> is refused at load, because a literal's
+  <code>type</code> key names its kind. The check is on the literal, not on the type, so no existing type is
+  affected.</li>
+<li><code>$</code> is reserved for anonymous ids: no object id, type id or property name may contain it. None in
+  either repo does.</li>
+<li>An anonymous id cannot be named in data. A <code>base</code> or a reference value containing <code>$</code> is refused.
+  An anonymous object's id depends on where its literal is written, and its base depends on the
+  view. At run time a script may still write a reference it read (<code>GetName(owner, "/shape")</code>), and
+  that shares the value as any reference does.</li>
+</ul>
+<h3 id="loading-a-value">Loading a value<a class="headerlink" href="#loading-a-value" title="Permanent link">&para;</a></h3>
+<p><code>JsonCatalogObjectBuilder::ProcessJsonObject</code> meets an <code>ObjectRef#X</code> (:124-127):</p>
+<ul>
+<li><strong>A string</strong> is a reference, stored as today's <code>ObjectRef</code> record (:170-189).</li>
+<li><strong>A JSON object</strong> is a literal, which today fails (:175-178). It becomes an <strong>anonymous object</strong>:<ul>
+<li>Its id is <code>&lt;owner&gt;$&lt;record path&gt;</code>: <code>RP_Ring$/shape</code>, <code>Grid$/shapes/2</code>, and
+  <code>RP_Box$/shape$/hole</code> for a literal inside a kind. <code>$</code> appears nowhere else, so each spelling
+  names one object. The name is built from a runtime string, so it resolves in logs.</li>
+<li>It gets two records, <code>/owner</code> (a reference to the owner) and <code>/at</code> (the record path, a
+  <code>Name</code>), plus <code>/type</code> when the literal names one. Its fields are written as an ordinary
+  object's, under its own id with <code>typePath</code> <code>""</code>.</li>
+<li>The owner's record at the path is a reference to it, so a reader follows one reference
+  whether the data wrote a reference or a literal.</li>
+<li>Without an explicit <code>base</code> (next item), it writes no <code>/base</code>. Its base is worked out when a
+  view is built (below).</li>
+<li>It may name a <strong><code>base</code></strong>: an object id the literal builds on, with its fields as
+  overrides (see <a href="#overriding-a-referenced-object">Overriding a referenced object</a>). The
+  builder writes it as the anonymous object's <code>/base</code>, an ordinary record. It registers that
+  base first, the way <code>RegisterObject</code> registers an object's own base ahead of the object
+  (<code>Json/JsonCatalogObjectBuilder.cpp:64-73</code>). When <code>Foo</code> is declared in this catalog's data
+  source but not yet registered, the builder registers <code>Foo</code>'s JSON before it processes the
+  literal's fields. Without this, a literal whose <code>Foo</code> sits in a later file of the same
+  catalog would fail with "Could not find type of object" (:99), and load order would matter.
+  An object already being registered is skipped (<code>HasObject</code>, :48-52), so the extra
+  registration cannot recurse.</li>
+<li><code>id</code> inside it is an error. Today <code>ProcessObjectProperties</code> skips <code>base</code> and <code>id</code> silently
+  at any depth (:155). That stays true inside <code>Object#X</code> values, which this design does not
+  touch. Inside an <code>ObjectRef#X</code> literal, <code>base</code> now means something. No object in either
+  repo writes a <code>base</code> or <code>id</code> key below its top level, and today's loader refuses any JSON
+  object in an <code>ObjectRef#X</code>. So giving <code>base</code> a meaning there changes no existing load.</li>
+</ul>
+</li>
+<li><strong><code>Object#X</code> is not touched</strong>: <code>ProcessEmbeddedObject</code> and <code>ProcessObjectProperties</code> keep their
+  current behaviour.</li>
+</ul>
+<p><strong>Validating a literal.</strong> Its fields are checked against its kind by the code that checks every
+object. The builders' chain walks (<code>FindTypeRecordForObjectInScope</code> and <code>GetBaseTypeIdInScope</code>,
+<code>Json/JsonCatalogBuilderBase.cpp:56-121</code>) find an object's type through its base. For an anonymous
+object they ask <code>BaseOf</code> (below), over this catalog and the inherited one. So <code>GetPropertyValueFromJson</code>
+(:307-375), <code>ProcessEnum</code> (:256) and <code>ProcessFormula</code> (:347-385) reach the kind without the
+<code>(typeId, typePath)</code> refactor the first review asked for. A world can later change a literal's
+kind. Its fields were then checked against the kind it had when it loaded, which is also how a
+flattened value behaves today.</p>
+<p><strong>Checking references.</strong> After every object in a catalog has registered, each <code>ObjectRef#X</code>
+reference must name an object, or a type id, whose type chain reaches X by <code>base</code> or by an
+<code>implements</code> list. This is read-only. Today's data passes it with no exceptions
+(see <a href="#the-data">the data</a>).</p>
+<h3 id="baseof-one-rule-for-an-objects-base">BaseOf: one rule for an object's base<a class="headerlink" href="#baseof-one-rule-for-an-objects-base" title="Permanent link">&para;</a></h3>
+<p>Every place LDS asks for an object's base asks one function:</p>
+<ul>
+<li>An object with a static <code>/base</code> record answers with the nearest catalog's <code>/base</code>, as today.
+  That includes a literal's <strong>explicit base</strong> (<code>{ "base": "Foo", ... }</code>), so an explicit base
+  comes first and is resolved per view across catalogs like any base record. A world that writes
+  <code>{ "base": "Bar" }</code> for the same anonymous id wins over the session's <code>Foo</code>, and a world copy of
+  the same literal that writes no <code>base</code> keeps the session's. Only an anonymous object that no
+  catalog gives a <code>/base</code> uses the inherited-value rule below.</li>
+<li>An anonymous object answers with what its owner's parent holds at the path. <code>pv</code> is found in
+  two steps, so that the order is LDS's own for a redeclared id (its own records in every catalog,
+  nearest first, then its base):<ol>
+<li>The owner's <strong>own</strong> records at <code>at</code>, in every catalog of the layers, nearest first, skipping
+   any that reference this anonymous id itself. In one catalog the owner's only record there is
+   the reference to this literal, so this step finds nothing. Across scopes it finds what the
+   wider scope's copy of the owner wrote: a reference such as <code>BigRing</code>, or another anonymous
+   id.</li>
+<li>Otherwise, the record answering <code>{BaseOf(owner), at}</code> in the same layers: a reference id,
+   or, at the end of the chain, the owner type's <code>&lt;path&gt;/default</code>.</li>
+</ol>
+</li>
+</ul>
+<p>Then:
+    - with no <code>/type</code>, or with a <code>/type</code> naming <code>pv</code>'s kind, the base is <code>pv</code>;
+    - with a <code>/type</code> naming another kind, the base is that kind, so a value that switches kind
+      inherits none of the old kind's fields;
+    - with no <code>pv</code>, the base is <code>/type</code>, else X's <code>default_type</code>, else X itself when X is concrete.</p>
+<p>A kind is an id's root type. <code>/type</code>, <code>/owner</code> and <code>/at</code> are ordinary records, read
+  nearest-catalog first, so a world's redeclaration of an anonymous id merges with the session's as
+  any object does.</p>
+<p><strong>One implementation.</strong> <code>BaseOf</code> is written once, as a template over a small layer interface:</p>
+<ul>
+<li><code>OwnRecord(id, path)</code>: the id's own object record at the path in the nearest layer that has one,
+  with a way to ask the next layer when the first one must be skipped (step 1);</li>
+<li><code>Base(id)</code>: the nearest layer's static <code>/base</code>;</li>
+<li><code>RootType(id)</code>: the end of the chain through <code>BaseOf</code>.</li>
+</ul>
+<p>The four callers are adapters over that interface. Type chains (<code>GetBaseTypeId</code>,
+<code>FindTypeRecord</code>, <code>ResolveTypeChain</code>) keep their plain <code>/base</code> read, because anonymous objects
+exist only in the object store. <code>FixedLDSCatalog</code>, the dynamic layer, gets the adapter too.
+Chains read only static <code>/base</code>, <code>/owner</code> and <code>/at</code> records, so a dynamic write of one changes no
+chain, as a dynamic <code>/base</code> write changes none today.</p>
+<table>
+<thead>
+<tr>
+<th>Caller (adapter)</th>
+<th>Layers</th>
+<th>Today's code it replaces</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The view build</td>
+<td>the scope's catalogs, most specific first</td>
+<td><code>Layers::Base</code> (<code>LDSResolvedView.cpp:38-42</code>)</td>
+</tr>
+<tr>
+<td>The restricted walk</td>
+<td>the allowed static catalogs</td>
+<td>the <code>/base</code> read in <code>ResolveObjectChain</code> and <code>GetRootType</code> (<code>LDSFeatureQueryContext.cpp:137-153</code>, :489)</td>
+</tr>
+<tr>
+<td>A heap or fixed catalog alone</td>
+<td>that catalog</td>
+<td><code>GetBaseId</code> and its users (<code>LDSCatalog.h:287-340</code>, <code>FindObjectRecord</code> :102-130)</td>
+</tr>
+<tr>
+<td>The builders</td>
+<td>this catalog, then the inherited one</td>
+<td>the two walks above</td>
+</tr>
+</tbody>
+</table>
+<p>This is the one seam, and it is the place every earlier round found its problems. So it gets the
+oracle test: random catalogs, read through the views and the walks, compared path by path (see
+<a href="#tests">Tests</a>). <code>LDSCatalogQueryContext</code> already disagrees with the views across scopes, because
+its fallback restarts the walk in the wider catalog (<code>LDSCatalogQueryContext.cpp:29-30</code>). Its leg of
+the oracle therefore runs on single-scope catalogs only. The view memoizes <code>BaseOf</code> per id, and the walks compute it as they go: one
+extra chain read per anonymous object on a chain.</p>
+<h3 id="inheritance-resolved-per-view">Inheritance, resolved per view<a class="headerlink" href="#inheritance-resolved-per-view" title="Permanent link">&para;</a></h3>
+<p>The view build already resolves each object's chain per scope (<code>LDSResolvedView.cpp:178-220</code>).
+With <code>BaseOf</code>, an anonymous object's chain is resolved the same way, so:</p>
+<ul>
+<li>A world's view resolves a session anonymous object against the <strong>world's</strong> chain. That is the
+  answer flattened fields give today, because a flattened field also resolves through the world's
+  chain.</li>
+<li>Nothing is computed at load, so nothing needs recomputing: no rebase pass, no table, and no
+  dependence on load order.</li>
+<li><strong>One rule is added to which ids a world's view rebuilds.</strong> Today it rebuilds each
+  world-declared id, plus the session ids whose chains pass through one (:133-168). An anonymous
+  object's base depends on its owner's chain, so the session's view also keeps an <code>Inline</code> list
+  beside <code>Descendants</code>, sorted by key, 8 B per pair. An anonymous object has one pair for its owner,
+  one for each object on its owner's chain, and one for the type whose <code>&lt;path&gt;/default</code> step 2
+  ended at, when it ended at one. A world's view rebuilds every anonymous object keyed to an id
+  that it rebuilds: the object ids it declares and their descendants, and the type ids it declares.
+  It repeats until no new id is added, so nested literals follow their owner. A world that
+  redeclares <code>EffectRandomPoint</code> with another <code>/shape</code> default therefore rebuilds <code>RP_Sector$/shape</code>,
+  whose kind came from that default, as today's flattened <code>kind</code> default changes in that world. The list stays out of
+  <code>Descendants</code>, so <code>ForEachDescendant</code> and <code>SetDynamicObjectRecordWithDescendants</code> never reach an
+  anonymous object through its owner.</li>
+<li>The view skips <code>/owner</code> and <code>/at</code> when it lists an object's records, because no reader reads
+  them.</li>
+</ul>
+<p>The cases the earlier reviews found, walked through the model. Each "today" column is the answer
+today's flattened <code>Object#Shape</code> gives, which an <code>ObjectRef#Shape</code> literal keeps:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Data</th>
+<th>Resolved in the world's view</th>
+<th>Today</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>World redeclares an owner with another base (merge)</td>
+<td>session <code>Thing</code> (base <code>A</code>) writes <code>shape: {type: Circle, max_radius: 3}</code>; world <code>Thing</code> (base <code>B</code>, whose shape sets <code>max_angle: 90</code>) writes <code>shape: {min_radius: 1}</code></td>
+<td><code>Thing$/shape</code> merges both catalogs' records: <code>/type</code> Circle, <code>max_radius</code> 3, <code>min_radius</code> 1. <code>pv</code> is <code>{B, /shape}</code>, which is <code>B$/shape</code>, a Circle, so that is its base: <code>max_angle</code> 90</td>
+<td>1, 3, 90</td>
+</tr>
+<tr>
+<td>Same, session <code>Thing</code> writes no shape</td>
+<td>world <code>Thing</code> (base <code>B</code>) writes <code>shape: {extents: ...}</code>, with no <code>/type</code></td>
+<td><code>pv</code> is <code>B$/shape</code>, and the base follows it</td>
+<td><code>B</code>'s fields under the world's</td>
+</tr>
+<tr>
+<td>Session <code>Thing</code> writes <code>{type: Box}</code>, world <code>Thing</code> rebased onto a Circle <code>B</code> writes <code>{extents}</code></td>
+<td>as stated</td>
+<td>nearest <code>/type</code> is the session's Box, and <code>pv</code> (<code>B$/shape</code>) is a Circle, so the base is Box: a Box</td>
+<td>a Box</td>
+</tr>
+<tr>
+<td>Session reference, world literal</td>
+<td>session <code>Thing</code> writes <code>"shape": "BigRing"</code>; world <code>Thing</code> (rebased onto <code>B</code> or not) writes <code>{max_radius: 9}</code></td>
+<td>step 1 finds the session's own reference, <code>BigRing</code>, which is not this id, so the base is <code>BigRing</code>: its fields, with <code>max_radius</code> 9</td>
+<td>n/a today (a reference property takes no literal); LDS's order (the world's <code>Thing</code>, then the session's <code>Thing</code>, then the base) gives <code>BigRing</code></td>
+</tr>
+<tr>
+<td>World redeclares the owner type's default</td>
+<td><code>RP_Sector</code> writes a shape with no <code>type</code>; a world redeclares <code>EffectRandomPoint</code> with <code>/shape/default</code> naming <code>Box</code></td>
+<td><code>RP_Sector$/shape</code> is keyed to <code>EffectRandomPoint</code> in <code>Inline</code>, so it is rebuilt, and step 2 ends at the world's default: a Box</td>
+<td>a Box: the world's flattened <code>kind</code> default</td>
+</tr>
+<tr>
+<td>Intermediate redeclaration</td>
+<td><code>Base</code> (Circle, <code>max_radius: 6</code>), <code>Mid</code> (no shape), <code>Leaf</code> (<code>{max_radius: 9}</code>); world <code>Mid</code> writes <code>{min_radius: 2}</code></td>
+<td><code>Leaf$/shape</code> is keyed to <code>Mid</code> in <code>Inline</code>, so it is rebuilt. <code>pv</code> is <code>Mid$/shape</code>, whose <code>pv</code> is <code>Base$/shape</code>: <code>min_radius</code> 2, <code>max_radius</code> 9</td>
+<td>2 and 9</td>
+</tr>
+<tr>
+<td>Intermediate rebase</td>
+<td><code>A</code> (Circle), <code>Thing</code> (no shape), <code>Leaf</code> (<code>{max_radius: 9}</code>); world <code>Thing</code> moves onto <code>B</code> (<code>max_angle: 90</code>)</td>
+<td><code>Leaf$/shape</code> is rebuilt; <code>pv</code> reads through the world's <code>Thing</code> to <code>B$/shape</code>: 90</td>
+<td>90</td>
+</tr>
+<tr>
+<td>World switches a base's kind</td>
+<td>world <code>Bulb</code> writes <code>{type: Box, ...}</code> over the session's Circle</td>
+<td><code>Bulb$/shape</code> merges: nearest <code>/type</code> is Box, and the session's radii stay in its records but no Box reader reads them. <code>Bulb_Big</code> (<code>{max_radius: 9}</code>) follows <code>Bulb$/shape</code>: a Box with an unread radius</td>
+<td>the same: one flattened union</td>
+</tr>
+<tr>
+<td>Load order</td>
+<td>the same objects loaded in any order, including a literal's explicit base declared in a later file</td>
+<td><code>BaseOf</code> is a function of the layers only, and an explicit base is registered before the literal that names it</td>
+<td>the same</td>
+</tr>
+<tr>
+<td>Defaulted slot</td>
+<td>an owner, and its parents, write no shape</td>
+<td><code>{owner, /shape}</code> falls to <code>{EffectRandomPoint, /shape/default}</code>, a reference to <code>Circle</code>; reads of a type id answer with its defaults (<code>LDSFeatureQueryContext.cpp:241-243</code>)</td>
+<td>Shape's defaults</td>
+</tr>
+<tr>
+<td><code>IgnoreDefaultValue</code></td>
+<td>a read of a field, or of the slot</td>
+<td>a field read skips the kind's default; a slot read on a defaulted owner returns no shape, because the reference itself is the default</td>
+<td>the field's default is skipped</td>
+</tr>
+<tr>
+<td>Override a referenced object</td>
+<td>owner writes <code>"weapon": {"base": "Foo", "health": 300}</code></td>
+<td><code>&lt;owner&gt;$/weapon</code> is based on <code>Foo</code>: <code>health</code> 300, the rest from <code>Foo</code></td>
+<td>n/a today (a reference property takes no literal); the same answers as an object based on <code>Foo</code> that writes <code>health: 300</code></td>
+</tr>
+<tr>
+<td>Override, then a child override</td>
+<td>parent writes <code>{base: Foo, health: 300}</code>; child writes <code>{health: 400}</code></td>
+<td>the child's literal has no base, so it is based on the parent's anonymous object: 400, the rest from <code>Foo</code></td>
+<td>as an object chain child, parent, <code>Foo</code></td>
+</tr>
+<tr>
+<td>Override, child restarts or replaces</td>
+<td>child writes <code>{base: Bar}</code>, or <code>"Bar"</code></td>
+<td>restarts on <code>Bar</code>; or is <code>Bar</code> whole</td>
+<td>as above</td>
+</tr>
+<tr>
+<td>World copy of an override: new <code>type</code></td>
+<td>session <code>Thing</code> writes <code>{base: Foo (a Circle), ...}</code>; world <code>Thing</code> writes <code>{type: Box, extents: ...}</code></td>
+<td>merged: <code>/base</code> <code>Foo</code>, <code>/type</code> Box, which fails the <code>type</code>-beside-<code>base</code> check at world load</td>
+<td>n/a today; the error says to write a <code>base</code> or a reference to switch kind</td>
+</tr>
+<tr>
+<td>World copy of an override: new <code>base</code></td>
+<td>session <code>Thing</code> writes <code>{base: Foo, health: 300, armor: 5}</code>; world <code>Thing</code> writes <code>{base: Bar}</code></td>
+<td>merged: based on <code>Bar</code>, <code>health</code> 300 and <code>armor</code> 5 from the session, re-checked against <code>Bar</code>'s kind at world load</td>
+<td>as a redeclared object that changes its <code>base</code>: the fields it does not restate stay</td>
+</tr>
+<tr>
+<td>World redeclares the base object</td>
+<td>the session's <code>{base: Foo, health: 300}</code>; a world redeclares <code>Foo</code></td>
+<td>the anonymous object descends from <code>Foo</code>, so the world rebuilds it: the world's <code>Foo</code> with <code>health</code> 300</td>
+<td>as any object derived from <code>Foo</code></td>
+</tr>
+<tr>
+<td>Dynamic type writes</td>
+<td><code>SetDynamicTypeRecord(w, "Circle", "/max_radius/default", v)</code></td>
+<td>reaches every Circle that leaves <code>max_radius</code> unset, through the type-default fallback in scope order (:256)</td>
+<td>reaches the flattened default of Shape's owners</td>
+</tr>
+</tbody>
+</table>
+<p>Two things behave differently from a flattened value, both only for <code>ObjectRef#X</code> literals:</p>
+<ul>
+<li><strong>Shared values.</strong> Objects that inherit a value whole read the same anonymous object, so a
+  dynamic write to one of its fields reaches all of them. An owner whose slot is defaulted reads
+  the kind's type id itself, so <code>SetDynamicObjectRecord(w, "Circle", "/max_radius", v)</code> reaches
+  every defaulted Circle of every owner type. To change one owner at run time, write its reference
+  (<code>{owner, /shape} = ObjectRef(...)</code>). To change every Circle, use <code>SetDynamicTypeRecord</code>. See
+  question 4.</li>
+<li><strong>Kinds at run time.</strong> The views are static, so a dynamic write of an anonymous object's <code>/type</code>
+  changes no base. A kind changes at run time by writing the owner's reference.</li>
+</ul>
+<h3 id="overriding-a-referenced-object">Overriding a referenced object<a class="headerlink" href="#overriding-a-referenced-object" title="Permanent link">&para;</a></h3>
+<p><code>"weapon": { "base": "Foo", "health": 300 }</code> in an <code>ObjectRef#Weapon</code> is a literal with an explicit
+base. The anonymous object <code>&lt;owner&gt;$/weapon</code> gets <code>/base = Foo</code> and its own <code>health</code> record, and it
+reads everything else from <code>Foo</code>'s chain.</p>
+<p><strong>Type checks</strong>, at load:</p>
+<ul>
+<li><code>Foo</code> must name an object, not an anonymous id, whose chain reaches X by <code>base</code> or
+  <code>implements</code>. That is the reference check, applied to the base.</li>
+<li>With no <code>type</code>, the literal's kind is <code>Foo</code>'s root type.</li>
+<li>A <code>type</code> written beside <code>base</code> must agree with <code>Foo</code>'s chain: it must be <code>Foo</code>'s root type, or a
+  type that root type derives from. Anything else is an error:
+  <code>'Box' does not match Foo, which is a Circle. [Owner/shape/type in ...]</code>.</li>
+<li>The overrides are checked against that kind, as any literal's fields are.</li>
+</ul>
+<p><strong>A world's copy of an override.</strong> A world that redeclares the owner writes its own literal for the
+same anonymous id. As with any redeclared object, its records merge with the session's: the nearest
+<code>/base</code>, the nearest <code>/type</code>, and each field from the nearest catalog that writes it. So the checks
+above apply to the <strong>merged</strong> result, and the world loader runs them again for that one object.
+It has the session's copy of the literal through its data source chain, and the session's catalog
+is already loaded:</p>
+<ul>
+<li><strong>The world writes a <code>type</code> and no <code>base</code>.</strong> Take a session literal <code>{ "base": "Foo", ... }</code> where
+  <code>Foo</code> is a Circle, and a world copy <code>{ "type": "Box", "extents": ... }</code>. The merge keeps the
+  session's <code>/base</code> (<code>Foo</code>) and takes the world's <code>/type</code> (Box). That fails the <code>type</code>-beside-<code>base</code>
+  check: <code>'Box' does not match Foo, which is a Circle (Foo comes from the session's Thing; to change
+  the kind here, write a base or a reference). [Thing/shape/type in ...]</code>. A world switches the
+  kind of an override by naming a <code>base</code> of that kind, or by writing a reference.</li>
+<li><strong>The world writes a new <code>base</code>.</strong> Take a session literal <code>{ "base": "Foo", "health": 300,
+  "armor": 5 }</code> and a world copy <code>{ "base": "Bar" }</code>. The world's <code>/base</code> wins, and the session's
+  <code>health</code> and <code>armor</code> survive the merge, as a redeclaration keeps the fields it does not restate
+  (<code>test_lds_resolution.cpp:242</code>). This is not the composition table's "restarts" row, which is
+  about a <strong>different</strong> owner, a child, whose literal is a different id with nothing to merge.
+  The session's overrides were checked against <code>Foo</code>'s kind when the session loaded. The world
+  loader checks them again against <code>Bar</code>'s kind, and the load fails, naming each field <code>Bar</code>'s kind
+  lacks: <code>'armor' was written for Foo (a Circle) in the session's Thing; Bar is a Box and has no
+  'armor'. [Thing/shape/armor in ...]</code>. The world must restate those fields in a form <code>Bar</code> accepts,
+  or write a reference.</li>
+<li>The re-check runs only for anonymous ids that a world redeclares with a different <code>base</code> or
+  <code>type</code> from the session's copy. That is one object at a time, at world load, read-only.</li>
+</ul>
+<p><strong>Composing across derived owners.</strong> Suppose a parent writes <code>{ "base": "Foo", "health": 300 }</code>.</p>
+<table>
+<thead>
+<tr>
+<th>The child writes</th>
+<th>The child's value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nothing</td>
+<td>the parent's anonymous object itself: <code>Foo</code> with <code>health</code> 300</td>
+</tr>
+<tr>
+<td><code>{ "health": 400 }</code></td>
+<td>a literal with no base of its own, so the inherited-value rule bases it on the parent's anonymous object: <code>Foo</code>'s fields, <code>health</code> 400</td>
+</tr>
+<tr>
+<td><code>{ "base": "Bar" }</code></td>
+<td>restarts on <code>Bar</code>, and nothing of <code>Foo</code> or of 300</td>
+</tr>
+<tr>
+<td><code>"Bar"</code></td>
+<td>a reference: <code>Bar</code> whole</td>
+</tr>
+</tbody>
+</table>
+<p>These rows are about a child owner. A world that redeclares the <strong>same</strong> owner merges with the
+session's copy instead, so the session's overrides carry over (see the next paragraph and the cases
+table).</p>
+<p><strong>Live inheritance, not a copy at pick time.</strong> The anonymous object is a descendant of <code>Foo</code>, like
+any object derived from it:</p>
+<ul>
+<li>A world that redeclares <code>Foo</code> rebuilds it through <code>Descendants</code> (<code>LDSResolvedView.cpp:156-166</code>),
+  so the override reads the world's <code>Foo</code>.</li>
+<li>An edit to <code>Foo</code>'s data reaches every override of it on the next load.</li>
+<li><code>SetDynamicObjectRecordWithDescendants(w, "Foo", ...)</code> reaches it. A plain dynamic write to
+  <code>Foo</code> does not, because a dynamic record applies to exactly the object it names. That is LDS's
+  rule for every object derived from <code>Foo</code>.</li>
+</ul>
+<p>A copy at pick time would freeze <code>Foo</code>'s values into the owner. A later balance change to <code>Foo</code>
+would then miss every place that picked it, and nothing in the data would say where the copy came
+from. Live inheritance is what LDS does everywhere else. A tool that wants a copy offers "detach"
+(below).</p>
+<p><strong>Cycles.</strong> A literal's base cannot name an anonymous id, because <code>$</code> is refused in <code>base</code> values.
+So no anonymous object can sit in its own chain through an explicit base. A loop through ordinary
+objects (<code>Foo</code> based on an object based on <code>Foo</code>) is caught by the guards every chain walk already
+has: the view build's <code>visited</code> set and <code>MaxChainLength</code> (<code>LDSResolvedView.cpp:188</code>,
+<code>LDSCatalog.h:18</code>). The loader's walks stop at their depth limit (<code>Json/JsonCatalogBuilderBase.cpp:61</code>), and the object fails to load, as any object in such a loop does today.</p>
+<p><strong>Memory and reads.</strong></p>
+<ul>
+<li>Catalog: an explicit-base literal costs what any literal costs (the owner's reference, <code>/owner</code>,
+  <code>/at</code>, and one record per override), plus its <code>/base</code> record, 16 B.</li>
+<li>It needs no <code>Inline</code> pair, because its base does not depend on the owner's chain. <code>Descendants</code>
+  of <code>Foo</code> covers it, as it covers any object derived from <code>Foo</code>.</li>
+<li>View: the build flattens each object's whole chain into its entry (<code>LDSResolvedView.cpp:187-214</code>).
+  So the anonymous object's entry holds its overrides and every record of <code>Foo</code>'s chain, one
+  <code>RecordEntry</code> each (16 B, or 8 B on wasm32). That is the same cost as any object derived from
+  <code>Foo</code> today.</li>
+<li>Reads: a field is the follow plus one lookup, whether it is an override or comes from <code>Foo</code>.
+  Reads stay at a constant number of searches.</li>
+</ul>
+<p><strong>Tooling.</strong> The type store says a property is <code>ObjectRef#X</code>, so a panel for it offers:</p>
+<ul>
+<li><strong>Pick</strong>: choose an object of kind X, which writes <code>"Foo"</code>.</li>
+<li><strong>Override a field</strong>: the panel shows <code>Foo</code>'s resolved values, marked as coming from <code>Foo</code>.
+  Editing one turns the value into <code>{ "base": "Foo", "&lt;field&gt;": ... }</code>, and the field shows as an
+  override.</li>
+<li><strong>Reset to Foo</strong>: removes that field's key from the literal. With no overrides left, the literal
+  becomes the plain reference <code>"Foo"</code> again.</li>
+<li><strong>Re-point</strong>: changes <code>base</code> and keeps the overrides that the new base's kind has.</li>
+<li><strong>Detach</strong>: writes <code>Foo</code>'s resolved values as a full literal with its <code>type</code> and no <code>base</code>. It is a
+  copy, and it stops following <code>Foo</code>.</li>
+</ul>
+<p><strong>Runtime tuning and overrides.</strong> Turning <code>"Foo"</code> into <code>{ "base": "Foo", ... }</code> cuts the owner off
+from plain runtime writes to <code>Foo</code>. <code>SetDynamicObjectRecord(w, "Foo", ...)</code> writes a record of
+<code>Foo</code> alone, so the owner, which now reads an anonymous object derived from <code>Foo</code>, no longer sees
+it. Tower of the Dead tunes referenced effects and buffs that way at run time:</p>
+<ul>
+<li>a buff's <code>/period</code> (<code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp:181</code>);</li>
+<li>damage effects' <code>/amount</code> (<code>FeatureTower.cpp:280</code>, <code>sim/TowerOfTheDead.Sim/Crusade/FeatureCrusade.cpp:1185</code>).</li>
+</ul>
+<p>An override of one of those objects would silently stop following the tuning.</p>
+<p><strong>Recommendation: runtime tuning of a referenced object uses <code>SetDynamicObjectRecordWithDescendants</code></strong>
+(<code>FeatureLDS.cpp:396-412</code>), which reaches every object derived from it, overrides included. The
+alternative, a tool that warns when someone overrides an object that code tunes at run time, is
+weaker, for three reasons:</p>
+<ul>
+<li>A data tool cannot know which objects code tunes. The ids are computed at run time
+  (<code>kind.DamageEffect</code>, <code>star.Damages[i]</code>), so a warning would need a hand-kept list that drifts.</li>
+<li>The gap is not new. An object derived from <code>Foo</code> in data today already misses a plain write to
+  <code>Foo</code>. Overrides make the gap easier to hit, and they do not create it.</li>
+<li><code>WithDescendants</code> already exists, already covers overrides, and is the rule LDS documents for
+  "change this and what inherits it". It costs one dynamic record per descendant, written once and
+  sorted once (<code>FeatureLDS.cpp:396-411</code>). Each of those records takes a slot in the world's
+  dynamic catalog. That catalog is fixed-size (<code>max_dynamic_object_records</code>, 8192 by default,
+  <code>FeatureLDS.cpp:271-279</code>) and hashed every tick. So a tuned object with many descendants, overrides
+  included, spends that many slots.</li>
+</ul>
+<p>Phoenix's docs state that guidance where <code>SetDynamicObjectRecord</code> is described. Tower of the Dead
+moves its three call sites to <code>WithDescendants</code> in its own repo before a designer overrides those
+objects. That is a licensee change, and this page only flags it.</p>
+<h3 id="reading">Reading<a class="headerlink" href="#reading" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>EffectRandomPointPtr::Shape()</code> returns <code>ObjectRef&lt;ShapeRefPtr&gt;("shape")</code>. A reader resolves it
+  once (<code>ResolveObject</code>, <code>ObjectModel/LDSObjectRefPtr.h:29-39</code>) and reads fields on the result.
+  That works whether the data wrote a reference or a literal. <code>Object#X</code> pointers are unchanged.</li>
+<li><code>LDSObjectPtrBase</code> gains three methods. They serve every object, as
+  <code>FeatureEffects::EffectIsA</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Effects/FeatureEffects.cpp:711</code>)
+  does today:<ul>
+<li><code>GetTypeId(lds)</code>, the root type, which is one search in a view;</li>
+<li><code>Is&lt;T&gt;(lds[, typeId])</code>;</li>
+<li><code>Cast&lt;T&gt;(lds[, typeId])</code>, which returns an invalid pointer unless the value is a <code>T</code>. It is
+  named <code>Cast</code> because <code>LDSRecordPtr::As&lt;T&gt;()</code> is the existing unchecked re-wrap.</li>
+</ul>
+</li>
+<li><code>PHX_LDS_DECLARE_KIND_PTR(Circle, Shape)</code> gives a kind pointer its <code>TypeId</code> and makes its
+  <code>LDSRecordPtr</code> constructor <code>explicit</code>.</li>
+<li><code>ILDSQueryContext</code> gains:<ul>
+<li>virtual <code>QueryObjectRecord</code> and <code>QueryTypeRecord</code>, which both contexts already define;</li>
+<li>virtual <code>GetRootType</code>, whose default walks <code>BaseOf</code> through <code>QueryObjectRecord</code> in either
+  mode;</li>
+<li><code>IsA(type, base)</code>. It is true when <code>type == base</code>, checked first. Otherwise it is true when
+  <code>base</code> is on <code>type</code>'s chain, or in the <code>implements</code> list of a type on it. With views, <code>IsA</code>
+  is one search in <code>TypeDescendants</code>, which also holds <code>(interface, type)</code> pairs from
+  <code>/implements/*</code>.</li>
+</ul>
+</li>
+<li><code>LDSCatalog::IsType</code>'s loop is fixed (<code>LDSCatalog.h:387-399</code>).</li>
+<li><code>AreaShape::Read</code> reads the reference, the kind, and the five fields: 7 lookups.</li>
+<li>Lua and FFI follow <code>Phoenix.LDS.GetName(effect, "/shape")</code> with the existing getters, and gain
+  reflected <code>GetRootType</code> and <code>IsA</code>. C#'s <code>LDSRecord.Follow(world, "shape")</code> already works
+  (<code>modules/Phoenix.LDS/Phoenix.LDS.Unity/LDSRecord.cs:59</code>).</li>
+</ul>
+<h3 id="formulas-and-errors">Formulas and errors<a class="headerlink" href="#formulas-and-errors" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Formulas.</strong> A formula in a literal's field loads on the anonymous object, and its default
+  fallback reads the kind (<code>LDSFeatureQueryContext.cpp:179-185</code>). <code>CollectFormulas</code> takes the
+  expression scope from the root type of the formula's object (:211-215), so <code>LDSExpressionSource</code>
+  gains <code>ScopeObjectId</code>, the owner, and the scope is read from the owner's type.</li>
+<li><strong>Errors</strong> end with <code>Describe</code>'s <code>[owner/path in &lt;file&gt;]</code> (<code>Json/JsonCatalogBuilderBase.cpp:24-43</code>).
+  A builder stack of <code>(owner, path prefix)</code> maps an anonymous id back to its owner:<ul>
+<li><code>Unknown type 'Circel' for an inline Shape; expected one of Box, Circle. [RP_Ring/shape in ...]</code></li>
+<li><code>'Missile' neither derives from nor implements Shape. [X/shape in ...]</code></li>
+<li><code>Shape is abstract; name one of its types: Box, Circle. [X/shape in ...]</code></li>
+<li><code>Box has no property 'max_radius'. [X/shape/max_radius in ...]</code></li>
+<li><code>'RP_Ring$/shape' is an inline value and cannot be named. [X/base in ...]</code></li>
+<li><code>An inline Shape cannot name an 'id'. [X/shape in ...]</code></li>
+<li><code>'Box' does not match Foo, which is a Circle. [X/shape/type in ...]</code></li>
+</ul>
+</li>
+</ul>
+<h2 id="memory-and-reads">Memory and reads<a class="headerlink" href="#memory-and-reads" title="Permanent link">&para;</a></h2>
+<p>On 64-bit a record and a view <code>Entry</code> are 16 B, and a view <code>RecordEntry</code> is 16 B (8 B on wasm32)
+(<code>LDSRecord.h:67</code>, <code>LDSResolvedView.h:70-83</code>). <code>RP_Ring</code> writes <code>{type, min_radius, max_radius}</code>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Today (<code>Object#Shape</code>, flattened)</th>
+<th><code>ObjectRef#Shape</code> with a literal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Catalog records</td>
+<td><code>kind</code> and 2 fields: 48 B</td>
+<td>the owner's reference, <code>/owner</code>, <code>/at</code>, <code>/type</code>, and 2 fields: 96 B</td>
+</tr>
+<tr>
+<td>View</td>
+<td>3 entries on the owner: 48 B</td>
+<td>1 on the owner, an <code>Entry</code>, and 3 on the anonymous object (<code>/owner</code> and <code>/at</code> skipped): 80 B</td>
+</tr>
+<tr>
+<td><code>Inline</code> list</td>
+<td>-</td>
+<td>2 pairs: the owner, and <code>EffectRandomPoint</code>, whose <code>/shape/default</code> step 2 ends at: 16 B</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>96 B (72 B on wasm32)</td>
+<td>192 B (160 B on wasm32)</td>
+</tr>
+<tr>
+<td>A derived object that writes no shape</td>
+<td>3 entries: 48 B</td>
+<td>1 entry: 16 B</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>Inline</code> costs 8 B per pair, and a literal has one pair for its owner, one for each object on the
+  owner's chain, and one for a type default it ends at. A literal whose owner sits <code>d</code> objects
+  deep costs <code>8 * (d + 2)</code> B at most, in each view that covers it.</li>
+<li>Each <code>ObjectRef#X</code> literal costs about 96 B more than the same fields flattened under
+  <code>Object#X</code>, at depth 0. Phoenix and Tower of the Dead would write four (the three <code>RP_*</code> and
+  <code>BlightBulbs_Scatter</code>), all at depth 0, so the total is a few hundred bytes.</li>
+<li><code>Object#X</code> values and <code>ObjectRef#X</code> references cost what they cost today.</li>
+<li>These are catalog and view data, held once per session or world. No unit or block pays for them.</li>
+<li><strong>Reads.</strong> A field behind an <code>ObjectRef#X</code> costs the follow plus one lookup, and the kind one
+  lookup: 7 for <code>AreaShape::Read</code>, against 6 today. Each read is a constant number of searches.
+  <code>Object#X</code> reads and reference reads are unchanged.</li>
+<li><strong>Load and view build.</strong> Each <code>ObjectRef#X</code> literal is one extra object at load, through the
+  existing object path. Each view computes <code>BaseOf</code> once per anonymous object it covers: three own-record
+  reads and one chain read. A world's view finds the anonymous objects to rebuild with one
+  <code>equal_range</code> per rebuilt id. There is no catalog pass.</li>
+</ul>
+<h2 id="determinism-and-hashing">Determinism and hashing<a class="headerlink" href="#determinism-and-hashing" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Anonymous ids are built from the owner's id and the record path, both from the data. Every peer
+  that loads identical data builds identical ids, which the start-hash and fingerprint checks
+  already require (<a href="../internet-safe-networking/">Internet-Safe Lockstep</a>).</li>
+<li><code>BaseOf</code> is a pure function of the static catalogs. The view build sorts its entries, as it does
+  today after its <code>unordered_set</code> use (<code>LDSResolvedView.cpp:216-225</code>), and it sorts the <code>Inline</code>
+  list. Nothing depends on load order.</li>
+<li>Anonymous objects live in the heap catalogs and the views, never in a block buffer. The only
+  hashed LDS state is the world's dynamic catalog (<code>FeatureLDS.cpp:267-282</code>), which gains nothing
+  but ordinary records: a dynamic write to a field or to an owner's reference.</li>
+</ul>
+<h2 id="migration">Migration<a class="headerlink" href="#migration" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Existing data loads unchanged.</strong><ul>
+<li><code>Object#X</code> is untouched.</li>
+<li>Every <code>ObjectRef#X</code> value in both repos is a string, which stays a reference into the same
+  records.</li>
+<li>The reference check passes on all current data.</li>
+</ul>
+</li>
+<li><strong>Shape:</strong><ol>
+<li>Make <code>Shape</code> abstract with <code>default_type: Circle</code>. Keep <code>relative_to_facing</code> on it, and move
+   the four radius and angle fields to a new <code>Circle</code> (<code>base: Shape</code>). Drop <code>kind</code>.</li>
+<li>Change <code>EffectRandomPoint.shape</code> from <code>Object#Shape</code> to <code>ObjectRef#Shape</code>.</li>
+<li>Update <code>ShapePtr</code>: <code>Kind()</code> gives way to <code>GetTypeId</code>, <code>CirclePtr</code> and <code>Cast</code>.
+   <code>EffectRandomPointPtr::Shape()</code> returns <code>ShapeRefPtr</code>, and <code>AreaShape::Read</code> takes the
+   resolved pointer. <code>AreaShape</code> maps the type id to its own kind enum.</li>
+<li>Update the data. Phoenix's <code>RP_Ring.json:4</code> and <code>RP_Quadrant.json:4</code> change <code>kind</code> to
+   <code>type</code>. <code>RP_Sector.json:4</code> is unchanged, because <code>default_type</code> covers it. Tower of the
+   Dead's <code>BlightBulbs_Scatter.json:5</code> changes in the licensee's own commit when it bumps the
+   pin.</li>
+<li>FR-151 adds <code>Box</code> and <code>Line</code> as kinds.</li>
+</ol>
+</li>
+<li><strong>Later candidates</strong>, each its own change once a need appears:<ul>
+<li><code>Unit.components</code> (<code>Array</code> of <code>Object#Component</code>, <code>Unit.json:40-45</code>) could become
+  <code>ObjectRef#Component</code>. <code>Component</code> already has a subtype and a standalone object, and no
+  data writes <code>components</code>;</li>
+<li>inline effects in existing <code>ObjectRef#Effect</code> properties. They need no type change. This
+  answers the TODO at <code>Json/JsonCatalogTypeBuilder.cpp:315-318</code> ("Lancer references
+  MeleeWeapon object but changes the damage"), which is a literal written over a reference;</li>
+<li><code>EffectSearchArea.shape</code>'s older enum (<code>EffectSearchArea.json:6-26</code>).</li>
+</ul>
+</li>
+</ul>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<p>In <code>Phoenix.LDS.Sim.Tests</code>, with in-memory catalogs as <code>test_lds_json.cpp</code> uses:</p>
+<ul>
+<li><strong>The seam's oracle.</strong> Extend <code>LDSResolutionFixtures.h</code>'s reference resolver with <code>BaseOf</code>. For
+  generated catalogs with anonymous objects at several depths, compare reads through the session
+  and world views and the <code>WorldOnly</code> and <code>SessionOnly</code> walks, for every id and path. Compare
+  <code>LDSCatalogQueryContext</code> too, on single-scope catalogs only, because its fallback already
+  disagrees with the views across scopes. Generate references as well as literals in the wider
+  scope, so step 1 is exercised. This extends "reading through views matches walking the catalogs"
+  (<code>test_lds_resolved_view.cpp:138</code>).</li>
+<li><strong>Every case in the table above</strong>, each with the answer in its "today" column. These are the
+  merge case, the session <code>{type: Box}</code> case, a session reference under a world literal
+  (<code>BigRing</code>), a world that redeclares the owner type's default (<code>RP_Sector</code> becomes a Box), an
+  intermediate redeclaration and an intermediate rebase, a world kind switch, load order (two
+  orders, same answers), the defaulted slot, <code>IgnoreDefaultValue</code>, and dynamic type writes.</li>
+<li><strong>Forms.</strong><ul>
+<li>A reference and a literal load in the same <code>ObjectRef#Shape</code> property.</li>
+<li>A literal over a reference builds on the referenced object.</li>
+<li>A reference over a literal replaces it whole.</li>
+<li>A literal in an <code>ObjectRef#X</code> property of an existing type with no <code>abstract</code> (an
+  <code>ObjectRef#Effect</code> holding <code>{ "type": "EffectDamage", ... }</code>) loads as an anonymous object of
+  that kind.</li>
+<li>A <code>base</code> or a reference naming an anonymous id (<code>"RP_Ring$/shape"</code>) is refused.</li>
+</ul>
+</li>
+<li><strong>Overrides of a referenced object.</strong><ul>
+<li><code>{ "base": "Foo", "health": 300 }</code> reads 300 and <code>Foo</code>'s other fields, in every <code>ObjectRef#X</code>
+  shape tested: a field, an array item, and a literal inside a kind.</li>
+<li>The same literal loads when <code>Foo</code>'s file comes after the owner's file in the same catalog,
+  and in two catalogs that list the files in opposite orders. Both give the same records.</li>
+<li><code>type</code> beside <code>base</code>: <code>Foo</code>'s root type and an ancestor of it load. Any other type is refused
+  with its exact message.</li>
+<li>With no <code>type</code>, the kind is <code>Foo</code>'s root type.</li>
+<li>A base that neither derives from nor implements X is refused.</li>
+<li>The composition table: a child writing nothing, <code>{health: 400}</code>, <code>{base: Bar}</code> and <code>"Bar"</code>.</li>
+<li>A world redeclaring <code>Foo</code> changes the override's other fields in that world only.</li>
+<li>A session literal <code>{base: Foo, health: 300}</code> with a world copy <code>{health: 400}</code> keeps <code>Foo</code>.
+  With a world copy <code>{base: Bar}</code>, it moves to <code>Bar</code> and keeps <code>health</code> 300.</li>
+<li>A world copy <code>{type: Box, ...}</code> over a session <code>{base: Foo (a Circle), ...}</code> fails at world
+  load with the message naming the fix.</li>
+<li>A world copy <code>{base: Bar}</code> over session overrides that <code>Bar</code>'s kind lacks fails at world load,
+  naming each field. Over overrides that <code>Bar</code>'s kind has, it loads and keeps them.</li>
+<li><code>SetDynamicObjectRecordWithDescendants</code> on <code>Foo</code> reaches the override. A plain dynamic write to
+  <code>Foo</code> does not.</li>
+<li>A chain loop through ordinary objects is reported. The view's guards stop it.</li>
+<li>Reads of an override and of an inherited field each cost the follow plus one lookup.</li>
+</ul>
+</li>
+<li><strong><code>Object#X</code> is untouched.</strong> <code>test_lds_shipped_catalogs.cpp</code> loads every shipped catalog with the
+  same records as before. That covers 1,013 flattened values, including
+  <code>collision: "Ground|Air"</code> (<code>Object#CollisionFlags</code>). A JSON object written for an
+  <code>Object#X</code> keeps today's flattening, and a string keeps today's dispatch on X's own <code>type</code>.</li>
+<li><strong>The reference check.</strong> It accepts a kind by <code>base</code>, by <code>implements</code>, and as a type id, and it
+  refuses anything else with its exact message.</li>
+<li><strong>Rebuilds.</strong> A world rebuilds an anonymous object keyed to an id it redeclares, including a
+  nested one. <code>ForEachDescendant</code> of an owner lists none of its anonymous objects.</li>
+<li><strong>Kinds.</strong><ul>
+<li><code>GetTypeId</code> on a field, an array item and a nested literal.</li>
+<li><code>IsA(t, t)</code> is true with no search.</li>
+<li><code>IsA</code> through <code>implements</code>.</li>
+<li><code>Cast</code> is invalid on a mismatch, valid for an exact kind and for a sub-kind.</li>
+<li><code>static_assert(!std::is_convertible_v&lt;ShapePtr, CirclePtr&gt;)</code>.</li>
+</ul>
+</li>
+<li><strong>Formulas and enums.</strong> In a literal, a formula evaluates in its owner's scope and falls back to
+  the kind's default. An enum field loads against the kind.</li>
+<li><strong>Errors.</strong> Each message above, exactly.</li>
+</ul>
+<p>Elsewhere:</p>
+<ul>
+<li>The catalog-backed <code>RP_*</code> cases in <code>test_effect_random_point.cpp</code> (:76-196) run unchanged after
+  the data migration, pinned hash included.</li>
+<li>The determinism harness (<code>build/determinism.py check</code>) gives an identical trace.</li>
+</ul>
+<h2 id="the-options">The options<a class="headerlink" href="#the-options" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Two kinds: literals in <code>ObjectRef#X</code> (this page)</th>
+<th>One kind: <code>Object#X</code> for both</th>
+<th>A: inline objects with load-time bases</th>
+<th>B: kind-gated fields on the flattened union</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Object#X</code></td>
+<td>unchanged</td>
+<td>gains references, a storage flag and value-type rules</td>
+<td>unchanged</td>
+<td>unchanged</td>
+</tr>
+<tr>
+<td>Where polymorphism lives</td>
+<td><code>ObjectRef#X</code></td>
+<td><code>Object#X</code> of an object-stored type</td>
+<td><code>Object#X</code> of an abstract type</td>
+<td>an enum field plus <code>kinds</code> lists</td>
+</tr>
+<tr>
+<td>A literal's base</td>
+<td>resolved per view, like every base</td>
+<td>resolved per view</td>
+<td>fixed at load, then rebased per world</td>
+<td>n/a: one flattened record set</td>
+</tr>
+<tr>
+<td>Cross-scope cases from the reviews</td>
+<td>as today, by construction</td>
+<td>as today, by construction</td>
+<td>as today only through a world rebase pass and a kind rule</td>
+<td>as today, by construction</td>
+</tr>
+<tr>
+<td>Rules that existed only to merge the kinds</td>
+<td>none</td>
+<td>storage default, scalar dispatch, subtype rule, alias</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Resident extra state</td>
+<td><code>Inline</code> list per view, <code>8 * (d + 2)</code> B per literal at most</td>
+<td>the same</td>
+<td>a 12 B table per inline object for the session</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>RP_Ring</code>, total</td>
+<td>192 B</td>
+<td>192 B</td>
+<td>156 B</td>
+<td>96 B</td>
+</tr>
+<tr>
+<td><code>AreaShape::Read</code></td>
+<td>7 lookups</td>
+<td>7</td>
+<td>7</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Kinds deriving from kinds, per-kind defaults, open kinds</td>
+<td>yes</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+</tr>
+<tr>
+<td>A shared object or an inline value in one property</td>
+<td>yes</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Reference an object and override some fields</td>
+<td>yes (<code>{base: Foo, ...}</code>)</td>
+<td>yes</td>
+<td>no</td>
+<td>no</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommendation: two kinds, with literals in <code>ObjectRef#X</code>.</strong></p>
+<ul>
+<li>It keeps <code>Object#X</code> exactly as it is, as the CEO wants.</li>
+<li>It drops every rule the single-kind model needed only to merge the two kinds, along with the
+  findings those rules drew.</li>
+<li>The data fits: no existing reference value is a literal, every reference obeys the derive-or-
+  implement rule, and the partial overrides in shipped data are all on <code>Object#X</code> types this
+  design does not touch.</li>
+<li>Its risk sits in one template, <code>BaseOf</code>, and the oracle test covers it.</li>
+<li>B remains the smallest change if FR-151 must ship before this is built.</li>
+</ul>
+<h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Build this model?</strong> <code>Object#X</code> stays inline; <code>ObjectRef#X</code> takes a shared object by name or a
+   value written in place. An inline value becomes a small anonymous object whose inheritance is
+   worked out when each view is built, so worlds behave as they do today. <strong>Recommend yes</strong>, with
+   Shape (<code>ObjectRef#Shape</code>) as its first user. The cheaper fallback is B, which keeps today's
+   flattened Shape and only checks which fields belong to which kind.</li>
+<li><strong>Should Shape's kinds use <code>base</code> or <code>implements</code>?</strong> Both pass the check. <strong>Recommend <code>base</code></strong>,
+   so that Circle and Box share <code>relative_to_facing</code> and its default. <code>implements</code> suits a kind
+   that already derives from something else.</li>
+<li><strong>When a derived object's inline value names the same kind as its parent's value, should it
+   build on the parent's fields?</strong> <strong>Recommend yes.</strong> That is how a flattened value merges today.
+   Naming a different kind starts from that kind's defaults.</li>
+<li><strong>Runtime writes to a shared inline value reach every object that shares it</strong>, and for a
+   defaulted shape, every owner type. <strong>Recommend accepting and documenting this.</strong> To change one
+   object at run time, write its reference; to change every Circle, use a type write.</li>
+<li><strong>Check every reference at load</strong> (that it derives from or implements the declared type)?
+   Today's data passes it with no exceptions. <strong>Recommend yes, as an error.</strong></li>
+<li><strong>Allow "reference Foo and override some fields"</strong> as <code>{ "base": "Foo", ... }</code> in any
+   <code>ObjectRef#X</code>? <strong>Recommend yes.</strong> It is a literal with an explicit base, so it adds one load
+   rule and no new read path.</li>
+<li><strong>Should an override follow later changes to <code>Foo</code> (live), or copy <code>Foo</code>'s values when the
+   designer picks it?</strong> <strong>Recommend live</strong>, as every other LDS inheritance is, so a balance change to
+   <code>Foo</code> reaches every override. Tools offer "detach" for the rare copy. One catch: an override no
+   longer sees a plain runtime write to <code>Foo</code>, and Tower of the Dead tunes some effects and buffs
+   that way. <strong>Recommend the rule that runtime tuning of a referenced object uses
+   <code>SetDynamicObjectRecordWithDescendants</code></strong>, which reaches overrides, rather than a tool warning.
+   A tool cannot see which objects code tunes. Tower of the Dead would move its three call sites
+   in its own repo.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../lobby-game-params/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lobby Game Parameters">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lobby Game Parameters
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lds-editor/" class="md-footer__link md-footer__link--next" aria-label="Next: LDS Authoring in Unity">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                LDS Authoring in Unity
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

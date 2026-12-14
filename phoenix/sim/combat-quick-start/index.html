@@ -1,0 +1,3752 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/combat-quick-start/">
+      
+      
+        <link rel="prev" href="../gameplay-rts/">
+      
+      
+        <link rel="next" href="../abilities-and-effects/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Combat Quick Start - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#combat-quick-start" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Combat Quick Start
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-register-the-features-and-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Register the features and handlers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-give-units-abilities-through-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Give units abilities through commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-give-units-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Give units weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-order-an-attack-on-a-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Order an attack on a target
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-projectiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Projectiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Range
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-example-a-crowd-attacks-one-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Example: a crowd attacks one target
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-register-the-features-and-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Register the features and handlers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-give-units-abilities-through-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Give units abilities through commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-give-units-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Give units weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-order-an-attack-on-a-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Order an attack on a target
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-projectiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Projectiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Range
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-example-a-crowd-attacks-one-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Example: a crowd attacks one target
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="combat-quick-start">Combat Quick Start<a class="headerlink" href="#combat-quick-start" title="Permanent link">&para;</a></h1>
+<p>What a game needs to get units fighting on <code>Phoenix.RTS.Sim</code>: the features and handlers to register, the unit and weapon data, how to order an attack, and what range means. Each step names the code it comes from. For the full module map see <a href="../gameplay-rts/">RTS Gameplay</a>; for data-driven abilities and effects see <a href="../abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</p>
+<h2 id="1-register-the-features-and-handlers">1. Register the features and handlers<a class="headerlink" href="#1-register-the-features-and-handlers" title="Permanent link">&para;</a></h2>
+<p>Combat touches most of the stack. A session gets its features and handlers from the <code>ServiceContainerBuilder</code> it is created with. Every feature and handler is a session service, registered with <code>.AsInterfaces()</code>. <code>FeatureOrders</code>, <code>FeatureAbilities</code> and <code>FeatureEffects</code> find their handlers there when the session initializes; nothing else registers them.</p>
+<p>This is the set <code>RTSDemo::RegisterFeatures</code> (<code>demos/RTS/RTSDemo.Sim/RTSDemoFeatures.cpp</code>) registers, less its pathfinding provider and scripting:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// Features</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">FeatureString</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">FeatureDebug</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Blackboard</span><span class="o">::</span><span class="n">FeatureBlackboard</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Events</span><span class="o">::</span><span class="n">FeatureEvents</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Expression</span><span class="o">::</span><span class="n">FeatureExpression</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">LDS</span><span class="o">::</span><span class="n">FeatureLDS</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">ECS</span><span class="o">::</span><span class="n">FeatureECS</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Tasks</span><span class="o">::</span><span class="n">FeatureTask</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Nav</span><span class="o">::</span><span class="n">FeatureNavigation</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Physics</span><span class="o">::</span><span class="n">FeaturePhysics</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Steering</span><span class="o">::</span><span class="n">FeatureSteering</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureUnit</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureActor</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureAbilities</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureEffects</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureBuffs</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureStats</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureVitals</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureResources</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureUnlocks</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureOrders</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureSelection</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureProjectiles</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureWeapons</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">FeatureAutoFire</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+
+<span class="c1">// Ability handlers: what a unit's `commands` can name</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">MoveAbilityHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">AttackAbilityHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">StagedAbilityHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">ResearchAbilityHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+
+<span class="c1">// Effect handlers: one per effect type the data uses</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectDamageHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectLaunchProjectileHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectSearchAreaHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectApplyBuffHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectRemoveBuffHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectAddResourceHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectAddExperienceHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectReviveHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectRemoveCorpseHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectHealHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectDisplaceHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectPersistentHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectBounceHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectCreateUnitHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectSwitchHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">EffectRandomPointHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+
+<span class="c1">// Response handlers</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">ResponseHandlerBase</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTS</span><span class="o">::</span><span class="n">ResponseDamageHandler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+</code></pre></div>
+<p>RTSDemo also registers <code>NavGrid::FeatureNavGrid</code> (grid pathfinding) and <code>FeatureLua</code>/<code>FeatureScript</code> (scripting). The staged-ability tests in <code>modules/Phoenix.RTS/Phoenix.RTS.Sim.Tests/test_staged_abilities.cpp</code> fight without them.</p>
+<p><code>FeatureEffects</code> registers <code>EffectSetHandler</code> itself. The others you register, and a missing one fails quietly in gameplay:</p>
+<ul>
+<li>An effect whose type has no <code>IEffectHandler</code> does nothing. <code>FeatureEffects::ExecuteEffect</code> returns false, and a weapon whose effect fails ends its attack.</li>
+<li>An ability with no <code>IAbilityHandler</code> is never added to the unit, so commands naming it match nothing.</li>
+</ul>
+<p>Projectiles need <code>FeatureProjectiles</code> and <code>EffectLaunchProjectileHandler</code>. Damage needs <code>EffectDamageHandler</code>. <code>FeatureVitals</code> applies the damage, and <code>FeatureStats</code> supplies armor and the other stats; both are features, so register them. <code>FeatureVitals</code> reads the world's <code>damage_rules</code> config, and without it armor uses the default curve. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> are needed only for auto-fire entries and runtime weapon changes; see <a href="../weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</p>
+<h2 id="2-give-units-abilities-through-commands">2. Give units abilities through <code>commands</code><a class="headerlink" href="#2-give-units-abilities-through-commands" title="Permanent link">&para;</a></h2>
+<p>A unit's abilities come only from its data's <code>commands</code> list. When a unit spawns, <code>FeatureUnit::SpawnUnit</code> calls <code>FeatureAbilities::AddAbilitiesFromData</code>, which adds the <code>ability</code> of each entry in <code>commands</code> (<code>FeatureAbilities::GetAbilities</code>, <code>FeatureAbilities.cpp</code>). Nothing else is added: a unit with <code>weapons</code> and no <code>AttackAbility</code> command has weapons it never uses.</p>
+<p>The same list routes orders. <code>FeatureOrders</code> matches a command's <code>CommandId</code> against the unit's <code>commands</code>, so a unit can only be ordered to use an ability listed there.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archer"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unit"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"collision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Ground|Air"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"ability"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MoveAbility"</span><span class="p">,</span><span class="w">   </span><span class="nt">"button"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MoveAbilityButton"</span><span class="p">,</span><span class="w">   </span><span class="nt">"command_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="p">{</span><span class="w"> </span><span class="nt">"ability"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AttackAbility"</span><span class="p">,</span><span class="w"> </span><span class="nt">"button"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AttackAbilityButton"</span><span class="p">,</span><span class="w"> </span><span class="nt">"command_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"placement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"outer_radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"vitals"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"vital"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthVital"</span><span class="p">,</span><span class="w"> </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"starting"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span><span class="w"> </span><span class="nt">"regen"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"weapons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"Archer_Weapon"</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>MoveAbility</code> also tags a unit whose <code>collision</code> includes <code>Ground</code> with <code>movement_ground</code> (<code>MoveAbilityHandler::AddAbility</code>). RTSDemo's weapons require that tag on their target, so a unit without <code>MoveAbility</code> and without the tag in its own <code>tags</code> can't be attacked by them. A tower has no <code>MoveAbility</code>, so it declares the tag in its data.</p>
+<h2 id="3-give-units-weapons">3. Give units weapons<a class="headerlink" href="#3-give-units-weapons" title="Permanent link">&para;</a></h2>
+<p><code>weapons</code> lists <code>Weapon</code> objects. <code>AttackAbility</code> picks one per target with <code>Weapons::FindBestEnabledWeapon</code>: the first usable weapon that the target passes (<code>target_filter</code> and the weapon's validator), that isn't too close, and whose range already reaches the target, or else, if the unit can move, the first the target passes.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>range_max</code></td>
+<td>How far the weapon reaches, edge to edge. See <a href="#6-range">Range</a>.</td>
+</tr>
+<tr>
+<td><code>range_slop</code></td>
+<td>Extra reach allowed once the attack has started, so a target stepping back doesn't cancel every swing.</td>
+</tr>
+<tr>
+<td><code>range_min</code></td>
+<td>Targets closer than this, edge to edge, can't be attacked. 0 means no minimum.</td>
+</tr>
+<tr>
+<td><code>range_acquire</code></td>
+<td>How far an idle unit looks for an enemy to attack on its own, edge to edge.</td>
+</tr>
+<tr>
+<td><code>period</code></td>
+<td>Time from the start of one attack to the start of the next.</td>
+</tr>
+<tr>
+<td><code>swing_time</code>, <code>backswing_time</code>, <code>preswing_*</code></td>
+<td>The attack's timeline: the effect runs when the swing ends.</td>
+</tr>
+<tr>
+<td><code>facing_arc_min</code>, <code>facing_arc_slop</code></td>
+<td>How closely the unit must face its target to attack, and how far it may turn away mid-swing.</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>The effect run on the target when the swing lands: an <code>EffectDamage</code> for a blow, an <code>EffectLaunchProjectile</code> for a shot.</td>
+</tr>
+<tr>
+<td><code>target_filter</code></td>
+<td>Alliance and tags a target must have. <code>acquire_filter</code> further limits what an idle unit picks on its own.</td>
+</tr>
+<tr>
+<td><code>flags</code></td>
+<td><code>Melee</code> marks a melee weapon. Range is measured the same way for melee and ranged weapons.</td>
+</tr>
+</tbody>
+</table>
+<p>Phoenix.RTS ships <code>BaseMeleeWeapon</code> and <code>BaseRangedWeapon</code> to build on:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Swordsman_Weapon"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BaseMeleeWeapon"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Swordsman_WeaponEffectDamage"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Melee"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"range_max"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"range_slop"</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"swing_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.166667</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"backswing_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Swordsman_WeaponEffectDamage"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EffectDamage"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"amount"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"damage_tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"damage_melee"</span><span class="w"> </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+<h2 id="4-order-an-attack-on-a-target">4. Order an attack on a target<a class="headerlink" href="#4-order-an-attack-on-a-target" title="Permanent link">&para;</a></h2>
+<p>An attack order is a <code>Command</code> whose <code>CommandId</code> is the ability's id, <code>"AttackAbility"</code>, with <code>TargetEntity</code> set. <code>CommandIndex</code> 0 (<code>AttackAbilityHandler::Commands::Attack</code>) attacks the target entity; with no target entity it is an attack-move to <code>TargetLocation</code>.</p>
+<p>A player's order is an action. It goes to the units the sender has selected and controls, so select first:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Action</span><span class="w"> </span><span class="n">clear</span><span class="p">;</span>
+<span class="n">clear</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_clear"</span><span class="n">_n</span><span class="p">;</span>
+<span class="n">clear</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">clear</span><span class="p">);</span>
+
+<span class="n">Action</span><span class="w"> </span><span class="n">select</span><span class="p">;</span>
+<span class="n">select</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_add"</span><span class="n">_n</span><span class="p">;</span>
+<span class="n">select</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="n">select</span><span class="p">.</span><span class="n">Args</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">AsUInt32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">unit</span><span class="p">);</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">select</span><span class="p">);</span>
+
+<span class="n">Command</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
+<span class="n">attack</span><span class="p">.</span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ECommandFlags</span><span class="o">::</span><span class="n">Replace</span><span class="p">;</span><span class="w">     </span><span class="c1">// the "command" verb; Queue appends instead</span>
+<span class="n">attack</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span>
+<span class="n">attack</span><span class="p">.</span><span class="n">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">target</span><span class="p">;</span>
+
+<span class="n">Action</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span><span class="w">                     </span><span class="c1">// Command converts to its action</span>
+<span class="n">action</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">action</span><span class="p">);</span>
+</code></pre></div>
+<p>Actions from one sender apply in the order they were queued. The RTS tests (<code>AbilityGame::Order</code> in <code>test_staged_abilities.cpp</code>) step the session once between selecting and commanding.</p>
+<p>Simulation code, which runs inside a world update, orders one unit directly and checks nothing about who controls it:</p>
+<div class="highlight"><pre><span></span><code><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">attack</span><span class="p">);</span>
+</code></pre></div>
+<p><code>IssueCommand</code> without the <code>Static</code> prefix is the member function; callers outside the feature use <code>StaticIssueCommand</code>.</p>
+<p>A right-click is a smart command (<code>ECommandFlags::Smart</code>, verb <code>smart_command</code>): no <code>CommandId</code>, and each of the unit's abilities bids for it. <code>AttackAbility</code> bids its <code>smart_cast.priority</code> (100 by default) when the target is a live enemy.</p>
+<p>From the order, <code>AttackAbilityTask</code> runs <code>AttackTargetState</code>: approach the target, face it, wait out the weapon's cooldown, then pre-swing, swing, execute (the weapon's <code>effect</code>) and backswing. After the backswing it picks the best weapon for the same target again and returns to the cooldown, repeating until the target is lost or the order is replaced. Each weapon stage checks the target again: out of range sends the unit back to approaching, and facing away sends it back to turning.</p>
+<h2 id="5-projectiles">5. Projectiles<a class="headerlink" href="#5-projectiles" title="Permanent link">&para;</a></h2>
+<p>A ranged weapon's <code>effect</code> is an <code>EffectLaunchProjectile</code>. It spawns a <code>Projectile</code> at the attacker that homes on the target, and runs <code>impact_effect</code> (usually the damage) where it arrives:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archer_Weapon_EffectLaunchProjectile"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EffectLaunchProjectile"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"projectile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archer_Projectile"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"impact_effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archer_Weapon_EffectDamage"</span>
+<span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Archer_Projectile"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Projectile"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"movement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"acceleration_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.03</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_speed"</span><span class="p">:</span><span class="w"> </span><span class="mf">16.0</span><span class="p">,</span><span class="w"> </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<ul>
+<li>The projectile is its own entity, moved by steering, run by <code>ProjectileTask</code>.</li>
+<li>It arrives when its centre is within 0.1 of its target's centre (<code>SpawnProjectileArgs::ArrivalThreshold</code>).</li>
+<li>If the target dies or is released in flight, the projectile fails by default and <code>impact_effect</code> never runs. With <code>on_target_lost</code> set to <code>Continue</code> in the projectile's <code>movement</code>, it flies on to where the target was last and lands there on no unit.</li>
+<li><code>ProjectileTask</code> updates every third tick, or every tick for a projectile that orbits or has contact effects or a lifetime.</li>
+<li>Orbit, arc, contact and pierce motion are in <a href="../abilities-and-effects/#projectiles">Abilities, Effects &amp; Buffs</a>.</li>
+<li><code>launch_effect</code> runs as it spawns and <code>periodic_effect</code> every <code>periodic_time</code> in flight.</li>
+</ul>
+<h2 id="6-range">6. Range<a class="headerlink" href="#6-range" title="Permanent link">&para;</a></h2>
+<p>Every weapon range is measured edge to edge, melee and ranged alike: a check passes when the distance between the two centres is at most the range plus the attacker's outer radius plus the target's (<code>placement.outer_radius</code>). <code>Weapons::GetCentreDistance</code> does the sum and <code>Weapons::TargetIsWithin</code> the comparison; every weapon check goes through them. Against a point rather than a unit (the <code>Vec2</code> overloads), only the attacker's radius is added.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Where</th>
+<th>Centre-to-centre distance compared</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Approach before attacking</td>
+<td><code>AttackTargetState::Enter</code></td>
+<td><code>range_max</code> + both radii</td>
+</tr>
+<tr>
+<td>Facing, before the first attack and after any return to approaching or facing</td>
+<td><code>AttackTargetState::FaceRange</code></td>
+<td><code>range_max</code> + <code>range_slop</code> + both radii</td>
+</tr>
+<tr>
+<td>Still in range during the attack</td>
+<td><code>Weapons::TargetIsInRange</code></td>
+<td><code>range_max</code> + <code>range_slop</code> + both radii</td>
+</tr>
+<tr>
+<td>Weapon choice</td>
+<td><code>Weapons::FindBestEnabledWeapon</code></td>
+<td><code>range_max</code> + both radii</td>
+</tr>
+<tr>
+<td>Too close</td>
+<td><code>Weapons::TargetIsTooClose</code></td>
+<td><code>range_min</code> + both radii</td>
+</tr>
+<tr>
+<td>Idle acquisition, a unit that can move</td>
+<td><code>TargetScanner</code></td>
+<td><code>range_acquire</code> + both radii</td>
+</tr>
+</tbody>
+</table>
+<p>So <code>range_max</code> is the gap left between the two units' edges. An archer of radius 0.5 with <code>range_max</code> 5 stops 6 from the centre of a radius-0.5 footman, and 6.5 from the centre of a radius-1 building: the same 5 from its edge either way. A swordsman of radius 0.5 with <code>range_max</code> 0.5 closes to 1.5 from the footman's centre.</p>
+<p>A unit walks until it is within the approach distance, then turns, and the turn holds as far as the weapon stages do: <code>range_max</code> + <code>range_slop</code> + both radii. Each backswing leads straight into the next cooldown and pre-swing without approaching again. So a target that steps back keeps being hit until its edge is more than <code>range_max</code> + <code>range_slop</code> from the attacker's, and a target within the slop at the moment of facing is attacked without a further step in. With <code>range_slop</code> 0, any step back past the approach distance sends the attacker back to approaching.</p>
+<h2 id="7-example-a-crowd-attacks-one-target">7. Example: a crowd attacks one target<a class="headerlink" href="#7-example-a-crowd-attacks-one-target" title="Permanent link">&para;</a></h2>
+<p>Twenty swordsmen (melee, <code>range_max</code> 0.5, <code>range_slop</code> 1.5, radius 0.5) are ordered at one enemy of radius 0.5. Select them all and send one command:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Action</span><span class="w"> </span><span class="n">clear</span><span class="p">;</span>
+<span class="n">clear</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_clear"</span><span class="n">_n</span><span class="p">;</span>
+<span class="n">clear</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">clear</span><span class="p">);</span>
+
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">swordsmen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Action</span><span class="w"> </span><span class="n">select</span><span class="p">;</span>
+<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_add"</span><span class="n">_n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Args</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">AsUInt32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">unit</span><span class="p">);</span>
+<span class="w">    </span><span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">select</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">Command</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
+<span class="n">attack</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span>
+<span class="n">attack</span><span class="p">.</span><span class="n">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enemy</span><span class="p">;</span>
+
+<span class="n">Action</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
+<span class="n">action</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">action</span><span class="p">);</span>
+</code></pre></div>
+<p>Or, from simulation code inside an update:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">swordsmen</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">attack</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>What each swordsman does:</p>
+<ol>
+<li><strong>Approach.</strong> It walks toward the enemy until its centre is within 0.5 + 0.5 + 0.5 = 1.5 of the enemy's (<code>range_max</code> plus both radii: its edge 0.5 from the enemy's), or until its steering stops moving it. Steering keeps the crowd from overlapping, so only a ring of them gets that close.</li>
+<li><strong>Face.</strong> It turns to the enemy, which holds while the enemy's centre is within 3.0 (see step 3). A swordsman whose steering stopped it in the second rank, about 2.0 out, therefore faces and attacks too: <code>range_slop</code> lets it hit from there.</li>
+<li><strong>Swing.</strong> The swordsman starts its swing. The attack carries on while the enemy's centre is within <code>range_max</code> + <code>range_slop</code> + both radii = 0.5 + 1.5 + 0.5 + 0.5 = 3.0 of its own, so a target that steps back doesn't cancel it.</li>
+<li><strong>Target dies.</strong> Every attacker's order ends (<code>TargetLost</code>). Idle again, each one looks for a new enemy whose edge is within its <code>range_acquire</code> of its own and attacks the nearest it finds.</li>
+</ol>
+<p>With <code>range_slop</code> 0 only the first ring fights: a swordsman pressed in at 2.0 fails the 1.5 check, goes back to approaching and presses in until a place in the ring opens. With <code>range_slop</code> 1.5 the second rank swings as well. A swordsman at 1.5 passes the in-attack check on every swing, and only a step back by the enemy past 3.0 sends it back to approaching.</p>
+<p>Archers in the same crowd (<code>range_max</code> 5, radius 0.5) stop 5 + 0.5 + 0.5 = 6.0 from the enemy's centre and shoot. Each arrow homes on the enemy, and any still in flight when it dies does nothing.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../gameplay-rts/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RTS Gameplay">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                RTS Gameplay
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../abilities-and-effects/" class="md-footer__link md-footer__link--next" aria-label="Next: Abilities, Effects &amp; Buffs">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Abilities, Effects & Buffs
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

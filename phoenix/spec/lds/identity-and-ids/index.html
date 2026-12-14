@@ -1,0 +1,3787 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/spec/lds/identity-and-ids/">
+      
+      
+        <link rel="prev" href="../types-and-property-kinds/">
+      
+      
+        <link rel="next" href="../queries-and-flags/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>4. Identity and ids - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-4-identity-and-ids" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4. Identity and ids
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-the-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The hash
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-the-record-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The record key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-property-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Property paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-ids-that-records-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Ids that records hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-namespaces-and-collisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Namespaces and collisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-excluding-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Excluding a record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-summary-of-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Summary of keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#41-the-hash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 The hash
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-the-record-key" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 The record key
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-property-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.3 Property paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#44-ids-that-records-hold" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.4 Ids that records hold
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#45-namespaces-and-collisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.5 Namespaces and collisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#46-excluding-a-record" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.6 Excluding a record
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#47-summary-of-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.7 Summary of keys
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-4-identity-and-ids">Chapter 4: Identity and ids<a class="headerlink" href="#chapter-4-identity-and-ids" title="Permanent link">&para;</a></h1>
+<p>This chapter defines what an <em>id</em> is, how an id and a <em>property path</em> become the key a <em>record</em> is
+found by, which names are kept apart from each other, and what LDS does when two declarations meet
+under one id. It is normative except where a block is marked <em>Example</em> or <em>Note</em>. Terms in <em>italics</em>
+on first use are defined in <a href="../terms/">Terms</a>. See the <a href="../">index</a> for how rules are numbered
+and what <em>must</em>, <em>must not</em> and <em>may</em> mean.</p>
+<p>How a read follows bases once a record is found is <a href="../inheritance-and-resolution/">chapter 1</a>;
+which JSON is accepted where is <a href="../catalog-files/">chapter 2</a>; what a record holds is
+<a href="../types-and-property-kinds/">chapter 3</a>. This chapter does not repeat them. It says what they rest
+on: that everything LDS compares, it compares as a 32-bit hash.</p>
+<p>Each rule ends with its evidence: the code that implements it and the tests that check it, as of
+the v1 commit. <code>Tests: none</code> marks a rule that the code implies and no test pins.</p>
+<p>Evidence abbreviations. Source files are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> and tests
+under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim.Tests/</code> unless a path says otherwise. A test is cited
+by the line of its <code>TEST_CASE</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Short</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RH</code></td>
+<td><code>LDSRecord.h</code></td>
+</tr>
+<tr>
+<td><code>RC</code></td>
+<td><code>LDSRecord.cpp</code></td>
+</tr>
+<tr>
+<td><code>RS</code></td>
+<td><code>LDSRecordStore.h</code></td>
+</tr>
+<tr>
+<td><code>LC</code></td>
+<td><code>LDSCatalog.h</code></td>
+</tr>
+<tr>
+<td><code>FL</code></td>
+<td><code>FeatureLDS.cpp</code></td>
+</tr>
+<tr>
+<td><code>FQ</code></td>
+<td><code>LDSFeatureQueryContext.cpp</code></td>
+</tr>
+<tr>
+<td><code>FQH</code></td>
+<td><code>LDSFeatureQueryContext.h</code></td>
+</tr>
+<tr>
+<td><code>BB</code></td>
+<td><code>Json/JsonCatalogBuilderBase.cpp</code></td>
+</tr>
+<tr>
+<td><code>TB</code></td>
+<td><code>Json/JsonCatalogTypeBuilder.cpp</code></td>
+</tr>
+<tr>
+<td><code>OB</code></td>
+<td><code>Json/JsonCatalogObjectBuilder.cpp</code></td>
+</tr>
+<tr>
+<td><code>DS</code></td>
+<td><code>Json/JsonDataSource.cpp</code></td>
+</tr>
+<tr>
+<td><code>GR</code></td>
+<td><code>Json/LDSCatalogGraph.cpp</code></td>
+</tr>
+<tr>
+<td><code>PA</code></td>
+<td><code>ObjectModel/LDSRecordPath.cpp</code></td>
+</tr>
+<tr>
+<td><code>PAH</code></td>
+<td><code>ObjectModel/LDSRecordPath.h</code></td>
+</tr>
+<tr>
+<td><code>NM</code></td>
+<td><code>modules/Phoenix/Phoenix/Name.h</code></td>
+</tr>
+<tr>
+<td><code>HS</code></td>
+<td><code>modules/Phoenix/Phoenix/Hashing.h</code></td>
+</tr>
+<tr>
+<td><code>SL</code></td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim/Containers/FixedSortedList.h</code></td>
+</tr>
+<tr>
+<td><code>LF</code></td>
+<td><code>modules/Phoenix.Expression/Phoenix.Expression.Sim/LDSFormulaEvaluator.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-name</code></td>
+<td><code>modules/Phoenix/Phoenix.Tests/test_name.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-hash</code></td>
+<td><code>modules/Phoenix/Phoenix.Tests/test_hashing.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-form</code></td>
+<td><code>modules/Phoenix.Expression/Phoenix.Expression.Sim.Tests/test_lds_formulas.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-json</code></td>
+<td><code>test_lds_json.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-load</code></td>
+<td><code>test_lds_catalog_load.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-ds</code></td>
+<td><code>test_lds_data_source.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-graph</code></td>
+<td><code>test_lds_catalog_graph.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-res</code></td>
+<td><code>test_lds_resolution.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-fqc</code></td>
+<td><code>test_lds_feature_query_context.cpp</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="41-the-hash">4.1 The hash<a class="headerlink" href="#41-the-hash" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.1.1"></a><strong>LDS-4.1.1</strong> An id is the 32-bit FNV-1a hash of the bytes of its string, as written: offset basis
+<code>0x811C9DC5</code>, prime <code>0x01000193</code>, each byte taken as unsigned, over every byte of the string (an
+embedded NUL included). No case folding, trimming or Unicode normalization is applied, so <code>Unit</code>
+and <code>unit</code> are different ids. The <code>id</code> of a type or an object, a <code>base</code>, the text after <code>#</code> in
+<code>Object#X</code> and <code>ObjectRef#X</code>, and the value of an <code>ObjectRef</code> are made this way. (A catalog's own id
+is compared as a string, LDS-4.5.2.)
+<small>Evidence: NM 19-29; HS 17-31; BB 301, 216-227 (a <code>Name</code> string); OB 48, 62, 181-187; TB 49, 77, 300-312, 342-349. Tests: t-hash 15 (the empty input gives the basis), t-name 40, 45 (equal strings give equal ids, different ones different). The constants and the case rule: none.</small></p>
+<p><a id="LDS-4.1.2"></a><strong>LDS-4.1.2</strong> The text of an id is not restricted by LDS. Any JSON string is an id, including one with
+spaces, <code>/</code>, <code>#</code>, <code>|</code> or non-ASCII bytes. An id LDS cannot use is any string whose hash is <code>None</code> (0) or
+<code>Empty</code> (<code>0x811C9DC5</code>), the empty string being one (LDS-4.2.3). The data source refuses an empty <code>id</code>
+(LDS-2.3.1); another string with one of those two hashes is not checked.
+<small>Evidence: <code>JsonDataSource.cpp</code> <code>RegisterType</code> and <code>RegisterObject</code> (the empty-<code>id</code> refusal is the only check on the <code>id</code> text). Tests: <code>test_lds_catalog_load.cpp</code> (an empty id in a type file and in an object file).</small></p>
+<p><a id="LDS-4.1.3"></a><strong>LDS-4.1.3</strong> Two ids are equal when their hashes are equal. LDS never compares the strings of two
+ids once they are made, and a catalog holds none: a record holds two hashes and a typed value in 16
+bytes. Two different strings that hash alike are therefore one id, so a load refuses the second one it
+sees (LDS-2.3.3, 4.5.3).
+<small>Evidence: NM 36-39; RH 62-67 (the <code>static_assert</code> on 16 bytes); RS 151-153. Tests: the size, by the <code>static_assert</code> at RH 67; the rest: none.</small></p>
+<p><a id="LDS-4.1.4"></a><strong>LDS-4.1.4</strong> Two sentinels are not ids. <code>None</code> is the hash 0, the value of a default-made <code>FName</code>. <code>Empty</code>
+is the hash of the empty string, <code>0x811C9DC5</code>. They differ from each other, and LDS reads both as
+"no id". A read of the base of an id that has none answers <code>None</code>.
+<small>Evidence: NM 14-15, 142-145; <code>modules/Phoenix/Phoenix/Name.cpp</code> 15-16; LC 328-340. Tests: t-name 67, 72, 77, 82, 87.</small></p>
+<p><em>Note.</em> A string can be recovered from a hash only through <code>FName::GetNameEntry</code>, a debugging
+aid that is not part of LDS and not available to the simulation as a rule. Nothing in LDS reads
+it.</p>
+<h2 id="42-the-record-key">4.2 The record key<a class="headerlink" href="#42-the-record-key" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.2.1"></a><strong>LDS-4.2.1</strong> A record is found by one 64-bit key: the hash of its id in the upper 32 bits and the hash of
+its property path in the lower 32. A store holds at most one valid record for a key. Writing a
+record whose key is held replaces its value, and writing one whose key is not held adds it, if there
+is room (chapter 6).
+<small>Evidence: RS 131-139, 151-153; RC 39-42; RH 62-64. Tests: none. The one record per id and path is LDS-1.2.1.</small></p>
+<p><a id="LDS-4.2.2"></a><strong>LDS-4.2.2</strong> A lookup of an id and a path is a lookup of the whole key. It does not match a path by prefix
+or a hash by closeness. Existence of an id (LDS-1.2.4) is a lookup of the upper 32 bits alone, and
+the records of an id are those whose upper 32 bits match.
+<small>Evidence: RS 53-55, 91-115. Tests: none beyond LDS-1.2.4's.</small></p>
+<p><a id="LDS-4.2.3"></a><strong>LDS-4.2.3</strong> A record whose id hash is <code>None</code> or <code>Empty</code> (whatever string made it) is <em>invalid</em>, as is a record whose value type has been
+set to the removed marker. An invalid record is never found by a lookup, is not counted as held, and
+is dropped the next time the store sorts. The loader writes records under whatever id it is given,
+so a declaration whose <code>id</code> hashes to 0 or to <code>Empty</code>'s hash, and is not the empty string, produces invalid records.
+<small>Evidence: RC 24-36; SL 229-234 (not counted), 731-781 (the sort drops it), 1030, 1067 (lookups skip it). Tests: none.</small></p>
+<p><a id="LDS-4.2.4"></a><strong>LDS-4.2.4</strong> The dynamic layers use the same key as the static ones. A dynamic catalog is the same store
+template over fixed storage, so a dynamic record of an id and a path replaces or hides a static
+one by the same 64-bit key (chapter 1, 1.5).
+<small>Evidence: RS 18-31, 168-169; LC 402-403. Tests: t-res 411, 447, 535.</small></p>
+<h2 id="43-property-paths">4.3 Property paths<a class="headerlink" href="#43-property-paths" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.3.1"></a><strong>LDS-4.3.1</strong> A property path is the hash of the whole path string, which is built from <code>/</code> and a name for
+each step: <code>/stats/max</code>. A step into an array item is <code>/</code> and the item's index in decimal, with no
+leading zeros: <code>/list/3</code>. The loader writes these strings, in object files and in the <code>default</code>
+records of type files (the path of the property followed by <code>/default</code>). A property has records at its
+path and at the fixed suffixes the loader appends to the property's path: <code>/type</code>,
+<code>/formula_only</code>, <code>/default</code>, <code>/min</code>, <code>/max</code>, <code>/items</code>, <code>/min_items</code>, <code>/max_items</code>,
+<code>/underlying_type</code>, an enum's <code>/items/size</code>, and an enum item's <code>/key</code> and <code>/value</code>; an array's count
+in an object file is at its path followed by <code>/size</code>. A type's own records are at the roots
+<code>/base</code>, <code>/id</code>, <code>/expression_scope</code>, <code>/implements/size</code> and <code>/implements/&lt;n&gt;</code>.
+<small>Evidence: TB 77, 85, 93-99, 110, 148, 195, 211, 253, 277-279, 373-392, 436-453, 521-565, 624-625, 641-685; OB 62, 160-161, 203, 229, 237. Tests: t-json 23 (<code>/id</code>), 789 (<code>/base</code>); the shape of every path is exercised by every read test, none pins a suffix list.</small></p>
+<p><a id="LDS-4.3.2"></a><strong>LDS-4.3.2</strong> Building a path in steps gives the hash of the path written whole, because appending to an
+<code>FName</code> continues its hash. A path that starts as <code>None</code> and one that starts as <code>Empty</code> give the
+same hash after the same appends, and both give the hash of the appended string. The
+code that reads (<code>LDSRecordPath</code>, <code>FName::operator+</code>) and the loader that writes therefore reach one
+key.
+<small>Evidence: NM 78-96, 99-118; HS 50-58; PA 16-35; PAH 22-34; BB 316-318. Tests: t-hash 75, 118 (appending chains to the full hash); t-name 55, 155 (<code>None.Append("foo")</code> is <code>FName("foo")</code>). <code>Empty</code> as the start: none.</small></p>
+<p><a id="LDS-4.3.3"></a><strong>LDS-4.3.3</strong> <code>LDSRecordPath::Append</code> of a segment that does not begin with <code>/</code> appends a <code>/</code> first. Appending
+an index appends <code>/</code> and the unsigned decimal.
+<small>Evidence: PA 16-35; PAH 22-34. Tests: none.</small></p>
+<p><a id="LDS-4.3.4"></a><strong>LDS-4.3.4</strong> A property name is not escaped. A name that contains <code>/</code> makes the same path as the
+properties it spells out. A type property <code>a/b</code> and a property <code>b</code> of an <code>Object</code> property <code>a</code> have
+one path string, <code>/a/b</code>. What the loader then does with such a name in an object file is open (D-31).
+<small>Evidence: TB 253; OB 160-161. Tests: none.</small></p>
+<p><a id="LDS-4.3.5"></a><strong>LDS-4.3.5</strong> An inline <code>Object</code>, an embedded <code>Object#X</code> and an array item have no id of their own. They are
+paths of the id that declares them, and a record with such a path is found by the owner's id and the
+whole path (LDS-3.7.1). An embedded type's properties are written again under the owning type's id
+and path. They are copies: X's own records, as a type of its own, are untouched.
+<small>Evidence: TB 205-227, 335-357, 373; OB 147-168. Tests: t-json 947, 989 (the records are at the owner's id and path).</small></p>
+<p>No anonymous object ids ship: ids that a proposal names for inline objects are not part of LDS.</p>
+<p><em>Example.</em> A type <code>Widget</code> declares <code>stats</code> as an <code>Object</code> with <code>max</code>, and an object <code>W</code> of that type
+states <code>stats.max</code>. The type store has records of <code>Widget</code> at <code>/stats/type</code> and <code>/stats/max/type</code>;
+the object store has a record of <code>W</code> at <code>/stats/max</code>. No <code>stats</code> id exists.</p>
+<h2 id="44-ids-that-records-hold">4.4 Ids that records hold<a class="headerlink" href="#44-ids-that-records-hold" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.4.1"></a><strong>LDS-4.4.1</strong> A type's <code>base</code>, an object's <code>base</code> and the id of an <code>ObjectRef</code> are stored as the hash of the
+string written, in a <code>Name</code> tagged record (<code>/base</code>) or an <code>ObjectRef</code> tagged one. The record does not hold
+the string, and the hash is the whole of what a later read learns.
+<small>Evidence: TB 77; OB 61-62, 181-188; LDSValue.h 80 (a string converts to an <code>FName</code>, so the value is tagged <code>Name</code>). Tests: t-json 789 (the object's <code>/base</code> is a <code>Name</code> of the type's id).</small></p>
+<p><a id="LDS-4.4.2"></a><strong>LDS-4.4.2</strong> A type that loads whole has a record <code>/id</code> whose value is its own id, written after the rest
+of the type. An object has no <code>/id</code> record: the loader writes none, and the key <code>id</code> is skipped
+when an object's properties are read.
+<small>Evidence: TB 104-111; OB 153-158. Tests: t-json 23, 43, 65 (a type's <code>/id</code>). The absence on an object: none.</small></p>
+<p><a id="LDS-4.4.3"></a><strong>LDS-4.4.3</strong> The id after the first <code>#</code> of <code>Object#X</code> or <code>ObjectRef#X</code> is X: every byte up to the end of
+the string. <code>Object#X</code> needs a type X in the data source (LDS-2.4.11) and <code>ObjectRef#X</code> needs a type
+or an interface X (LDS-2.4.12). An interface is an id a type lists in <code>implements</code>, and it exists
+only through the types that list it: it is a name in the same space as types for this check, and it is not a record
+in any store. A type's <code>implements</code> entries are stored on it as <code>/implements/&lt;n&gt;</code>.
+<small>Evidence: TB 88-102, 293-313, 335-349; DS 172-183, 229-281. Tests: t-ds 149, 162 (interfaces); t-json 320, 989 (<code>Object#X</code>).</small></p>
+<p><a id="LDS-4.4.4"></a><strong>LDS-4.4.4</strong> An id that is only held is not checked to exist when it is held. A <code>base</code> is checked when it is
+loaded (LDS-2.5.2) and so are the X of <code>Object#X</code> and <code>ObjectRef#X</code>. The target of an
+<code>ObjectRef</code> value, and the entries of <code>implements</code>, are not (LDS-3.5.1).
+<small>Evidence: OB 64-79, 170-189; TB 60-75, 88-102. Tests: none for the unchecked kinds.</small></p>
+<h2 id="45-namespaces-and-collisions">4.5 Namespaces and collisions<a class="headerlink" href="#45-namespaces-and-collisions" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.5.1"></a><strong>LDS-4.5.1</strong> Ids are kept apart by <em>store</em> and by layer. The same id may be an object and a type, and may
+be declared in the session's static layer, in a world's, and in either dynamic layer; each
+declaration is its own, joined to the others only by the rules of chapter 1 (1.2.2, 1.6).
+<small>Evidence: RS 151-153 (the key has no store in it; the store is the container); LC 31-33; FQ 220-228. Tests: t-res 150, 171, 369, 535; t-json 1584.</small></p>
+<p><a id="LDS-4.5.2"></a><strong>LDS-4.5.2</strong> A catalog's own id (its manifest <code>id</code>) is a third name. It is compared as its string, not as a
+hash: the graph orders catalogs by the string, a wider scope's set of flattened catalogs is a set of
+strings, and a dependency is found by the manifest's <code>id</code> and not by the text of <code>depends</code>
+(LDS-2.2.2). Two catalog ids that differ in case are two catalogs.
+<small>Evidence: GR 150-158; FL 506, 534 (<code>unordered_set&lt;std::string&gt;</code>); <code>FeatureLDS.h</code> 73, 269. Tests: t-graph 117 (the id is the manifest's, not the entry's text). The comparison as a string: none.</small></p>
+<p><a id="LDS-4.5.3"></a><strong>LDS-4.5.3</strong> Duplicate declarations are looked for in three places, and they do not compare alike.</p>
+<ol>
+<li>The data source of one catalog refuses a second type file, and a second object file, with an id
+   already registered, comparing strings, and refuses an id string that hashes like one it registered
+   (LDS-2.3.3). Both fail the load.</li>
+<li>The catalog graph refuses a type id, or an object id, declared by two catalogs that neither
+   depends on the other, comparing strings (LDS-2.2.6).</li>
+<li>The builders skip a type or object whose <em>hash</em> is already in the catalog being written, with a
+   message at <code>Info</code> level, and register nothing for it (LDS-2.3.4). They also keep a map of hash to id
+   string for every id they register over the whole chain, and refuse, with an error, an id whose hash
+   is held by a different string.</li>
+</ol>
+<p>Two ids that differ as strings and are equal as hashes are refused by the first and by the third; the
+second compares strings only, so two catalogs with no dependency between them that declare colliding
+strings are caught by the builders.
+<small>Evidence: (1) DS 160-166, 307-313; (2) GR 161-195, FL 468-495; (3) TB 49-53, OB 48-52. Tests: (1) t-ds 66, 73; (2) t-graph 181, 198, t-load 98, 111; (3) none (t-load 84 and t-graph 165 test a dependent's redeclaration, not the builder's skip). Different strings with one hash: none.</small></p>
+<p><a id="LDS-4.5.4"></a><strong>LDS-4.5.4</strong> A world's catalog checks a new id against its own records only, not against the session's. A
+world may therefore declare a type or an object whose id the session declares: it is a
+redeclaration (LDS-1.6), not a duplicate.
+<small>Evidence: OB 48; TB 49 (<code>Catalog-&gt;HasType</code>, <code>Catalog-&gt;HasObject</code>, where <code>Catalog</code> is the catalog being written). Tests: t-res 242, 334.</small></p>
+<p><a id="LDS-4.5.5"></a><strong>LDS-4.5.5</strong> An id needs no declaration to be written dynamically or to be read. A dynamic layer may hold
+records of an id no static layer declares, and a read of an id only a type has reads that type's
+defaults (LDS-1.2.4, 1.9). Existence says whether a record of the id is held in an allowed layer and
+nothing more.
+<small>Evidence: FQ 241-257. Tests: t-res 171, 535.</small></p>
+<p><a id="LDS-4.5.6"></a><strong>LDS-4.5.6</strong> Where an object and a type share an id in one catalog, <code>GetBaseId</code> of the id answers the object's
+<code>/base</code> and not the type's; the type is found by its own store. An object whose base is its own id
+has that type as its root type (chapter 1, 1.3), and a walk stops when a base equals the id it was
+read from. D-8 is the open question about the type's own <code>/base</code> being hidden.
+<small>Evidence: LC 119-121, 231-233, 300-340. Tests: t-res 150; t-json 1584, 1635; t-fqc 32, 87.</small></p>
+<h2 id="46-excluding-a-record">4.6 Excluding a record<a class="headerlink" href="#46-excluding-a-record" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-4.6.1"></a><strong>LDS-4.6.1</strong> A context made by <code>ExcludingRecord(r)</code> skips the record <code>r</code> in lookups of an own record, in
+the static catalogs and the dynamic ones. A record is excluded by its address: the same id and path in
+another layer is another record, and is found. This is how a formula's <code>super</code> reads what a
+property would be without that formula, through a world's record to the session's.
+<small>Evidence: FQ 102-125, 454-461; LF 229-245. Tests: t-form 196, 354.</small></p>
+<p><a id="LDS-4.6.2"></a><strong>LDS-4.6.2</strong> A context holds at most 8 excluded records. An <code>ExcludingRecord</code> beyond the eighth is made without
+the exclusion, with no message. The evaluator makes none beyond the eighth, because it stops at that
+depth.
+<small>Evidence: FQH 84, 170-171; FQ 102-113, 156-160. Tests: none.</small></p>
+<h2 id="47-summary-of-keys">4.7 Summary of keys<a class="headerlink" href="#47-summary-of-keys" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Compared as</th>
+<th>Detected where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A type or object id</td>
+<td>32-bit hash</td>
+<td>the builders (hash), the data source and graph (string)</td>
+</tr>
+<tr>
+<td>A property path</td>
+<td>32-bit hash of the whole string</td>
+<td>nowhere: a hash that repeats is one path</td>
+</tr>
+<tr>
+<td>A record</td>
+<td>64-bit key: id hash, path hash</td>
+<td>the store: one valid record per key</td>
+</tr>
+<tr>
+<td>A catalog id</td>
+<td>string</td>
+<td>the graph and the world scope</td>
+</tr>
+<tr>
+<td>An interface id</td>
+<td>string, among a data source's types</td>
+<td><code>ObjectRef#X</code> at load</td>
+</tr>
+<tr>
+<td>An excluded record</td>
+<td>address</td>
+<td>the query context</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../types-and-property-kinds/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 3. Types and property kinds">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                3. Types and property kinds
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../queries-and-flags/" class="md-footer__link md-footer__link--next" aria-label="Next: 5. Queries and flags">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                5. Queries and flags
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

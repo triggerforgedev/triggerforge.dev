@@ -1,0 +1,5116 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/projectile-motion/">
+      
+      
+        <link rel="prev" href="../call-for-help/">
+      
+      
+        <link rel="next" href="../weapons-and-auto-fire/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Projectile Motion - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#projectile-missile-and-beam-motion-phoenix-against-wc3-sc2-lol-dota-2-and-bg3" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Projectile Motion
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-phoenix-today-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Phoenix today (audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Phoenix today (audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-projectile-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a projectile is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-modulesphoenixrtsphoenixrtsdatatypesprojectiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data (modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Projectiles/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unity-glue-modulesphoenixrtsphoenixrtsunityprojectilesyncsystemcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unity glue (modules/Phoenix.RTS/Phoenix.RTS.Unity/ProjectileSyncSystem.cs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tower-of-the-deads-beam-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tower of the Dead's beam today
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-the-reference-games-model-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How the reference games model it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-coverage-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Coverage table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-frs-ranked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed FRs, ranked
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Proposed FRs, ranked">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fr-131-lead-beam-movement-mode-movementbeam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-131 (lead): beam movement mode, movement.beam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-132-path-legs-return-to-the-caster-and-simple-phases-movementlegs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-132: path legs: return to the caster, and simple phases (movement.legs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-133-effectbouncefinal_effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-133: EffectBounce.final_effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-134-homing-tuning-movementturn_time-and-movementflight_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-134: homing tuning: movement.turn_time and movement.flight_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-135-target-loss-disjoint-and-walls-movementon_target_lost-movementwalls-effectdisjoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-135: target loss, disjoint and walls: movement.on_target_lost, movement.walls, EffectDisjoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-136-volley-shape-and-point-offsets-effectlaunchprojectilespread-and-effecttargetoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-136: volley shape and point offsets: EffectLaunchProjectile.spread and EffectTarget.offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-137-widening-contact-radius-movementradius_end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-137: widening contact radius, movement.radius_end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-138-a-one-shot-arc-fx-on-every-effect-effectfx_arc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-138: a one-shot arc fx on every effect: Effect.fx_arc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-139-host-only-low-path-wobble-in-the-arc-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-139 (host-only, low): path wobble in the arc draw
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#not-proposed-or-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not proposed (or later)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-existing-phoenix-features-that-make-a-mode-unnecessary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Existing Phoenix features that make a mode unnecessary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ranking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-phoenix-today-audit" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Phoenix today (audit)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Phoenix today (audit)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-a-projectile-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What a projectile is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#data-modulesphoenixrtsphoenixrtsdatatypesprojectiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Data (modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Projectiles/)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#effects" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Effects
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unity-glue-modulesphoenixrtsphoenixrtsunityprojectilesyncsystemcs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Unity glue (modules/Phoenix.RTS/Phoenix.RTS.Unity/ProjectileSyncSystem.cs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tower-of-the-deads-beam-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tower of the Dead's beam today
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-how-the-reference-games-model-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. How the reference games model it
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-coverage-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Coverage table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-frs-ranked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed FRs, ranked
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Proposed FRs, ranked">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#fr-131-lead-beam-movement-mode-movementbeam" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-131 (lead): beam movement mode, movement.beam
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-132-path-legs-return-to-the-caster-and-simple-phases-movementlegs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-132: path legs: return to the caster, and simple phases (movement.legs)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-133-effectbouncefinal_effect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-133: EffectBounce.final_effect
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-134-homing-tuning-movementturn_time-and-movementflight_time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-134: homing tuning: movement.turn_time and movement.flight_time
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-135-target-loss-disjoint-and-walls-movementon_target_lost-movementwalls-effectdisjoint" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-135: target loss, disjoint and walls: movement.on_target_lost, movement.walls, EffectDisjoint
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-136-volley-shape-and-point-offsets-effectlaunchprojectilespread-and-effecttargetoffset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-136: volley shape and point offsets: EffectLaunchProjectile.spread and EffectTarget.offset
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-137-widening-contact-radius-movementradius_end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-137: widening contact radius, movement.radius_end
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-138-a-one-shot-arc-fx-on-every-effect-effectfx_arc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-138: a one-shot arc fx on every effect: Effect.fx_arc
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fr-139-host-only-low-path-wobble-in-the-arc-draw" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FR-139 (host-only, low): path wobble in the arc draw
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#not-proposed-or-later" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Not proposed (or later)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-existing-phoenix-features-that-make-a-mode-unnecessary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Existing Phoenix features that make a mode unnecessary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ranking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ranking
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="projectile-missile-and-beam-motion-phoenix-against-wc3-sc2-lol-dota-2-and-bg3">Projectile, missile and beam motion: Phoenix against WC3, SC2, LoL, Dota 2 and BG3<a class="headerlink" href="#projectile-missile-and-beam-motion-phoenix-against-wc3-sc2-lol-dota-2-and-bg3" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: partly built</p>
+<p>An audit with proposed FR-131 to FR-139. Built from it: arc motion out to a turn and back (<code>ProjectileArc</code>: <code>range</code>, <code>bend</code>, <code>round</code>, <code>return</code>), and <code>movement.on_target_lost</code>. The beam movement mode, path legs, <code>flight_time</code> and <code>turn_time</code>, walls, <code>radius_end</code> and the other proposals are not built.
+Code: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Projectiles/</code>.</p>
+</div>
+<p>Researched 2026-10-08 against Phoenix <code>origin/main</code> <code>6c713806</code>, and Tower of the Dead <code>origin/main</code>
+(<code>docs/design/ossuary-arsenal.md</code>, "How a beam is built"). Filed as Phoenix FR-131 to FR-139 on the Phoenix board.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p>Phoenix already covers most of what the five games do with projectiles: homing, aiming at a point,
+lobbed arcs drawn by the host, splash on impact, piercing lines, stop-at-first-hit, chains and
+bounces (projectile hops included), orbits, contact along the path, lifetimes, periodic effects in
+flight, and launch and impact sockets. What is missing falls into five groups:</p>
+<ol>
+<li><strong>Beams as one object.</strong> A beam today takes three pieces of data: a renewed buff with
+   <code>fx_tether</code> draws it, the weapon's period deals the damage, and a hold buff keeps the target.
+   It can join only two units. Beams to a point, sweeping beams, beams that break past a range
+   outside a channel, and damage along the beam's segment as one mechanism are not there.</li>
+<li><strong>Paths with more than one leg.</strong> Nothing returns to the caster (Ahri Q, Sivir Q, the Timbersaw
+   chakram, Mystic Snake, SC2's Return Movers), and nothing sequences phases (SC2 motion phases).</li>
+<li><strong>How homing flies.</strong> There is no turn rate (steering has one, but projectiles never set it),
+   no fixed flight time, and no fallback when the target is lost: the projectile vanishes with no
+   impact, and the fallback is commented out in <code>ProjectileState.cpp</code>. Nothing makes a projectile
+   dodgeable.</li>
+<li><strong>Shapes of volleys and waves.</strong> <code>count</code> stacks non-orbiting projectiles on one line, so there
+   is no fan or spread. A path's radius cannot widen (Dota's start and end radius). No point can
+   be offset along a bearing (SC2 periodic offsets, Ziggs' hops).</li>
+<li><strong>Walls.</strong> Nothing blocks a projectile. It looks as if projectiles path <em>around</em> walls, because
+   they steer with <code>FollowEntity</code>/<code>MoveToLocation</code> and so plan through <code>FeatureNavigation</code>. Verify
+   this with a test. No reference game does it.</li>
+</ol>
+<p>Two findings from the audit are smaller, but real:</p>
+<ul>
+<li><code>EffectLaunchProjectile.flags: Channeling</code> is declared and never read. A projectile does not
+  end when its channel does.</li>
+<li><code>Projectile.health</code> is declared and never read.</li>
+</ul>
+<p>The CEO's lead candidate, a <strong>beam movement mode</strong>, is the right first FR. It folds in: channelled
+projectiles (wiring up the dead flag), segment contact (it reuses <code>EffectSearch</code>'s <code>Line</code> shape),
+break range, a point or sweeping far end (it reuses the orbit's fixed-point angle code), and the
+target hold (the projectile keeps its target, which also settles TotD's FR-112 for beams).</p>
+<h2 id="1-phoenix-today-audit">1. Phoenix today (audit)<a class="headerlink" href="#1-phoenix-today-audit" title="Permanent link">&para;</a></h2>
+<h3 id="what-a-projectile-is">What a projectile is<a class="headerlink" href="#what-a-projectile-is" title="Permanent link">&para;</a></h3>
+<p><code>FeatureProjectiles::SpawnProjectile</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Projectiles/FeatureProjectile.cpp</code>)
+makes an ECS entity of kind <code>Projectile</code> with these parts:</p>
+<ul>
+<li>a <code>TransformComponent</code> (2D, ground plane);</li>
+<li>a <code>SteeringComponent</code>, unless it orbits, with <code>MaxSpeed</code>, <code>AccelerationTime</code> and <code>OuterRadius</code>
+  set from <code>movement</code>, <code>CollisionMask</code> None, and optionally <code>LockFacing</code>. It never sets
+  <code>TurnRateMoving</code>, which stays 0, so it turns instantly;</li>
+<li>a <code>ProjectileComponent</code> (owner, data id, launch position, target entity and point, effect
+  parent, impact effect);</li>
+<li>optionally a <code>ProjectileOrbitComponent</code>, a <code>ProjectileContactComponent</code> and a
+  <code>PeriodicEffectComponent</code>;</li>
+<li>a <code>ProjectileTask</code> that runs <code>ProjectileState</code>. That task runs every tick when the projectile
+  orbits, makes contact or has a lifetime, and every 3 ticks otherwise.</li>
+</ul>
+<p>It moves in one of these states (<code>ProjectileState.cpp</code>):</p>
+<ul>
+<li><code>MoveToEntity</code> (<code>FeatureSteering::FollowEntity</code>): always homing. When the target dies or goes,
+  the state returns <code>Fail</code>/<code>TargetLost</code> and the projectile is released with no impact. The
+  fallback to fly on to <code>LastKnownPosition</code> exists but is commented out.</li>
+<li><code>MoveToLocation</code>: the projectile flies to a point and lands there.</li>
+<li><code>Orbit</code>: it is placed each tick from launch time, phase and angular speed
+  (<code>GetOrbitAngle</code>/<code>GetOrbitPosition</code>, pure fixed point, no per-tick state). It ends with no
+  impact when its centre dies.</li>
+<li><code>Arc</code> (<code>movement.arc</code>): it flies out through the target to a turn <code>range</code> from the launch (or at
+  the target, if that is farther), on the circle whose chord to the turn bulges <code>bend</code> of that
+  chord, then back on the mirror of that arc. Placed each tick from launch time
+  (<code>GetArcPosition</code>, fixed point); it ends at the launch point, or at the turn with <code>return</code> false,
+  with no impact. Contacts are per leg: the turn clears its lockouts and its pierce count.</li>
+</ul>
+<p>Both move states use the steering module's path following, <code>ResetPath(needsPath = true)</code> and then
+<code>PathPlanTask</code>, which calls <code>FeatureNavigation::FindNextWaypoints</code>. In a world with a navigation
+provider, a projectile therefore seems to route around obstacles and slide along walls. This is
+the opposite of every reference game. Confirm it with a test: a projectile fired across a wall on
+a NavGrid map.</p>
+<h3 id="data-modulesphoenixrtsphoenixrtsdatatypesprojectiles">Data (<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Projectiles/</code>)<a class="headerlink" href="#data-modulesphoenixrtsphoenixrtsdatatypesprojectiles" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Fields</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Projectile</code></td>
+<td><code>actor</code>, <code>impact</code>, <code>launch</code>, <code>movement</code>, <code>contact</code>, <code>lifetime</code>, <code>pierce</code>, and <code>health</code>, which is unused</td>
+</tr>
+<tr>
+<td><code>ProjectileLaunch</code></td>
+<td><code>fx</code>, <code>offset</code>, <code>socket</code>, <code>pitch</code> and <code>pitch_rand</code>, <code>roll</code> and <code>roll_rand</code>. Pitch and roll are presentation only: the host draws the arc.</td>
+</tr>
+<tr>
+<td><code>ProjectileImpact</code></td>
+<td><code>fx</code>, <code>offset</code>, <code>socket</code> (presentation)</td>
+</tr>
+<tr>
+<td><code>ProjectileMovement</code></td>
+<td><code>max_speed</code>, <code>acceleration_time</code>, <code>radius</code>, <code>flags</code> (<code>LockFacing</code>, <code>LockHeightOffset</code>), <code>orbit</code>, <code>arc</code>, <code>through_target</code></td>
+</tr>
+<tr>
+<td><code>ProjectileOrbit</code></td>
+<td><code>center</code> (Source or Target), <code>radius</code>, <code>angular_speed</code>, <code>phase</code></td>
+</tr>
+<tr>
+<td><code>ProjectileArc</code></td>
+<td><code>range</code>, <code>bend</code>, <code>return</code></td>
+</tr>
+<tr>
+<td><code>ProjectileContact</code></td>
+<td><code>effect</code>, <code>filter</code>, <code>rehit</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="effects">Effects<a class="headerlink" href="#effects" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong><code>EffectLaunchProjectile</code></strong> has these fields: <code>projectile</code>, <code>count</code> (up to 255, spread round the
+  circle only when orbiting), <code>launch_effect</code>, <code>impact_effect</code>, <code>periodic_effect</code> and
+  <code>periodic_time</code>, <code>range_max</code> (for <code>through_target</code>), <code>launch_target</code>, <code>impact_target</code>,
+  <code>tracker_label</code>, and <code>flags: Channeling</code>, which is never read. There is <strong>no <code>spread</code></strong>: N
+  non-orbiting projectiles share one position, facing and target.</li>
+<li><strong><code>EffectBounce</code></strong> has <code>bounces</code>, <code>radius</code>, <code>delay</code>, <code>hop_from</code> (Source or LastTarget),
+  <code>wait_for_child</code> with <code>max_wait</code>, <code>skip_target</code>, <code>fx_arc</code> and <code>search_filter</code>. It is a chain
+  between units only. It has no end hook, so nothing can run when the chain finishes (the return
+  leg of Mystic Snake).</li>
+<li><strong><code>EffectPersistent</code></strong> has <code>initial_effect</code>, <code>periodic_effect</code>, <code>final_effect</code>, <code>period</code>,
+  <code>count</code>, <code>initial_delay</code>, <code>flags: Channeled</code> (it ends when the scope stops channeling) and
+  <code>fx_loop</code>. It has no per-period point offsets.</li>
+<li><strong><code>EffectSearchArea</code></strong> searches a <code>Circle</code>, <code>Line</code> (length and width from the source toward the
+  target), <code>Arc</code> or <code>Ring</code>. It supports these orders: Nearest, Farthest, Lowest and Highest
+  Health, Random and Densest. <code>EffectSearch::FindUnits</code> takes an <code>Origin</code>, <code>Facing</code>, <code>Length</code> and
+  <code>Width</code> directly, so a beam's segment test is one call.</li>
+<li><strong>Staged abilities:</strong> a <code>Channel</code> stage ends when its target dies or leaves <code>range + range_slop</code>.
+  That is a break distance, and while the stage lasts the scope is channeling.</li>
+<li><strong>Fx:</strong> a buff's <code>fx_tether</code> writes <code>TetherStart</code> and <code>TetherStop</code> cues between host and caster.
+  <code>EffectBounce.fx_arc</code> writes a one-shot <code>Arc</code> cue for each jump after the first. <code>FxCue</code> has
+  <code>Kind</code>s <code>OneShot</code>, <code>Loop*</code>, <code>Tether*</code> and <code>Arc</code>, with a <code>Target</code>/<code>TargetPosition</code> second end.</li>
+</ul>
+<h3 id="unity-glue-modulesphoenixrtsphoenixrtsunityprojectilesyncsystemcs">Unity glue (<code>modules/Phoenix.RTS/Phoenix.RTS.Unity/ProjectileSyncSystem.cs</code>)<a class="headerlink" href="#unity-glue-modulesphoenixrtsphoenixrtsunityprojectilesyncsystemcs" title="Permanent link">&para;</a></h3>
+<p>The glue resolves launch and impact data once per projectile, and rolls <code>pitch_rand</code> and
+<code>roll_rand</code> once on the host (so the arc is not deterministic across peers, which is fine because
+it is presentation). Each frame it draws a parabola from the caster's launch socket to the
+target's impact socket:</p>
+<ul>
+<li><strong>Progress:</strong> <code>t = |currPos - LaunchGroundPos| / |TargetGroundPos - LaunchGroundPos|</code>.</li>
+<li><strong>Peak:</strong> the peak height comes from <code>tan(pitch)</code>.</li>
+<li><strong>Roll:</strong> roll rotates the lift axis, so the arc bulges sideways.</li>
+</ul>
+<p>An orbiting projectile is drawn at its sim position plus the launch height. The progress measure
+assumes a single leg that moves away from the launch point. A path that returns, or has phases,
+would make <code>t</code> run backwards and keep the chord aimed at the old target. Such a path needs the sim
+to expose the current leg's start and end.</p>
+<h3 id="tower-of-the-deads-beam-today">Tower of the Dead's beam today<a class="headerlink" href="#tower-of-the-deads-beam-today" title="Permanent link">&para;</a></h3>
+<p><code>ossuary-arsenal.md</code>, "How a beam is built", builds a beam from three pieces:</p>
+<ul>
+<li><strong>Render:</strong> a 0.5 s <code>Renew</code> buff <code>WitheringGaze_Beam</code> on the target, with <code>fx_tether</code>, renewed
+  every 0.25 s.</li>
+<li><strong>Damage:</strong> the tower weapon buff's 0.25 s <code>periodic_effect</code>, plus a <code>Line</code> search for the
+  Unmaker's wide beam.</li>
+<li><strong>Targeting:</strong> an <code>EffectSwitch</code> on a hold buff and a tag, because a search re-picks every
+  period. FR-112 asks for a field for this.</li>
+</ul>
+<p>The doc lists two things this cannot do: a beam to a moving point or bent round a body, and damage
+that climbs while it holds, although a stack counter does that today. Each new beam is about six
+records.</p>
+<h2 id="2-how-the-reference-games-model-it">2. How the reference games model it<a class="headerlink" href="#2-how-the-reference-games-model-it" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Warcraft III.</strong></li>
+<li>Weapons carry Missile Art, Missile Arc, Missile Speed and Missile Homing Enabled, plus launch
+    X, Y and Z and impact Z. With homing off, the missile flies to where the target stood at
+    launch.</li>
+<li>Weapon types are Normal, Instant, Artillery, Artillery (Line), Missile, Missile (Splash),
+    Missile (Bounce) and Missile (Line).<ul>
+<li>Huntress's glaive is <code>Mbounce</code>: each bounce loses 50%, and Moon Glaive adds targets.</li>
+<li>Glaive Thrower's Vorpal Blades lets glaives strike through their first target to those
+  behind.</li>
+</ul>
+</li>
+<li>Shockwave and Carrion Swarm are line waves.</li>
+<li>Chain Lightning and Healing Wave bounce, drawn with lightning effects.</li>
+<li>Lightning effects (<code>Art - Lightning Effects</code>: DRAIN_LIFE, DRAIN_MANA, FINGER_OF_DEATH,
+    FORKED_LIGHTNING, HEALING_WAVE, ...) are drawn between two points. Drain abilities are
+    channels with a break distance: Life Drain has range 50 and breaks at 80.</li>
+<li>Barrage fires 9 rockets at nearby air units.</li>
+<li>Orbits and boomerangs are not in melee data; maps build them with triggers.</li>
+<li><strong>StarCraft II.</strong></li>
+<li>A missile is a unit moved by a <strong>mover</strong>. Movers include Missile, Null, Avoid and Flock, and
+    units walk with Ground or Flying pathing.</li>
+<li>A Missile mover chains <strong>up to 5 motion phases</strong>, each with a <strong>driver</strong>:<ul>
+<li><strong>Guidance</strong> chases the target, with turn rates as Orientation yaw, pitch and roll.</li>
+<li><strong>Ballistic</strong> is a parabola by Speed or Flight Time.</li>
+<li><strong>Parabola</strong> is a fixed arc.</li>
+<li><strong>Throw</strong> is a vector offset in a band of yaw and pitch.</li>
+</ul>
+</li>
+<li>Each phase has Speed and Acceleration (with ranges), Min and Max Speed, Gravity, Clearance,
+    Turn Type, Tracking (No Hook, Linear, Actual) and Arrival Test (Adaptive, 2D, 3D, Never). An
+    Outro (Blend At / Stop At, by distance or altitude) moves it to the next phase.</li>
+<li><strong>Overlays</strong> (Wave, Orbit, Revolver) add sinusoid, corkscrew and drunken paths.</li>
+<li>Launch Missile can <strong>Retarget</strong> on target death, and has <strong>Return Movers</strong> (the Spine
+    Crawler's tentacle).</li>
+<li><strong>Beams</strong> are actors only: Beam (Simple) and Beam (Standard) are stretched between a launch
+    site and an impact site. A persistent or channelled weapon drives the gameplay (Void Ray,
+    Archon, Sentry), and creation and destruction are tied to the persistent's start and stop.</li>
+<li>Lines are <strong>Persistent effects with periodic offsets</strong>, period 0 (Hellion, Colossus), with
+    up to 32 offsets. Actors are the visual layer and effects the gameplay.</li>
+<li><strong>League of Legends.</strong></li>
+<li>Linear skillshots stop at the first unit (Morgana Q, Ezreal Q) or pierce.</li>
+<li><strong>Returning</strong> missiles:<ul>
+<li>Ahri Q does magic damage out and true damage back.</li>
+<li>Sivir Q returns to her position even if she dies. Damage falloff resets on the return, and
+  enemies are hit once per pass.</li>
+</ul>
+</li>
+<li>Zoe's Paddle Star is redirected mid-flight.</li>
+<li>Ziggs' Bouncing Bomb hops forward up to twice. Each hop is scaled from the throw, and the bomb
+    explodes on landing near an enemy, in terrain, or at the last hop.</li>
+<li><strong>Tethers</strong> break past a range: Karma W roots if not broken in 2 s; Morgana R stuns at 3 s.</li>
+<li>Lux R is a 1 s cast, then an instant 3400 x 200 line.</li>
+<li>Vel'Koz R is a 2.6 s channelled beam whose direction turns gradually toward the cursor.</li>
+<li>Yasuo's Wind Wall blocks missiles that physically travel through it, not instant beams.</li>
+<li><strong>Dota 2.</strong></li>
+<li>There are two engine projectile types.<ul>
+<li><code>CreateTrackingProjectile</code> takes <code>Target</code>, <code>iMoveSpeed</code>, <code>iSourceAttachment</code>, <code>bDodgeable</code>,
+  <code>bIsAttack</code> and <code>flExpireTime</code>. <code>ProjectileDodge</code> disjoints the tracking projectiles aimed
+  at a unit.</li>
+<li><code>CreateLinearProjectile</code> takes <code>vVelocity</code>, <code>vAcceleration</code>, <code>fDistance</code>, <code>fStartRadius</code>,
+  <code>fEndRadius</code> (a widening cone), <code>bHasFrontalCone</code>, <code>bDeleteOnHit</code>, <code>fExpireTime</code> and
+  <code>fMaxSpeed</code>.</li>
+</ul>
+</li>
+<li>Channelled tethers with break distances: Lion's Mana Drain breaks at 1100; Pugna's Life
+    Drain at 900, 1050 and 1200.</li>
+<li>Phoenix's Sun Ray is a 1150-long, 130-radius beam turning about 25 degrees a second, which
+    can fly along its beam.</li>
+<li>Returns:<ul>
+<li>Medusa's Mystic Snake bounces, then returns to her.</li>
+<li>The Timbersaw chakram spins at a point and returns on command or past 2000.</li>
+<li>The Second Chakram follows a curved path and returns.</li>
+</ul>
+</li>
+<li>Luna's Moon Glaive and Chain Frost bounce.</li>
+<li>Earthshaker's Fissure is a line that makes an impassable ridge; fliers ignore it.</li>
+<li><strong>Baldur's Gate 3</strong> (turn-based).</li>
+<li>Projectile actions (Fire Bolt, Fireball, Magic Missile, ranged attacks) follow a line or arc,
+    and need an <strong>unobstructed physical path</strong>; clouds can block it. Target actions need line of
+    sight.</li>
+<li>Lightning Bolt is an instant 30 m line.</li>
+<li>Chain Lightning hits a primary target plus 3 others within 18 m.</li>
+<li>Eldritch Blast has 2 beams at level 5 and 3 at level 10, each with its own attack roll and
+    free to target different creatures.</li>
+<li>Witch Bolt links to a target. While the caster concentrates, an action each turn re-arcs it
+    for 1d12. The spell ends if the caster does not use it, or after 10 turns.</li>
+<li><strong>Surfaces</strong> (40+ kinds) form where effects land and react to elements: water is electrified
+    by lightning; oil and smokepowder ignite.</li>
+</ul>
+<h2 id="3-coverage-table">3. Coverage table<a class="headerlink" href="#3-coverage-table" title="Permanent link">&para;</a></h2>
+<p>Key:</p>
+<ul>
+<li><strong>Ctx:</strong> RT means it only makes sense in real time (travel time, dodging, continuous checks).
+  TB means turn-based only. Both means either.</li>
+<li><strong>Layer:</strong> Sim means it needs sim state, for gameplay and determinism. Pres means the host draws
+  it from data and the sim never reads it.</li>
+<li><strong>Phoenix today:</strong> Covered, Partial (and how), or Missing.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Behaviour</th>
+<th>WC3</th>
+<th>SC2</th>
+<th>LoL</th>
+<th>Dota 2</th>
+<th>BG3</th>
+<th>Phoenix today</th>
+<th>Ctx</th>
+<th>Layer</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Instant hit, no missile</td>
+<td>Instant weapons; Finger of Death</td>
+<td>Damage effect with no missile</td>
+<td>Most point-and-click</td>
+<td>Most nukes</td>
+<td>Target spells</td>
+<td><strong>Covered</strong>: any effect</td>
+<td>Both</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Homing (tracking) missile</td>
+<td>Missile Homing Enabled</td>
+<td>Guidance driver</td>
+<td>Targeted missiles</td>
+<td>Tracking projectile</td>
+<td>Fire Bolt at a creature</td>
+<td><strong>Covered</strong>: <code>MoveToEntity</code> via <code>FollowEntity</code></td>
+<td>RT</td>
+<td>Sim</td>
+<td>It always homes, and turns instantly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Fly to where the target was at launch</td>
+<td>Homing off; Artillery</td>
+<td>Ballistic to a point</td>
+<td>Skillshots</td>
+<td>Linear projectile</td>
+<td>Thrown or lobbed at a point</td>
+<td><strong>Covered</strong>: a point target (<code>launch_target</code> without <code>Entity</code>)</td>
+<td>Both</td>
+<td>Sim</td>
+<td>Artillery is this plus an impact search</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Lobbed or ballistic arc drawn</td>
+<td>Missile Arc</td>
+<td>Ballistic and Parabola drivers</td>
+<td>Lobbed abilities</td>
+<td>Particle-only arcs</td>
+<td>Arcs over obstacles</td>
+<td><strong>Covered (Pres)</strong>: <code>launch.pitch</code>, <code>pitch_rand</code>; drawn by <code>ProjectileSyncSystem</code></td>
+<td>Both</td>
+<td>Pres</td>
+<td>In BG3 the arc decides whether the path is clear: sim (row 30)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Lateral bulge or curve drawn</td>
+<td>—</td>
+<td>Throw band yaw</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Covered (Pres)</strong>: <code>launch.roll</code> turns the arc sideways</td>
+<td>Both</td>
+<td>Pres</td>
+<td>Only a fixed bulge: no wave or corkscrew</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Wave, corkscrew or "drunken" wobble</td>
+<td>—</td>
+<td>Overlays: Wave, Orbit, Revolver</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Missing (Pres)</strong></td>
+<td>RT</td>
+<td>Pres</td>
+<td>A host-only addition (FR-139)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Speed, acceleration, max speed</td>
+<td>Missile Speed</td>
+<td>Speed, Accel, Min/Max</td>
+<td>Missile speed</td>
+<td><code>iMoveSpeed</code>, <code>vAcceleration</code>, <code>fMaxSpeed</code></td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>max_speed</code>, <code>acceleration_time</code></td>
+<td>RT</td>
+<td>Sim</td>
+<td>No min speed or deceleration; none is needed</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Fixed flight time (speed set from the distance)</td>
+<td>Artillery feel</td>
+<td>Ballistic Flight Time</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Missing</strong>: constant speed only, and formulas have no distance function</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-134 <code>flight_time</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Turn rate, limited homing</td>
+<td>—</td>
+<td>Orientation yaw/pitch/roll; Turn Type</td>
+<td>Vel'Koz R turns gradually</td>
+<td>Sun Ray about 25 degrees a second</td>
+<td>—</td>
+<td><strong>Missing</strong>: <code>SteeringComponent.TurnRateMoving</code> and <code>LimitTurn</code> exist, but projectiles never set them</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-134 <code>turn_time</code>; needs a guard against circling the target</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Target lost: fly on to its last spot, or retarget</td>
+<td>Missiles fly on</td>
+<td>Launch Missile Retarget</td>
+<td>—</td>
+<td>Projectile goes on</td>
+<td>—</td>
+<td><strong>Missing</strong>: released with no impact; the fallback in <code>ProjectileState.cpp</code> is commented out</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-135 <code>on_target_lost</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Dodge or disjoint</td>
+<td>—</td>
+<td>—</td>
+<td>Flash dodges skillshots</td>
+<td><code>bDodgeable</code>, <code>ProjectileDodge</code></td>
+<td>—</td>
+<td><strong>Missing</strong></td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-135: an effect that turns homing projectiles at a unit into point projectiles</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Line skillshot that stops at the first unit</td>
+<td>—</td>
+<td>—</td>
+<td>Morgana Q, Ezreal Q</td>
+<td><code>bDeleteOnHit</code></td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>through_target</code> + <code>contact</code> + <code>pierce: 1</code></td>
+<td>RT</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Piercing line (wave)</td>
+<td>Shockwave, Carrion Swarm; Missile (Line); Vorpal Blades</td>
+<td>Lurker spines</td>
+<td>Piercing skillshots</td>
+<td>Linear projectile</td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>through_target</code> + <code>contact</code> (+ <code>pierce</code>)</td>
+<td>RT</td>
+<td>Sim</td>
+<td>Impaler is the worked example</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Widening line or cone</td>
+<td>Carrion Swarm, Breath of Fire style waves</td>
+<td>—</td>
+<td>—</td>
+<td><code>fStartRadius</code> to <code>fEndRadius</code></td>
+<td>Cone spells</td>
+<td><strong>Partial</strong>: an instant cone is an <code>Arc</code> search; a travelling one keeps a fixed radius</td>
+<td>RT (travel)</td>
+<td>Sim</td>
+<td>FR-137 <code>radius_end</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Instant line</td>
+<td>Artillery (Line)</td>
+<td>Hellion/Colossus periodic offsets, period 0</td>
+<td>Lux R after its cast</td>
+<td>—</td>
+<td>Lightning Bolt (30 m line)</td>
+<td><strong>Covered</strong>: a <code>Line</code> search</td>
+<td>Both</td>
+<td>Sim</td>
+<td>Lux's delay is a stage <code>duration</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Splash on impact</td>
+<td>Missile (Splash), Artillery</td>
+<td>Impact search</td>
+<td>Ziggs</td>
+<td>Impact AoE</td>
+<td>Fireball</td>
+<td><strong>Covered</strong>: <code>impact_effect</code> search</td>
+<td>Both</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>17</td>
+<td>Chain or bounce between units</td>
+<td>Chain Lightning, Healing Wave, Moon Glaive (<code>Mbounce</code>, 50% a jump)</td>
+<td>Mutalisk glaive; Launch Missile bounce</td>
+<td>Brand R style</td>
+<td>Moon Glaive, Chain Frost</td>
+<td>Chain Lightning (1 + 3 within 18 m)</td>
+<td><strong>Covered</strong>: <code>EffectBounce</code> (+ <code>hop_from: LastTarget</code> projectiles, <code>wait_for_child</code>, <code>fx_arc</code>, <code>self.jump</code> falloff)</td>
+<td>Both</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>18</td>
+<td>Chain, then return to the caster</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Mystic Snake</td>
+<td>—</td>
+<td><strong>Missing</strong>: <code>EffectBounce</code> has no end hook</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-133 adds <code>final_effect</code></td>
+</tr>
+<tr>
+<td>19</td>
+<td>Ground hops along a bearing</td>
+<td>—</td>
+<td>—</td>
+<td>Ziggs Q (2 hops)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Missing</strong>: no point offset along a bearing</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-136 point offsets</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Return to the caster (boomerang)</td>
+<td>— (triggers only)</td>
+<td>Return Movers (Spine Crawler)</td>
+<td>Ahri Q, Sivir Q</td>
+<td>Timbersaw chakrams, Mystic Snake</td>
+<td>—</td>
+<td><strong>Missing</strong></td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-132. Sivir: resets falloff and lockouts per pass; returns to her spot even if she dies</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Motion phases (out, then home; redirect)</td>
+<td>—</td>
+<td>Up to 5 phases with Outro blends</td>
+<td>Zoe Q redirect</td>
+<td>Second Chakram's curve</td>
+<td>—</td>
+<td><strong>Missing</strong></td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-132's leg list. A player redirect is a new order, not a phase</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Orbit round a unit</td>
+<td>— (triggers)</td>
+<td>Orbit overlay (visual)</td>
+<td>Orbiting orbs</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>movement.orbit</code> (pure fixed point)</td>
+<td>RT</td>
+<td>Sim</td>
+<td>Phoenix goes beyond SC2 here: in SC2 it is visual</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Attached to a unit</td>
+<td>Attachment art</td>
+<td>Attached actors</td>
+<td>Attached missiles</td>
+<td>Attached particles</td>
+<td>—</td>
+<td><strong>Covered</strong>: buff <code>fx</code> for looks; an orbit with <code>angular_speed: 0</code> for a sim body</td>
+<td>Both</td>
+<td>Pres or Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>24</td>
+<td>Multi-target barrage</td>
+<td>Barrage (9 rockets)</td>
+<td>Multi-target weapons</td>
+<td>—</td>
+<td>Split Shot style</td>
+<td>Magic Missile darts, Eldritch Blast beams</td>
+<td><strong>Covered</strong>: <code>EffectSearchArea</code> <code>max_count</code> → a launch per unit; or a staged <code>periodic_effect</code></td>
+<td>Both</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>25</td>
+<td>Fan or spread volley at points</td>
+<td>Fan of Knives (instant)</td>
+<td>Throw band yaw spread</td>
+<td>Volley-style fans</td>
+<td>Fan-shaped linear volleys</td>
+<td>—</td>
+<td><strong>Missing</strong>: <code>count</code> stacks non-orbiting projectiles on one line</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-136 <code>spread</code></td>
+</tr>
+<tr>
+<td>26</td>
+<td>Launch from a socket or attachment</td>
+<td>Launch X/Y/Z, Impact Z</td>
+<td>Launch and impact sites</td>
+<td>—</td>
+<td><code>iSourceAttachment</code></td>
+<td>—</td>
+<td><strong>Covered (Pres)</strong>: <code>launch.socket</code>, <code>launch.offset</code>, <code>impact.socket</code> (#195)</td>
+<td>Both</td>
+<td>Pres</td>
+<td></td>
+</tr>
+<tr>
+<td>27</td>
+<td>Channelled unit-to-unit beam</td>
+<td>Life Drain (breaks at 80), Drain Mana</td>
+<td>Void Ray, Archon, Sentry (beam actor + persistent or channelled weapon)</td>
+<td>Karma W tether</td>
+<td>Mana Drain (1100), Life Drain (900-1200)</td>
+<td>Witch Bolt (per turn)</td>
+<td><strong>Partial</strong>: a renewed buff's <code>fx_tether</code>, the weapon period and a hold buff (TotD); a <code>Channel</code> stage gives the break range</td>
+<td>RT; Witch Bolt TB</td>
+<td>Sim + Pres</td>
+<td>FR-131 makes it one object</td>
+</tr>
+<tr>
+<td>28</td>
+<td>Instant beam flash (one-shot line fx)</td>
+<td>Finger of Death</td>
+<td>Beam on a single hit</td>
+<td>Lux R</td>
+<td>Laser, Finger of Death</td>
+<td>Eldritch Blast</td>
+<td><strong>Partial</strong>: damage is covered; the arc cue is only on bounce jumps, so a 0.1 s tether buff stands in</td>
+<td>Both</td>
+<td>Pres</td>
+<td>FR-138 <code>fx_arc</code> on every effect</td>
+</tr>
+<tr>
+<td>29</td>
+<td>Beam to a point or the ground</td>
+<td>—</td>
+<td>Beam to a point site</td>
+<td>Lux R</td>
+<td>Sun Ray</td>
+<td>—</td>
+<td><strong>Missing</strong>: a tether joins two units</td>
+<td>RT</td>
+<td>Sim + Pres</td>
+<td>FR-131 <code>end: Point</code></td>
+</tr>
+<tr>
+<td>30</td>
+<td>Sweeping beam (turns at a rate)</td>
+<td>—</td>
+<td>Colossus Thermal Lances</td>
+<td>Vel'Koz R</td>
+<td>Sun Ray (about 25 degrees a second)</td>
+<td>—</td>
+<td><strong>Missing</strong></td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-131 <code>end: Sweep</code></td>
+</tr>
+<tr>
+<td>31</td>
+<td>Damage along the beam's segment</td>
+<td>—</td>
+<td>Line effects on a beam</td>
+<td>Vel'Koz R</td>
+<td>Sun Ray, Laser</td>
+<td>—</td>
+<td><strong>Partial</strong>: a <code>Line</code> search each period (Unmaker)</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-131 contact on the segment</td>
+</tr>
+<tr>
+<td>32</td>
+<td>Tether that breaks past a range, outside a channel</td>
+<td>—</td>
+<td>—</td>
+<td>Karma W, Morgana R (payoff if unbroken)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Partial</strong>: break range only within a <code>Channel</code> stage; nothing pays off at the full duration</td>
+<td>RT</td>
+<td>Sim</td>
+<td>FR-131 <code>break_range</code> + <code>expire_effect</code></td>
+</tr>
+<tr>
+<td>33</td>
+<td>Delayed line or strike</td>
+<td>—</td>
+<td>Delayed persistents</td>
+<td>Lux R (1 s)</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Covered</strong>: a stage <code>duration</code>, or an <code>EffectPersistent</code> <code>initial_delay</code></td>
+<td>Both</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>34</td>
+<td>Lasting area where it lands ("surface")</td>
+<td>Flame Strike</td>
+<td>Psi Storm</td>
+<td>Ground zones</td>
+<td>Ground AoEs</td>
+<td>Surfaces (40+, elemental reactions)</td>
+<td><strong>Partial</strong>: <code>EffectPersistent</code> at a point covers the zone; surfaces reacting to each other are game rules</td>
+<td>Both</td>
+<td>Sim</td>
+<td>BG3's reactions need queryable zones; out of scope for projectiles</td>
+</tr>
+<tr>
+<td>35</td>
+<td>Points offset along a line (SC2 periodic offsets)</td>
+<td>—</td>
+<td>Hellion, Colossus (up to 32 offsets)</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td><strong>Partial</strong>: a travelling line = row 13, an instant one = row 15; no offset points</td>
+<td>Both</td>
+<td>Sim</td>
+<td>FR-136 point offsets</td>
+</tr>
+<tr>
+<td>36</td>
+<td>A line that makes terrain</td>
+<td>—</td>
+<td>—</td>
+<td>Wall-making abilities</td>
+<td>Fissure</td>
+<td>—</td>
+<td><strong>Missing</strong></td>
+<td>Both</td>
+<td>Sim (nav)</td>
+<td>A navigation FR (dynamic obstacles), not a projectile one</td>
+</tr>
+<tr>
+<td>37</td>
+<td>Blocked by walls or terrain</td>
+<td>Not blocked</td>
+<td>Clearance avoids the ground</td>
+<td>Ziggs' bomb explodes in terrain</td>
+<td>Mostly not blocked</td>
+<td>Needs an unobstructed path</td>
+<td><strong>Missing</strong>, and projectiles seem to path <em>round</em> walls (verify)</td>
+<td>Both (TB checks when aiming)</td>
+<td>Sim</td>
+<td>FR-135 <code>walls: Ignore|Stop</code></td>
+</tr>
+<tr>
+<td>38</td>
+<td>Missiles blocked by a wall effect</td>
+<td>—</td>
+<td>Interceptors and defence drones</td>
+<td>Yasuo Wind Wall (only missiles that travel)</td>
+<td>—</td>
+<td>Clouds block projectile paths</td>
+<td><strong>Missing</strong>: searches find units only; <code>Projectile.health</code> is unused</td>
+<td>RT</td>
+<td>Sim</td>
+<td>Later FR: projectiles as search targets</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Periodic effect while flying</td>
+<td>—</td>
+<td>Missile periodic effects</td>
+<td>—</td>
+<td>Thinkers on projectiles</td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>periodic_effect</code> with a <code>Self</code> target</td>
+<td>RT</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>40</td>
+<td>Lives without arriving, then ends</td>
+<td>—</td>
+<td>Arrival Test Never</td>
+<td>—</td>
+<td><code>fExpireTime</code></td>
+<td>—</td>
+<td><strong>Covered</strong>: <code>lifetime</code></td>
+<td>RT</td>
+<td>Sim</td>
+<td></td>
+</tr>
+<tr>
+<td>41</td>
+<td>Sustained link re-fired each turn</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Witch Bolt</td>
+<td><strong>Covered (TB form)</strong>: a buff the caster re-applies; Phoenix has no turn concept</td>
+<td>TB</td>
+<td>Sim</td>
+<td>Only for a turn-based host</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-proposed-frs-ranked">4. Proposed FRs, ranked<a class="headerlink" href="#4-proposed-frs-ranked" title="Permanent link">&para;</a></h2>
+<p>Each is the narrowest general mechanism the evidence supports. Phoenix vocabulary: fields go on
+existing types where they fit; no new top-level systems.</p>
+<h3 id="fr-131-lead-beam-movement-mode-movementbeam">FR-131 (lead): beam movement mode, <code>movement.beam</code><a class="headerlink" href="#fr-131-lead-beam-movement-mode-movementbeam" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong></p>
+<ul>
+<li>TotD: Withering Gaze and the Unmaker, which become one record each; FR-112's hold folds in; the
+  "beam to a moving point" the doc lists as missing.</li>
+<li>WC3: Life Drain, Drain Mana.</li>
+<li>SC2: Void Ray, Sentry, Archon beams; Colossus sweep.</li>
+<li>LoL: Vel'Koz R, Karma W, Morgana R.</li>
+<li>Dota: Mana Drain, Life Drain, Sun Ray, Laser.</li>
+<li>PhoenixRTS2: any caster.</li>
+</ul>
+<p><strong>Data:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Beam"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Projectile"</span><span class="p">,</span><span class="w"> </span><span class="nt">"lifetime"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"movement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"beam"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"end"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Target"</span><span class="p">,</span><span class="w">              </span><span class="c1">// Target | Point | Sweep</span>
+<span class="w">      </span><span class="nt">"length"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// Point/Sweep: reach from the anchor; 0 = to the point</span>
+<span class="w">      </span><span class="nt">"break_range"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">            </span><span class="c1">// ends (no impact) when the far end is farther than this; 0 = never</span>
+<span class="w">      </span><span class="nt">"sweep"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"angular_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="p">,</span><span class="w"> </span><span class="nt">"arc"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"turn_time"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"expire_effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">          </span><span class="c1">// runs when lifetime runs out unbroken (Karma W, Morgana R)</span>
+<span class="w">      </span><span class="nt">"break_effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">            </span><span class="c1">// runs when it breaks: range, target death, channel cut</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"contact"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Hit"</span><span class="p">,</span><span class="w"> </span><span class="nt">"filter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"alliance"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Enemy"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"rehit"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Launch"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"EffectLaunchProjectile"</span><span class="p">,</span><span class="w"> </span><span class="nt">"projectile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Beam"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Channeling"</span><span class="p">,</span><span class="w"> </span><span class="nt">"periodic_effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"WitheringGaze_Tick"</span><span class="p">,</span><span class="w"> </span><span class="nt">"periodic_time"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Sim behaviour:</strong></p>
+<ul>
+<li><em>Anchor and far end.</em> The anchor is the launch's source unit, read each tick. The far end is
+  one of three things:</li>
+<li><code>Target</code>: the target unit's position.</li>
+<li><code>Point</code>: the launch's point, clamped to <code>length</code>.</li>
+<li><code>Sweep</code>: the anchor plus <code>length</code> along an angle. The angle starts on the bearing to the
+    target and then either:<ul>
+<li>turns toward the target or point at no more than <code>turn_time</code> per 180 degrees (Sun Ray,
+  Vel'Koz following a unit); or</li>
+<li>turns at <code>angular_speed</code> through <code>arc</code> degrees and ends there (Colossus).</li>
+</ul>
+</li>
+<li><em>Movement.</em> The projectile entity sits at the far end. It has no <code>SteeringComponent</code>, like an
+  orbit, and no path, and it is placed each tick by a pure function of the anchor, the target and
+  the elapsed time. Sweep reuses <code>GetOrbitAngle</code>'s wrapped fixed-point degrees.</li>
+<li><em>Contact.</em> Contact tests the segment, not a circle: one <code>EffectSearch::FindUnits</code> with
+  <code>Shape = Line</code>, <code>Origin</code> = anchor, <code>Facing</code> = bearing, <code>Length</code> = |end - anchor| and
+  <code>Width</code> = 2 x <code>movement.radius</code>. Existing lockouts, <code>rehit</code>, <code>pierce</code> and <code>filter</code> apply
+  unchanged. <code>contact.effect</code> aimed at the unit gives damage per unit along the beam.</li>
+<li><em>Damage.</em> The launch's existing <code>periodic_effect</code>/<code>periodic_time</code> gives a per-tick hit on the
+  target alone (the Gaze). For a target-ended beam, a periodic effect aimed at its target is the
+  held-target hit, so FR-112's hold buff and tag are not needed.</li>
+<li><em>Ending.</em> It ends without an impact when any of these happens:</li>
+<li>its lifetime runs out (<code>expire_effect</code> runs);</li>
+<li>its source dies or goes;</li>
+<li>an <code>end: Target</code> target dies or goes;</li>
+<li>the far end passes <code>break_range</code>;</li>
+<li>the launch's scope stops channeling, with <code>Channeling</code> (FR-1a);</li>
+<li><code>pierce</code> is used up, which lands its impact on the far end.</li>
+</ul>
+<p>In every case but the lifetime, <code>break_effect</code> runs.
+- <em>Tick rate.</em> It updates every tick (<code>EveryTick</code>), as orbits do.</p>
+<p><strong>FR-1a, folded in: channelled projectiles.</strong> Wire up the existing, unread
+<code>EffectLaunchProjectile.flags: Channeling</code>. Every projectile of such a launch, of any movement
+mode, ends with no impact when the launch's effect scope stops channeling. This mirrors
+<code>EffectPersistent</code>'s <code>Channeled</code> check in <code>EffectPersistentHandler.cpp</code>. Timbersaw's spinning
+chakram is an orbit or a point projectile that is channelled.</p>
+<p><strong>Host glue:</strong></p>
+<ul>
+<li><strong>The sim exposes the beam.</strong> <code>FeatureProjectiles::IsBeam</code> and <code>GetBeamEnds(world, id)</code>
+  (anchor, end). Better, the anchor and end go in a POD component the glue maps, so no per-tick
+  native call per beam is needed.</li>
+<li><strong><code>ProjectileSyncSystem</code> draws it.</strong> A beam branch places the actor at the caster's
+  <code>launch.socket</code> (plus offset), aims it at the far end (the target's <code>impact.socket</code>, or the sim
+  end plus <code>impact.offset</code> height), and sets its length.</li>
+<li><strong>The stretching is mechanism.</strong> The glue scales the actor root's local z to the length, or
+  hands the length to a <code>LineRenderer</code> the prefab owns. The look (material, jag, pulse) stays in
+  the game's prefab, as TotD's <code>FxCatalogBuilder</code> <code>Tether</code> spec does today.</li>
+<li><strong>Cues.</strong> Launch and impact cues stay as they are. The beam needs no tether cue, because it is
+  an entity the glue already tracks.</li>
+</ul>
+<p><strong>Determinism:</strong></p>
+<ul>
+<li>Every quantity is fixed point and recomputed from state each tick. Sweep is a pure function of
+  elapsed time; <code>turn_time</code> sweeps store one <code>Angle</code> per beam, in the component.</li>
+<li>The segment search is the existing ordered <code>Line</code> search (nearest from origin, then entity id).</li>
+<li>Break-range compares use squared fixed-point distances.</li>
+<li>No host data feeds back: sockets stay presentation, so the sim's anchor is the source's ground
+  point.</li>
+</ul>
+<p><strong>Cost:</strong> one component, 16 to 24 bytes, on beams only.</p>
+<p><strong>What it replaces:</strong> for TotD, the renewed tether buff, the 0.25 s weapon-period plumbing and the
+hold buff, switch and tag. Buff <code>fx_tether</code> stays for status links that are not weapons (Spirit
+Link style).</p>
+<h3 id="fr-132-path-legs-return-to-the-caster-and-simple-phases-movementlegs">FR-132: path legs: return to the caster, and simple phases (<code>movement.legs</code>)<a class="headerlink" href="#fr-132-path-legs-return-to-the-caster-and-simple-phases-movementlegs" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong></p>
+<ul>
+<li>LoL: Ahri Q, Sivir Q.</li>
+<li>Dota: the Timbersaw chakrams, Mystic Snake (with FR-133).</li>
+<li>SC2: Return Movers, and sequenced phases (out, then home).</li>
+<li>TotD: any boomerang or "glaive" weapon (Rib Volley, Thornwheel, if they come back).</li>
+</ul>
+<p><strong>Data:</strong> an ordered list that replaces the single implicit leg.</p>
+<div class="highlight"><pre><span></span><code><span class="nt">"movement"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w"> </span><span class="nt">"radius"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span><span class="w"> </span><span class="nt">"through_target"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"legs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Target"</span><span class="w"> </span><span class="p">},</span><span class="w">                                   </span><span class="c1">// the existing leg (through_target honoured)</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"to"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Source"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span><span class="w"> </span><span class="nt">"contact_effect"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AhriQ_TrueDamage"</span><span class="p">,</span><span class="w"> </span><span class="nt">"reset_contacts"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p><strong>Fields of a leg:</strong></p>
+<ul>
+<li><code>to</code>: <code>Target</code>, <code>Point</code>, <code>Source</code> (the caster's current position), or <code>Forward</code> (<code>distance</code>
+  along the current heading: SC2 Throw, a sideways kick before homing).</li>
+<li><code>max_speed</code>, <code>acceleration_time</code> and <code>turn_time</code> (FR-134) override the movement's for that leg.</li>
+<li><code>contact_effect</code> overrides the contact effect for that leg.</li>
+<li><code>reset_contacts</code> clears lockouts and pierce at the turn (Sivir: hit once per pass).</li>
+</ul>
+<p>A leg with <code>to: Source</code> whose source is gone flies to the source's last position.</p>
+<p><strong>Sim behaviour:</strong></p>
+<ul>
+<li><code>ProjectileState</code> gains a leg index. When a leg arrives, the next one enters instead of
+  <code>Impact</code>. Only the last leg lands the impact, aimed at whatever the last leg reached (the
+  caster, for a return).</li>
+<li>Each leg reuses <code>MoveToEntity</code> or <code>MoveToLocation</code>. <code>Forward</code> is a <code>MoveToLocation</code> to a point
+  computed at the turn.</li>
+<li>The leg index and the turn point go in the task state, which fits a task slot (there is a
+  <code>static_assert</code>).</li>
+</ul>
+<p><strong>Host glue:</strong></p>
+<ul>
+<li>The arc must be drawn per leg. The sim exposes <code>GetLegStart</code>/<code>GetLegTarget</code> (the turn point and
+  the leg's target entity or point), and <code>ProjectileSyncSystem</code> restarts its chord and <code>t</code> at each
+  leg. Today <code>t</code> is measured from the launch point, so it would run backwards on the return.</li>
+<li>Arc pitch applies per leg.</li>
+</ul>
+<p><strong>Determinism:</strong> these are ordinary steering legs, and the turn happens on a tick boundary in the
+task.</p>
+<p><strong>Out of scope:</strong> SC2's blends between phases, which are presentation. A player redirect mid-flight
+(Zoe) is an order, not data.</p>
+<h3 id="fr-133-effectbouncefinal_effect">FR-133: <code>EffectBounce.final_effect</code><a class="headerlink" href="#fr-133-effectbouncefinal_effect" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong> Mystic Snake (bounce, then return with the mana), and any "last jump" payoff (the
+chain explodes at its end).</p>
+<p><strong>Data:</strong> <code>"final_effect": "MysticSnake_Return"</code>. It runs once when the chain ends, for any
+reason: out of bounces, no one in reach, or <code>max_wait</code>. It is aimed from the last unit hit at
+the bounce's source, under the bounce's node. With <code>hop_from: LastTarget</code>, its source point is the
+last unit, so an <code>EffectLaunchProjectile</code> there flies back to the caster.</p>
+<p><strong>Sim:</strong> one effect execution at the end of <code>EffectBounceHandler</code>'s task. Formulas see <code>self.jump</code>
+as the count reached.</p>
+<p><strong>Host:</strong> none.</p>
+<p><strong>Determinism:</strong> trivial.</p>
+<h3 id="fr-134-homing-tuning-movementturn_time-and-movementflight_time">FR-134: homing tuning: <code>movement.turn_time</code> and <code>movement.flight_time</code><a class="headerlink" href="#fr-134-homing-tuning-movementturn_time-and-movementflight_time" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong></p>
+<ul>
+<li>SC2: Guidance's Orientation, Ballistic's Flight Time.</li>
+<li>Dota: Sun Ray's turn rate (through FR-131).</li>
+<li>LoL: Vel'Koz.</li>
+<li>TotD: Marrow Mortar. Its "72-degree lob at 10 m/s" would land at a fixed time whatever the range,
+  which makes it predictable against a crowd.</li>
+</ul>
+<p><strong>Data:</strong></p>
+<ul>
+<li><code>turn_time</code> (Time): seconds to turn 180 degrees. 0 is instant, as today.</li>
+<li><code>flight_time</code> (Time): when above 0, <code>max_speed</code> is set at spawn to the launch-to-target distance
+  divided by <code>flight_time</code>, and acceleration is ignored.</li>
+</ul>
+<p><strong>Sim:</strong></p>
+<ul>
+<li><code>turn_time</code> sets <code>SteeringComponent.TurnRateMoving</code>, which <code>SteeringSystem::LimitTurn</code> already
+  honours. A missile that turns slowly can circle a target it cannot close on. Guard it: once it is
+  inside <code>max_speed x turn_time / pi</code>, it seeks directly (SC2's "Actual" tracking), or the arrival
+  threshold grows with the turn radius.</li>
+<li><code>flight_time</code> is a spawn-time computation in fixed point.</li>
+</ul>
+<p><strong>Host:</strong> none. The arc still reads <code>t</code> by distance. With a turn rate the ground path curves, so a
+host could prefer <code>t</code> = elapsed / expected.</p>
+<p><strong>Determinism:</strong> steering is already deterministic. <code>flight_time</code> divides fixed point once, at
+spawn.</p>
+<h3 id="fr-135-target-loss-disjoint-and-walls-movementon_target_lost-movementwalls-effectdisjoint">FR-135: target loss, disjoint and walls: <code>movement.on_target_lost</code>, <code>movement.walls</code>, <code>EffectDisjoint</code><a class="headerlink" href="#fr-135-target-loss-disjoint-and-walls-movementon_target_lost-movementwalls-effectdisjoint" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong></p>
+<ul>
+<li>WC3 and SC2 behaviour (fly on to the spot, or retarget), Dota dodge and disjoint, BG3
+  obstruction, LoL Ziggs (explodes in terrain).</li>
+<li>Phoenix's own correctness: projectiles should not path round walls.</li>
+</ul>
+<p><strong>Data:</strong></p>
+<ul>
+<li><code>on_target_lost</code>: <code>End</code> (today's behaviour) or <code>LastPosition</code> (fly on to the target's last
+  known point and land there on the ground). SC2's Retarget can be done later: <code>Retarget</code> with a
+  <code>retarget_filter</code> and a <code>retarget_range</code>.</li>
+<li><code>walls</code>: <code>Ignore</code> (the default: fly straight, no path planning) or <code>Stop</code> (end at the first
+  non-walkable cell, landing its impact on the point).</li>
+<li><code>EffectDisjoint</code>: a new building block. It turns every homing projectile aimed at its target
+  unit into a point projectile at the unit's current position, but only those whose data has
+  <code>"dodgeable": true</code> on the movement (Dota's <code>bDodgeable</code>).</li>
+</ul>
+<p><strong>Sim:</strong></p>
+<ul>
+<li><code>LastPosition</code> re-enters <code>MoveToLocation(LastKnownPosition)</code> (the commented-out code) with
+  <code>ImpactOnPoint</code> set.</li>
+<li><code>Ignore</code> sets a steering flag that skips <code>PathPlanTask</code> for the projectile and steers straight
+  at the goal. The steering module needs that flag, "Direct". Today <code>FollowEntity</code> and
+  <code>MoveToLocation</code> always call <code>ResetPath(needsPath = true)</code>.</li>
+<li><code>Stop</code> tests the nav provider's <code>IsWalkable</code> (or <code>IsLineClear</code> from the last position) each
+  update.</li>
+<li><code>EffectDisjoint</code> scans the projectiles whose <code>TargetEntity</code> is the unit. That is a linear scan
+  of projectiles, or a small index if it shows in profiles.</li>
+</ul>
+<p><strong>Host:</strong> a point-landing projectile is already drawn to <code>TargetGroundPos</code>. The host must re-read
+the target point after a disjoint: expose it on the component, which the glue reads once, so it
+needs a "changed" stamp.</p>
+<p><strong>Determinism:</strong> all in tick order; the nav queries are already deterministic.</p>
+<h3 id="fr-136-volley-shape-and-point-offsets-effectlaunchprojectilespread-and-effecttargetoffset">FR-136: volley shape and point offsets: <code>EffectLaunchProjectile.spread</code> and <code>EffectTarget.offset</code><a class="headerlink" href="#fr-136-volley-shape-and-point-offsets-effectlaunchprojectilespread-and-effecttargetoffset" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong></p>
+<ul>
+<li>Fans: LoL volley-style fans, Dota fan-shaped linear volleys, SC2 Throw band yaw, WC3 Fan of
+  Knives style.</li>
+<li>Ziggs' hops (impact launches the next bomb <code>offset</code> forward).</li>
+<li>SC2 periodic offsets (Hellion, Colossus lines of points, Lurker-style).</li>
+<li>TotD's barrage weapons, when they should fan rather than stack.</li>
+</ul>
+<p><strong>Data:</strong></p>
+<ul>
+<li><code>spread</code> (Degrees) on <code>EffectLaunchProjectile</code>: the N non-orbiting projectiles are spread evenly
+  across <code>spread</code> degrees about the aim. Each aims at a point at the same distance, or with
+  <code>through_target</code>, at <code>range_max</code> along its own bearing. This is the non-orbit twin of the
+  orbit's even phase.</li>
+<li><code>offset</code> on <code>EffectTarget</code>: <code>{ "forward": d, "right": d }</code> moves the effect's target point along
+  and across the bearing from its source to its target. Formulas read <code>self.jump</code> and, if added,
+  a persistent's <code>self.period</code>, so <code>"forward": "=1.5 * self.period"</code> makes SC2's line of offsets
+  from one <code>EffectPersistent</code>.</li>
+</ul>
+<p><strong>Sim:</strong> spawn-time vector math in fixed point. <code>offset</code> is applied where <code>EffectTarget</code> is
+resolved.</p>
+<p><strong>Host:</strong> none. The fanned projectiles are ordinary point projectiles.</p>
+<p><strong>Determinism:</strong> rotation uses the existing fixed-point <code>Vec2::Rotate</code> and <code>FromPolar</code>.</p>
+<h3 id="fr-137-widening-contact-radius-movementradius_end">FR-137: widening contact radius, <code>movement.radius_end</code><a class="headerlink" href="#fr-137-widening-contact-radius-movementradius_end" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong> Dota's <code>fStartRadius</code>/<code>fEndRadius</code> (Breathe Fire-style cones); WC3's widening
+waves.</p>
+<p><strong>Data:</strong> <code>radius_end</code> (Distance). The contact radius grows linearly from <code>radius</code> to <code>radius_end</code>
+over the leg's length: <code>through_target</code> to <code>range_max</code>.</p>
+<p><strong>Sim:</strong> <code>UpdateContacts</code> reads the radius from the distance travelled. The component already holds
+<code>Radius</code>, plus the launch position.</p>
+<p><strong>Host:</strong> an actor scale curve, optional.</p>
+<p><strong>Determinism:</strong> fixed-point lerp.</p>
+<h3 id="fr-138-a-one-shot-arc-fx-on-every-effect-effectfx_arc">FR-138: a one-shot arc fx on every effect: <code>Effect.fx_arc</code><a class="headerlink" href="#fr-138-a-one-shot-arc-fx-on-every-effect-effectfx_arc" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong> the instant beams Finger of Death (WC3, Dota), Tinker's Laser, Lux R, Eldritch
+Blast's beams (BG3), Lightning Bolt, and a one-tick Sentry-style zap. Today these need a 0.1 s
+tether buff or a fast projectile.</p>
+<p><strong>Data:</strong> move <code>fx_arc</code> from <code>EffectBounce</code> to the base <code>Effect</code>. Each run writes an <code>Arc</code> cue
+from its source (<code>fx_socket</code>) to its target (<code>fx_target_socket</code>). <code>EffectBounce</code> keeps its
+per-jump meaning.</p>
+<p><strong>Sim:</strong> one cue write. The cue ring exists already, and cues are presentation that the sim never
+reads.</p>
+<p><strong>Host:</strong> already plays <code>Arc</code> cues.</p>
+<p><strong>Determinism:</strong> cues are hashed with the world but read by nothing.</p>
+<h3 id="fr-139-host-only-low-path-wobble-in-the-arc-draw">FR-139 (host-only, low): path wobble in the arc draw<a class="headerlink" href="#fr-139-host-only-low-path-wobble-in-the-arc-draw" title="Permanent link">&para;</a></h3>
+<p><strong>Wanted by:</strong> SC2's Wave, Orbit and Revolver overlays, for presentation; TotD's tumbling shards
+and swarms.</p>
+<p><strong>Data:</strong> on <code>ProjectileLaunch</code>, <code>wave { amplitude, wavelength, axis: Up|Side, polarity:
+Random|Alternating }</code>. <code>polarity</code> is rolled on the host like <code>pitch_rand</code>.</p>
+<p><strong>Sim:</strong> nothing. It is presentation, like pitch and roll, and the sim never reads it.</p>
+<p><strong>Host:</strong> <code>ProjectileSyncSystem.UpdateArc</code> adds <code>amplitude x sin(2 pi x traveled / wavelength)</code>
+along the chosen axis.</p>
+<p><strong>Determinism:</strong> none involved.</p>
+<h3 id="not-proposed-or-later">Not proposed (or later)<a class="headerlink" href="#not-proposed-or-later" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Terrain-making lines (Fissure):</strong> belong to the navigation module (dynamic obstacles).</li>
+<li><strong>Projectile-blocking walls (Wind Wall), and projectiles with health
+  (<code>Projectile.health</code> is dead data):</strong> a later FR. It would let searches find projectiles (a
+  <code>TargetFilter</code> kind), so a wall or a point-defence unit can end them. Either remove <code>health</code> or
+  make it mean this.</li>
+<li><strong>BG3 surface reactions:</strong> game rules over persistent zones, not projectile motion.</li>
+<li><strong>SC2 motion blends, gravity and clearance:</strong> presentation over a 2D sim. Pitch and roll already
+  carry what the host needs.</li>
+</ul>
+<h2 id="5-existing-phoenix-features-that-make-a-mode-unnecessary">5. Existing Phoenix features that make a mode unnecessary<a class="headerlink" href="#5-existing-phoenix-features-that-make-a-mode-unnecessary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Would-be mode</th>
+<th>Already done by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Missile (Line)", wave, piercing skillshot</td>
+<td><code>through_target</code> + <code>contact</code> + <code>pierce</code> (Impaler)</td>
+</tr>
+<tr>
+<td>Stop at first hit</td>
+<td><code>pierce: 1</code></td>
+</tr>
+<tr>
+<td>Artillery / splash</td>
+<td>point target + <code>impact_effect</code> search; arc is <code>launch.pitch</code></td>
+</tr>
+<tr>
+<td>Chain / bounce (Chain Lightning, Moon Glaive, Healing Wave, Chain Frost, BG3 Chain Lightning)</td>
+<td><code>EffectBounce</code>, <code>hop_from: LastTarget</code>, <code>wait_for_child</code>, <code>fx_arc</code>, <code>self.jump</code></td>
+</tr>
+<tr>
+<td>Barrage at several targets</td>
+<td><code>EffectSearchArea</code> <code>max_count</code> → launch per unit</td>
+</tr>
+<tr>
+<td>Orbit / circling blades</td>
+<td><code>movement.orbit</code>, with <code>count</code> spreading phases</td>
+</tr>
+<tr>
+<td>Delayed line beam (Lux R)</td>
+<td>stage <code>duration</code> → <code>Line</code> search</td>
+</tr>
+<tr>
+<td>Instant cone</td>
+<td><code>Arc</code> search</td>
+</tr>
+<tr>
+<td>Break-range channel</td>
+<td><code>Channel</code> stage (<code>range + range_slop</code>, target death)</td>
+</tr>
+<tr>
+<td>Damage over a held target that ramps</td>
+<td>a stacking buff counter (TotD's Wither)</td>
+</tr>
+<tr>
+<td>Lateral arc bulge</td>
+<td><code>launch.roll</code> (presentation)</td>
+</tr>
+<tr>
+<td>Launch from a weapon or attachment</td>
+<td><code>launch.socket</code>/<code>offset</code>, <code>impact.socket</code></td>
+</tr>
+<tr>
+<td>Expire in place / no-arrival missile</td>
+<td><code>lifetime</code></td>
+</tr>
+<tr>
+<td>Zones where things land</td>
+<td><code>EffectPersistent</code> at the point (<code>fx_loop</code>)</td>
+</tr>
+<tr>
+<td>Lasting status link (Spirit Link, Witch Bolt as a turn-based link)</td>
+<td>buff <code>fx_tether</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="ranking">Ranking<a class="headerlink" href="#ranking" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>FR</th>
+<th>Why this order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>FR-131</strong> beam mode (with <strong>FR-1a</strong> channelled projectiles)</td>
+<td>The CEO's lead. Every game has channelled or sweeping beams. It collapses TotD's six-record beam to two, and settles FR-112 for beams. It reuses <code>Line</code> search and orbit math.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>FR-135</strong> target loss, disjoint, walls</td>
+<td>Correctness: projectiles that vanish when the target dies, and (if confirmed) path round walls, affect every ranged unit.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>FR-132</strong> legs (return-to-caster first)</td>
+<td>Boomerangs are a staple in LoL and Dota, and a natural next TotD weapon. Phases ride on the same state.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>FR-134</strong> <code>turn_time</code> / <code>flight_time</code></td>
+<td>Small. Steering already has the turn limiter. Sweep turn rate in FR-131 shares the code.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>FR-138</strong> <code>fx_arc</code> on every effect</td>
+<td>Tiny. Removes the tether-buff workaround for instant beams.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>FR-136</strong> <code>spread</code> + <code>EffectTarget.offset</code></td>
+<td>Fans, Ziggs and SC2 offsets. Small spawn-time math.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>FR-133</strong> <code>EffectBounce.final_effect</code></td>
+<td>Tiny, but few users (Mystic Snake).</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>FR-137</strong> <code>radius_end</code></td>
+<td>Tiny, niche.</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>FR-139</strong> host wobble</td>
+<td>Presentation polish only.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
+<p><strong>Warcraft III</strong></p>
+<ul>
+<li><a href="https://www.hiveworkshop.com/threads/projectile-missile-tutorial.254856/">Hive Workshop: Projectile &amp; Missile Tutorial</a>: Missile Art, Arc, Speed and Homing Enabled; launch and impact points; weapon types.</li>
+<li><a href="http://classic.battle.net/war3/nightelf/units/huntress.shtml">Battle.net classic: Huntress</a>: Mbounce, 50% loss per bounce, Moon Glaive.</li>
+<li><a href="http://classic.battle.net/war3/nightelf/units/glaivethrower.shtml">Battle.net classic: Glaive Thrower</a>: Vorpal Blades strike through to those behind.</li>
+<li><a href="http://classic.battle.net/war3/human/units/siegeengine.shtml">Battle.net classic: Siege Engine</a>: Barrage, 9 rockets.</li>
+<li><a href="http://classic.battle.net/war3/undead/units/dreadlord.shtml">Battle.net classic: Dreadlord</a> (Carrion Swarm) and <a href="http://classic.battle.net/war3/orc/units/taurenchieftain.shtml">Tauren Chieftain</a> (Shockwave: "damage to land units in a line").</li>
+<li><a href="http://classic.battle.net/war3/neutral/darkranger.shtml">Battle.net classic: Dark Ranger</a>: Life Drain, range 50, break distance 80.</li>
+<li><a href="https://www.hiveworkshop.com/threads/how-to-customise-lightning-effects.203171/">Hive Workshop: How to customise lightning effects</a> and <a href="https://www.hiveworkshop.com/threads/lightning.287741">vJASS Lightning</a>: <code>Art - Lightning Effects</code> and its lightning types.</li>
+<li><a href="https://www.thehelper.net/threads/weapon-type-and-attack-type.111709/">The Helper: weapon type and attack type</a>: weapon type definitions.</li>
+</ul>
+<p><strong>StarCraft II</strong></p>
+<ul>
+<li><a href="https://s2editor-guides.readthedocs.io/Classic_Tutorials/04_Misc/missile-movers/">S2 Editor Guides: Missile Movers</a> (mirrored at <a href="https://github.com/SC2Mapster/blizzard-tutorials/blob/master/docs/Classic_Tutorials/04_Misc/missile-movers.md">SC2Mapster/blizzard-tutorials</a>): 5 phases, 4 drivers, overlays, Outro, Tracking, Arrival Test, Retarget, Return Movers.</li>
+<li><a href="https://sc2mapster.wiki.gg/wiki/Data/Movers/Missile">SC2Mapster wiki: Missile mover</a> and <a href="https://sc2mapster.wiki.gg/wiki/Data/Movers">Movers</a>: driver descriptions and fields; mover types Avoid, Flock, Missile and Null.</li>
+<li><a href="https://sc2mapster.wiki.gg/wiki/Data/Actors/Beam_(Simple)">SC2Mapster wiki: Beam (Simple)</a>: launch and impact location; host, launch and impact subjects.</li>
+<li><a href="https://www.sc2mapster.com/forums/development/miscellaneous-development/171832-solved-data-creating-a-permenent-beam">SC2Mapster forum: creating a permanent beam</a>: a beam tied to a persistent's start and stop.</li>
+<li><a href="https://www.sc2mapster.com/forums/resources/tutorials/179695-data-persistent-effects">SC2Mapster tutorial: Persistent Effects</a> (via search excerpt; the page now redirects): periodic offsets, Hellion and Colossus lines, 32 offsets.</li>
+<li><a href="https://s2editor-guides.readthedocs.io/New_Tutorials/04_Data_Editor/060_Actors/">S2 Editor Guides: Actors</a>: actors are look and sound; other catalogs are gameplay.</li>
+</ul>
+<p><strong>League of Legends</strong></p>
+<ul>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Ahri/Orb_of_Deception">LoL Wiki: Orb of Deception data</a>: returns, true damage back.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Sivir/Boomerang_Blade">LoL Wiki: Boomerang Blade data</a>: returns to Sivir even if she dies; falloff reset; once per pass.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Ziggs/Bouncing_Bomb">LoL Wiki: Bouncing Bomb data</a>: two hops, explodes in terrain.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Zoe/Paddle_Star!">LoL Wiki: Paddle Star! data</a>: redirect.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Lux/Final_Spark">LoL Wiki: Final Spark data</a>: 1 s cast, 3400 x 200 instant line.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Template:Data_Vel%27Koz/Life_Form_Disintegration_Ray">LoL Wiki: Life Form Disintegration Ray</a> and <a href="https://wiki.leagueoflegends.com/en-us/Vel'Koz">Vel'Koz</a>: direction updates gradually; 2.6 s channel.</li>
+<li><a href="https://wiki.leagueoflegends.com/en-us/Karma">LoL Wiki: Karma</a> (Focused Resolve tether, 2 s, root) and <a href="https://wiki.leagueoflegends.com/en-us/Soul_Shackles">Soul Shackles</a> (3 s tether, stun).</li>
+<li><a href="https://devtrackers.gg/leagueoflegends/p/2237b925-which-ability-does-yasuo-windwall-blocking-doesn-t-make-sense">Riot dev tracker: Wind Wall blocking</a> and <a href="https://orbispatches.com/gaming-faq/does-yasuo-windwall-block-lux-ult-1">Does Wind Wall block Lux ult?</a>: only travelling missiles.</li>
+</ul>
+<p><strong>Dota 2</strong></p>
+<ul>
+<li><a href="https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/ProjectileManager.CreateLinearProjectile">Valve Developer Wiki: CreateLinearProjectile</a>, <a href="https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/ProjectileManager.CreateTrackingProjectile">CreateTrackingProjectile</a> and <a href="https://developer.valvesoftware.com/wiki/Dota_2_Workshop_Tools/Scripting/API/ProjectileManager.ProjectileDodge">ProjectileDodge</a>: field lists via search excerpt; the pages return 403 to fetches.</li>
+<li><a href="https://liquipedia.net/dota2/Phoenix">Liquipedia: Phoenix</a> and <a href="https://www.gosugamers.net/dota2/features/37748-the-secrets-of-phoenix">GosuGamers: The secrets of Phoenix</a>: Sun Ray length 1150, radius 130, about 25 to 30 degrees a second.</li>
+<li><a href="https://liquipedia.net/dota2game/Medusa">Liquipedia: Medusa</a>: Mystic Snake returns to Medusa.</li>
+<li><a href="https://strategywiki.org/wiki/Dota_2/Rizzrak_the_Timbersaw">StrategyWiki: Timbersaw</a> and <a href="https://dota2.fandom.com/wiki/Second_Chakram">Dota 2 Wiki: Second Chakram</a>: Chakram returns past 2000 or on command; the second follows a curved path and returns.</li>
+<li><a href="https://strategywiki.org/wiki/Dota_2/Lion_the_Demon_Witch">StrategyWiki: Lion</a> and <a href="https://dota2.fandom.com/wiki/Lion/Changelogs">Lion changelogs</a> (Mana Drain break 1100), and <a href="https://www.dotafire.com/dota-2/guide/how-to-s-u-c-c-with-pugna-25756">DotaFire Pugna guide</a> (Life Drain break 900, 1050, 1200): via search excerpts.</li>
+<li><a href="https://liquipedia.net/dota2/Fissure">Liquipedia: Fissure</a>: impassable ridge.</li>
+</ul>
+<p><strong>Baldur's Gate 3</strong></p>
+<ul>
+<li><a href="https://bg3.wiki/wiki/Sight_mechanics">bg3.wiki: Sight mechanics</a>: projectile actions need an unobstructed path; clouds block it.</li>
+<li><a href="https://bg3.wiki/wiki/Eldritch_Blast">bg3.wiki: Eldritch Blast</a>: 2 and 3 beams, a separate roll each, different targets.</li>
+<li><a href="https://bg3.wiki/wiki/Witch_Bolt">bg3.wiki: Witch Bolt</a>: re-activate each turn; ends if unused.</li>
+<li><a href="https://bg3.wiki/wiki/Chain_Lightning">bg3.wiki: Chain Lightning</a>: 1 + 3 within 18 m.</li>
+<li><a href="https://bg3.wiki/wiki/Lightning_Bolt">bg3.wiki: Lightning Bolt</a>: 30 m line.</li>
+<li><a href="https://bg3.wiki/wiki/Surfaces">bg3.wiki: Surfaces</a>: 40+ surfaces and element reactions.</li>
+</ul>
+<p><strong>Phoenix and Tower of the Dead (read at origin/main)</strong></p>
+<ul>
+<li><code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Projectiles/*.json</code>, <code>Types/Effects/{EffectLaunchProjectile,EffectBounce,EffectPersistent,EffectSearchArea,Effect,EffectTarget}.json</code>, <code>Types/Buffs/Buff.json</code>, <code>Types/Abilities/AbilityStage.json</code></li>
+<li><code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Projectiles/{FeatureProjectile.cpp,.h,ProjectileState.cpp,ProjectileTask.cpp,*Component.h}</code>, <code>Effects/EffectLaunchProjectileHandler.cpp</code>, <code>Effects/EffectSearch.h</code>, <code>Abilities/States/CommonAbilityStates.cpp</code></li>
+<li><code>modules/Phoenix.Steering/Phoenix.Steering.Sim/{SteeringComponent.h,SteeringSystem.cpp,FeatureSteering.cpp}</code>: <code>TurnRateMoving</code>, <code>LimitTurn</code>, <code>ResetPath</code>, <code>PathPlanTask</code>.</li>
+<li><code>modules/Phoenix.RTS/Phoenix.RTS.Unity/ProjectileSyncSystem.cs</code></li>
+<li><code>docs/sim/abilities-and-effects.md</code> (Projectiles, Orbits, Contact, Fx, The cue ring)</li>
+<li>TowerOfTheDead <code>docs/design/ossuary-arsenal.md</code>: "How a beam is built", the FR-71/74/77 table, and the 0.2.14 weapon feel.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../call-for-help/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Call for Help">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Call for Help
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../weapons-and-auto-fire/" class="md-footer__link md-footer__link--next" aria-label="Next: Weapons and Auto-Fire">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Weapons and Auto-Fire
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

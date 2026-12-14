@@ -1,0 +1,3845 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/ecs/">
+      
+      
+        <link rel="prev" href="../wasm-linear-memory/">
+      
+      
+        <link rel="next" href="../data-lds/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>ECS - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phoenixecssim" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              ECS
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entities-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entities and components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tags-groups-and-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tags, groups and events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archetypemanager-contiguous-per-archetype-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArchetypeManager - contiguous per-archetype storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entityquery-entityquerybuilder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EntityQuery / EntityQueryBuilder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isystem-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISystem lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobscheduler-dependency-graph-parallel-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JobScheduler - dependency-graph parallel execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deferred-structural-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred structural changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deferred structural changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-and-isnt-safe-from-execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is and isn't safe from Execute()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting-and-per-target-glue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting and per-target glue
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#entities-and-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Entities and components
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tags-groups-and-events" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tags, groups and events
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#archetypemanager-contiguous-per-archetype-storage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ArchetypeManager - contiguous per-archetype storage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#entityquery-entityquerybuilder" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EntityQuery / EntityQueryBuilder
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#isystem-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISystem lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobscheduler-dependency-graph-parallel-execution" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JobScheduler - dependency-graph parallel execution
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deferred-structural-changes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deferred structural changes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Deferred structural changes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-is-and-isnt-safe-from-execute" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What is and isn't safe from Execute()
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependencies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependencies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#practical-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practical notes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting-and-per-target-glue" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting and per-target glue
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phoenixecssim">Phoenix.ECS.Sim<a class="headerlink" href="#phoenixecssim" title="Permanent link">&para;</a></h1>
+<p>Phoenix.ECS.Sim is an archetype-based ECS with a dependency-graph job scheduler built in from the start - not bolted on. Entities that share a component set live together in one contiguous, block-allocated buffer (<code>FixedArchetypeList</code>), and the same access declarations that resolve a job's pointers at schedule time also tell the scheduler which jobs can run concurrently and which must serialize. There is no separate "safety system" layered on top, and no runtime handle-validation step comparable to Unity's <code>AtomicSafetyHandle</code> - read/write conflicts are resolved once, when the job graph is built, not checked per-access at runtime.</p>
+<p>Source: <code>modules/Phoenix.ECS/Phoenix.ECS.Sim/</code>.</p>
+<h2 id="entities-and-components">Entities and components<a class="headerlink" href="#entities-and-components" title="Permanent link">&para;</a></h2>
+<p><code>EntityId</code> (<code>modules/Phoenix.ECS/Phoenix.ECS.Sim/EntityId.h</code>) is a 32-bit handle wrapping a raw <code>entityid_t</code> (<code>uint32</code>). <code>EntityId::Invalid</code> is <code>0xFFFFFFFF</code>. Entities are allocated and released through <code>FeatureECS</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">EntityId</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureECS</span><span class="o">::</span><span class="n">StaticAcquireEntity</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="s">"Zombie"</span><span class="n">_n</span><span class="p">);</span>
+<span class="n">FeatureECS</span><span class="o">::</span><span class="n">StaticReleaseEntity</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</code></pre></div>
+<p><code>StaticAcquireEntity</code> returns <code>EntityId::Invalid</code> when the world is out of entity slots (or, for a kind that names an archetype, out of archetype storage).</p>
+<p><strong>Id layout.</strong> <code>FixedEntityList</code> (<code>FixedEntityList.h</code>) holds the entities of a world in one array of <code>Entity { Id, Kind }</code>. An id is <code>generation * capacity + slot</code>; the slot is <code>id % capacity</code>, and each reuse of a slot moves its id up one generation, so a stale id fails <code>IsEntityValid</code>. Slot 0 is never an entity. The capacity is the FeatureECS config key <code>max_entities</code> (default <code>PHX_ECS_MAX_ENTITIES</code>, 32768), rounded up to a power of two and capped at 2^24 (<code>FeatureECS::GetMaxEntities</code>).</p>
+<p><strong>Release is deferred.</strong> <code>StaticReleaseEntity</code> broadcasts <code>OnEntityReleasing</code>, then marks the entity dead: <code>IsEntityValid</code> and component lookups reject its id at once, but its slot and storage are held until the end of the world's <code>OnPostWorldUpdate</code>. There <code>SortAndCompact</code> reclaims every marked slot: it finishes the entity's tasks, frees its archetype storage, removes its tags, group memberships, own group and blackboard keys, and broadcasts <code>OnEntityReleased</code>. <code>StaticDiscardEntity</code> frees a slot without the release announcement, for a caller backing out of its own half-made entity.</p>
+<p><code>"Zombie"_n</code> is an <code>FName</code>, the entity's <em>kind</em>, stored on <code>Entity</code> (<code>Entity.h</code>) alongside the id. If the kind names a registered archetype (<code>RegisterArchetypeDefinition</code>), the entity is placed in that archetype when acquired, and <code>SetEntityKind</code> moves it. <code>FeatureECS::QueryEntitiesInRange</code> can filter by kind. Two entities of different kinds can share an archetype.</p>
+<p>A component is a plain data struct deriving from <code>Phoenix::ECS::IComponent</code> (<code>Component.h</code>):</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">HealthComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ECS</span><span class="o">::</span><span class="n">IComponent</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_ECS_DECLARE_COMPONENT</span><span class="p">(</span><span class="n">HealthComponent</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">Health</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>PHX_ECS_DECLARE_COMPONENT</code> expands to <code>PHX_DECLARE_TYPE</code>, registering the component with the reflection <code>TypeDescriptor</code> system so <code>ArchetypeManager</code> can default-construct/destruct it inside a raw archetype buffer without the caller supplying a vtable.</p>
+<p><code>FeatureECS</code> exposes the usual add/get/remove surface, all keyed by <code>WorldRef</code> + <code>EntityId</code> - callers never hold an <code>ArchetypeManager*</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">HealthComponent</span><span class="o">*</span><span class="w"> </span><span class="n">hp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureECS</span><span class="o">::</span><span class="n">AddComponent</span><span class="o">&lt;</span><span class="n">HealthComponent</span><span class="o">&gt;</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w">       </span><span class="c1">// nullptr if it already has one</span>
+<span class="n">HealthComponent</span><span class="o">*</span><span class="w"> </span><span class="n">hp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureECS</span><span class="o">::</span><span class="n">GetComponent</span><span class="o">&lt;</span><span class="n">HealthComponent</span><span class="o">&gt;</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span><span class="w">       </span><span class="c1">// nullptr if absent</span>
+<span class="n">HealthComponent</span><span class="o">*</span><span class="w"> </span><span class="n">hp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureECS</span><span class="o">::</span><span class="n">GetOrAddComponent</span><span class="o">&lt;</span><span class="n">HealthComponent</span><span class="o">&gt;</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="n">FeatureECS</span><span class="o">::</span><span class="n">RemoveComponent</span><span class="o">&lt;</span><span class="n">HealthComponent</span><span class="o">&gt;</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+</code></pre></div>
+<p><code>AddComponent&lt;T&gt;(world, id, value)</code> copies a value in, <code>EmplaceComponent&lt;T&gt;(world, id, args...)</code> constructs one in place, and <code>HasComponent</code>, <code>RemoveAllComponents</code> and <code>ForEachComponent</code> complete the set. An archetype definition is created on demand the first time an entity gains a component set no archetype has.</p>
+<p><strong><code>TransformComponent</code></strong> (<code>TransformComponent.h</code>) is an ordinary component. The ECS does not add it to entities; the features that need a position add it (<code>FeatureUnit</code> and <code>FeatureProjectile</code> call <code>GetOrAddComponent&lt;TransformComponent&gt;</code>). It holds:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">TransformComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">IComponent</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">EntityId</span><span class="w">    </span><span class="n">AttachParent</span><span class="p">;</span><span class="w">  </span><span class="c1">// parent entity, or EntityId::Invalid</span>
+<span class="w">    </span><span class="n">Transform2D</span><span class="w"> </span><span class="n">Transform</span><span class="p">;</span><span class="w">     </span><span class="c1">// fixed-point position, rotation and scale</span>
+<span class="w">    </span><span class="n">uint64</span><span class="w">      </span><span class="n">ZCode</span><span class="p">;</span><span class="w">         </span><span class="c1">// Morton code, maintained by ECS for spatial sort</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Every tick <code>FeatureECS</code> runs a sort pipeline in its <code>PreUpdate</code> scheduler (<code>ECS.PrePartitionSortedEntitiesTask</code>, <code>ECS.PopulateSortedEntitiesJob</code>, <code>ECS.SortEntitiesTask</code>; <code>GetPreUpdateSortJobHandle</code> returns the last so a job can depend on it). It writes each <code>TransformComponent</code>'s <code>ZCode</code> from its position and radix-sorts every entity that has one by <code>ZCode</code>, then by id, into the scratch block's <code>SortedEntities</code>. <code>QueryEntitiesInRange</code> and <code>QueryEntitiesInRect</code> read that array through Morton-code ranges. <code>QueryEntitiesInRange</code> keeps the entities whose position is inside the range and can filter by kind (<code>EntityRangeQueryArgs::Kinds</code>). <code>QueryEntitiesInRect</code> returns every entity whose code is in the Morton ranges covering the rectangle without testing positions, so a caller that needs an exact rectangle tests them itself. It ignores <code>EntityRangeQueryArgs</code>.</p>
+<p><code>FeatureECS</code> also has transform accessors: <code>GetLocalTransformPtr</code>/<code>GetWorldTransformPtr</code>, <code>GetLocalPosition</code>/<code>GetWorldPosition</code>, <code>GetLocalFacing</code>/<code>GetWorldFacing</code>, <code>GetLocalScale</code>/<code>GetWorldScale</code>, <code>GetParent</code> and the <code>IsInRange</code>/<code>IsFacing</code> tests. They read the entity's own <code>Transform</code>; <code>AttachParent</code> is stored and returned by <code>GetParent</code>, but the <code>World</code> accessors do not compose it with the parent's transform.</p>
+<p>Adding or removing a component moves the entity to a different archetype. The direct <code>FeatureECS::AddComponent</code>/<code>RemoveComponent</code> calls take effect immediately, so call them only from the world's own thread (a feature or <code>ISystem</code> hook), never from a job's <code>Execute()</code>. A job queues the change through its <code>CommandBuffer</code> - see <a href="#deferred-structural-changes">Deferred structural changes</a> below and the <a href="#what-is-and-isnt-safe-from-execute">job safety rules</a>.</p>
+<h2 id="tags-groups-and-events">Tags, groups and events<a class="headerlink" href="#tags-groups-and-events" title="Permanent link">&para;</a></h2>
+<p>Tags and groups are per-world lists beside the archetypes, not part of an entity's archetype, so adding one never moves the entity.</p>
+<ul>
+<li><strong>Tags</strong> (<code>FixedTagList</code>): <code>AddTag</code>, <code>RemoveTag</code>, <code>RemoveAllTags</code>, <code>HasTag</code>, <code>ForEachTag</code>. A change raises <code>FeatureECS::OnEntityTagChanged</code> (<code>world, entity, tag, added</code>); the tags an entity loses as it is reclaimed raise nothing.</li>
+<li><strong>Groups</strong> (<code>FixedGroupList</code>): an entity id names a group. <code>AddEntityToGroup</code>, <code>RemoveEntityFromGroup</code>, <code>RemoveEntityFromAllGroups</code>, <code>ClearGroup</code>, <code>GroupContainsEntity</code>, <code>GetGroupSize</code>, <code>ForEachEntityInGroup</code>.</li>
+<li><strong>Per-entity blackboard values</strong>: <code>SetBlackboardValue</code>, <code>GetBlackboardValue</code>, <code>TryGetBlackboardValue</code>, <code>RemoveBlackboardValue</code> store keys on the world blackboard under the entity's id; see <a href="../tasks-and-blackboard/">Tasks and Blackboard</a>.</li>
+<li><strong>Entity events</strong>: <code>OnEntityAcquired</code>, <code>OnEntityReleasing</code>, <code>OnEntityReleased</code> (multicast delegates on the feature).</li>
+</ul>
+<p>Capacities are the FeatureECS config keys <code>max_tags</code> and <code>max_groups</code> (default <code>PHX_ECS_MAX_TAGS</code> and <code>PHX_ECS_MAX_GROUPS</code>, 65536 each). The config also takes <code>max_component_defs</code>, <code>max_archetype_defs</code>, <code>max_archetype_lists</code> and <code>archetype_list_size</code> (bytes of component rows in each archetype list).</p>
+<h2 id="archetypemanager-contiguous-per-archetype-storage">ArchetypeManager - contiguous per-archetype storage<a class="headerlink" href="#archetypemanager-contiguous-per-archetype-storage" title="Permanent link">&para;</a></h2>
+<p><code>ArchetypeManager</code> (<code>ArchetypeManager.h/.cpp</code>) owns every <code>FixedArchetypeList</code> in a world's ECS block and is the thing <code>FeatureECS</code> delegates to. Each archetype's data buffer is laid out as <code>[Entity0][Comp0][Comp1]…[Entity1][Comp0][Comp1]…</code> (see the comment atop <code>ArchetypeList.h</code>) - entities of one archetype are packed contiguously with their components inline, so iterating a query is a linear scan with no pointer chasing.</p>
+<p>Key operations:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Acquire(entityId, archetypeIdOrHash)</code></td>
+<td>Places an entity into (or creates) an archetype list.</td>
+</tr>
+<tr>
+<td><code>Release(handle \| entityId)</code></td>
+<td>Returns an entity's storage to the pool.</td>
+</tr>
+<tr>
+<td><code>SetArchetype(handle/entityId, newArchetype)</code></td>
+<td>Moves an entity to a different archetype, preserving data for components present in both.</td>
+</tr>
+<tr>
+<td><code>AddComponent</code> / <code>RemoveComponent</code></td>
+<td>Structural change on a specific entity/handle - triggers a <code>SetArchetype</code> under the hood if needed.</td>
+</tr>
+<tr>
+<td><code>GetComponent&lt;T&gt;(handle \| entityId)</code></td>
+<td>O(1) offset lookup into the owning archetype's buffer.</td>
+</tr>
+<tr>
+<td><code>ForEachEntity&lt;TComponents...&gt;(query, func)</code></td>
+<td>Iterates every archetype list that passes the query filter.</td>
+</tr>
+<tr>
+<td><code>Compact()</code></td>
+<td>Frees archetype lists with no live entities and compacts the list allocator; called at the end of every tick.</td>
+</tr>
+<tr>
+<td><code>GetGeneration()</code></td>
+<td>Bumped when an archetype list is created or freed. The job scheduler compares it to know when to rebuild its batch cache (<code>RebuildBatchesIfDirty</code>).</td>
+</tr>
+</tbody>
+</table>
+<p>Archetypes themselves are described by <code>ArchetypeDefinition</code> (<code>ArchetypeDefinition.h</code>): a sorted, hashed list of up to <code>PHX_ECS_ARCHETYPE_MAX_COMPS</code> (default 8) <code>ComponentDefinition</code>s. Each archetype's rows live in <code>FixedArchetypeList</code>s of <code>archetype_list_size</code> bytes; an archetype that outgrows one gets another. Sorting by component id before hashing means two archetypes built from the same component set - added in any order - always resolve to the same id/hash and share one <code>FixedArchetypeList</code>.</p>
+<h2 id="entityquery-entityquerybuilder">EntityQuery / EntityQueryBuilder<a class="headerlink" href="#entityquery-entityquerybuilder" title="Permanent link">&para;</a></h2>
+<p><code>EntityQueryBuilder</code> (<code>EntityQuery.h</code>) builds an <code>EntityQuery</code> by fluent composition:</p>
+<div class="highlight"><pre><span></span><code><span class="n">EntityQuery</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">EntityQueryBuilder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">RequireAllComponents</span><span class="o">&lt;</span><span class="n">TransformComponent</span><span class="p">,</span><span class="w"> </span><span class="n">HealthComponent</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">RequireAnyComponents</span><span class="o">&lt;</span><span class="n">GroundTag</span><span class="p">,</span><span class="w"> </span><span class="n">FlyingTag</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="n">GetQuery</span><span class="p">();</span>
+</code></pre></div>
+<p><code>EntityQuery::PassesFilter</code> checks an <code>ArchetypeDefinition</code> against three independent component sets - <code>ComponentsAll</code> / <code>ComponentsAny</code> / <code>ComponentsNone</code> - so a query can express "all of X, none of Y, at least one of Z" in a single object. A component named in one set leaves the other two. The builder also records tag sets (<code>RequireAllTags</code>/<code>RequireAnyTags</code>/<code>RequireNoneTags</code>), an archetype id (<code>WithArchetype</code>) and an entity name (<code>WithName</code>), but <code>PassesFilter</code> does not evaluate them: tags live outside the archetype, so a tag test is made per entity with <code>FeatureECS::HasTag</code>. Queries are cheap to store and reuse; per the project convention, build them once in <code>OnWorldInitialize</code> and keep them as members rather than rebuilding per frame.</p>
+<p>Component requirements carry an <code>EComponentAccess</code> (<code>Read</code>, <code>Write</code>, or <code>ReadWrite</code>) alongside the type id; the builder's template methods take one access value for every type in the call (default <code>ReadWrite</code>). <code>PassesFilter</code> ignores it. The job scheduler gets its access from the job's template arguments instead: <code>const T&amp;</code> is <code>Read</code> and <code>T&amp;</code> is <code>ReadWrite</code>, via <code>ComponentAccessFromT&lt;T&gt;</code> (<code>EntityQuery.h</code>).</p>
+<p>Iteration goes through <code>FeatureECS::ForEachEntity</code>, which forwards into <code>ArchetypeManager::ForEachEntity</code>. Overloads take a per-entity lambda (<code>(EntityId, TComponents...)</code>), a per-archetype span callback (<code>EntityComponentSpan&lt;TComponents...&gt;</code>), and a job object with an <code>Execute(WorldRef, const EntityComponentSpan&lt;...&gt;&amp;)</code> method and optional <code>Begin</code>/<code>End</code>. Each has a form that builds the query from <code>TComponents</code> (<code>RequireAllComponents</code>) and a form that takes a query.</p>
+<h2 id="isystem-lifecycle">ISystem lifecycle<a class="headerlink" href="#isystem-lifecycle" title="Permanent link">&para;</a></h2>
+<p><code>ISystem</code> (<code>System.h</code>) is the place to put logic that touches many entities or needs the full query/iteration machinery, as opposed to one-off per-tick logic in a Feature. Hooks:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OnWorldInitialize</code> / <code>OnWorldShutdown</code></td>
+<td>Once, on world create/destroy.</td>
+</tr>
+<tr>
+<td><code>OnPreWorldUpdate</code></td>
+<td>Each tick, per world, after the <code>PreUpdate</code> jobs and their command flush - sorting/prep.</td>
+</tr>
+<tr>
+<td><code>OnWorldUpdate</code></td>
+<td>Each tick, after the <code>Update</code> jobs and their flush - main logic.</td>
+</tr>
+<tr>
+<td><code>OnPostWorldUpdate</code></td>
+<td>Each tick, after the <code>PostUpdate</code> jobs and their flush - cleanup/deferred work. Entity reclaim and <code>Compact</code> run after every system's hook.</td>
+</tr>
+<tr>
+<td><code>OnDebugRender</code></td>
+<td>Debug-overlay draw, given <code>IDebugState</code>/<code>IDebugRenderer</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>There are also session-scoped <code>OnPreUpdate</code>/<code>OnUpdate</code>/<code>OnPostUpdate</code> hooks, and <code>On[Pre|Post]HandleAction</code>/<code>OnHandleAction</code> plus their <code>World</code> forms for action routing, mirroring <code>IFeature</code>'s shape. An action hook returns <code>true</code> to claim the action and stop the rest. After each world hook, <code>FeatureECS</code> flushes the world's task queue. <code>FeatureECS</code> itself claims the <code>release_entities_in_range</code> action verb.</p>
+<p>A system is registered once per session, from the owning feature's <code>Initialize</code>, before any world initializes. <code>FeatureECS::OnWorldInitialize</code> then runs each system's <code>OnWorldInitialize</code>, in registration order:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">MyFeature::Initialize</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Session</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">session</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IFeature</span><span class="o">::</span><span class="n">Initialize</span><span class="p">(</span><span class="n">session</span><span class="p">);</span>
+<span class="w">    </span><span class="n">Session</span><span class="o">-&gt;</span><span class="n">GetFeatureSet</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">GetFeature</span><span class="o">&lt;</span><span class="n">FeatureECS</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">RegisterSystem</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MySystem</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>A job a system registers in <code>OnWorldInitialize</code> is built into the schedulers right after the systems' hooks have run, so systems can call <code>FeatureECS::GetPreUpdateSortJobHandle</code> and depend on the sort.</p>
+<h2 id="jobscheduler-dependency-graph-parallel-execution">JobScheduler - dependency-graph parallel execution<a class="headerlink" href="#jobscheduler-dependency-graph-parallel-execution" title="Permanent link">&para;</a></h2>
+<p>This is the part that separates Phoenix.ECS.Sim from a naive "iterate every system every frame" loop. <code>JobScheduler</code> (<code>JobScheduler.h/.cpp</code>) builds a DAG of jobs, derives most of the edges automatically from declared component access, and executes it either serially or across worker threads via <code>Phoenix::IParallelExecutor</code> (see <a href="../foundation/">Phoenix.Sim Foundation</a>).</p>
+<p><strong>Job kinds</strong> (<code>SystemJob.h</code>):</p>
+<ul>
+<li><strong><code>IJob&lt;TComponents...&gt;</code></strong> - runs once per matching entity, batched per archetype. <code>TComponents</code> is a mixed list of component and <em>feature</em> access descriptors (e.g. <code>IJob&lt;TransformComponent&amp;, const HealthComponent&amp;, const FeatureVitals&amp;&gt;</code>); component args resolve per entity via pointer arithmetic into the archetype buffer, feature args resolve once per batch via <code>T::Ref</code>. Override <code>Execute(WorldConstRef, EntityId, CommandBuffer&amp;, args...)</code>; optional <code>BeginBatch</code>/<code>EndBatch</code> run once per matching archetype outside the entity loop.</li>
+<li><strong><code>ITask</code></strong> - participates in the same DAG but runs once per scheduler execution instead of once per entity/archetype (<code>Run(WorldConstRef, CommandBuffer&amp;)</code>). Use it for setup/teardown that must be ordered relative to <code>IJob</code> work. It declares an empty <code>SystemAccessDescriptor</code>, so it never implicitly conflicts with anything.</li>
+<li><strong><code>ITaskAccess&lt;TComponents...&gt;</code></strong> - an <code>ITask</code> that declares what its <code>Run</code> touches, so conflicting jobs are ordered against it.</li>
+<li><strong><code>ISlicedTask&lt;TComponents...&gt;</code></strong> - runs as N slices (<code>RunSlice(world, slice, cb)</code>) side by side. Keeping the slices' data apart is the task's job; the scheduler takes its word.</li>
+</ul>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">DamageOverTimeJob</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ECS</span><span class="o">::</span><span class="n">IJob</span><span class="o">&lt;</span><span class="n">TransformComponent</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">HealthComponent</span><span class="o">&amp;&gt;</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">GetName</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="s">"DamageOverTimeJob"</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Execute</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">EntityId</span><span class="w"> </span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">CommandBuffer</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cb</span><span class="p">,</span>
+<span class="w">                 </span><span class="n">TransformComponent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">transform</span><span class="p">,</span><span class="w"> </span><span class="n">HealthComponent</span><span class="o">&amp;</span><span class="w"> </span><span class="n">health</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">--</span><span class="n">health</span><span class="p">.</span><span class="n">Health</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="n">cb</span><span class="p">.</span><span class="n">Append</span><span class="o">&lt;</span><span class="n">Commands</span><span class="o">::</span><span class="n">ReleaseEntity</span><span class="o">&gt;</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><strong>How the graph is built</strong> (<code>JobScheduler::Build</code>):</p>
+<ol>
+<li><strong>Implicit edges</strong> - every pair of registered jobs is compared via <code>SystemAccessDescriptor::ConflictsWith</code>, over the components they iterate plus any extra access they declare (<code>DeclareExtraAccess</code>, for entities reached through feature APIs). Two jobs conflict if they touch the same component (or feature) id and at least one side isn't <code>Read</code>. Conflicting jobs get a forced ordering edge (registration order breaks the tie); non-conflicting jobs are free to run concurrently. A job whose own extra access conflicts with its iterated access runs its batches one after another (<code>JobNode::bSerialBatches</code>) instead of side by side.</li>
+<li><strong>Explicit edges</strong> - <code>AddDependency(after, before)</code> calls add ordering constraints on top of the implicit ones.</li>
+<li>A Kahn's-algorithm topological sort produces <code>TopologicalOrder</code> for the serial path; the parallel path (<code>Execute</code>) instead walks the DAG live - each node submits its archetype batches to the executor, and the last batch to finish for a node atomically releases any successor whose predecessor count hits zero. There are no wave barriers between DAG levels: independent branches can be several nodes deep into different paths of the same scheduler pass simultaneously.</li>
+<li><code>BuildBatches</code> resolves, per job, the concrete <code>FixedArchetypeList</code>s that satisfy its component requirements and precomputes each component's byte offset into the archetype's row (<code>JobBatch::ComponentOffsets</code>) - so per-entity access in <code>Execute</code> is a header-adjusted pointer dereference, not a lookup. <code>RebuildBatchesIfDirty</code> re-runs this only when <code>ArchetypeManager::GetGeneration()</code> has changed.</li>
+</ol>
+<pre class="mermaid"><code>graph LR
+    A["MovementJob&lt;br/&gt;Write: Transform"] --&gt; C["CombatJob&lt;br/&gt;Read: Transform, Write: Health"]
+    B["TargetingTask&lt;br/&gt;(ITask, no component access)"] --&gt; C
+    C --&gt; D["DeathCheckJob&lt;br/&gt;Read: Health"]</code></pre>
+<p><strong>Registering jobs.</strong> Two ways to get a <code>JobScheduler</code> running:</p>
+<ul>
+<li><strong>Global, phase-scoped schedulers.</strong> <code>FeatureECS::RegisterJob(world, job, EJobPhase phase)</code> adds a job to one of three schedulers Phoenix.ECS.Sim owns per world (<code>PreUpdate</code>, <code>Update</code>, <code>PostUpdate</code>). These run automatically, immediately before the matching <code>ISystem::On[Pre|Post]WorldUpdate</code> hooks, and are followed immediately by a <code>CommandBuffer</code> flush (see below) - each phase is fully serialized end to end before the next phase's systems run. A job handed over as a <code>std::unique_ptr</code> lives until its world shuts down; one passed as a raw pointer is the caller's to keep alive that long.</li>
+<li><strong>System-owned schedulers.</strong> Because the global schedulers run <em>before</em> system update methods, globally-registered jobs can't see per-frame data (<code>DeltaTime</code>, config) a system computes during its own update. For that, a system makes a <code>JobScheduler</code> and its jobs in <code>OnWorldInitialize</code> and drives it explicitly from <code>OnWorldUpdate</code> via <code>FeatureECS::ExecuteScheduler(world, scheduler)</code> - which runs it on the world's executor/command-buffers and rebuilds batches if the archetype generation is stale.</li>
+</ul>
+<p><strong>Jobs and schedulers are per world.</strong> A system is one object per session, and <code>OnWorldInitialize</code> runs once for each of the session's worlds. Keep a world's jobs and schedulers in state keyed by the world's id, made in <code>OnWorldInitialize</code> and dropped in <code>OnWorldShutdown</code>, never in plain members: a second world's <code>OnWorldInitialize</code> would replace the first world's, and the first world's schedulers would then run freed jobs. A scheduler's batches belong to one world's archetypes, too. <code>PhysicsSystem</code> and <code>SteeringSystem</code> are worked examples.</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">MySystem::OnWorldInitialize</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">WorldJobs</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Worlds</span><span class="p">[</span><span class="n">world</span><span class="p">.</span><span class="n">GetId</span><span class="p">()];</span><span class="w">    </span><span class="c1">// std::unordered_map&lt;FName, std::unique_ptr&lt;WorldJobs&gt;&gt;</span>
+<span class="w">    </span><span class="n">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">WorldJobs</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="w">    </span><span class="n">jobs</span><span class="o">-&gt;</span><span class="n">Scheduler</span><span class="p">.</span><span class="n">RegisterJob</span><span class="p">(</span><span class="n">jobs</span><span class="o">-&gt;</span><span class="n">Job</span><span class="p">.</span><span class="n">get</span><span class="p">());</span>
+<span class="w">    </span><span class="n">jobs</span><span class="o">-&gt;</span><span class="n">Scheduler</span><span class="p">.</span><span class="n">Build</span><span class="p">(</span><span class="n">world</span><span class="p">.</span><span class="n">GetBlockRef</span><span class="o">&lt;</span><span class="n">FeatureECSDynamicBlock</span><span class="o">&gt;</span><span class="p">().</span><span class="n">ArchetypeManager</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MySystem::OnWorldShutdown</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Worlds</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">world</span><span class="p">.</span><span class="n">GetId</span><span class="p">());</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MySystem::OnWorldUpdate</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">SystemUpdateArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">WorldJobs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">jobs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">Worlds</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">world</span><span class="p">.</span><span class="n">GetId</span><span class="p">());</span>
+<span class="w">    </span><span class="n">jobs</span><span class="p">.</span><span class="n">Job</span><span class="o">-&gt;</span><span class="n">DeltaTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">args</span><span class="p">.</span><span class="n">DeltaTime</span><span class="p">;</span><span class="w">      </span><span class="c1">// inject per-frame data before running</span>
+<span class="w">    </span><span class="n">FeatureECS</span><span class="o">::</span><span class="n">ExecuteScheduler</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">jobs</span><span class="p">.</span><span class="n">Scheduler</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>If the executor has zero workers (<code>IParallelExecutor::GetNumWorkers() == 0</code> - e.g. headless/CI configurations), <code>JobScheduler::Execute</code> transparently falls back to <code>ExecuteSerial</code>, walking <code>TopologicalOrder</code> on the calling thread. <code>FeatureECS</code> also runs serially when the session has no parallel executor or <code>bAllowParallelJobs</code> is off. Callers can also invoke <code>ExecuteSerial</code> directly.</p>
+<h2 id="deferred-structural-changes">Deferred structural changes<a class="headerlink" href="#deferred-structural-changes" title="Permanent link">&para;</a></h2>
+<p>Every <code>Execute()</code>/<code>Run()</code> call receives a per-thread <code>CommandBuffer</code> (<code>CommandBuffer.h</code>) - a lock-protected append-only event log (<code>Append&lt;T&gt;(id, ...)</code> constructs the payload in place; <code>Append&lt;TCommand&gt;(command)</code> copies a fully-built one). Use it for anything that isn't "read/write this entity's own component slot":</p>
+<div class="highlight"><pre><span></span><code><span class="n">cb</span><span class="p">.</span><span class="n">Append</span><span class="o">&lt;</span><span class="n">Commands</span><span class="o">::</span><span class="n">ReleaseEntity</span><span class="o">&gt;</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="n">cb</span><span class="p">.</span><span class="n">Append</span><span class="o">&lt;</span><span class="n">Commands</span><span class="o">::</span><span class="n">AddTag</span><span class="o">&gt;</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="s">"Dead"</span><span class="n">_n</span><span class="p">);</span>
+<span class="n">cb</span><span class="p">.</span><span class="n">Append</span><span class="o">&lt;</span><span class="n">Commands</span><span class="o">::</span><span class="n">SetBlackboardValue</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="s">"Speed"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="mf">2.5f</span><span class="p">);</span>
+</code></pre></div>
+<p><code>ECSCommands.h</code> defines the built-in structural commands (<code>AcquireEntity</code>, <code>ReleaseEntity</code>, <code>SetEntityKind</code>, <code>AddComponent&lt;T&gt;</code>/<code>RemoveComponent</code>, <code>AddTag</code>/<code>RemoveTag</code>/<code>RemoveAllTags</code>, group membership, blackboard set/remove). Command buffers from every worker are drained and applied serially, on the calling thread, immediately after each phase's scheduler execution (<code>FeatureECS::ApplyCommandBuffers</code>, called right after <code>ExecuteScheduler</code> in <code>OnPreWorldUpdate</code>/<code>OnWorldUpdate</code>/<code>OnPostWorldUpdate</code>) - before the next phase's systems run, but never mid-phase. Register a handler for a custom command with <code>FeatureECS::RegisterCommandHandler&lt;TCommand&gt;</code>.</p>
+<p><strong>The order commands are applied in doesn't depend on threads.</strong> Which worker runs which batch is up to the scheduler, so a thread's buffer holds an arbitrary mix. Each batch's commands are tagged with where they belong - the scheduler run, the job's place in the order jobs run in one after another, and the batch (<code>CommandOrder</code> in <code>CommandBuffer.h</code>) - and <code>ApplyCommandBuffers</code> applies them in that order: the same as running every job on one thread, whatever the worker count. Commands appended outside a job keep their place between the scheduler runs around them. A handler that appends commands of its own adds them to the next apply.</p>
+<p>This is the concrete mechanism behind the project-wide rule that <strong>structural ECS changes are deferred</strong> - see <a href="../../architecture/constraints/">Constraints &amp; Determinism</a> for why that rule exists (lock-step determinism: every world's jobs must observe archetype layout as stable <em>during</em> a phase).</p>
+<h3 id="what-is-and-isnt-safe-from-execute">What is and isn't safe from <code>Execute()</code><a class="headerlink" href="#what-is-and-isnt-safe-from-execute" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Safe in parallel?</th>
+<th>How</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read a component argument</td>
+<td>Yes</td>
+<td>Distinct memory per entity.</td>
+</tr>
+<tr>
+<td>Write a component argument</td>
+<td>Yes</td>
+<td>Exclusive slot per entity; the scheduler already serialized any job that also writes it.</td>
+</tr>
+<tr>
+<td>Read feature/world block data</td>
+<td>Yes</td>
+<td>Treat as a read-only snapshot for the duration of the job.</td>
+</tr>
+<tr>
+<td>Mutate shared/global state, acquire/release entities, add/remove components</td>
+<td><strong>No</strong></td>
+<td>Route through <code>CommandBuffer</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependencies">Dependencies<a class="headerlink" href="#dependencies" title="Permanent link">&para;</a></h2>
+<p>Per <code>modules/Phoenix.ECS/Phoenix.ECS.Sim/CMakeLists.txt</code>, <code>Phoenix.ECS.Sim</code> links publicly against <code>Phoenix.Sim</code>, <code>Phoenix.Blackboard.Sim</code>, <code>Phoenix.Events.Sim</code> and <code>Phoenix.Tasks.Sim</code> - <code>FeatureECS</code> embeds blackboard read/write helpers directly (<code>SetBlackboardValue</code>/<code>GetBlackboardValue</code>/<code>CreateBlackboardKey</code>) built on <a href="../tasks-and-blackboard/"><code>Phoenix.Blackboard.Sim</code></a>. The <code>JobScheduler</code>'s parallel path is written against <code>Phoenix::IParallelExecutor</code> (<code>modules/Phoenix/Phoenix/Parallel/ParallelExecutor.h</code>) - see <a href="../foundation/">Phoenix.Sim Foundation</a> - not a concrete thread pool, so an application can swap the executor implementation without touching ECS code.</p>
+<h2 id="practical-notes">Practical notes<a class="headerlink" href="#practical-notes" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Don't add/remove components inside <code>ForEachEntity</code>.</strong> Structural changes are deferred via <code>CommandBuffer</code>, but mutating the archetype list you're actively iterating is undefined behavior regardless - queue the change and let it apply after the phase.</li>
+<li><strong>Build queries once.</strong> Construct <code>EntityQuery</code> (or register jobs) in <code>OnWorldInitialize</code> and keep them as members.</li>
+<li><strong>Filter with a none-set.</strong> Filtering dead/dormant entities out of the query (<code>ComponentsNone</code>) is cheaper than checking inside the loop body.</li>
+<li><strong><code>GetComponent&lt;T&gt;</code> is O(1) but not free.</strong> It's a direct offset lookup, not a hash lookup - but in a tight loop, resolve the pointer once rather than re-calling per access.</li>
+</ul>
+<h2 id="scripting-and-per-target-glue">Scripting and per-target glue<a class="headerlink" href="#scripting-and-per-target-glue" title="Permanent link">&para;</a></h2>
+<p><code>ECSScriptBindings</code> (<code>Scripting/</code>) exposes the feature to Lua: <code>Phoenix.Entity</code> has <code>IsValid</code>, <code>HasTag</code>, <code>AddTag</code>, <code>RemoveTag</code>, <code>GetPosition</code>, <code>GetFacing</code> and the typed blackboard accessors (<code>GetBlackboardValue</code>, <code>SetBlackboardValue</code>, <code>TryGetBlackboardValue</code>); <code>FeatureECS</code>'s reflection block also registers entity, tag, group and transform statics under <code>Phoenix.ECS</code>. Script holds an entity as its integer id.</p>
+<p>The module's other folders are glue for one host each, built only with that host:</p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Phoenix.ECS.Engine</code></td>
+<td>Phoenix Engine scene mirror: <code>EntitySyncSystem</code>, <code>TransformSyncSystem</code>, <code>SimComponent</code>.</td>
+</tr>
+<tr>
+<td><code>Phoenix.ECS.Engine.Editor</code></td>
+<td>Editor panels: ECS panel, inspector, entity picking and selection, job graph view, automation tools.</td>
+</tr>
+<tr>
+<td><code>Phoenix.ECS.FFI</code></td>
+<td>Native bridges for the Unity plugin (component chunks, ECS sync, <code>TransformComponent</code> layout).</td>
+</tr>
+<tr>
+<td><code>Phoenix.ECS.Unity</code>, <code>Phoenix.ECS.Unity.Editor</code></td>
+<td>Unity-side feature wrapper, entity spawner, sim-to-scene transform sync, inspector.</td>
+</tr>
+<tr>
+<td><code>Phoenix.ECS.Unreal</code></td>
+<td>Unreal module (<code>PhoenixECS.Build.cs</code>).</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../wasm-linear-memory/" class="md-footer__link md-footer__link--prev" aria-label="Previous: WASM Linear Memory">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                WASM Linear Memory
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../data-lds/" class="md-footer__link md-footer__link--next" aria-label="Next: Data (LDS)">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Data (LDS)
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

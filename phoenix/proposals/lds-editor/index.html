@@ -1,0 +1,4994 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/proposals/lds-editor/">
+      
+      
+        <link rel="prev" href="../lds-polymorphic-inline-objects/">
+      
+      
+        <link rel="next" href="../lds-authoring-library/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>LDS Authoring in Unity - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lds-authoring-in-unity" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              LDS Authoring in Unity
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-data-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The data on disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-loader-its-messages-and-its-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The loader, its messages and its reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-unity-glue-and-editor-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Unity glue and editor code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sessions-threads-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Sessions, threads and replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-unity-version-and-graph-frameworks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Unity version and graph frameworks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-where-each-piece-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Where each piece lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ui-technology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 UI technology
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-reading-and-writing-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Reading and writing the data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-editor-metadata-and-extension-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Editor metadata and extension points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-the-node-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 The node graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-the-preview-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 The preview simulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-hot-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Hot reload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-what-core-does-not-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 What core does not own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-spec-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed spec diff
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-the-catalog-and-property-editor-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: the catalog and property editor (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-native-validation-and-hot-reload-events-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: native validation and hot reload events (M)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-the-preview-simulation-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: the preview simulation (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-the-generic-graph-editor-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: the generic graph editor (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-effect-node-editors-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: effect node editors (M)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-in-place-reload-m-to-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: in-place reload (M to L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-proposed-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Proposed issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-needs-a-unity-editor-on-this-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What needs a Unity editor on this machine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verified-and-inferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Verified and inferred
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Need
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-what-exists-today" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. What exists today
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. What exists today">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-the-data-on-disk" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 The data on disk
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-the-loader-its-messages-and-its-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 The loader, its messages and its reads
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-unity-glue-and-editor-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 Unity glue and editor code
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24-sessions-threads-and-replay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 Sessions, threads and replay
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#25-unity-version-and-graph-frameworks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.5 Unity version and graph frameworks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31-where-each-piece-lives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 Where each piece lives
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32-ui-technology" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 UI technology
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-reading-and-writing-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Reading and writing the data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Validation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#35-editor-metadata-and-extension-points" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.5 Editor metadata and extension points
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#36-the-node-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.6 The node graph
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#37-the-preview-simulation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.7 The preview simulation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#38-hot-reload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.8 Hot reload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#39-what-core-does-not-own" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.9 What core does not own
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-proposed-spec-diff" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Proposed spec diff
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Phases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Phases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#phase-1-the-catalog-and-property-editor-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 1: the catalog and property editor (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-2-native-validation-and-hot-reload-events-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 2: native validation and hot reload events (M)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-3-the-preview-simulation-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 3: the preview simulation (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-4-the-generic-graph-editor-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 4: the generic graph editor (L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-5-effect-node-editors-m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 5: effect node editors (M)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phase-6-in-place-reload-m-to-l" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phase 6: in-place reload (M to L)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-proposed-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Proposed issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-what-needs-a-unity-editor-on-this-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. What needs a Unity editor on this machine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-verified-and-inferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Verified and inferred
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lds-authoring-in-unity">LDS Authoring in Unity<a class="headerlink" href="#lds-authoring-in-unity" title="Permanent link">&para;</a></h1>
+<div class="admonition info">
+<p class="admonition-title">Status: not started</p>
+<p>Nothing on this page is built. <code>modules/Phoenix.LDS/Phoenix.LDS.Unity/</code> holds only <code>LDSPath.cs</code> and <code>LDSRecord.cs</code>.</p>
+</div>
+<p>The design is #609, with the CEO's decisions of 2026-10-27 recorded in section 8. Tower of the Dead
+asked for five things in Unity, to finish its weapons and effects: an LDS catalog, type and object
+editor built on a property editor; a node graph editor; node-graph editors for weapons, abilities,
+buffs and anything else with effects; a small simulation in the editor that previews them in real
+time; and LDS hot reload. This page surveys what exists, proposes where each piece lives and how it
+works, and splits the work into phases and issues.</p>
+<p>Researched 2026-10-27 against Phoenix <code>origin/main</code> <code>8b9633f0</code> and Tower of the Dead's reference
+checkout at <code>dcc4ee3b</code>. Files and lines below are from those commits. Where a statement is inferred
+rather than read, it says so; section 10 lists both.</p>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>One authority: the JSON files.</strong> The editor edits the catalog files in place and keeps no Unity
+  asset copy of the data. <code>PortraitFramingIO</code> is the precedent for treating the files as the
+  authority: it splices one block into a file rather than keeping a copy.</li>
+<li><strong>A managed document model, the native loader as referee.</strong> The editor reads and writes a C#
+  model of the files that keeps key order, number text, indentation, line endings and byte order
+  marks, so a one-field edit is a one-line diff. The native catalog cannot be the editing model: it
+  holds hashed records, with no files, key order or source text. The real loader still runs on the
+  edited files and its messages are shown, so a file the editor accepts is one the sim loads.</li>
+<li><strong>Two tiers of validation.</strong> Instant checks in C# for what the loader checks (each tagged with
+  its rule id, LDS-2.x.y), plus warnings for what LDS does not check (dangling references, <code>min</code> and
+  <code>max</code>, colliding id hashes). Authoritative checks come from the native loader and the formula
+  compiler, with their messages returned as data. That needs a small spec diff (LDS-8.1.5),
+  proposed here to land in its own pull request with phase 2.</li>
+<li><strong>Graph = the reference graph.</strong> An effect tree is already a graph on disk: each object is a
+  file, and <code>ObjectRef#X</code> properties are its edges. A graph node is an object, a port is a
+  reference property (inline <code>stages[]</code> and <code>cases[]</code> give a port per item), and an edge is a
+  reference. The graph stores no data of its own, only node positions in a committed sidecar file,
+  with an automatic layout where there is none.</li>
+<li><strong>Editors per type, keyed by LDS type id.</strong> A C# attribute names the LDS type an editor or drawer
+  serves, and it applies to every type derived from it. Core ships editors for Phoenix.RTS's types
+  (<code>Effect</code>, <code>EffectSwitch</code>, <code>StagedAbility</code>, <code>Buff</code>, <code>AutoFire</code>). A game ships its own in its own
+  project. Data hints go in the type files' <code>attributes</code> object, which 69 of Phoenix.RTS's type
+  files already use for <code>description</code> and the loader ignores.</li>
+<li><strong>Preview = a real native session in edit mode.</strong> The editor runs the game's own features and
+  data in a small preview world: a caster unit with the weapon, ability or buff under test, made by
+  a generated world overlay catalog, plus targets spawned by <code>spawn_entity</code> actions. It has play,
+  pause, step, speed and restart. Scrubbing replays from tick 0, which is cheap for a tiny world.
+  Core draws a plain debug view; a game supplies its own visuals through an interface.</li>
+<li><strong>Hot reload, in two steps.</strong> First, restart from the new files: in phases 1 to 5 a data change
+  reaches the preview, which restarts, and a Play-mode game gets only a "data changed" event, on
+  which it may restart its own match. Then, as the last phase, swapping the catalog inside a running
+  session, so a game in Play mode sees changes without restarting. That needs a spec diff
+  (LDS-9.1.2), and every feature that caches data must hear about it. It is never allowed in a
+  lockstep session.</li>
+<li><strong>UI Toolkit, built in code.</strong> The graph canvas is GraphView behind a thin adapter. Graph
+  Toolkit is ruled out, because it keeps its own graph asset, a second copy of the data.</li>
+<li><strong>Order: property editor, then validation and hot reload, then preview, then graph, then effect
+  editors, then in-place reload.</strong> Tower of the Dead is tuning numbers on weapons that already
+  exist, so editing and seeing them pays first. A read-only reference outline in phase 1 covers
+  navigation until the graph arrives.</li>
+</ul>
+<h2 id="1-need">1. Need<a class="headerlink" href="#1-need" title="Permanent link">&para;</a></h2>
+<p>Tower of the Dead's weapon set lives in <code>sim/Data/Catalog</code> (1,504 JSON files). A weapon is
+about nineteen files in one folder, linked by id. <code>CoffinNail</code> is <code>CoffinNail.json</code>
+(<code>"base": "TowerWeapon"</code>), three star abilities, and for each star a buff, a search, a launch and a
+damage object, plus <code>CoffinNail_Fire</code> (auto-fire), its level switch and its shot. Its <code>README.md</code>
+tells an author to copy an existing weapon by hand and then run <code>tools/check-catalogs.py</code>. That
+script checks that every reference resolves, every id is unique and every file is listed by a
+manifest, none of which the LDS loader checks. Tuning a number today means editing JSON, saving,
+and starting a match in the game to see it.</p>
+<p>What the studio needs, in its own words: edit types and objects with a property editor that obeys
+the LDS specification; see and edit a weapon's effect tree as a graph; watch a weapon, ability or
+buff play in the editor without starting the game; and see changes as they are made.</p>
+<h2 id="2-what-exists-today">2. What exists today<a class="headerlink" href="#2-what-exists-today" title="Permanent link">&para;</a></h2>
+<h3 id="21-the-data-on-disk">2.1 The data on disk<a class="headerlink" href="#21-the-data-on-disk" title="Permanent link">&para;</a></h3>
+<ul>
+<li>A catalog is a manifest (<code>Catalog.json</code>: <code>id</code>, <code>depends</code>, <code>types</code>, <code>objects</code>) and folders of
+  type and object files, one id per file. The file name means nothing (LDS-2.1.7). Every <code>.json</code>
+  file under a listed folder is read, to any depth (LDS-2.1.6). So nothing else may be saved there
+  as <code>.json</code>.</li>
+<li>The JSON parser does not allow comments: <code>nlohmann::json::parse(stream, callback, false)</code>
+  (<code>Json/JsonFile.cpp:95</code>) leaves <code>ignore_comments</code> at its default, false. Round-tripping
+  therefore has no comments to keep, only order and formatting.</li>
+<li>Formatting is regular. 1,463 of Tower of the Dead's 1,504 catalog files are byte-identical to a
+  4-space, key-order-preserving dump of their own content (Python <code>json.dumps(indent=4)</code>), and so
+  are 659 of the harness's 810. The rest differ in number text (<code>12.0</code> against <code>12</code>), spacing or a
+  trailing newline. Phoenix stores LF and checks files out with CRLF on Windows
+  (<code>.gitattributes</code>: <code>* text=auto eol=crlf</code>), so the line ending on disk is not the one in the
+  repository. 11 of Phoenix's module data files carry a UTF-8 byte order mark. Measured with a
+  script over the committed files and the checkouts.</li>
+<li>Objects link by id. Every effect link is an <code>ObjectRef#X</code> string naming another object's file:
+  <code>EffectSearchArea.effect</code>, <code>EffectLaunchProjectile.impact_effect</code>, <code>Buff.periodic_effect</code>, the
+  four <code>*_effect</code> properties of each item of <code>StagedAbility.stages[]</code>, the <code>effect</code> of each item of
+  <code>EffectSwitch.cases[]</code>, and so on (<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/**</code>). Inline
+  objects (<code>Object#X</code>, such as <code>search_filter</code>, <code>stages[]</code> items, <code>cases[]</code> items) are nested JSON.
+  The loader does not check that a referenced object exists (LDS-2.5.6, LDS-8.4.2).</li>
+<li>Formulas are strings starting with <code>=</code> or <code>@</code> (LDS-2.5.10), such as <code>"amount": "=super * 1.75"</code>
+  in <code>CoffinNail_2_Damage.json</code>. A property typed <code>Expression#T</code> must hold one (LDS-2.5.11).</li>
+<li>The schema is the type files, not C++. The <code>Data::*Ptr</code> types in <code>Phoenix.RTS.Sim/Data/</code> are
+  hand-written accessors with no metadata. The type files carry the declarations. 279
+  declarations in Phoenix, in 69 type files, all of them under <code>Phoenix.RTS.Data</code>, and 67 in Tower
+  of the Dead carry <code>"attributes": { "description": ... }</code>. <code>description</code> is the only key found
+  inside <code>attributes</code>. No loader code reads <code>attributes</code> (searched <code>Json/*.cpp</code>). The loader passes
+  over declaration keys it does not read (LDS-2.4.4, LDS-8.4.2).</li>
+<li>Overrides already have a pattern. A world can name its own catalog in its <code>FeatureLDS</code> config,
+  depend on the root, and redeclare an object with only its changed fields. Tower of the Dead's
+  <code>Catalog/Weapons/README.md</code> describes this for game modes, and chapter 1 specifies it (LDS-1.5,
+  LDS-1.6).</li>
+</ul>
+<h3 id="22-the-loader-its-messages-and-its-reads">2.2 The loader, its messages and its reads<a class="headerlink" href="#22-the-loader-its-messages-and-its-reads" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>FeatureLDS::LoadCatalog(manifest, moduleDataDir, catalog, inherited, outFlattened)</code> is the one
+  load entry point (<code>FeatureLDS.h</code>). It returns a <code>bool</code>. Every refusal is a log message at error
+  level, and "no other value reports a load: not an error code, not a count, not a list of
+  messages" (LDS-8.1.1). Logging goes through one process-wide logger (<code>SetLogger</code>, <code>Logging.h:95</code>).
+  A tool that wants the messages must capture the process log.</li>
+<li>The messages are pre-formatted strings. The 68 <code>PHX_LOG_*</code> calls under <code>Json/</code> each format their
+  own text. Most of the builders' messages end with <code>Describe(id, path)</code>, which appends the id, the
+  property path and <code>in &lt;file&gt;</code> when the data source knows the file
+  (<code>JsonCatalogBuilderBase.cpp:24-40</code>). Some carry no file at all, such as "Object is missing
+  required 'id' property." (<code>JsonCatalogObjectBuilder.cpp:42</code>). The tests that show a file and a
+  key named in a message are t-jf 56, 64 and 73 (<code>test_lds_json_file.cpp</code>).</li>
+<li><code>FeatureLDS</code> loads the session's catalog in <code>Initialize</code> and each world's in
+  <code>OnWorldInitialize</code>, and ignores a failed load (LDS-8.6.1, D-17). There is no reload: a static
+  layer is made only at those two points (LDS-9.1.2). <code>docs/sim/data-lds.md</code> says the same.</li>
+<li><code>LDSStandaloneCatalog::Load</code> loads a catalog with no session or world (LDS-5.1.6). It has no
+  world layer and no formula evaluator, so a formula reads as its default. Only its own tests use
+  it. It is not bridged to C#.</li>
+<li>World scopes can be loaded natively without a session. <code>test_lds_resolution_shipped.cpp:137-151</code>
+  loads a session scope and a world scope with <code>LoadCatalog</code> and its inherited scope, and reads
+  them through an <code>LDSFeatureQueryContext</code> over both, for the harness's <code>Abilities</code> and
+  <code>DefaultWorld</code> and the RTS demo's <code>Battle</code> and <code>DefaultWorld</code>.</li>
+<li>Formula errors are data: <code>LDSFormulaEvaluator::GetErrors()</code> lists <code>{ObjectId, Path, Source,
+  Error}</code> for every formula that did not compile (<code>LDSFormulaEvaluator.h</code>). Compiling needs an
+  <code>ExpressionEnvironment</code> with the scope types the game's features register, so it needs the game's
+  feature set, not LDS alone.</li>
+<li>The static layers, views and compiled formulas are heap state outside every block buffer. The
+  hashed state, snapshots and recordings do not carry them (LDS-9.1.1).</li>
+</ul>
+<h3 id="23-unity-glue-and-editor-code">2.3 Unity glue and editor code<a class="headerlink" href="#23-unity-glue-and-editor-code" title="Permanent link">&para;</a></h3>
+<ul>
+<li>All <code>*.Unity.Editor</code> folders compile into one editor assembly, <code>Phoenix.Unity.Editor</code>
+  (<code>autoReferenced</code>), and all <code>*.Unity</code> folders into <code>Phoenix.Unity.Generated</code>. The orchestrator
+  copies only <code>*.cs</code> files from them (<code>src/Phoenix.Build.Orchestrator/Unity/UnityBuilder.Package.cs:243</code>
+  and <code>:284</code>). A UXML or USS file in a module would not ship today.</li>
+<li>The existing editor UI is IMGUI (<code>ECSPanel</code>, <code>BlackboardPanel</code>, <code>TaskPanel</code>,
+  <code>PortraitFramingWindow</code>), plus the <code>MainToolbar</code> API for <code>SimulationToolbar</code>. There is no UI
+  Toolkit in the editor folders.</li>
+<li>C# reads LDS only from a live world, through the generated <code>FeatureLDS</code> bridge
+  (<code>Phoenix_FeatureLDS_GetInt32</code> and the like, one value at a path) wrapped by <code>LDSRecord</code>. There is
+  no bridge to enumerate, load, validate or write a catalog.</li>
+<li>Two editor tools already read the files directly. <code>FxCatalogValidator</code> reads the JSON under an
+  <code>FxCatalog</code>'s data roots. <code>PortraitFramingIO</code> writes the <code>portrait</code> block of actor objects
+  "surgically": it finds the block's span, splices a new one in, and reads numbers with regular
+  expressions (<code>PortraitFramingIO.cs:197-214</code>). Its comment says why: "a parse-and-reserialize round
+  trip would ... turn a one-field change into a whole-file diff on hand-authored data", and
+  "catalog files are the authority for unit data" (<code>:12-19</code>). It is a precedent for the files being
+  the authority, not for a lossless parsed model. Its <code>ExternalDataDirectories</code> list is how a game
+  adds its data roots outside the project.</li>
+<li>In the Editor, Tower of the Dead's session reads <code>sim/Data</code> in place, and the module catalogs
+  from the package's <code>ModuleData~</code> through <code>ModuleDataPaths.Resolve()</code> (<code>MatchData.cs:6-15</code>). The
+  <code>ModuleData~</code> copy is replaced on every plugin deploy.</li>
+<li>The Unity glue that does not need Unity is tested with <code>dotnet test tests/Phoenix.Unity.Tests</code>,
+  against stand-ins for <code>UnityEngine</code> (<code>Phoenix.Unity.Tests.csproj</code>). The CI <code>checks</code> job runs it.</li>
+<li><code>HotReloadWatcher</code> (<code>modules/Phoenix/Phoenix.Unity.Editor/HotReloadWatcher.cs</code>) is native plugin
+  reload, not data reload. It talks to the orchestrator through sentinel files in
+  <code>Library/PhoenixHotReload/</code>. It unloads the shadow-copied plugin DLLs before a redeploy and loads
+  them again after. It refuses while <code>EditorApplication.isPlaying</code> (line 173), because freeing a DLL
+  under a running sim thread would crash. Its static constructor loads the plugins in edit mode
+  too, so native calls work outside Play mode.</li>
+<li>The only reload in the sim today is Lua's: <code>FeatureLua::Reload(session)</code> makes every world
+  re-read its scripts at its next update, and its comment warns that a reload on one lockstep peer
+  desyncs it (<code>FeatureLua.h:62-67</code>).</li>
+</ul>
+<h3 id="24-sessions-threads-and-replay">2.4 Sessions, threads and replay<a class="headerlink" href="#24-sessions-threads-and-replay" title="Permanent link">&para;</a></h3>
+<ul>
+<li><code>SessionDriver</code> (C#) is a plain singleton that creates sessions and ticks them when the game
+  calls <code>Tick(dt)</code>. It has no auto-tick. Its <code>SetTicking</code>, <code>Step</code> and <code>SetSimSpeed</code> apply to every
+  session it holds, which is what <code>SimulationToolbar</code> calls. It destroys every session on
+  <code>beforeAssemblyReload</code> and on leaving Play mode, because orphaned sim threads crashed the Editor
+  (<code>SessionDriver.cs:79-111</code>).</li>
+<li><code>SessionDriver.CreateSession(dataDirectory, configName, builder, moduleDataDirectory, ...)</code> adds
+  the starting players, starts the session, registers the native world-created callback and raises
+  <code>SessionCreated</code> (<code>SessionDriver.cs:124-176</code>). <code>WorldSceneManager</code> hangs off it: it subscribes to
+  <code>SessionDriver.Instance.WorldCreated</code>, makes one Unity scene per world with
+  <code>SceneManager.CreateScene</code>, asks the game's one <code>PopulateScene</code> callback for that world's
+  <code>ISyncSystem</code>s, and syncs them from <code>PlayerLoopHook</code> (<code>WorldSceneManager.cs:63-110</code>). The glue
+  (<code>EntitySpawner</code>, <code>UnitActorMapper</code>, <code>FxCueSyncSystem</code>) is a set of <code>ISyncSystem</code>s, each a
+  <code>Sync(WorldHandle)</code> and a <code>Dispose</code> (<code>ISyncSystem.cs</code>).</li>
+<li>A session's worlds and their catalogs come from its session config. The file <code>configName</code> names
+  in <code>dataDirectory</code> lists its worlds, each with a world config path relative to the data
+  directory (<code>demos/RTS/Data/DefaultSession.json</code>), and a world config names its catalog relative
+  to the worlds directory (LDS-2.1.1).</li>
+<li>The per-session bridge (<code>SessionInstance.cs</code>) has create, start, tick, destroy, ticking, step,
+  speed, <code>Phoenix_EnqueueAction</code> (a verb and six 32-bit arguments) and world access. Each native
+  <code>SessionInstance</code> runs its own sim thread, except on WebAssembly.</li>
+<li>Native <code>SessionInstance</code> can record and play back: <code>StartRecording</code>, <code>OpenReplay</code>, <code>SeekReplay</code>,
+  <code>StepReplay</code> and <code>GoLive</code> (<code>Sessions/SessionInstance.h:137-149</code>). A <code>Scrubbable</code> recording steps
+  back without simulating (<code>Determinism/Recording.h:67-78</code>). None of this is bridged to C#.
+  Playback must run with the same catalog, which a recording does not carry (LDS-9.1.1).</li>
+<li>Units can be spawned from outside the sim with the <code>spawn_entity</code> action: unit data id, x, y,
+  facing, count and owner (<code>FeatureUnit.cpp:1180-1191</code>). Selection and commands are actions too
+  (<code>player_selection_add</code>, <code>command</code>, <code>smart_command</code>).</li>
+<li><code>Phoenix.RTS.Sim.Tests/AbilityGame.h</code> is a C++ fixture for "a game in the harness's Abilities
+  world, played the way a player plays it: select, command, step". It is the native shape of a
+  preview.</li>
+</ul>
+<h3 id="25-unity-version-and-graph-frameworks">2.5 Unity version and graph frameworks<a class="headerlink" href="#25-unity-version-and-graph-frameworks" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Both projects use Unity <strong>6000.5.8f1</strong> (<code>ProjectSettings/ProjectVersion.txt</code> in
+  <code>demos/RTS/Unity</code> and in Tower of the Dead's <code>unity/TowerOfTheDead</code>). This machine has 6000.4.11f1
+  and 6000.5.8f1 under <code>C:\Program Files\Unity\Hub\Editor</code>.</li>
+<li><strong>GraphView</strong> (<code>UnityEditor.Experimental.GraphView</code>, in <code>UnityEditor.GraphViewModule.dll</code>) ships
+  in 6000.5.8f1. It is a UI Toolkit canvas over any model the tool keeps. Its XML docs mark no type
+  obsolete, but it lives in an <code>Experimental</code> namespace.</li>
+<li><strong>Graph Toolkit</strong> is a built-in editor module from 6000.4: the <code>com.unity.graphtoolkit</code> package
+  in 6000.5.8f1 is a shim that says so ("Graph Toolkit is a module as of Unity 6000.4"; package
+  version <code>0.5.0-exp.1</code>). Its API (<code>UnityEditor.GraphToolkitModule.xml</code>) is asset-centred. A
+  <code>[Graph("ext")]</code> attribute ties a graph class to a file extension, <code>GraphDatabase.LoadGraph</code> and
+  <code>SaveGraph</code> read and write that asset, nodes are C# classes deriving from <code>Node</code> with ports
+  declared in <code>OnDefinePorts</code>, and <code>Graph.AddNode</code>, <code>Connect</code> and <code>RemoveNode</code> edit it from code.
+  <code>ContextNode</code> and <code>BlockNode</code> give a node that holds an ordered list of blocks. The graph asset
+  is the stored data. Neither project's <code>Packages/manifest.json</code> names either one; both are
+  modules of the editor.</li>
+</ul>
+<h2 id="3-design">3. Design<a class="headerlink" href="#3-design" title="Permanent link">&para;</a></h2>
+<h3 id="31-where-each-piece-lives">3.1 Where each piece lives<a class="headerlink" href="#31-where-each-piece-lives" title="Permanent link">&para;</a></h3>
+<p>Core ships mechanism and never a game's names. Every piece below is general: it reads whatever
+types the loaded catalogs declare.</p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Lives in</th>
+<th>Why there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document model, JSON reader and writer, resolver, structural checks, undo stack, graph model</td>
+<td><code>modules/Phoenix.LDS/Phoenix.LDS.Unity.Editor/Model/</code>, no <code>UnityEngine</code> use</td>
+<td>LDS concepts only; compiled into a <code>dotnet test</code> project the way <code>tests/Phoenix.Unity.Tests</code> compiles the glue</td>
+</tr>
+<tr>
+<td>Catalog browser, property editor, diagnostics panel, reference outline, graph window and canvas adapter</td>
+<td><code>modules/Phoenix.LDS/Phoenix.LDS.Unity.Editor/</code></td>
+<td>Editor UI over the model; knows no RTS type</td>
+</tr>
+<tr>
+<td>Native diagnostics and validation entry points</td>
+<td><code>modules/Phoenix.LDS/Phoenix.LDS.Sim</code> plus a bridge in <code>Phoenix.LDS</code></td>
+<td>The loader owns its messages</td>
+</tr>
+<tr>
+<td>Edit-mode session host (lifetime, ticking, domain reload, plugin reload)</td>
+<td><code>modules/Phoenix.Sim/Phoenix.Sim.Unity.Editor/</code></td>
+<td>Any module's preview needs it</td>
+</tr>
+<tr>
+<td>Effect, ability, buff and auto-fire editors; the preview window and scenario; the default debug drawing</td>
+<td><code>modules/Phoenix.RTS/Phoenix.RTS.Unity.Editor/</code></td>
+<td>These are Phoenix.RTS's types and its unit and effect model</td>
+</tr>
+<tr>
+<td>A game's own editors (for example a <code>TowerWeapon</code> with its stars), its preview visuals, its scenario defaults</td>
+<td>the game's project, e.g. Tower of the Dead's <code>Assets/Editor</code></td>
+<td>Game rules and presentation stay in the game</td>
+</tr>
+</tbody>
+</table>
+<p>The game's editor scripts see the Phoenix editor assembly without a reference, since it is
+<code>autoReferenced</code>.</p>
+<h3 id="32-ui-technology">3.2 UI technology<a class="headerlink" href="#32-ui-technology" title="Permanent link">&para;</a></h3>
+<p><strong>Decided: UI Toolkit for the new windows, styled in code, and GraphView behind an adapter for the
+canvas.</strong></p>
+<ul>
+<li>UI Toolkit, because the property editor shows long lists (a catalog of 1,500 objects, arrays of
+  references) and <code>ListView</code> virtualizes them, and because both graph frameworks are UI Toolkit.
+  IMGUI stays where it is.</li>
+<li>Styled in code, because the orchestrator ships only <code>.cs</code> files (section 2.3). Adding UXML and USS
+  means changing the packager and deriving <code>.meta</code> GUIDs for them. The windows are forms and lists,
+  which code builds well enough.</li>
+<li><strong>The canvas.</strong> The graph's model is ours (section 3.6), so the canvas only draws it and reports
+  gestures. GraphView draws any model. Graph Toolkit stores its own graph asset, which its window
+  edits and undoes itself (inferred), so using it would mean keeping that asset in step with the LDS
+  files both ways: two copies of one fact. The CEO ruled that out. A custom canvas would cost pan,
+  zoom, wires, selection and a minimap for no gain over GraphView.</li>
+<li><strong>Risk: GraphView's future.</strong> It is in an <code>Experimental</code> namespace and Unity has built Graph
+  Toolkit since. Its XML docs in 6000.5.8f1 mark nothing obsolete, but a later Unity may remove it.
+  The adapter (an <code>IGraphCanvas</code> of nodes, ports, wires, positions and gestures) confines that risk
+  to the canvas code: if GraphView goes, the adapter is reimplemented on a custom canvas and the
+  model, mapping and editors are unchanged.</li>
+</ul>
+<h3 id="33-reading-and-writing-the-data">3.3 Reading and writing the data<a class="headerlink" href="#33-reading-and-writing-the-data" title="Permanent link">&para;</a></h3>
+<p><strong>The model.</strong> A catalog set is opened from a root manifest and the module data directory, as the
+session opens it (LDS-2.1.1, 2.2.1). The model holds each file as a JSON tree that keeps, per value,
+its source text (so <code>12.0</code> stays <code>12.0</code>), its key order, and per file its indentation, line endings,
+byte order mark and final newline. On top of it the model indexes types, objects, bases,
+descendants and reverse references.</p>
+<p><strong>Why not the native catalog.</strong> The native catalog is a sorted array of records keyed by hashed
+paths (LDS-4.2). It has no files, no order and no source text, and its only writes are the runtime
+dynamic layer (LDS-6.1). An editor built on it would need a serializer back to files and would lose
+what authors wrote. The native side's job is to check the result (section 3.4).</p>
+<p><strong>The JSON library.</strong> A small reader and writer of our own, as <code>FxCatalogValidator</code> and Tower of
+the Dead's <code>VfxJson</code> already have. Unity's runtime does not include <code>System.Text.Json</code> (inferred,
+not checked), and Newtonsoft is a package neither project lists. The reader must also report
+duplicate keys with their path, as the loader refuses them (LDS-2.1.3).</p>
+<p><strong>Writes.</strong> An edit changes the model and marks its file. Saving rewrites only marked files. An
+untouched value keeps its source text, string escapes included, and a new key goes in the order its
+type declares. The writer's output for an unchanged tree is the input, byte for byte. The test is to
+load and save every catalog file in Phoenix's module data, the RTS demo and the harness and compare
+them; Tower of the Dead runs the same test on its own catalogs as a game-side check.</p>
+<p><strong>The fallback: span edits.</strong> If the parsed model cannot reproduce some files byte for byte, the
+writer falls back to span edits for them: the reader records each value's byte span, and an edit
+replaces only the span of the value it changes, inserts a key after its neighbour, or cuts a key's
+span, leaving every other byte alone. That is <code>PortraitFramingIO</code>'s technique, applied to one value
+rather than one block. It needs no reserialization, so it cannot reformat a file.</p>
+<p><strong>The two existing tools.</strong> <code>PortraitFramingIO</code> keeps its own surgical write. Its writes reach an
+open editor through the file watcher (section 3.8) like any outside change, so the two never hold
+different versions of a file for longer than the watcher's debounce. Moving it onto the model
+later is optional. <code>FxCatalogValidator</code> keeps working as it is, and moves onto the model's index
+when convenient, which saves it its own JSON reading. Neither is replaced in these phases.</p>
+<p><strong>When to save.</strong> Decided: save each edit when it is committed (Enter or focus leaving a field),
+with a short debounce, and keep the undo stack in memory. The files then always hold what the
+editor shows, so the preview, hot reload and external editors all see one state, and git is the
+backstop.</p>
+<p><strong>Resolution.</strong> The property editor shows every property the type chain declares, its resolved
+value, and where the value comes from: the object, a base object, a type default, or a world's
+redeclaration. It offers "override" (write the key) and "revert to inherited" (remove the key). The
+model resolves values itself, following chapter 1 (chains LDS-1.3, defaults LDS-1.4, layers and
+scopes LDS-1.5, redeclaration LDS-1.6). A view selector picks the session or one world, since a
+world overlay changes what an object reads. Arrays are replaced whole, never merged. A formula is
+shown as its source with no value, since only a session can evaluate it.</p>
+<p>This is a second implementation of part of the specification, which is a drift risk. Two tests hold
+it to the reference implementation: the language-neutral fixtures of the planned
+<code>Phoenix.LDS.Conformance</code> target, run by both C++ and C#, and a differential test that resolves
+every declared path of every object in both and compares them.</p>
+<p>The differential test needs a native oracle for world scopes too, and <code>LDSStandaloneCatalog</code> has
+none. The dump tool therefore loads each scope the way <code>test_lds_resolution_shipped.cpp:137-151</code>
+does: the session scope, then each world's catalog over it with <code>LDSInheritedScope</code>, read through
+an <code>LDSFeatureQueryContext</code> over both. It dumps, for the session and for each world, every declared
+path of every object the scope answers for. The fixtures are Phoenix's own: the harness's
+<code>Abilities</code> and <code>DefaultWorld</code> and the RTS demo's <code>Battle</code> and <code>DefaultWorld</code>, the same scopes the
+native resolution tests already load. A path that holds a formula is compared as "a formula with
+this source", not by value, since neither side evaluates it there. The world view selector ships
+in phase 1 only if the world comparison passes; otherwise phase 1 ships the session view alone.</p>
+<p>The model does not claim conformance to chapters 6, 7, 9 or 10. It has no runtime writes,
+evaluates no formulas, and is never hashed.</p>
+<p><strong>References.</strong> An <code>ObjectRef#X</code> field is a picker over the objects whose chain reaches X, or whose
+type implements X (LDS-2.4.12). Each object lists what references it. "New object" writes a file
+whose <code>base</code> the author picks, into a folder a manifest lists. "Duplicate" copies an object and the
+objects only it references under a new prefix: the README's "copy an existing weapon" step. "Rename
+id" rewrites every reference in the open catalogs. It warns that ids named in code or scripts (such
+as <code>MatchEntities</code>' <code>FromString("TowerUnit")</code>) are not found.</p>
+<p><strong>Undo and redo.</strong> The model's own command stack: each edit is a reversible operation on the trees,
+so it is testable without Unity. Unity's <code>Undo</code> works on <code>UnityEngine.Object</code>s and these files are
+outside <code>Assets</code>. The LDS windows bind Ctrl+Z while one has focus. An undo saves as any edit does.</p>
+<p><strong>Phoenix's data is read-only by default.</strong> What the restriction serves: a game's Phoenix data
+(the module catalogs, <code>Phoenix.RTS</code>'s types and base objects) comes from Phoenix, through a fork
+pinned to a <code>main</code> commit, and every licensee shares it. In Unity it is a deployed copy,
+<code>Packages/com.phoenix.unity/</code> <code>ModuleData~</code>, that the next deploy replaces. An edit there is lost
+at the next deploy. An edit made in the fork's source conflicts at the next pin bump, and if kept
+it makes the game's core data differ from every other game's. The supported route is an override
+in the game's own data: an object based on the core one, or a redeclaration in a world overlay
+(LDS-1.6), which survives every pin bump. So by default the editor shows Phoenix's catalogs
+read-only, labelled with their module, and its "override" action creates that object in the game's
+catalog. A game can turn the default off in its editor settings, for example while it builds a
+Phoenix pull request in its fork. Data roots come from the game, as
+<code>PortraitFramingIO.ExternalDataDirectories</code> does today.</p>
+<h3 id="34-validation">3.4 Validation<a class="headerlink" href="#34-validation" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Runs</th>
+<th>Checks</th>
+<th>Reports</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structural (C#)</td>
+<td>as you type</td>
+<td>what LDS-8.4.1 lists: well-formed JSON, no duplicate key, manifests and dependencies, known type names, declared keys, value kinds, enum and flag items, formula-only properties</td>
+<td>an error with the rule id, such as LDS-2.5.3</td>
+</tr>
+<tr>
+<td>Lint (C#)</td>
+<td>as you type</td>
+<td>what LDS does not check (LDS-8.4.2): a reference to no object, a value outside <code>min</code> or <code>max</code>, an array under <code>min_items</code>, two ids with one hash (LDS-4.5, D-30), an id declared in two catalogs on one path, a folder no manifest lists</td>
+<td>a warning, never a refusal</td>
+</tr>
+<tr>
+<td>Authoritative (native)</td>
+<td>after a save, debounced</td>
+<td>the real loader on the saved files, then the formulas compiled against the game's features</td>
+<td>each loader message and each formula error, with file and path</td>
+</tr>
+</tbody>
+</table>
+<p>The structural tier must agree with the loader. A file it passes and the loader refuses is a bug in
+the tier. The authoritative tier then shows it, and the differential test catches it. Where the
+loader's behaviour is an open divergence, the tier warns and cites it: a duplicate id in one catalog
+that does not fail the load (D-13), a JSON kind that throws (D-14), a property named <code>id</code> or <code>base</code>
+(D-18), a second manifest with a seen id (D-19).</p>
+<p><strong>The native tier needs two things.</strong></p>
+<ol>
+<li>Messages as data. <code>LoadCatalog</code> takes an optional diagnostics sink and passes it to the graph,
+   the data source and the builders. Each diagnostic is <code>{level, message, file, id, path}</code>. The
+   log is unchanged. That is a spec diff to LDS-8.1.1 (section 4). The plumbing:</li>
+<li>The builders' messages already go through <code>Describe(id, path)</code>. A <code>Report(level, message, id,
+     path)</code> helper in <code>JsonCatalogBuilderBase</code> logs the same text <code>PHX_LOG_*</code> plus <code>Describe</code>
+     gives today and hands the sink the same fields separately, with the file from the data
+     source. Each builder call site moves to it.</li>
+<li>The data source, the file reader and the graph know the file at their call sites
+     (<code>JsonDataSource.cpp</code>, <code>JsonFile.cpp</code>, <code>LDSCatalogGraph.cpp</code>) and report it directly.</li>
+<li>A message whose call site knows no file, such as a missing <code>id</code>, is reported with what the
+     call site has. The data source wraps each file's registration and fills in that file.</li>
+<li>Until every call site has moved, the sink also takes the plain log text of the load, and the
+     panel parses its trailing <code>in &lt;file&gt;</code> where present. That fallback goes when the last call
+     site moves.</li>
+</ol>
+<p>That is 68 call sites in six files, a medium change, mostly mechanical.
+2. A validation entry point that loads the game's session config with the game's own feature set,
+   initializes one world so the formulas compile (D-43), returns the load diagnostics and
+   <code>LDSFormulaEvaluator::GetErrors()</code>, and ticks nothing. In Unity it runs through a new
+   <code>Phoenix.LDS</code> bridge with the same service builder the game hands <code>SessionDriver</code>. A game's
+   headless executable can call the same function in its own checks.</p>
+<p>A game-specific rule, such as Tower of the Dead's layer rules or <code>WeaponIndex</code> membership, stays in
+the game. The editor offers a hook (<code>ILDSCatalogRule</code>, found by <code>TypeCache</code>) for the game to add its
+own warnings to the panel.</p>
+<h3 id="35-editor-metadata-and-extension-points">3.5 Editor metadata and extension points<a class="headerlink" href="#35-editor-metadata-and-extension-points" title="Permanent link">&para;</a></h3>
+<p><strong>Data hints in <code>attributes</code>.</strong> Type files already put <code>description</code> there. The proposal reserves
+the key for tools (a spec diff, section 4), so that no later LDS version gives it a meaning, and
+defines the keys the editor reads:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>On</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>description</code></td>
+<td>any declaration</td>
+<td>tooltip (in use today)</td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td>a property</td>
+<td>groups properties in the property editor</td>
+</tr>
+<tr>
+<td><code>order</code></td>
+<td>a property</td>
+<td>display order, else declaration order</td>
+</tr>
+<tr>
+<td><code>graph</code></td>
+<td>an <code>ObjectRef</code> property</td>
+<td><code>"edge"</code> (default) draws a wire; <code>"field"</code> shows it as a picker, for references that are not flow, such as <code>validator</code>, <code>projectile</code> or <code>icon</code></td>
+</tr>
+<tr>
+<td><code>graph_node</code></td>
+<td>a type</td>
+<td>a node's colour group and title property, e.g. <code>{ "title": "display_name" }</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are hints. An editor works without them. They also work today, with or without the
+proposed reservation of section 4: the loader passes over declaration keys it does not read
+(LDS-2.4.4, LDS-8.4.2), so nothing in the graph or the node editors waits on it.</p>
+<p><strong>Editors in C#.</strong> <code>[LDSTypeEditor("StagedAbility")]</code> on a class that implements an editor
+interface (a property-editor section, a node body, a node's port layout) registers it for that LDS
+type and every type derived from it. The most-derived match wins, and a game's registration beats
+core's for the same type. Discovery is <code>TypeCache.GetTypesWithAttribute</code>. Keys are LDS type ids as
+strings, never C# types, so core can register for <code>Effect</code> and a game for <code>TowerWeapon</code> without
+either naming the other. Property drawers work the same way, keyed by a declaration's <code>type</code>
+(<code>Object#TargetFilter</code>, <code>Enum</code>, <code>Expression#Boolean</code>).</p>
+<h3 id="36-the-node-graph">3.6 The node graph<a class="headerlink" href="#36-the-node-graph" title="Permanent link">&para;</a></h3>
+<p><strong>Mapping.</strong> A graph is opened on a root object and shows every object reachable from it through
+<code>graph: edge</code> references.</p>
+<ul>
+<li>A node is an object (one file). It shows its type, its id and the properties its editor chooses.</li>
+<li>An output port is a reference property. An inline array of objects with references gives a port
+  per item and property: <code>stages/0/enter_effect</code>, <code>cases/1/effect</code>. These are the record paths of
+  LDS-4.3, so a port names exactly what it writes.</li>
+<li>A wire is a reference value. Connecting writes the target's id into the port's path;
+  disconnecting removes the key, or sets it to empty where the type has no default; an array of
+  references (<code>EffectSet.effects</code>, <code>Buff.responses</code>) is an ordered port that accepts many wires.</li>
+<li>An object reached from two places is one node with two wires in. Data may form cycles, and the
+  graph draws them.</li>
+<li>An object outside the root's catalog folder, such as a shared <code>FX_*</code> effect in Tower of the
+  Dead's Base, is a stub node: it can be opened and wired to, and is edited in its own graph.</li>
+</ul>
+<p>The mapping is lossless because the graph holds nothing the files do not: rebuilding it from the
+files gives the same graph. "Create node" asks for the new object's id and writes its file in the
+root's folder. The id it suggests comes from a naming pattern in the game's editor settings. Core's
+default pattern is <code>{root}_{type}</code>, numbered when taken, which is what Tower of the Dead and the
+harness catalogs happen to use; a game with another convention sets its own, and core assumes no
+folder or naming rule. "Delete node" deletes a file only when nothing else references it.</p>
+<p><strong>Layout.</strong> Positions are not data and cannot go in object files: an object key with no declaration
+is refused (LDS-2.5.3), and a <code>.json</code> sidecar in a data folder would be read as an object file
+(LDS-2.1.6). A node the author moves is saved in a sidecar <code>&lt;RootId&gt;.ldsgraph</code> beside the root's
+file, holding positions by object id. Sidecars are committed, so an arranged graph is shared. Ids
+that no longer exist are dropped. Where there is no sidecar, or for a node it does not list, the
+graph lays out automatically, left to right in layers from the root, ordering children by port.</p>
+<p><strong>Custom editors</strong> (phase 5) are node bodies and port layouts registered as in section 3.5:</p>
+<ul>
+<li><code>EffectSwitch</code>: one row per case, with its <code>when</code> formula inline and its effect port; a default
+  port.</li>
+<li><code>StagedAbility</code>: its stages as a vertical lane, each with enter, periodic, exit and interrupt
+  ports and its duration; the buffs list.</li>
+<li><code>Buff</code>: its lifecycle ports in order (initial, periodic, refresh, expire, death, final, max
+  stacks), with responses and modifiers.</li>
+<li><code>AutoFire</code> and <code>Weapon</code>: the effect port with range and period on the node.</li>
+<li><code>EffectSearchArea</code>: the shape drawn to scale in the node.</li>
+</ul>
+<p>A Tower of the Dead <code>TowerWeapon</code> editor that shows the three stars side by side is the game's own,
+registered for <code>TowerWeapon</code> in its project.</p>
+<h3 id="37-the-preview-simulation">3.7 The preview simulation<a class="headerlink" href="#37-the-preview-simulation" title="Permanent link">&para;</a></h3>
+<p><strong>A real session, outside <code>SessionDriver</code>.</strong> The preview creates a native session through the
+per-session bridge (section 2.4), with the same service builder the game uses for a match, so its
+features, effect handlers and formula scopes are the game's. It does not go through
+<code>SessionDriver.CreateSession</code>, for three reasons: the driver's controls drive every session it
+holds (<code>SimulationToolbar</code> would pause the preview); <code>WorldSceneManager</code> would hand the preview's
+world to the game's match <code>PopulateScene</code> callback; and <code>WorldSceneManager</code> makes its scenes with
+<code>SceneManager.CreateScene</code> and ticks from <code>PlayerLoopHook</code>, which are Play-mode machinery (inferred
+from Unity's documentation that edit-mode scenes are made through <code>EditorSceneManager</code>; not run).</p>
+<p>So the preview host replicates the part of that wiring it needs, in about the same shape:</p>
+<ul>
+<li>it calls <code>Phoenix_CreateSessionInstance</code>, adds its starting players, starts the session, and
+  registers its own world-created callback with
+  <code>Phoenix_SessionInstance_SetWorldInstanceCreatedCallback</code>, keeping the delegate alive as
+  <code>SessionDriver</code> keeps its own;</li>
+<li>when the world's view is non-null, as <code>WorldSceneManager</code> waits for, it makes a preview scene
+  (<code>EditorSceneManager.NewPreviewScene</code>) and asks the presentation (below) for the world's
+  <code>ISyncSystem</code>s;</li>
+<li>each <code>EditorApplication.update</code> it ticks the session and calls <code>Sync</code> on each system with the
+  world view; on teardown it disposes them and destroys the session.</li>
+</ul>
+<p>The <code>ISyncSystem</code>s themselves, <code>EntitySpawner</code>, <code>UnitActorMapper</code>, <code>FxCueSyncSystem</code> and the
+game's own, are reused unchanged: they take a <code>WorldHandle</code> and know nothing of who calls them.</p>
+<p><strong>Lifetimes.</strong></p>
+<ul>
+<li>A domain reload (any script compile) destroys the preview session in <code>beforeAssemblyReload</code>,
+  as <code>SessionDriver</code> does for its own. The preview starts again after the reload from its scenario.</li>
+<li>Entering Play mode stops the preview. Two sessions of one game in one process may share
+  process-wide state (inferred; Lua's runtime bytes are process-wide, <code>FeatureLua.h:56-59</code>).</li>
+<li>A plugin redeploy: <code>HotReloadWatcher</code> refuses only while <code>isPlaying</code>. It would unload the DLLs
+  under a live preview sim thread. It must stop the preview first, or refuse, before it unloads.
+  This is a real crash to fix in phase 3.</li>
+<li>A failed <code>PHX_ASSERT</code> in a Debug plugin opens a blocking dialog (<code>docs/projects/unity.md</code>, known
+  gaps). The preview should run the Release plugin.</li>
+</ul>
+<p><strong>The world.</strong> A preview is a scenario, saved as a small ScriptableObject in the game's project:
+the object under test (a weapon, ability or buff id), a caster unit type, targets (unit type,
+count, positions, owner), and the arena size. Starting it does four things.</p>
+<ol>
+<li><strong>A preview data directory.</strong> A world's catalog is named by its world config, and the world
+   configs by the session config that <code>Phoenix_CreateSessionInstance(dataDirectory, configName,
+   ...)</code> reads (section 2.4). So the preview writes its own session under
+   <code>Library/PhoenixPreview/</code>: a session config derived from the game's (the game names which, in
+   its editor settings), with the same features and feature configs, its session <code>catalog</code> path
+   rewritten to reach the game's root manifest, its <code>worlds</code> replaced by one world <code>Preview</code>, and
+   that world's config.</li>
+<li><strong>An overlay catalog</strong> for the <code>Preview</code> world, depending on the game's root catalog by a
+   relative path (LDS-2.2.1 takes <code>./</code> and <code>../</code> paths or module ids, so <code>Library</code> and the data
+   must be on one drive), with one object <code>Preview_Caster</code> based on the chosen caster unit and
+   given the object under test in its <code>weapons</code>, <code>auto_fire</code>, <code>commands</code> (whose <code>ability</code> names an
+   ability) or <code>buffs</code>. This is the world-overlay pattern of LDS-1.6 and needs no new sim API.</li>
+<li><strong>The session</strong>, created on that directory as above.</li>
+<li><strong>Actions:</strong> <code>spawn_entity</code> for the caster and the targets. For an ability the preview then
+   selects the caster and sends a <code>command</code>. A weapon fires on its own.</li>
+</ol>
+<p>A session config may name other files by relative path (a script, a mode's data), which the
+derived copy must rewrite too. Which keys hold paths is the game's, so the game may instead supply
+its preview session config itself through the scenario hook. Phase 3 checks the derivation against
+the RTS demo's and Tower of the Dead's configs first.</p>
+<p>How a game's caster carries a weapon may not fit this. Tower of the Dead's tower gets weapons from
+its shop, not from its unit data (inferred from <code>MatchController.Shop.cs</code>'s name, not read). So the
+scenario takes an optional game hook that adds the game's own setup actions.</p>
+<p><strong>Determinism and threads.</strong> The preview is a local session that no peer sees. It is never
+lockstep. It runs on its own sim thread, and C# reads its world through the world view, as the game
+does (<code>docs/projects/unity.md</code>, double-buffered views).</p>
+<p><strong>Time controls.</strong> Play, pause, step, speed (the per-session bridge has all four), and restart.
+Scrubbing replays from tick 0 to the chosen tick at full speed: a world of a few units simulates a
+few seconds in a few milliseconds (inferred, not measured). Replay is deterministic, so the same
+scenario reaches the same state. Bridging <code>Scrubbable</code> recordings is a later option if replaying is
+too slow. A recording would also have to be thrown away on every data change, since playback needs
+the same catalog.</p>
+<p><strong>What it shows.</strong> By default core draws a debug view in a preview scene
+(<code>EditorSceneManager.NewPreviewScene</code>) rendered into the window: units as discs in their owner's
+colour, with health bars; search areas as their shapes when an <code>EffectSearchArea</code> runs; projectiles
+as moving dots with trails; buffs as labels; damage as floating numbers. Core's debug view is
+itself a set of <code>ISyncSystem</code>s reading the world view, plus <code>FxCueSyncSystem</code> where the game's
+<code>FxCatalog</code> is given. A game supplies its own visuals through an <code>IPreviewPresentation</code> whose
+one method has the shape of <code>WorldSceneManager.PopulateScene</code>: given the preview scene and the
+world, it returns the <code>ISyncSystem</code>s to drive. A game that already builds its match's systems in a
+<code>PopulateScene</code> callback can return the same ones. Tower of the Dead builds its presentation inside
+<code>MatchController</code> today, so using it means factoring it out on the game's side. Core never ships a
+game's prefabs, materials or HUD.</p>
+<p><strong>A stats readout.</strong> Damage per second, per target and in total, time to kill, and the effect tree
+nodes that ran, counted per node. These come from the sim's events. The effect counts need a debug
+hook in <code>FeatureEffects</code> that reports which effect objects ran. That hook does not exist; it is
+phase 3 work, and it feeds the graph's "light up what ran" view in phase 5.</p>
+<h3 id="38-hot-reload">3.8 Hot reload<a class="headerlink" href="#38-hot-reload" title="Permanent link">&para;</a></h3>
+<p><strong>What reaches what, by phase.</strong> In phases 1 to 5 a data change reaches the open editor windows
+and the preview, which restarts. A game in Play mode gets the <code>LDSDataChanged</code> event and nothing
+more: its running session keeps the data it loaded, and request 5's "changes show in real time"
+holds for a Play-mode game only if it restarts its match on the event. Phase 6, in-place reload,
+delivers it without a restart.</p>
+<p><strong>What changes on disk.</strong> A <code>FileSystemWatcher</code> on the data roots queues changed catalog files,
+and the queue is drained on the main thread (as <code>HotReloadWatcher</code> polls its sentinels), whether
+the LDS editor or another tool wrote them.</p>
+<ul>
+<li><strong>Its own writes.</strong> The model records, for each file it saves, the bytes' hash and length. A
+  change whose file now has exactly that hash is its own write and is dropped. Anything else is an
+  outside change.</li>
+<li><strong>An outside change to a file with no pending edit</strong> reloads that file into the model. Undo
+  entries that touch the file are dropped, since they would undo against a version that no longer
+  exists.</li>
+<li><strong>An outside change to a file with a pending edit</strong> (a field still being typed, or a save still
+  in its debounce) is a conflict. The editor asks: keep the editor's version (which saves over the
+  file) or take the file's (which discards the pending edit). Saving on commit keeps this window
+  short.</li>
+<li><strong>Many changes at once</strong>, such as a branch switch, a pull or a script rewriting a folder: events
+  are coalesced until the watcher has been quiet for a short interval (half a second, say). Past a
+  threshold (tens of files, or any manifest), the model reloads the whole catalog set once and
+  clears the undo stack, and the preview restarts once.</li>
+</ul>
+<p><strong>What a reload does.</strong></p>
+<ul>
+<li><strong>The preview restarts</strong> on the new files, re-runs its scenario, and returns to the tick it was
+  on. This is correct by construction: a new session loads the new data the way a match does.</li>
+<li><strong>A Play-mode game</strong> gets an event, <code>LDSDataChanged</code> (the changed files and ids). Core does not
+  restart a game's match: only the game knows what restarting means for its menus, network and
+  progress. Tower of the Dead can restart its local match on it. An online or lockstep session
+  ignores it, because a change on one peer desyncs it, as Lua's reload warns.</li>
+<li><strong>A player build</strong> never reloads. The data ships inside it.</li>
+</ul>
+<p><strong>In place, the last phase.</strong> The CEO decided to build it, after restart-from-files reload has
+been measured. Swapping a running session's static catalog keeps the units on the field, which a
+restart loses. It is not small:</p>
+<ul>
+<li>It changes LDS-9.1.2, which says a static layer is made only at initialization (spec diff).</li>
+<li>It must run on the sim thread between ticks. LDS takes no lock, and a load conflicts with reads
+  (LDS-9.6.5).</li>
+<li>It must rebuild the views and query contexts and recompile the formulas. Compiled formulas hold
+  addresses of the old records (LDS-9.6.4).</li>
+<li>Every cache built from data goes stale: the target scanner's per-unit-data weapon cache
+  (<code>TargetScanner.h:102-103</code>), auto-fire entries (<code>FeatureAutoFire.h:22</code>), stats folded at spawn and
+  at change. Each needs a "catalog reloaded" event to drop them.</li>
+<li>State a unit took from data at spawn (its maximum health, its loadout) keeps the old values.</li>
+</ul>
+<p>The dynamic layer survives a reload, since its records are keyed by id and path like the static
+ones (LDS-4.2.4). A reloaded session is a preview from then on: its hashes mean nothing to a
+recording or a peer, and a session with a lockstep controller refuses the reload. This is phase 6.
+The restart measurements of phases 2 and 3 set what it must beat.</p>
+<h3 id="39-what-core-does-not-own">3.9 What core does not own<a class="headerlink" href="#39-what-core-does-not-own" title="Permanent link">&para;</a></h3>
+<p>A game's weapon, unit, tag and mode names; its rules (Tower of the Dead's layer and <code>WeaponIndex</code>
+checks); its node editors; its preview visuals, prefabs and HUD; its scenarios; and the decision to
+restart a match. Core provides the hooks for each: <code>ILDSCatalogRule</code>, <code>[LDSTypeEditor]</code>,
+<code>IPreviewPresentation</code>, the scenario setup hook and <code>LDSDataChanged</code>.</p>
+<h2 id="4-proposed-spec-diff">4. Proposed spec diff<a class="headerlink" href="#4-proposed-spec-diff" title="Permanent link">&para;</a></h2>
+<p><strong>Proposed, not decided. Nothing in the specification changes with this page or its pull request
+(#610).</strong> The diff below would land with phase 2, in a pull request of its own that carries the
+spec change and its tests together, as "Changing LDS" in the specification's index requires.
+Phases 1 to 5 change no rule of how LDS loads or reads; only phase 6 does.</p>
+<ul>
+<li><strong>Adds LDS-2.4.18.</strong> "The loader does not read the <code>attributes</code> key at the root of a type file or
+  in any declaration under <code>properties</code> or <code>items</code>, whatever its value. The key is reserved for
+  tools: no version of this specification gives it a meaning to the loader." It covers type files
+  only; in an object file a key is a property, and a type may declare a property named
+  <code>attributes</code>. Evidence: no code under <code>Json/</code> reads it; 279 declarations in 69 of Phoenix.RTS's
+  type files carry it. Tests: a type with <code>attributes</code> of every JSON kind loads, and its records are
+  those of the same type without it.</li>
+</ul>
+<p><em>What it buys.</em> Tools can keep hints in <code>attributes</code> today without it, because the loader
+  already passes over declaration keys it does not read (LDS-2.4.4, LDS-8.4.2); 2.4.18 adds only
+  the reservation, so that no later core key named <code>attributes</code> ever collides with them. Without
+  it nothing breaks now, but a later LDS version would be free to give the key a meaning that
+  every tool's hints then contradict.</p>
+<p><em>Numbering.</em> FR-154 (<a href="https://github.com/triggerforgedev/Phoenix/issues/395">#395</a>,
+  <a href="../lds-polymorphic-inline-objects/">polymorphic inline objects</a>) is another pending chapter 2
+  diff. Whichever lands first takes LDS-2.4.18, and the other the next number.
+- <strong>Changes LDS-8.1.1.</strong> Its sentence "No other value reports a load: not an error code, not a
+  count, not a list of messages" ends instead "... not a list of messages, except the diagnostics
+  of LDS-8.1.5".
+- <strong>Adds LDS-8.1.5.</strong> "A caller may give <code>LoadCatalog</code> a diagnostics sink. For each message the
+  load logs, in the order logged, it receives the level, the message, and, where the load knows
+  them, the file, the id and the property path. Giving a sink changes neither the log nor the
+  result." Tests: the duplicate-key refusals that name the file and key in the log today (t-jf 56,
+  64, 73) each yield one error diagnostic with the file and path set; a missing <code>base</code> (t-json 703)
+  yields one with its id set; a missing <code>id</code> (t-json 673), which has no id to give, yields one that
+  carries the file only, when it is loaded from a file.</p>
+<p><em>What it buys.</em> The diagnostics panel can take a message straight to its file and property, for
+  every message, including those with no file in their text. Without it the panel parses the log
+  text (section 3.4's fallback), which loses the messages that name no file and breaks when a
+  message's wording changes.</p>
+<p>Phase 6 changes LDS-9.1.2 to add a reload between ticks, and adds rules for what a reload keeps
+(the dynamic layer) and refuses (a session under a lockstep controller).</p>
+<p>The conformance suite should store its fixtures as JSON catalogs with their expected reads, so the
+C# model runs the same fixtures as the C++ loader. That is a request to whoever builds
+<code>Phoenix.LDS.Conformance</code>, not a rule.</p>
+<h2 id="5-phases">5. Phases<a class="headerlink" href="#5-phases" title="Permanent link">&para;</a></h2>
+<p>Each phase ships on its own and is useful without the next. Sizes are rough: S is under a week of
+agent work, M one to two weeks, L two to four. Core's tests use Phoenix's own data: the module
+catalogs, the RTS demo's (<code>demos/RTS/Data</code>) and the harness's (<code>tests/Phoenix.Harness/Data</code>).
+Tower of the Dead confirms each phase on its own catalogs, as a game-side check.</p>
+<h3 id="phase-1-the-catalog-and-property-editor-l">Phase 1: the catalog and property editor (L)<a class="headerlink" href="#phase-1-the-catalog-and-property-editor-l" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> The model, reader and writer, with span edits as the fallback; the resolver; the
+  structural and lint tiers; the undo stack; save on commit. A catalog browser (catalogs, types,
+  objects, search, filter by base); the property editor (inherited values and their source,
+  override and revert, pickers for references, enums and flags, arrays, inline objects, formulas as
+  text); new, duplicate, delete and rename; "find references"; a read-only outline of what an
+  object references, as a tree; Phoenix's catalogs read-only by default. Drawers keyed by
+  declaration type. The world view selector if the world comparison passes (section 3.3).</li>
+<li><strong>Risks.</strong> Resolution drift from the native loader (the differential test). Writer fidelity on
+  the files a canonical dump does not reproduce (the round-trip test, then span edits). Formatting
+  a new key: matches the house style.</li>
+<li><strong>Tests without Unity.</strong> <code>dotnet test</code> over the model: round trip of every catalog file of
+  Phoenix's module data, the RTS demo and the harness; resolution of every declared path, session
+  and world scopes, against the native dump of section 3.3; structural checks against the loader's
+  refusal tests; undo and redo of every edit kind; span edits on files the parsed writer cannot
+  reproduce. <strong>In Unity.</strong> An edit-mode test that opens the RTS demo's catalogs, edits a value
+  through the window and checks the file.</li>
+</ul>
+<h3 id="phase-2-native-validation-and-hot-reload-events-m">Phase 2: native validation and hot reload events (M)<a class="headerlink" href="#phase-2-native-validation-and-hot-reload-events-m" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> The proposed spec diff of section 4, in its own pull request, with the diagnostics
+  sink in the loader; the validation entry point and its bridge; the diagnostics panel (click to go
+  to the file and property); the file watcher with own-write detection, conflicts and coalescing;
+  <code>LDSDataChanged</code>; the <code>ILDSCatalogRule</code> hook.</li>
+<li><strong>Risks.</strong> Validation needs the game's service builder in edit mode, which Tower of the Dead
+  builds inside its match code today. Load time of a 1,500-file catalog on each save is not
+  measured. The first step is to measure it, and the measurement is also restart reload's cost.</li>
+<li><strong>Tests.</strong> Native: the LDS-8.1.5 tests and the validation entry point on the harness's
+  catalogs with seeded errors (C++ test executable). C#: the watcher's own-write, conflict and
+  coalescing cases, and the event's shape. Unity: one edit-mode test that saves a bad formula and
+  sees its error.</li>
+</ul>
+<h3 id="phase-3-the-preview-simulation-l">Phase 3: the preview simulation (L)<a class="headerlink" href="#phase-3-the-preview-simulation-l" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> The edit-mode session host in <code>Phoenix.Sim.Unity.Editor</code> (create, world-created
+  wiring, tick, sync, destroy, domain reload, Play mode, <code>HotReloadWatcher</code> stopping it before an
+  unload); the preview data directory and overlay catalog; the preview window and scenario; the
+  debug drawing; play, pause, step, speed, restart and scrub by replay; restart on
+  <code>LDSDataChanged</code>; the effects-ran hook and the stats readout; <code>IPreviewPresentation</code>.</li>
+<li><strong>Risks.</strong> Native crashes take the Editor down with them; the host must never leave a sim thread
+  alive across a reload. Process-wide native state shared with a Play-mode session. A session
+  config whose paths the derivation does not know. A game whose caster does not get weapons from
+  data needs the setup hook.</li>
+<li><strong>Tests.</strong> Native: a scenario as actions in a C++ test after <code>AbilityGame.h</code>: overlay catalog,
+  spawn, fire, the effects-ran counts. C#: scenario-to-actions, session config derivation and
+  overlay writing in <code>dotnet test</code>. Unity: edit-mode tests that start a preview on the RTS demo's
+  archer, step 100 ticks and see damage, then recompile and see it restart; a stress loop of start,
+  reload and stop, run 30 or more times, since lifetime bugs hide. The time from a save to the
+  restarted preview is measured and reported.</li>
+</ul>
+<h3 id="phase-4-the-generic-graph-editor-l">Phase 4: the generic graph editor (L)<a class="headerlink" href="#phase-4-the-generic-graph-editor-l" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> The graph model over references; the GraphView canvas behind its adapter;
+  auto-layout and the committed <code>.ldsgraph</code> sidecar; create, connect, disconnect and delete as
+  model edits through the same undo stack; the game's naming pattern for new nodes; stubs for
+  outside objects; the property editor docked beside it; the <code>graph</code> hints of section 3.5, read
+  where present.</li>
+<li><strong>Risks.</strong> GraphView's future (section 3.2). The adapter limits the damage to the canvas code.</li>
+<li><strong>Tests.</strong> <code>dotnet test</code>: building the graph of every <code>StagedAbility</code>, <code>Buff</code> and <code>AutoFire</code>
+  object in the harness's and the RTS demo's catalogs, then writing it back with no file changed;
+  connect and disconnect round trips; layout is deterministic. Unity: one edit-mode test that wires
+  two nodes through the canvas adapter.</li>
+</ul>
+<h3 id="phase-5-effect-node-editors-m">Phase 5: effect node editors (M)<a class="headerlink" href="#phase-5-effect-node-editors-m" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> The node bodies of section 3.6 in <code>Phoenix.RTS.Unity.Editor</code>; the <code>graph</code> and
+  <code>category</code> hints added to Phoenix.RTS's type files; lighting up the nodes that ran in the
+  preview.</li>
+<li><strong>Risks.</strong> Low; it is presentation over phases 3 and 4.</li>
+<li><strong>Tests.</strong> <code>dotnet test</code> of each editor's port layout against the type files; a Unity smoke test
+  per editor.</li>
+</ul>
+<h3 id="phase-6-in-place-reload-m-to-l">Phase 6: in-place reload (M to L)<a class="headerlink" href="#phase-6-in-place-reload-m-to-l" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Scope.</strong> Section 3.8's in-place swap, its spec diff to LDS-9.1.2, the "catalog reloaded"
+  event, and the caches that listen to it; refused under a lockstep controller.</li>
+<li><strong>When.</strong> Last, after restart-from-files reload has been measured in phases 2 and 3.</li>
+<li><strong>Tests.</strong> Native: reload a running harness session between ticks and read the new values;
+  each listening cache drops its entries; a session with a lockstep controller refuses; a
+  stress loop of reload under load, 30 or more times.</li>
+</ul>
+<h2 id="6-proposed-issues">6. Proposed issues<a class="headerlink" href="#6-proposed-issues" title="Permanent link">&para;</a></h2>
+<p>Not filed: the CEO decides. Each would be claimed on its own, <code>Part of #609</code>. Every acceptance is
+met on Phoenix's own data; Tower of the Dead's catalogs are a manual, game-side confirmation.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Title</th>
+<th>Scope</th>
+<th>Acceptance</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><code>feat(lds): a managed LDS document model with lossless round trip</code></td>
+<td>Model, reader, writer, span-edit fallback, indexes, structural and lint checks, undo; <code>dotnet test</code> project</td>
+<td>Every catalog file of Phoenix's module data, the RTS demo and the harness loads and saves byte-identical; every structural refusal test of the loader has a C# twin that agrees</td>
+<td>none</td>
+</tr>
+<tr>
+<td>B</td>
+<td><code>test(lds): differential resolution against the native loader</code></td>
+<td>A native dump tool loading session and world scopes as <code>test_lds_resolution_shipped.cpp</code> does; a C# test comparing every declared path of every object per scope</td>
+<td>Zero differences for the session and each world of the harness (<code>Abilities</code>, <code>DefaultWorld</code>) and the RTS demo (<code>Battle</code>, <code>DefaultWorld</code>), or each one filed as a divergence</td>
+<td>A</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>feat(lds-unity): catalog browser and property editor</code></td>
+<td>The windows of phase 1</td>
+<td>The RTS demo archer's damage (<code>Archer_Weapon_EffectDamage</code>) can be found, changed, undone and renamed in the Editor, each a one-line diff; with B's world comparison passing, the world selector shows the <code>Battle</code> world's redeclared <code>Archer_Weapon</code></td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>feat(lds): load diagnostics as data (proposed LDS-2.4.18, LDS-8.1.5)</code></td>
+<td>The spec diff in its own pull request; the sink at the 68 call sites; the log-text fallback</td>
+<td>The new rules' tests pass; the log is byte-identical with and without a sink</td>
+<td>the CEO's approval of the diff</td>
+</tr>
+<tr>
+<td>E</td>
+<td><code>feat(lds-unity): native validation and the diagnostics panel</code></td>
+<td>Validation entry point, bridge, panel, <code>ILDSCatalogRule</code></td>
+<td>A seeded bad formula and a bad enum item in a copy of the harness catalog show with file and path after a save; the save-to-diagnostics time is measured and reported in the PR, its target set after the phase 2 measurement</td>
+<td>C; D for click-to-property on every message (without D, the log-text fallback)</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>feat(lds-unity): data hot reload events</code></td>
+<td>File watcher, own-write detection, conflicts, coalescing, <code>LDSDataChanged</code>, model reload</td>
+<td>An outside edit appears in the open property editor; an own save raises no reload; a pending edit under an outside change prompts; a 200-file change reloads once; a game handler receives the ids</td>
+<td>C</td>
+</tr>
+<tr>
+<td>G</td>
+<td><code>feat(sim-unity): an edit-mode session host</code></td>
+<td>Host, world-created wiring, lifetimes, <code>HotReloadWatcher</code> stopping it</td>
+<td>30 start, compile and stop loops with no crash or orphaned thread; a redeploy with a preview open does not crash</td>
+<td>none</td>
+</tr>
+<tr>
+<td>H</td>
+<td><code>feat(rts-unity): weapon, ability and buff preview</code></td>
+<td>Window, scenario, preview data directory, overlay catalog, debug drawing, time controls, restart on change, stats</td>
+<td>The RTS demo's archer weapon plays against three dummies; changing its damage in the editor changes the numbers; the save-to-restart time is measured and reported in the PR, its target set after the phase 2 measurement; the per-node effect counts show</td>
+<td>F, G, I</td>
+</tr>
+<tr>
+<td>I</td>
+<td><code>feat(rts): report which effect objects ran</code></td>
+<td>Debug hook in <code>FeatureEffects</code>, counts per object id</td>
+<td>A native test counts each effect of a staged ability's stages</td>
+<td>none</td>
+</tr>
+<tr>
+<td>J</td>
+<td><code>feat(lds-unity): the generic graph editor</code></td>
+<td>Graph model, GraphView canvas behind the adapter, layout, sidecar, naming pattern</td>
+<td>Every <code>StagedAbility</code>, <code>Buff</code> and <code>AutoFire</code> object in the harness and RTS demo catalogs opens as a graph and saves back with no file changed; wiring a port writes the reference; a moved node's position survives a reopen</td>
+<td>C</td>
+</tr>
+<tr>
+<td>K</td>
+<td><code>feat(rts-unity): effect, ability, buff and auto-fire node editors</code></td>
+<td>Section 3.6's node bodies, hints in Phoenix.RTS type files, nodes lit by the preview</td>
+<td>The harness's <code>Seer_Lightning</code> reads as its stage, then <code>Seer_Lightning_Switch</code> with its two cases and its default, each wired to the effect it runs; the nodes that ran light up in a preview</td>
+<td>I, J, H</td>
+</tr>
+<tr>
+<td>L</td>
+<td><code>feat(lds): reload a running session's catalog</code></td>
+<td>Phase 6, its spec diff to LDS-9.1.2</td>
+<td>As section 3.8; refused under a lockstep controller</td>
+<td>F, H and their restart measurements</td>
+</tr>
+</tbody>
+</table>
+<p>J and K do not need D. The hints they read in <code>attributes</code> work without the reservation, since the
+loader already passes over unread declaration keys (section 3.5).</p>
+<p>Order: A first; then B and D in parallel; C after B; E and F after C; G and I can start at any
+time; H after F, G and I; J after C; K after H, I and J; L last. A, B, D, G, I and L are mostly
+testable with no Unity editor.</p>
+<h2 id="7-what-needs-a-unity-editor-on-this-machine">7. What needs a Unity editor on this machine<a class="headerlink" href="#7-what-needs-a-unity-editor-on-this-machine" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Installed: Unity 6000.4.11f1 and 6000.5.8f1 under <code>C:\Program Files\Unity\Hub\Editor</code>. Both
+  projects use 6000.5.8f1. Nothing needs installing.</li>
+<li>Batch mode works here: Tower of the Dead's <code>tools/check-unity-compile.ps1</code> runs <code>Unity.exe
+  -batchmode -quit -nographics -projectPath ...</code> and reads the log for <code>error CS</code>. No script in
+  Phoenix runs Unity tests. Phase 1 would add one that runs the edit-mode tests (<code>-runTests
+  -testPlatform EditMode -testResults &lt;file&gt;</code>, Unity's standard command line, not yet run here) on
+  <code>demos/RTS/Unity</code>, after the plugin deploy (<code>deploy-unity-plugin</code> skill).</li>
+<li>Unity is needed for: the windows, the canvas, the preview's lifetimes, and the edit-mode tests.
+  Not needed for: the model, writer, resolver, checks, watcher logic, graph model and scenario
+  logic (<code>dotnet test</code>), and the native diagnostics, validation, effects-ran hook and in-place
+  reload (C++ test executables).</li>
+<li>A project open in an interactive Editor cannot be opened in batch mode at the same time; agents
+  share this machine, so a test run needs the project closed or its own slot.</li>
+</ul>
+<h2 id="8-decisions">8. Decisions<a class="headerlink" href="#8-decisions" title="Permanent link">&para;</a></h2>
+<p>The CEO decided these on 2026-10-27.</p>
+<ol>
+<li><strong>Phase order: preview before graph.</strong> Property editor, validation and reload events, preview,
+   graph, effect editors, in-place reload. #609 listed the graph second; in that order the graph
+   arrives one phase sooner, but the preview and hot reload come two phases later, so the studio
+   would rearrange effect trees for weeks without seeing them play, and the effect editors' "what
+   ran" view would wait for the preview anyway.</li>
+<li><strong>Save each edit on commit</strong>, with the undo stack in memory and git as the backstop.</li>
+<li><strong>No second copy of the data: GraphView behind an adapter.</strong> Graph Toolkit's own graph asset is
+   ruled out. GraphView's future in Unity is a risk the adapter contains (section 3.2).</li>
+<li><strong>The spec diff stays proposed.</strong> The CEO is not sure of it. It would land with phase 2 in its
+   own pull request; nothing in the specification changes with #610. Section 4 says what each rule
+   buys and what happens without it.</li>
+<li><strong>In-place reload: build it, as the last phase</strong>, after restart-from-files reload is measured.
+   Never under lockstep.</li>
+<li><strong>Layout sidecars are committed.</strong> Automatic layout covers a graph with no sidecar.</li>
+<li><strong>Phoenix's data is read-only from a game's editor by default</strong>, a setting the game can turn
+   off. The CEO asked what the restriction serves; section 3.3 answers: core data is shared by
+   every licensee and replaced at each pin bump, so an in-place edit is lost or conflicts, and the
+   supported route is an override in the game's own data.</li>
+</ol>
+<h2 id="9-open-questions">9. Open questions<a class="headerlink" href="#9-open-questions" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Should the graph also edit inline objects as nodes?</strong> No. Inline objects (<code>stages[]</code>,
+  <code>cases[]</code>, filters) belong to their owner's node. Polymorphic inline objects
+  (<a href="../lds-polymorphic-inline-objects/">FR-154</a>), if built, would add a node kind for an inline
+  <code>ObjectRef</code> literal; the mapping by record path already names it.</li>
+<li><strong>Who supplies the service builder in edit mode?</strong> The game, through the same hook the preview
+  and validation share. Tower of the Dead factors its builder out of its match code.</li>
+<li><strong>Should the managed model ever evaluate formulas?</strong> No. Show the source, and the value the
+  preview session reads when one is running.</li>
+<li><strong>Does Phoenix need a CLI validator too?</strong> Not from this work. A core-only CLI lacks the game's
+  formula scopes. The validation entry point is callable from a game's headless executable instead.</li>
+<li><strong>Do the preview's visuals need art?</strong> No. The debug view is enough to tune numbers. A game's
+  own presentation is an option it takes up when its match code is factored.</li>
+<li><strong>Should Lua scripts reload with data?</strong> Yes when the preview restarts, since it is a new
+  session. In Play mode the game can call <code>FeatureLua::Reload</code>'s bridge on the same event.</li>
+</ul>
+<h2 id="10-verified-and-inferred">10. Verified and inferred<a class="headerlink" href="#10-verified-and-inferred" title="Permanent link">&para;</a></h2>
+<p><strong>Read in code or measured:</strong> the catalog grammar and loader behaviour cited by rule; the JSON
+parser's comment setting; the formatting counts (a script over the checkouts); <code>attributes</code> usage
+and that no loader code reads it; <code>FeatureLDS</code>'s load points and its lack of reload;
+<code>LDSStandaloneCatalog</code> and its users; <code>LDSFormulaEvaluator::GetErrors</code>; the orchestrator copying
+only <code>*.cs</code>; the editor folders' UI technology; <code>PortraitFramingIO</code>'s surgical writes;
+<code>HotReloadWatcher</code>'s refusal in Play mode; <code>SessionDriver</code>'s global controls and reload teardown;
+the per-session bridge; native recording and its absence from C#; <code>spawn_entity</code>; the installed
+Unity versions; the Graph Toolkit and GraphView modules and their API surface from their XML docs;
+the 68 log calls and <code>Describe</code>; the native world-scope loading in
+<code>test_lds_resolution_shipped.cpp</code>; <code>SessionDriver.CreateSession</code>'s wiring and <code>WorldSceneManager</code>'s
+use of <code>SceneManager.CreateScene</code> and <code>PlayerLoopHook</code>; how session and world configs name worlds
+and catalogs; the fixtures the acceptance criteria name.</p>
+<p><strong>Inferred, not verified:</strong> that GraphView may be removed in a later Unity; that Graph Toolkit's
+window edits and undoes its own asset; that <code>SceneManager.CreateScene</code> and <code>PlayerLoopHook</code> do not
+serve an edit-mode preview; that a game's session config can be derived for the preview by
+rewriting its paths; that <code>System.Text.Json</code> is
+unavailable in Unity's runtime; how long a 1,500-file catalog takes to load and validate; how fast
+a preview world replays to a tick; that two sessions in one process share Lua's process-wide state
+safely; how Tower of the Dead's tower receives weapons (its shop code was not read); and Unity's
+edit-mode test command line, which was not run here.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../lds-polymorphic-inline-objects/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Polymorphic Inline Objects in LDS">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Polymorphic Inline Objects in LDS
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lds-authoring-library/" class="md-footer__link md-footer__link--next" aria-label="Next: An LDS Authoring Library">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                An LDS Authoring Library
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3729 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/architecture/integration-guide/">
+      
+      
+        <link rel="prev" href="../constraints/">
+      
+      
+        <link rel="next" href="../roadmap/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Integration Guide - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#integration-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Integration Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-minimal-footprint-what-phoenixsimtests-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The minimal footprint: what Phoenix.Sim.Tests links
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consuming-an-installed-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consuming an installed Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-reference-wiring-the-phoenix-engines-phoenixmain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The reference wiring: the Phoenix Engine's PhoenixMain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-phx_add_game-generates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What phx_add_game() generates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-worked-example-rtsdemomodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worked example: RTSDemoModule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embedding-in-your-own-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedding in your own engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-what-to-build-root-cmakeliststxt-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing what to build: root CMakeLists.txt options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-integration-walkthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal integration walkthrough
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-minimal-footprint-what-phoenixsimtests-links" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The minimal footprint: what Phoenix.Sim.Tests links
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#consuming-an-installed-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consuming an installed Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-reference-wiring-the-phoenix-engines-phoenixmain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The reference wiring: the Phoenix Engine's PhoenixMain
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-phx_add_game-generates" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What phx_add_game() generates
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-worked-example-rtsdemomodule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The worked example: RTSDemoModule
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#embedding-in-your-own-engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Embedding in your own engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choosing-what-to-build-root-cmakeliststxt-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing what to build: root CMakeLists.txt options
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#minimal-integration-walkthrough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Minimal integration walkthrough
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="integration-guide">Integration Guide<a class="headerlink" href="#integration-guide" title="Permanent link">&para;</a></h1>
+<p>This page is for the third-party technical lead asking "what does it actually take to put Phoenix.Sim inside my engine?" It walks the dependency footprint from the smallest possible integration (a headless unit test linking only <code>Phoenix.Sim</code> and a couple of feature libraries) up to the wiring of Phoenix's own reference host, the <a href="../../projects/phoenix-engine/">Phoenix Engine</a> (<code>PhoenixMain</code> → <code>IAppModule</code> → <code>Application</code>), so you can pick the altitude that matches what you're actually building.</p>
+<p>Everything below is read directly from the build files and entry points named in each section - paths are given so you can verify independently.</p>
+<h2 id="the-minimal-footprint-what-phoenixsimtests-links">The minimal footprint: what <code>Phoenix.Sim.Tests</code> links<a class="headerlink" href="#the-minimal-footprint-what-phoenixsimtests-links" title="Permanent link">&para;</a></h2>
+<p>The clearest evidence for "how little do I actually need" is <code>modules/Phoenix.Sim/Phoenix.Sim.Tests/CMakeLists.txt</code>, which builds <code>Phoenix.Sim.Tests</code>, a headless doctest binary with <strong>no rendering, no platform layer, no app framework</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">Phoenix.Sim.Tests</span>
+<span class="w">    </span><span class="s">PRIVATE</span>
+<span class="w">        </span><span class="s">Phoenix.Sim</span>
+<span class="w">        </span><span class="s">Phoenix.Sim.FFI</span>
+<span class="w">        </span><span class="s">doctest::doctest</span>
+<span class="p">)</span>
+</code></pre></div>
+<p>That is the entire dependency set for exercising the block-buffer memory model, the container library and the session core (plus the C ABI <code>Phoenix.Sim.FFI</code> exposes to hosts) in isolation: <code>Phoenix.Sim</code>, which brings <code>Phoenix</code>, and nothing else. The modules above the core have test targets of their own (<code>Phoenix.ECS.Sim.Tests</code>, <code>Phoenix.RTS.Sim.Tests</code>, ...), each linking only what it covers.</p>
+<p>The one build wrinkle worth knowing about if you copy this pattern: MSVC/GCC/Clang all need an explicit whole-archive link of <code>Phoenix.Sim</code> (<code>/WHOLEARCHIVE:</code> / <code>-Wl,--whole-archive</code> / <code>-force_load</code>) so that static-initializer-only translation units (type registrations that never get referenced by name from your own code) aren't dead-stripped before they run. <code>phx_force_load</code> does this for you (see below). If your integration relies on reflection-driven type lookup (most of Phoenix does), you'll need the same whole-archive treatment on whichever library owns those registrations.</p>
+<p>For a complete headless host with every feature registered, read <code>tests/Phoenix.Harness/HarnessFeatures.cpp</code>: it registers the full RTS feature set on a <code>ServiceContainerBuilder</code> and <code>tests/Phoenix.Harness/main.cpp</code> creates and steps the session. It links only <code>.Sim</code> modules.</p>
+<p>This is the floor: if all you need is <code>Session</code>/<code>World</code>/ECS/data-driven config running inside your own game loop, with your own rendering and platform code entirely separate, this is the dependency set to start from.</p>
+<h2 id="consuming-an-installed-phoenix">Consuming an installed Phoenix<a class="headerlink" href="#consuming-an-installed-phoenix" title="Permanent link">&para;</a></h2>
+<p>A project outside this repo uses Phoenix as an installed CMake package. <code>cmake --install</code> of a Phoenix build writes headers, libraries and <code>lib/cmake/Phoenix/</code>; point <code>CMAKE_PREFIX_PATH</code> at the install prefix and:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">find_package</span><span class="p">(</span><span class="s">Phoenix</span><span class="w"> </span><span class="s">1</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">COMPONENTS</span><span class="w"> </span><span class="s">ECS</span><span class="w"> </span><span class="s">RTS</span><span class="p">)</span>
+
+<span class="nb">add_executable</span><span class="p">(</span><span class="s">MyGame</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">MyGame</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">Phoenix::ECS.Sim</span><span class="p">)</span>
+<span class="nb">phx_force_load</span><span class="p">(</span><span class="s">MyGame</span><span class="w"> </span><span class="s">Phoenix::Sim</span><span class="w"> </span><span class="s">Phoenix::Actor.Sim</span><span class="w"> </span><span class="s">Phoenix::RTS.Sim</span><span class="p">)</span>
+</code></pre></div>
+<ul>
+<li><strong>Every standard module is an optional component.</strong> <code>Phoenix</code> and <code>Phoenix.Sim</code> are the core and are always loaded. A requested component brings the components it depends on (<code>RTS</code> brings <code>ECS</code>, <code>Physics</code>, <code>Steering</code>, ...). A component that isn't installed is reported not found without failing the rest, so an install can carry any subset, and a consumer can replace a standard module with its own. With no <code>COMPONENTS</code>, every installed component is loaded.</li>
+<li><strong>Targets are <code>Phoenix::&lt;module&gt;.Sim</code></strong>, plus <code>Phoenix::Phoenix</code> and <code>Phoenix::Sim</code> for the core. The same names exist as aliases inside this repo's build.</li>
+<li><strong><code>phx_force_load(&lt;target&gt; &lt;libraries&gt;...)</code></strong> comes with the package and makes sure each library's registrations run. A static library gets the whole-archive link described above. A shared library is kept as a load-time dependency: a linker drops a shared library the target uses no symbol from (MSVC always, ELF under <code>--as-needed</code>), and a DLL that never loads registers nothing.</li>
+<li><strong>Determinism flags travel with the targets.</strong> Your translation units compile Phoenix's templates and your own <code>IFeature</code>s, so the flags a deterministic build depends on (<code>-fno-lifetime-dse</code> on GCC, <code>-ffp-contract=off</code> on GCC/Clang) are interface options on <code>Phoenix::Phoenix</code>, not settings you copy by hand.</li>
+<li><strong>Module catalogs</strong> (<code>Phoenix.RTS.Data</code>, ...) install one folder per catalog id beneath <code>Phoenix_MODULE_DATA_DIR</code>, the shape <code>SessionCtorArgs::ModuleDataDirectory</code> expects.</li>
+<li><strong>Dependencies:</strong> the package finds <code>nlohmann_json</code>, and <code>ZLIB</code> for a static build, so both must be findable, for example through the same vcpkg setup.</li>
+</ul>
+<p><code>tests/Phoenix.Package</code> builds a small consumer against a staged install on every test build, so a header missing from the install or a target missing from an export fails Phoenix's own build first. With <code>PHX_BUILD_ENGINE</code> it builds the <a href="../../projects/phoenix-engine/">Phoenix Engine</a> the same way.</p>
+<h2 id="the-reference-wiring-the-phoenix-engines-phoenixmain">The reference wiring: the Phoenix Engine's <code>PhoenixMain</code><a class="headerlink" href="#the-reference-wiring-the-phoenix-engines-phoenixmain" title="Permanent link">&para;</a></h2>
+<p>The <a href="../../projects/phoenix-engine/">Phoenix Engine</a> is Phoenix's own host - the app framework, editor, and SDL3/ImGui backend <code>RTSDemo</code> runs on. It is locked to that stack and isn't something you plug a different renderer into, but its composition root is a compact, working example of wiring a threaded simulation into an app. <code>Phoenix::Engine::PhoenixMain</code> (<code>engine/src/Phoenix.Engine/Launch/PhoenixMain.h</code>, <code>.cpp</code>) is what every game built on it calls into. Read in full, it does exactly this, in order:</p>
+<ol>
+<li><strong>Build a <code>ServiceContainerBuilder</code></strong> and register two defaults every app gets unless a module overrides them: a default <code>Application</code> (<code>builder.Register&lt;Application&gt;().As&lt;Application&gt;()</code>) and <code>SessionDriverService</code> (owns session/world sim-thread lifecycle, <code>AsInterfaces()</code>).</li>
+<li><strong>Discover every <code>IAppModule</code></strong> via reflection - <code>TypeRegistry::GetAllDerivedFrom&lt;IAppModule&gt;()</code> - and construct one instance of each (<code>desc-&gt;MakeShared()</code>). This is the extension point: your app doesn't get wired into <code>PhoenixMain</code> by editing <code>main.cpp</code>, it gets wired in by existing as a discoverable <code>IAppModule</code> subclass somewhere in the linked binary.</li>
+<li><strong>Call <code>Register(builder)</code> on every discovered module</strong>, letting each one register its own services (game logic, platform/render backends, loggers, executors) into the same container.</li>
+<li><strong>Register <code>AppModuleManager</code></strong>, seeded with every discovered module, so their <code>Initialize</code>/<code>Load</code>/<code>Shutdown</code> lifecycle hooks run in the right place later.</li>
+<li><strong>Build the locator</strong> (<code>builder.Build()</code>).</li>
+<li><strong>Resolve and install cross-cutting globals - <code>ILogger</code>, <code>Profiling::IProfiler</code>, <code>IParallelExecutor</code> - before touching <code>Application</code>.</strong> The comment in <code>PhoenixMain.cpp</code> explains why this ordering matters: resolving <code>Application</code> triggers eager resolution of every registered <code>IAppService</code>, including <code>SessionDriverService</code>, whose sim threads start logging/profiling/submitting parallel work immediately. Since the service container destroys services in reverse-resolution order, resolving the cross-cutting globals <em>first</em> guarantees they outlive every service resolved afterward, with no explicit teardown ordering needed elsewhere.</li>
+<li><strong>Resolve <code>Application</code> and call <code>app-&gt;Run()</code>.</strong> This is the actual game loop; <code>PhoenixMain</code> blocks here until the app decides to exit.</li>
+<li><strong>Tear the globals back down</strong> (<code>SetParallelExecutor(nullptr)</code>, etc.) before the locator itself is destroyed, in the reverse order they were installed.</li>
+</ol>
+<pre class="mermaid"><code>flowchart TD
+    A["PhoenixMain(argc, argv)"] --&gt; B["ServiceContainerBuilder:&lt;br/&gt;register default Application, SessionDriverService"]
+    B --&gt; C["DiscoverAppModules -&lt;br/&gt;TypeRegistry::GetAllDerivedFrom&amp;lt;IAppModule&amp;gt;()"]
+    C --&gt; D["Call Register(builder) on each discovered module"]
+    D --&gt; E["Register AppModuleManager&lt;br/&gt;(owns Initialize/Load/Shutdown for all modules)"]
+    E --&gt; F["builder.Build() produces IServiceLocator"]
+    F --&gt; G["Resolve + install ILogger, IProfiler,&lt;br/&gt;IParallelExecutor globals"]
+    G --&gt; H["Resolve Application"]
+    H --&gt; I["Call Application::Run()"]
+    I --&gt; J["Clear globals, release locator"]</code></pre>
+<p><code>PhoenixMain</code> names no module and no backend: the engine's own services and the game's arrive the same way, through the <code>Register()</code> of whichever <code>IAppModule</code>s the executable links. That's what makes the module list the actual extension surface, not <code>PhoenixMain</code> itself.</p>
+<h2 id="what-phx_add_game-generates">What <code>phx_add_game()</code> generates<a class="headerlink" href="#what-phx_add_game-generates" title="Permanent link">&para;</a></h2>
+<p><code>engine/build/PhoenixGame.cmake</code>'s <code>phx_add_game(TARGET)</code> function is how every game on the Phoenix Engine (<code>RTSDemo</code>, and any future one) turns into an executable. What it actually does, read from source:</p>
+<ul>
+<li>Generates a trivial <code>main.cpp</code> on the fly (<code>file(CONFIGURE OUTPUT ...)</code>) containing exactly:
+  <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Phoenix.Engine/Launch/PhoenixMain.h"</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Engine</span><span class="o">::</span><span class="n">PhoenixMain</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+  The game never writes its own <code>main</code> - all game-specific behavior comes from the <code>IAppModule</code>(s) it links in, discovered via reflection at <code>PhoenixMain</code> startup.</li>
+<li>Links <strong><code>Phoenix.Engine</code> as a whole-archive</strong> (<code>$&lt;LINK_LIBRARY:WHOLE_ARCHIVE,Phoenix.Engine&gt;</code>) - whole-archived for the same reason <code>Phoenix.Sim.Tests</code> whole-archives <code>Phoenix.Sim</code>: the engine's <code>IAppModule</code>s and reflected types register from static initializers, not by name, so they'd otherwise be stripped - plus <code>glm::glm</code>.</li>
+<li>Copies <code>SDL3.dll</code> next to the built executable on Windows, and copies a <code>data/</code> directory next to it if the app source tree has one.</li>
+</ul>
+<p>An integration into a different engine does not call <code>phx_add_game()</code> and does not link <code>Phoenix.Engine</code>. It links <code>Phoenix.Sim</code> and the modules it needs into its own target and drives sessions from its own loop - see <a href="#embedding-in-your-own-engine">Embedding in your own engine</a> below.</p>
+<h2 id="the-worked-example-rtsdemomodule">The worked example: <code>RTSDemoModule</code><a class="headerlink" href="#the-worked-example-rtsdemomodule" title="Permanent link">&para;</a></h2>
+<p><code>demos/RTS/PhoenixEngine/src/RTSDemoModule.h</code>/<code>.cpp</code> is the game's composition root. It's an <code>IAppModule</code> subclass:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">RTSDemoModule</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Engine</span><span class="o">::</span><span class="n">IAppModule</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_TYPE_DERIVED</span><span class="p">(</span><span class="n">RTSDemoModule</span><span class="p">,</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Engine</span><span class="o">::</span><span class="n">IAppModule</span><span class="p">)</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Register</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ServiceContainerBuilder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Engine</span><span class="o">::</span><span class="n">ModuleInitContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Load</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">Engine</span><span class="o">::</span><span class="n">ModuleLoadContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Shutdown</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>Register()</code> is where the actual wiring happens, and it cleanly separates "platform/rendering backend" from "game logic":</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">RTSDemoModule::Register</span><span class="p">(</span><span class="n">ServiceContainerBuilder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">RegisterModule</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">SDLAppServiceModule</span><span class="o">&gt;</span><span class="p">();</span><span class="w">     </span><span class="c1">// &lt;- the SDL3/ImGui platform+render backend</span>
+
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RTSGame</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span><span class="w">                </span><span class="c1">// game-specific services below</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">PlayerControllerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">OrderMarkerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">PlayerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">PlayerSelectionService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">SelectionRingService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">MinimapService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">StartupLoadService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">RefusalMessageService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="w">    </span><span class="c1">// ... network services, where a transport is built</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">Logger</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"./Phoenix.log"</span><span class="p">).</span><span class="n">As</span><span class="o">&lt;</span><span class="n">ILogger</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+
+<span class="cp">#ifndef __EMSCRIPTEN__</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">TaskPoolExecutorService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span><span class="w">  </span><span class="c1">// IParallelExecutor backend</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">AppProfilerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span><span class="w">       </span><span class="c1">// IProfiler backend</span>
+<span class="cp">#endif</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>Initialize</code>/<code>Load</code>/<code>Shutdown</code> just forward to the <code>IAppModule</code> base implementation here - <code>RTSDemoModule</code> doesn't need module-level setup beyond service registration for this app.</p>
+<p><code>Engine::SDLAppServiceModule</code> pulls in the SDL3 window, SDL_GPU renderer, input routing, Cinder, and the ImGui editor. The engine is built on those concrete services rather than on interfaces over them, so it isn't a framework you slot a different renderer into. What carries over to your own host is the shape of this composition root:</p>
+<ol>
+<li><strong>Register the backend first, the game after it</strong> - one place that decides which host services exist, separate from the game logic that uses them.</li>
+<li><strong>Supply <code>IParallelExecutor</code>/<code>ILogger</code>/<code>IProfiler</code></strong> (here <code>TaskPoolExecutorService</code>, <code>Engine::Logger</code>, <code>AppProfilerService</code>) and install them as process-wide globals (<code>SetParallelExecutor</code>, <code>SetLogger</code>, <code>Profiling::SetProfiler</code>, all in core <code>Phoenix</code>) before anything starts a sim thread, so they outlive every thread that uses them.</li>
+<li><strong>Keep game-logic services</strong> (the <code>RTSGame</code>/<code>PlayerService</code>-equivalent registrations) independent of which host they run in.</li>
+</ol>
+<h2 id="embedding-in-your-own-engine">Embedding in your own engine<a class="headerlink" href="#embedding-in-your-own-engine" title="Permanent link">&para;</a></h2>
+<p>If you already have your own engine's main loop and just want a deterministic simulation core inside it, <code>Session</code> (<code>Phoenix.Sim/Session.h</code>) has no dependency on the Phoenix Engine; you can:</p>
+<div class="highlight"><pre><span></span><code><span class="n">SessionCtorArgs</span><span class="w"> </span><span class="n">args</span><span class="p">;</span>
+<span class="n">args</span><span class="p">.</span><span class="n">DataDirectory</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"./Data"</span><span class="p">;</span>
+<span class="n">args</span><span class="p">.</span><span class="n">ConfigName</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s">"DefaultSession"</span><span class="p">;</span>
+
+<span class="c1">// The features the session runs: the session resolves every IFeature registered here.</span>
+<span class="n">args</span><span class="p">.</span><span class="n">ServiceContainerBuilder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">ServiceContainerBuilder</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">args</span><span class="p">.</span><span class="n">ServiceContainerBuilder</span><span class="o">-&gt;</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Blackboard</span><span class="o">::</span><span class="n">FeatureBlackboard</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">args</span><span class="p">.</span><span class="n">ServiceContainerBuilder</span><span class="o">-&gt;</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">ECS</span><span class="o">::</span><span class="n">FeatureECS</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Session</span><span class="o">&gt;</span><span class="w"> </span><span class="n">session</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Session</span><span class="o">::</span><span class="n">Create</span><span class="p">(</span><span class="n">args</span><span class="p">);</span>
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">Initialize</span><span class="p">();</span>
+
+<span class="c1">// your own loop:</span>
+<span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">running</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">session</span><span class="o">-&gt;</span><span class="n">Step</span><span class="p">({});</span><span class="w">   </span><span class="c1">// one deterministic tick, no sleep</span>
+<span class="p">}</span>
+
+<span class="n">session</span><span class="o">-&gt;</span><span class="n">Shutdown</span><span class="p">();</span>
+</code></pre></div>
+<p>This is the shape the dependency footprint above supports - link <code>Phoenix.Sim</code> plus whichever <code>Phoenix.&lt;Module&gt;.Sim</code> feature libraries you need (<code>Phoenix.ECS.Sim</code> for entities/components, <code>Phoenix.Physics.Sim</code>/<code>Phoenix.Steering.Sim</code>/<code>Phoenix.RTS.Sim</code> for gameplay, <code>Phoenix.LDS.Sim</code> for data-driven content), drive <code>Session::Step</code> from your own loop, and read/write world state through <code>world.GetBlockRef&lt;T&gt;()</code> and the ECS query API. Nothing about this path requires SDL or the Phoenix Engine.</p>
+<p>To run the simulation on its own thread while your game thread reads a stable view of each world every frame, <code>Phoenix.Sim</code> provides the pieces directly: <code>SessionDriver</code>, <code>SessionInstance</code> (owns the sim thread), and <code>WorldInstance</code>/<code>WorldDoubleBuffer</code> (the dirty-page-synced world view). The <a href="../../projects/phoenix-engine/#the-simgame-thread-bridge">Phoenix Engine page</a> walks through how they fit, and the <a href="../../projects/unity/">Unity integration</a> drives the same <code>SessionInstance</code>/<code>WorldInstance</code> from a foreign engine.</p>
+<h2 id="choosing-what-to-build-root-cmakeliststxt-options">Choosing what to build: root <code>CMakeLists.txt</code> options<a class="headerlink" href="#choosing-what-to-build-root-cmakeliststxt-options" title="Permanent link">&para;</a></h2>
+<p>The options declared in the repo root <code>CMakeLists.txt</code> control which optional subsystems get built. The always-on subdirectories - <code>Phoenix</code>, <code>Phoenix.Sim</code>, and every module's <code>.Sim</code> library - build with none of these set, and pull in no SDL/rendering dependency at all.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Default</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PHX_USE_PCH</code></td>
+<td><code>ON</code></td>
+<td>Precompiled headers. <code>OFF</code> for a unity build or a cross-compile.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_TESTAPP</code></td>
+<td><code>ON</code></td>
+<td>Finds Tracy/sqlite3/enkiTS and builds their backends (<code>Phoenix.Tracy</code>, <code>Phoenix.enkiTS</code>); RTSDemo uses Tracy.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_ENGINE</code></td>
+<td><code>OFF</code></td>
+<td>Finds SDL3/ImGui/glm/EnTT and builds the Phoenix Engine (<code>Phoenix.Engine</code>) and each module's engine glue (<code>Phoenix.&lt;Module&gt;.Engine[.Editor]</code>). The <code>windows</code> preset turns it on.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_DEMOS</code></td>
+<td><code>ON</code></td>
+<td>With <code>PHX_BUILD_ENGINE</code>, builds the games on the engine (<code>demos/RTS</code>).</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_TESTS</code></td>
+<td><code>OFF</code></td>
+<td>Builds the test suites (<code>doctest</code>-based), including <code>Phoenix.Engine.Tests</code> when the engine is built.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_HARNESS</code></td>
+<td><code>OFF</code></td>
+<td>Builds the headless determinism harness (<code>tests/Phoenix.Harness</code>); an engine build gets it too.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_BENCH</code></td>
+<td><code>OFF</code></td>
+<td>Builds job-system benchmarks.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_SHADERTOOLS</code></td>
+<td><code>OFF</code></td>
+<td>Builds the shader compile/reflect tool, <code>Phoenix.Engine.ShaderGen</code>.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_LUA_WASM</code></td>
+<td><code>OFF</code></td>
+<td>Builds the Unity plugin's <code>lua.wasm</code> (needs emcc).</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_NET_CORE</code></td>
+<td><code>ON</code></td>
+<td><code>Phoenix.Net.Core</code>, the match server's protocol; needs libsodium (the <code>net</code> or <code>sodium</code> vcpkg feature).</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_ENET</code></td>
+<td><code>OFF</code></td>
+<td><code>Phoenix.Net.ENet</code>; needs the <code>net</code> vcpkg feature, not on WebAssembly.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_WEBSOCKET</code></td>
+<td><code>OFF</code></td>
+<td><code>Phoenix.Net.WebSocket</code>, the server's WebSocket link and a native client.</td>
+</tr>
+<tr>
+<td><code>PHX_BUILD_STEAM</code></td>
+<td><code>ON</code></td>
+<td><code>Phoenix.Net.Steam</code>, where the Steamworks SDK is in <code>vendor/steamworks</code>.</td>
+</tr>
+<tr>
+<td><code>PHX_NET_LAN</code>, <code>PHX_NET_DEV_TICKETS</code>, <code>PHX_NET_RELEASE_SERVER</code></td>
+<td><code>ON</code>, <code>ON</code>, <code>OFF</code></td>
+<td>Which parts of the networking modules build: ENet's LAN mesh and lobby; the development ticket verifier; a release server, which turns development tickets off.</td>
+</tr>
+<tr>
+<td><code>PHX_WASM_THREADS</code></td>
+<td><code>OFF</code></td>
+<td>A WebAssembly build with pthreads.</td>
+</tr>
+<tr>
+<td><code>PHX_STATIC_DLLEXPORT</code></td>
+<td><code>OFF</code></td>
+<td>Static libraries that export their API, for a host DLL to re-export (Unreal).</td>
+</tr>
+<tr>
+<td><code>PHX_EXTRA_MODULE_DIRS</code></td>
+<td>empty</td>
+<td>Grouping folders of a game's own <code>&lt;Module&gt;.Sim</code>/<code>.FFI</code> modules, built beside Phoenix's.</td>
+</tr>
+</tbody>
+</table>
+<p>The practical takeaway: <strong>a headless build of <code>Phoenix.Sim</code> and every module's <code>.Sim</code> library needs none of these options turned on</strong> - <code>find_package(SDL3 ...)</code> etc. are only invoked when <code>PHX_BUILD_ENGINE</code> is set. Set <code>PHX_BUILD_TESTAPP=OFF</code> (it defaults on) alongside the others staying off, and you get a pure simulation build with no platform or rendering dependency - the configuration closest to what an integration into someone else's engine actually wants.</p>
+<h2 id="minimal-integration-walkthrough">Minimal integration walkthrough<a class="headerlink" href="#minimal-integration-walkthrough" title="Permanent link">&para;</a></h2>
+<p>Putting the above together, here's the decision a third-party integrator actually faces:</p>
+<ol>
+<li><strong>Decide how the simulation is driven.</strong> Call <code>Session::Step</code> directly from your engine's loop when a tick is due (see above), or run it on its own thread through <code>SessionDriver</code>/<code>SessionInstance</code> - whose controller decides when it steps: its own clock by default, a replay, or one you hand it, such as a lockstep driver - and read each world through its <code>WorldDoubleBuffer</code> view.</li>
+<li><strong>Link the right footprint.</strong> <code>Phoenix.Sim</code> + the <code>Phoenix.&lt;Module&gt;.Sim</code> feature libraries you need, with <code>phx_force_load</code> on the ones whose registrations you rely on. You don't link <code>Phoenix.Engine</code> - that's Phoenix's own SDL3/ImGui host.</li>
+<li><strong>Set build options accordingly</strong> - leave <code>PHX_BUILD_TESTAPP</code>/<code>PHX_BUILD_ENGINE</code> off for a headless build; turn <code>PHX_BUILD_ENGINE</code> on only if you want the reference <code>RTSDemo</code> app alongside your own code for comparison.</li>
+<li><strong>Mirror sim state into your host</strong> the way each module's per-host glue does - <code>Phoenix.&lt;Module&gt;.Unity</code> for Unity, <code>Phoenix.&lt;Module&gt;.Engine</code> for the Phoenix Engine - keeping presentation in your game.</li>
+<li><strong>Write your simulation as <code>IFeature</code>s</strong> - that part of the architecture (<code>Session</code>/<code>World</code>/<code>IFeature</code>/<code>BlockBuffer</code>) is identical regardless of which host you're embedding into.</li>
+</ol>
+<p>Where to look next:</p>
+<ul>
+<li><a href="../../sim/">Phoenix.Sim</a> - the full library reference: <code>Session</code>, <code>World</code>, <code>IFeature</code>, <code>BlockBuffer</code>, and every <code>Phoenix.&lt;Module&gt;.Sim</code> module.</li>
+<li><a href="../../projects/phoenix-engine/">Phoenix Engine</a> - deeper detail on <code>PhoenixMain</code>, <code>Application</code>, the <code>IAppModule</code> lifecycle, and the sim/game thread bridge.</li>
+<li><a href="../../projects/">Projects</a> - where <code>RTSDemo</code> and other concrete apps built on this framework are documented in full.</li>
+<li><a href="../sessions-worlds-features/">Sessions, Worlds &amp; Features</a> and <a href="../constraints/">Constraints &amp; Determinism</a> - the conceptual grounding for what you're embedding.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../constraints/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Constraints &amp; Determinism">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Constraints & Determinism
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../roadmap/" class="md-footer__link md-footer__link--next" aria-label="Next: Roadmap">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Roadmap
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,4175 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/core/">
+      
+      
+        <link rel="prev" href="../foundation/">
+      
+      
+        <link rel="next" href="../write-tracking/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Core (Session/World/Feature) - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#phoenixsim" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Core (Session/World/Feature)
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../spec/lds/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#players" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Players
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#world-worldmanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        World / WorldManager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ifeature-featureset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IFeature / FeatureSet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IFeature / FeatureSet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#execution-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beforeafter-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before/After ordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phx_declare_feature_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHX_DECLARE_FEATURE_TYPE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-buffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block Buffer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Block Buffer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registering-a-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registering a block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dirty-page-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dirty-page tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hashing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#containers-available-in-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers available in blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-typeddata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action / TypedData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hosting-sessioninstance-and-sessiondriver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosting: SessionInstance and SessionDriver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recording-playback-and-state-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording, playback and state capture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiler-counters-per-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiler counters per session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../spec/lds/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/inheritance-and-resolution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../spec/lds/divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#players" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Players
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#world-worldmanager" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        World / WorldManager
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ifeature-featureset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        IFeature / FeatureSet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="IFeature / FeatureSet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#execution-channels" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Execution channels
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#beforeafter-ordering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Before/After ordering
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phx_declare_feature_type" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHX_DECLARE_FEATURE_TYPE
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#block-buffer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Block Buffer
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Block Buffer">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#registering-a-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Registering a block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#access" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Access
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dirty-page-tracking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dirty-page tracking
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hashing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hashing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#containers-available-in-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers available in blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#action-typeddata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Action / TypedData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hosting-sessioninstance-and-sessiondriver" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hosting: SessionInstance and SessionDriver
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#recording-playback-and-state-capture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Recording, playback and state capture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scripting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scripting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiler-counters-per-session" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiler counters per session
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#dependency-summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dependency summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="phoenixsim">Phoenix.Sim<a class="headerlink" href="#phoenixsim" title="Permanent link">&para;</a></h1>
+<p><code>Phoenix.Sim</code> is the second layer of the module stack - it links <code>Phoenix</code> (see <a href="../foundation/">Foundation</a>) and <code>nlohmann_json</code> (and zlib, privately, for recordings), and every gameplay module above it (<code>Phoenix.ECS.Sim</code>, <code>Phoenix.Steering.Sim</code>, <code>Phoenix.RTS.Sim</code>, …) links <code>Phoenix.Sim</code> in turn. It defines the four things a Phoenix application actually instantiates: <code>Session</code>, <code>World</code>, <code>IFeature</code>, and <code>BlockBuffer</code>, and the recording, playback and hashing support built on them.</p>
+<p>This page is the detailed type/API reference for <code>modules/Phoenix.Sim/Phoenix.Sim/</code>. For the narrative on <em>why</em> the engine is shaped this way - session/world/feature composition, the lockstep tick model - see <a href="../../architecture/sessions-worlds-features/">Sessions, Worlds &amp; Features</a>.</p>
+<h2 id="session">Session<a class="headerlink" href="#session" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Session.h</code> / <code>Session.cpp</code>. A <code>Session</code> owns one <code>FeatureSet</code>, one <code>WorldManager</code>, a service-locator-backed DI container, a session-scoped <code>BlockBuffer</code>, and the incoming action queue. It's the single object an embedding application creates and drives.</p>
+<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">Session</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Create</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SessionCtorArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Initialize</span><span class="p">();</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">EnqueueAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Action</span><span class="o">&amp;</span><span class="w"> </span><span class="n">action</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">targetWorld</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FName</span><span class="o">::</span><span class="n">None</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">EnqueueActionAt</span><span class="p">(</span><span class="n">simtime_t</span><span class="w"> </span><span class="n">tick</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Action</span><span class="o">&amp;</span><span class="w"> </span><span class="n">action</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">targetWorld</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FName</span><span class="o">::</span><span class="n">None</span><span class="p">);</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Step</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">SessionStepArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// one tick, no sleep</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Shutdown</span><span class="p">();</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SetRecorder</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">SessionRecorder</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">recorder</span><span class="p">);</span>
+<span class="kt">bool</span><span class="w"> </span><span class="nf">ApplyState</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">bool</span><span class="p">()</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">write</span><span class="p">);</span><span class="w">   </span><span class="c1">// move the session to another tick's state</span>
+</code></pre></div>
+<p><strong>Lifecycle</strong>, in the order the source actually runs it:</p>
+<ol>
+<li><strong><code>Create</code></strong> - builds (or reuses a caller-supplied) <code>ServiceContainerBuilder</code>, registers <code>DefaultConfigService</code> into it, resolves <code>IConfigService</code> and loads config, reads the tick rate, resolves every registered <code>IFeature</code> into a <code>FeatureSet</code>, constructs the <code>WorldManager</code>, then walks every feature's session blocks and <code>OnSessionLayout</code> to build and allocate the session-level <code>BlockBuffer</code>. The buffer always holds a <code>SessionBufferBlock</code> (the tick and the world id counter) and a <code>PlayersBlock</code>.</li>
+<li><strong><code>Initialize</code></strong> - reloads config, calls <code>Initialize(session)</code> on every resolved <code>ISessionService</code> (which includes every <code>IFeature</code> - <code>IFeature</code> derives from <code>ISessionService</code>, see <a href="#ifeature-featureset">IFeature / FeatureSet</a> below), resets the FPS calculator/clock, and queues the starting players as actions for tick 1.</li>
+<li><strong><code>Step</code></strong> - runs exactly one simulation tick. When to take one isn't the session's business: a caller steps it directly, or an <code>ISessionController</code> (<code>Sessions/SessionController.h</code>) decides, as a <code>SessionInstance</code>'s clock, replay or lockstep driver does. One <code>Step</code> does, in order: the session buffer's <code>BeginTracking</code> and the tick increment, then <code>WorldManager::PreStep</code> (begin dirty-page tracking on every world); <code>TakeDueActions</code> (take the tick's actions off the queue, in the order they apply); <code>ApplySessionActions</code> (apply player changes, then the session-level <code>PreHandleAction</code>/<code>HandleAction</code>/<code>PostHandleAction</code> channels); <code>WorldManager::InitializeWorlds</code> (initialize any world not yet initialized, which therefore sees this tick's players); <code>ApplyWorldActions</code> (<code>WorldManager::SendAction</code>); the session-level <code>PreUpdate</code>/<code>Update</code>/<code>PostUpdate</code> feature channels; <code>WorldManager::Step</code> (initializes any world created since, then updates every world); <code>WorldManager::PostStep</code> (end tracking, fire <code>OnPostWorldUpdate</code>); the session buffer's <code>EndTracking</code>; then, if a <code>SessionRecorder</code> is attached, <code>OnStep</code>.</li>
+<li><strong><code>Shutdown</code></strong> - <code>WorldManager::Shutdown()</code> (tears down every world), then <code>Shutdown()</code> on every <code>ISessionService</code>. It runs once; a session let go without it runs it as it is destroyed.</li>
+</ol>
+<p><code>SessionStepArgs::WorldName</code> limits a step's world work to one world. <code>ApplyState(write)</code> puts the session somewhere without simulating to it: it drops queued actions, runs <code>write</code> (which fills the session and world buffers from another tick's state) inside a tracking window, so a view patched from dirty runs sees the move as it sees a step.</p>
+<pre class="mermaid"><code>graph TD
+    Create --&gt; Initialize --&gt; Step
+    Step --&gt; PreStep["WorldManager::PreStep&lt;br/&gt;(begin dirty tracking)"]
+    PreStep --&gt; SessionActions["ApplySessionActions&lt;br/&gt;(players, then session action channels)"]
+    SessionActions --&gt; InitWorlds["WorldManager::InitializeWorlds"]
+    InitWorlds --&gt; WorldActions["ApplyWorldActions&lt;br/&gt;(WorldManager::SendAction)"]
+    WorldActions --&gt; SessionChannels["Session PreUpdate / Update / PostUpdate"]
+    SessionChannels --&gt; WorldStep["WorldManager::Step&lt;br/&gt;(init late arrivals + update every world)"]
+    WorldStep --&gt; PostStep["WorldManager::PostStep&lt;br/&gt;(end tracking, OnPostWorldUpdate)"]
+    PostStep -.next tick.-&gt; Step
+    Step -.-&gt; Shutdown</code></pre>
+<p><strong>The tick rate.</strong> A tick advances sim time by a whole number of <code>Time</code> quanta (<code>Time</code> is <code>TFixed&lt;6&gt;</code>, so a quantum is 1/64 s). The session config's top-level <code>"tickRate"</code> sets how many ticks make a second: 64 (the default, one quantum a tick), 32, 16, 8, 4, 2 or 1. Only those: a power of two that divides 64 keeps both the step and its reciprocal, <code>DeltaTime</code>, exact. Anything else logs an error and runs at 64. It is read once, at <code>Create</code>, so a host that sets it from code merges it in through <code>SessionCtorArgs::CustomConfig</code> (<code>{ "tickRate": 32 }</code>). <code>GetTickRate</code>, <code>GetStepTime</code> (sim time a tick), <code>GetStepMicros</code> (real time a tick, which <code>SessionInstance</code>'s clock, <code>PlaybackTransport</code> and <code>LockstepDriver</code> pace by) and <code>GetTickTime(tick)</code> (a tick as sim time) read it. The session's own <code>SimTime</code> stays a tick count, so actions, recordings and lockstep turns are all in ticks whatever the rate.</p>
+<p>Every world takes the session's step into its <code>WorldBufferBlock</code> (<code>World::GetStepTime</code>, <code>GetDeltaTime</code>, <code>GetTick</code>), where it is hashed with the rest of the world: two peers configured for different rates part on their first tick. <code>World::GetSimTime</code> reads in seconds at any rate. Systems scale per-second rates by <code>SystemUpdateArgs::DeltaTime</code>, and features read <code>FeatureUpdateArgs::StepTime</code>, so speeds, weapon periods, buffs, cooldowns, timers and task intervals hold in seconds. A per-tick count that stands for a time, such as a unit's quarter-second target scan, is derived from the step. Tasks' <code>SetIntervalTicks</code> count ticks, not quanta.</p>
+<p><strong>Actions.</strong> <code>EnqueueAction</code> timestamps an <code>Action</code> with <code>SimTime + 1</code> and appends it under a <code>shared_mutex</code>; <code>EnqueueActionAt</code> schedules one for a given tick and refuses (logs and returns false for) a tick already stepped. An action's <code>Sender</code> is the <a href="#players">player</a> it's from, or <code>PlayerIndex::None</code> for the session itself; whoever queues it sets it, and in a networked game that's the driver, writing the seat the transport says the action came from. A tick's actions apply ordered by <code>Sender</code> (the session first, then players by index), and each sender's in the order they were queued: peers receive other players' actions in whatever order the network delivers them, so that's the one order every peer agrees on. They're applied without holding the queue's lock, so a handler may queue another.</p>
+<p>Actions apply in two passes around world initialization: to the session first - player changes, then the session-level action channels - and to worlds only after every pending world has initialized. A world starting on a tick therefore sees that tick's players, and no world handles an action before its <code>OnWorldInitialize</code> has run - <code>WorldManager::SendAction</code> also initializes a world one of the tick's earlier actions created. The session refuses, and passes no further, an action from a sender that isn't a playing player (absent, any status other than <code>Playing</code> - a game's own included - or <code>Neutral</code>) and any player change not sent by the session; refused actions are still recorded, so a replay refuses them the same way.</p>
+<h2 id="players">Players<a class="headerlink" href="#players" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Players.h</code> / <code>Players.cpp</code>. Every game has players, so the session keeps them itself, in an always-present <code>PlayersBlock</code> in the session buffer - session state rather than a world's, because players span worlds and outlive them.</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">PlayerIndex</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">Value</span><span class="p">;</span><span class="w"> </span><span class="cm">/* None = 0; 1..MaxPlayers (32); Reserved(n) = 255 - n */</span><span class="w"> </span><span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PlayerKinds</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">Human</span><span class="p">,</span><span class="w"> </span><span class="n">Computer</span><span class="p">,</span><span class="w"> </span><span class="n">Neutral</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">PlayerStatuses</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">Playing</span><span class="p">,</span><span class="w"> </span><span class="n">Left</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Players</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Action</span><span class="w"> </span><span class="nf">MakeAdd</span><span class="p">(</span><span class="n">PlayerIndex</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">kind</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Action</span><span class="w"> </span><span class="nf">MakeSetKind</span><span class="p">(</span><span class="n">PlayerIndex</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">kind</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="n">Action</span><span class="w"> </span><span class="nf">MakeSetStatus</span><span class="p">(</span><span class="n">PlayerIndex</span><span class="p">,</span><span class="w"> </span><span class="n">FName</span><span class="w"> </span><span class="n">status</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">PlayerInfo</span><span class="o">*</span><span class="w"> </span><span class="nf">Find</span><span class="p">(</span><span class="n">SessionConstRef</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">PlayerIndex</span><span class="p">);</span><span class="w">   </span><span class="c1">// null if the seat is empty</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsPresent</span><span class="p">(</span><span class="n">SessionConstRef</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">PlayerIndex</span><span class="p">);</span>
+<span class="w">    </span><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">ForEach</span><span class="p">(</span><span class="n">SessionConstRef</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">WorldConstRef</span><span class="p">,</span><span class="w"> </span><span class="n">fn</span><span class="p">);</span><span class="w">                      </span><span class="c1">// players by index, then reserved seats</span>
+<span class="p">};</span>
+</code></pre></div>
+<ul>
+<li><strong>Indices.</strong> Seats <code>1..MaxPlayers</code> are the ones a lobby fills. Reserved seats (up to <code>MaxReserved</code>, 8) count down from 255, so they keep their index however many players a game allows; a game names the ones it uses - a neutral hostile player, say - and its data refers to them by that name. <code>0</code> is no one: the owner of nothing, and the session as an action's sender. <code>PlayerIndex::FromValue</code> converts from the wider integers the scripting and FFI boundaries carry, mapping anything out of range to a seat no player has rather than wrapping.</li>
+<li><strong>Kinds and statuses</strong> are <code>FName</code>s rather than enums, so a game can add its own. The core knows <code>Human</code> (input from a person's client), <code>Computer</code> (input from an AI outside the simulation) and <code>Neutral</code> (the game's own; takes no input), and the statuses <code>Playing</code> and <code>Left</code>. Only a <code>Playing</code> player's actions are accepted.</li>
+<li><strong>Changes are actions</strong> - <code>player_add</code>, <code>player_set_kind</code>, <code>player_set_status</code> - and only the session may send them. Every peer therefore agrees on the players by construction, and a recording carries them. A host passes its starting players in <code>SessionCtorArgs::StartingPlayers</code> (or, through the FFI, <code>Phoenix_SessionInstance_AddStartingPlayer</code> before the session starts, which Unity's <code>SessionDriver.CreateSession</code> wraps), and <code>Session::Initialize</code> queues them as actions for tick 1; because a tick's session actions apply before worlds initialize on it, a world's <code>OnWorldInitialize</code> can already see them.</li>
+</ul>
+<h2 id="world-worldmanager">World / WorldManager<a class="headerlink" href="#world-worldmanager" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Worlds.h</code> / <code>Worlds.cpp</code>. A <code>World</code> is an isolated simulation context - its own <code>BlockBuffer</code> (<code>World : BlockBufferOwner&lt;World&gt;</code>), its own <code>Random</code>, its own sim clock. Sessions can run multiple worlds concurrently (e.g. a live world plus a preview/prediction world), each fully independent in memory.</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">World</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">BlockBufferOwner</span><span class="o">&lt;</span><span class="n">World</span><span class="o">&gt;</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">weak_ptr</span><span class="o">&lt;</span><span class="n">Session</span><span class="o">&gt;</span><span class="w"> </span><span class="n">GetSession</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="nf">GetId</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="nf">GetType</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsInitialized</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsShutDown</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="nf">IsActive</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">          </span><span class="c1">// !Initialized-pending &amp;&amp; !ShutDown</span>
+<span class="w">    </span><span class="n">Time</span><span class="w"> </span><span class="nf">GetSimTime</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Time</span><span class="w"> </span><span class="nf">GetStepTime</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">       </span><span class="c1">// the session's step, kept in the world's buffer</span>
+<span class="w">    </span><span class="n">DeltaTime</span><span class="w"> </span><span class="nf">GetDeltaTime</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// its reciprocal, for scaling a per-second rate</span>
+<span class="w">    </span><span class="n">simtime_t</span><span class="w"> </span><span class="nf">GetTick</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">      </span><span class="c1">// the session tick the world's clock reads</span>
+<span class="w">    </span><span class="n">Random</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">GetRandom</span><span class="p">();</span>
+
+<span class="w">    </span><span class="n">uint64</span><span class="w"> </span><span class="nf">GetRandomSeed</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">   </span><span class="c1">// the seed GetRandom runs on</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">SyncTo</span><span class="p">(</span><span class="n">World</span><span class="o">&amp;</span><span class="w"> </span><span class="n">view</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">                                            </span><span class="c1">// dirty-run copy</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">SyncTo</span><span class="p">(</span><span class="n">World</span><span class="o">&amp;</span><span class="w"> </span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">DirtyRun</span><span class="o">&gt;&gt;&amp;</span><span class="w"> </span><span class="n">stepRuns</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">BeginTracking</span><span class="p">();</span><span class="w">   </span><span class="c1">// open a write-watch tracking window</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">EndTracking</span><span class="p">();</span><span class="w">     </span><span class="c1">// publish the byte runs written since BeginTracking</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>A world's <code>Random</code> is seeded when the world initializes, from the world config's <code>"seed"</code> string if it has one, else from a hash of the session tick the world was created on and its id. The clock, step, generator, seed and creation tick live in the world's <code>WorldBufferBlock</code>, so they are hashed, recorded and synced with the rest of the world.</p>
+<p><code>SyncTo</code> is the mechanism behind sim→game/render thread double-buffering (see <a href="../../projects/world-view-sync/">World View Sync</a> for the consumer side): a buffer's <code>IWriteWatch</code> backend reports which byte ranges were written during a step, and <code>SyncTo</code> copies only those runs into the view instead of the whole buffer (<code>CreateWriteWatch</code> in <code>Phoenix/WriteWatch/WriteWatch.cpp</code>). <strong>Precise tracking is Windows-only</strong> (<code>Win32WriteWatch</code>, <code>GetWriteWatch</code> over <code>MEM_WRITE_WATCH</code> memory). Everywhere else the backend is <code>FullCopyWriteWatch</code>, which reports the whole buffer written every step, so <code>SyncTo</code> copies all of it. See <a href="../write-tracking/">Write Tracking</a> for the numbers.</p>
+<p><code>WorldManager</code> owns the collection of worlds and drives their lifecycle from <code>Session::Step</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">WorldSharedPtr</span><span class="w"> </span><span class="nf">NewWorld</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">NewWorldArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// runs every feature's OnWorldLayout, allocates the World's buffer</span>
+<span class="n">WorldSharedPtr</span><span class="w"> </span><span class="nf">GetWorld</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="n">WorldSharedPtr</span><span class="w"> </span><span class="nf">GetPrimaryWorld</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">              </span><span class="c1">// the first world created</span>
+<span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">WorldSharedPtr</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">GetWorlds</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="c1">// creation order</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">PreStep</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">WorldStepArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">   </span><span class="c1">// BeginTracking on every (or one named) world</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">InitializeWorlds</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">WorldStepArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">  </span><span class="c1">// initializes every (or one named) world not yet initialized</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">Step</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">WorldStepArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">      </span><span class="c1">// initializes late arrivals, then updates every (or one named) world</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">PostStep</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">WorldStepArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span><span class="w">  </span><span class="c1">// EndTracking + OnPostWorldUpdate delegate</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SendAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">WorldSendActionArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+</code></pre></div>
+<p><code>WorldManager::Step</code> updates worlds in a plain sequential loop: multiple worlds of one session do <strong>not</strong> run concurrently with each other. The per-world update (<code>UpdateWorld</code>) already brackets its feature channels in <code>IParallelExecutor::BeginBusyPeriod</code>/<code>EndBusyPeriod</code>, which are reference-counted for that case. Running worlds in parallel first needs an ECS command buffer per stepping thread, since every thread outside the executor's workers reports index 0.</p>
+<p>Per-world task scheduling (used heavily by <code>Phoenix.ECS.Sim</code>'s job scheduler and by physics/steering broad-phase work) goes through <code>WorldTaskQueue</code> (<code>Phoenix.Sim/WorldTaskQueue.h</code>), a <code>WorldRef</code>-aware wrapper over <code>Phoenix::TaskQueue</code> (<code>Phoenix/Parallel/TaskQueue.h</code>, see <a href="../foundation/#parallel-the-work-stealing-job-system">Foundation</a>) - one <code>TaskQueue</code> instance per world id, resolved through a global registry:</p>
+<div class="highlight"><pre><span></span><code><span class="n">WorldTaskQueue</span><span class="o">::</span><span class="n">Schedule</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">});</span>
+<span class="n">WorldTaskQueue</span><span class="o">::</span><span class="n">ScheduleParallelRange</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">entityCount</span><span class="p">,</span><span class="w"> </span><span class="n">chunkSize</span><span class="p">,</span>
+<span class="w">    </span><span class="p">[](</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* process [start, start+len) */</span><span class="w"> </span><span class="p">});</span>
+<span class="n">WorldTaskQueue</span><span class="o">::</span><span class="n">Flush</span><span class="p">(</span><span class="n">world</span><span class="p">);</span><span class="w">   </span><span class="c1">// submit pending groups, block until done</span>
+</code></pre></div>
+<p>The queue's key is the world's id together with its session (<code>WorldTaskQueue::Key</code>), so two sessions in one process may each have a world of the same id.</p>
+<h2 id="ifeature-featureset">IFeature / FeatureSet<a class="headerlink" href="#ifeature-featureset" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Features.h</code> / <code>Features.cpp</code>. <code>IFeature</code> is the primary extension point in the engine - everything from ECS to abilities to steering is one <code>IFeature</code> subclass registered into the session's <code>FeatureSet</code>. It derives from <code>ISessionService</code> (<code>Phoenix.Sim/Services/ISessionService.h</code>), which itself derives from <code>Phoenix</code>'s <code>IService</code>, so features are ordinary DI-resolved services with two extra layers of hooks bolted on: layout-time and per-tick.</p>
+<h3 id="execution-channels">Execution channels<a class="headerlink" href="#execution-channels" title="Permanent link">&para;</a></h3>
+<p>Channels are the actual dispatch mechanism - <code>FeatureSet::GetChannelRef(name)</code> returns the ordered list of features subscribed to a channel, and <code>Session</code>/<code>WorldManager</code> iterate that list every tick. The channel names, verified against <code>FeatureChannels</code> in <code>Features.h</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Channel</th>
+<th>Fired from</th>
+<th>Hook called</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PreUpdate</code> / <code>Update</code> / <code>PostUpdate</code></td>
+<td><code>Session::UpdateSession</code>, once per session step</td>
+<td><code>IFeature::On[Pre\|Post]Update</code> / <code>OnUpdate</code></td>
+</tr>
+<tr>
+<td><code>PreHandleAction</code> / <code>HandleAction</code> / <code>PostHandleAction</code></td>
+<td><code>Session::ApplySessionActions</code>, once per action, before worlds initialize or see it</td>
+<td><code>IFeature::On[Pre\|Post]HandleAction</code> / <code>OnHandleAction</code></td>
+</tr>
+<tr>
+<td><code>WorldInitialize</code></td>
+<td><code>WorldManager::InitializeWorld</code>, on a world's first step, after that tick's session actions</td>
+<td><code>IFeature::OnWorldInitialize</code> <em>(via <code>ISessionService</code>)</em></td>
+</tr>
+<tr>
+<td><code>WorldShutdown</code></td>
+<td><code>WorldManager::ShutdownWorld</code></td>
+<td><code>IFeature::OnWorldShutdown</code> <em>(via <code>ISessionService</code>)</em></td>
+</tr>
+<tr>
+<td><code>PreWorldUpdate</code> / <code>WorldUpdate</code> / <code>PostWorldUpdate</code></td>
+<td><code>WorldManager::UpdateWorld</code>, once per world per step</td>
+<td><code>IFeature::On[Pre\|Post]WorldUpdate</code> / <code>OnWorldUpdate</code></td>
+</tr>
+<tr>
+<td><code>PreHandleWorldAction</code> / <code>HandleWorldAction</code> / <code>PostHandleWorldAction</code></td>
+<td><code>WorldManager::SendActionToWorld</code></td>
+<td><code>IFeature::On[Pre\|Post]HandleWorldAction</code> / <code>OnHandleWorldAction</code></td>
+</tr>
+<tr>
+<td><code>DebugRender</code></td>
+<td><em>(driven by the owning application's debug-render pass, not <code>Session</code> itself)</em></td>
+<td><code>IFeature::OnDebugRender</code></td>
+</tr>
+</tbody>
+</table>
+<p>The layout and lifecycle hooks (<code>OnSessionLayout</code>, <code>OnWorldLayout</code>, <code>OnWorldInitialize</code>, <code>OnWorldShutdown</code>) are declared on <code>ISessionService</code>. The two layout hooks are called on every feature, in <code>Session::Create</code> and <code>WorldManager::NewWorld</code>, whether or not it registered a channel. <code>OnWorldInitialize</code>/<code>OnWorldShutdown</code> reach features through the <code>WorldInitialize</code>/<code>WorldShutdown</code> channels, and <code>WorldManager::InitializeWorld</code>/<code>ShutdownWorld</code> then walk the raw service list for services that are not features (skipping anything that <code>IsA&lt;IFeature&gt;</code>, so a feature is not called twice). Initializing a world seeds its <code>Random</code>, then runs the channel, then the other services.</p>
+<p>A feature only appears in a channel if it explicitly registers into it - there's no implicit "every feature gets every channel" behavior. Registration happens in the constructor via the <code>FEATURE_CHANNEL</code> macro:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">FeatureUnit</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IFeature</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_FEATURE_TYPE</span><span class="p">(</span><span class="n">FeatureUnit</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">WorldInitialize</span><span class="p">);</span>
+<span class="w">        </span><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">WorldUpdate</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+</code></pre></div>
+<h3 id="beforeafter-ordering">Before/After ordering<a class="headerlink" href="#beforeafter-ordering" title="Permanent link">&para;</a></h3>
+<p><code>FeatureChannelInsertArgs</code> carries an optional <code>FeatureInsertPosition { FName FeatureName; EFeatureInsertPosition RelativePosition }</code> (<code>Default</code>, <code>Before</code>, <code>After</code>, <code>Last</code>). <code>FeatureSet::RegisterFeatureChannels</code> resolves these with a fixed-point iteration: it repeatedly walks the list of not-yet-placed <code>(feature, channel, position)</code> triples, inserting anything whose <code>Default</code> position can seed a new channel or whose <code>Before</code>/<code>After</code> target is already present, until nothing more can be placed. A feature that names a target which is itself never registered into that channel is never placed either - <code>FeatureSet::RegisterFeatureChannels</code> ends in <code>assert(remainingInserts.empty())</code> in that case, so a broken relative-ordering chain fails loudly rather than silently dropping a feature from its channel:</p>
+<div class="highlight"><pre><span></span><code><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">WorldUpdate</span><span class="p">,</span><span class="w"> </span><span class="n">FeatureInsertPosition</span><span class="p">{</span><span class="w"> </span><span class="s">"FeatureECS"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="n">EFeatureInsertPosition</span><span class="o">::</span><span class="n">After</span><span class="w"> </span><span class="p">});</span>
+<span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">PostWorldUpdate</span><span class="p">,</span><span class="w"> </span><span class="n">FeatureInsertPosition</span><span class="o">::</span><span class="n">Last</span><span class="p">);</span>
+</code></pre></div>
+<p><code>Last</code> places the feature after every other feature in the channel, in registration order among the <code>Last</code> features, once everything else is placed; nothing can be positioned relative to it. <code>FEATURE_DEPENDS_ON(FeatureA, FeatureB)</code> records dependencies in the <code>FeatureDefinition</code> (<code>DependentFeatures</code>) for tooling such as <code>Phoenix.Build.FeatureGen</code>; <code>FeatureSet</code> does not use it to order channels.</p>
+<h3 id="phx_declare_feature_type">PHX_DECLARE_FEATURE_TYPE<a class="headerlink" href="#phx_declare_feature_type" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><span class="cp">#define PHX_DECLARE_FEATURE_TYPE(feature) \</span>
+<span class="cp">    PHX_DECLARE_TYPE_DERIVED(feature, Phoenix::IFeature) \</span>
+<span class="cp">    static constexpr Phoenix::FName StaticFeatureId = #feature##_n; \</span>
+<span class="cp">    feature() : Phoenix::IFeature(StaticFeatureId)</span>
+</code></pre></div>
+<p>This both wires the reflection <code>TypeDescriptor</code> (<code>PHX_DECLARE_TYPE_DERIVED</code>, see <a href="../foundation/#reflection">Foundation → Reflection</a>) and opens the constructor body - the convention every feature follows is <code>PHX_DECLARE_FEATURE_TYPE(MyFeature) { FEATURE_CHANNEL(...); FEATURE_WORLD_BLOCK(...); }</code> as the entire constructor.</p>
+<p><code>FeatureSet::GetFeature&lt;T&gt;()</code> (and <code>Session::GetFeature&lt;T&gt;()</code>) looks a feature up by <code>T::StaticFeatureId</code>; per the project convention, callers never hold a raw <code>IFeature*</code> - every feature exposes its behavior as <code>static void DoThing(WorldRef, ...)</code> entry points instead (see <a href="../../contributing/feature-development-workflow/">Feature Development Workflow</a>).</p>
+<h2 id="block-buffer">Block Buffer<a class="headerlink" href="#block-buffer" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/BlockBuffer/</code>. All persistent simulation state lives in one of two pre-allocated, contiguous buffers: the session's <code>BlockBuffer</code> (global, allocated once in <code>Session::Create</code>) and each world's own <code>BlockBuffer</code> (allocated in <code>WorldManager::NewWorld</code>). This is the concrete mechanism behind the "never put <code>std::vector</code>/<code>std::map</code> in simulation state" rule in <a href="../../architecture/constraints/">Constraints &amp; Determinism</a> - a block buffer is one flat allocation with fixed, layout-time-computed offsets; a heap-allocating STL container inside it would allocate outside that buffer, defeating the no-fragmentation/no-nondeterministic-allocator-order guarantee the whole design exists for.</p>
+<h3 id="registering-a-block">Registering a block<a class="headerlink" href="#registering-a-block" title="Permanent link">&para;</a></h3>
+<p>Features register blocks during the <strong>layout phase</strong> - <code>OnSessionLayout</code>/<code>OnWorldLayout</code>, called before any buffer memory exists - via <code>FEATURE_SESSION_BLOCK</code>/<code>FEATURE_WORLD_BLOCK</code>, which forward to <code>BlockBufferConfig::RegisterBlock&lt;TBlock&gt;(EBufferBlockType)</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">EBufferBlockType</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">Static</span><span class="p">,</span><span class="w"> </span><span class="n">Dynamic</span><span class="p">,</span><span class="w"> </span><span class="n">Scratch</span><span class="w"> </span><span class="p">};</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Static</code></td>
+<td>Data built from the game's data when a world is made. Not part of the per-tick state hash or of what a recording stores.</td>
+</tr>
+<tr>
+<td><code>Dynamic</code></td>
+<td>Simulation state that changes as the game runs. This is what <code>Hash(EBufferBlockTypeFlags::Dynamic)</code>, recording keyframes and deltas, and <code>CaptureSessionState</code> cover.</td>
+</tr>
+<tr>
+<td><code>Scratch</code></td>
+<td>Working state a tick rebuilds before it reads it. Excluded from the usual hash and never recorded; the Phoenix Engine's memory tool colors blocks by this role. <strong>Nothing automatically clears a <code>Scratch</code> block between ticks</strong> - a feature that classifies a block this way is documenting intent; it still resets the block's own contents if it needs a clean slate each step.</td>
+</tr>
+</tbody>
+</table>
+<p>Whether a block takes constructor arguments is separate from its type: any type can be registered with <code>RegisterBlock&lt;T&gt;(type)</code> (default-constructed through reflection) or <code>RegisterBlockWithAlloc&lt;T&gt;(type, config...)</code> (sized by a <code>Config</code>, below). <code>BlockBufferConfig</code> collects the definitions; a <code>BlockBuffer</code> built from it sorts blocks by type (<code>Static</code>, then <code>Dynamic</code>, then <code>Scratch</code>), then by the type name's hash, so every machine lays out the same offsets whatever order features registered in. Each block and each block's allocation region start on a 16-byte boundary. The whole allocation is zero-filled before blocks construct, so padding and spare container capacity are zero.</p>
+<p>A plain static block declares itself with <code>PHX_DECLARE_BLOCK</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">MyStaticBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferBlock</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_BLOCK</span><span class="p">(</span><span class="n">MyStaticBlock</span><span class="p">)</span>
+<span class="w">    </span><span class="n">int32</span><span class="w"> </span><span class="n">SomeCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">};</span>
+<span class="c1">// in OnWorldLayout:</span>
+<span class="n">FEATURE_WORLD_BLOCK</span><span class="p">(</span><span class="n">MyStaticBlock</span><span class="p">,</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">EBufferBlockType</span><span class="o">::</span><span class="n">Static</span><span class="p">)</span>
+</code></pre></div>
+<p>A block that needs constructor arguments (most commonly to size a nested <code>Fixed*</code> container) uses <code>PHX_DECLARE_BLOCK_WITH_ALLOC</code>, which generates a nested <code>Config</code> struct, a <code>Construct(BlockBufferAllocator&amp;, const Config&amp;)</code> member, and the <code>StaticConstruct</code>/<code>StaticLayout</code> statics <code>RegisterBlockWithAlloc</code> needs:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">MyDynamicBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferBlock</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_BLOCK_WITH_ALLOC</span><span class="p">(</span><span class="n">MyDynamicBlock</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">MaxEntities</span><span class="p">;</span><span class="w">   </span><span class="c1">// Config fields</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">FixedBuffer</span><span class="o">&lt;</span><span class="n">MyState</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Entities</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyDynamicBlock::Construct</span><span class="p">(</span><span class="n">BlockBufferAllocator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">Entities</span><span class="p">.</span><span class="n">Construct</span><span class="p">(</span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntities</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">BlockBufferLayout</span><span class="w"> </span><span class="nf">MyDynamicBlock::StaticLayout</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">BlockBufferLayout</span><span class="o">::</span><span class="n">For</span><span class="o">&lt;</span><span class="n">MyDynamicBlock</span><span class="o">&gt;</span><span class="p">().</span><span class="n">Container</span><span class="o">&lt;</span><span class="k">decltype</span><span class="p">(</span><span class="n">Entities</span><span class="p">)</span><span class="o">&gt;</span><span class="p">(</span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntities</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="c1">// in OnWorldLayout:</span>
+<span class="n">Definition</span><span class="p">.</span><span class="n">RegisterWorldBlock</span><span class="o">&lt;</span><span class="n">MyDynamicBlock</span><span class="o">&gt;</span><span class="p">(</span><span class="n">EBufferBlockType</span><span class="o">::</span><span class="n">Dynamic</span><span class="p">)</span><span class="w">  </span><span class="c1">// or FEATURE_WORLD_BLOCK</span>
+</code></pre></div>
+<p><code>PHX_DECLARE_BLOCK_CONTAINER</code> is the same generated shape without the <code>PHX_DECLARE_TYPE</code>/<code>BlockBufferBlock</code> inheritance - it's what the <code>Fixed*</code> containers themselves use so they can be nested <em>inside</em> a block via <code>BlockBufferLayout::Container&lt;T&gt;(...)</code> (as <code>FixedBuffer</code> does above) rather than being registered as a top-level block.</p>
+<h3 id="access">Access<a class="headerlink" href="#access" title="Permanent link">&para;</a></h3>
+<p><code>BlockBufferOwner&lt;T&gt;</code> (mixed into both <code>Session</code> and <code>World</code>) gives every owner the same lookup surface:</p>
+<div class="highlight"><pre><span></span><code><span class="n">TBlock</span><span class="o">&amp;</span><span class="w"> </span><span class="n">GetBlockRef</span><span class="o">&lt;</span><span class="n">TBlock</span><span class="o">&gt;</span><span class="p">();</span><span class="w">               </span><span class="c1">// asserts if the block isn't registered</span>
+<span class="n">TBlock</span><span class="o">*</span><span class="w"> </span><span class="n">GetBlock</span><span class="o">&lt;</span><span class="n">TBlock</span><span class="o">&gt;</span><span class="p">();</span><span class="w">                  </span><span class="c1">// nullptr if absent</span>
+<span class="n">uint8</span><span class="o">*</span><span class="w">  </span><span class="nf">GetBlock</span><span class="p">(</span><span class="n">FName</span><span class="w"> </span><span class="n">typeName</span><span class="p">);</span><span class="w">            </span><span class="c1">// untyped</span>
+</code></pre></div>
+<p>Lookup goes through an open-addressed table from the block's <code>TypeName</code> (an <code>FName</code>) to its index, built when the buffer is built or copied, so finding a block is a probe. <code>BlockBuffer</code> also offers <code>GetBlock(FName)</code>, <code>GetBlockDefinition</code>, <code>GetBlocks</code> and <code>GetTypeRange(type, offset, size)</code> (the one contiguous span a type's blocks occupy).</p>
+<h3 id="dirty-page-tracking">Dirty-page tracking<a class="headerlink" href="#dirty-page-tracking" title="Permanent link">&para;</a></h3>
+<p><code>BlockBuffer::BeginTracking()</code>/<code>EndTracking()</code> bracket a step (<code>Session::Step</code> for the session buffer, <code>WorldManager::PreStep</code>/<code>PostStep</code> for worlds). The buffer's memory comes from an <code>IWriteWatch</code> backend (<code>Phoenix/WriteWatch/</code>), which reports the byte ranges written in the window as sorted, coalesced <code>DirtyRun</code>s (<code>GetDirtyRuns</code>). On Windows that is <code>Win32WriteWatch</code>, which uses <code>VirtualAlloc(MEM_WRITE_WATCH)</code> and <code>GetWriteWatch</code> to find exactly which OS pages were dirtied, without any per-write instrumentation. Elsewhere it is <code>FullCopyWriteWatch</code>, which reports the whole buffer. <code>IsTrackingPrecise()</code> and <code>GetTrackingName()</code> say which one a buffer has. <code>SyncTo</code> (called from <code>World::SyncTo</code>, see <a href="#world-worldmanager">World / WorldManager</a>) replays only the dirty runs into a view buffer, or the whole buffer when the source was never tracked or the shapes differ; the multi-window overload applies several steps' runs in one pass. See <a href="../write-tracking/">Write Tracking</a>.</p>
+<h3 id="hashing">Hashing<a class="headerlink" href="#hashing" title="Permanent link">&para;</a></h3>
+<p><code>BlockBuffer::Hash(types, outBlocks)</code> folds the 64-bit hash of every block of the given <code>EBufferBlockTypeFlags</code> together, in layout order. A block is hashed in 4096-byte chunks (<code>HashChunkSize</code>, independent of the OS page size), the fold is seeded with the block's name, and chunk hashes are cached: only chunks write-watch saw written since the last call are rehashed, so the cost follows what the simulation wrote. The call mutates the cache, so one thread at a time per buffer. <code>HashUncached</code> recomputes from every byte and must return the same value. <code>outBlocks</code> receives one <code>BlockHash</code> per block, which is how two peers narrow a mismatch to a block; <code>HashRegions</code> goes one level deeper, to the named spans of each block's layout, and <code>DescribeOffset</code>/<code>DescribeBlockField</code> name the block, field or container holding a byte offset.</p>
+<h3 id="containers-available-in-blocks">Containers available in blocks<a class="headerlink" href="#containers-available-in-blocks" title="Permanent link">&para;</a></h3>
+<p>The concrete <code>Fixed*</code> container family lives in <strong><code>modules/Phoenix.Sim/Phoenix.Sim/Containers/</code></strong> (not <code>Phoenix/Containers/</code> - see <a href="../foundation/#containers">Foundation → Containers</a> for why the split is where it is). Every one of these is <code>BlockBufferAllocator</code>-aware - it knows how to compute its own layout (<code>StaticLayout</code>) and construct itself from a raw allocator (<code>Construct</code>), so it can live either as a top-level block or nested inside one via <code>BlockBufferLayout::Container&lt;T&gt;(...)</code>:</p>
+<p>Each container is a template over a storage policy: <code>FixedStoragePolicy</code> (storage allocated from the block buffer, which is what blocks use), <code>InlineStoragePolicy&lt;N&gt;</code> (storage inside the object) or <code>HeapStoragePolicy</code> (heap, for host-side code only, never inside a block). The <code>TFixed*</code> aliases below name the block-buffer form; <code>TInline*</code> aliases exist for most, and <code>THeap*</code> for some.</p>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th>Header</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TFixedArray&lt;T&gt;</code> (<code>TArray&lt;T, Policy&gt;</code>)</td>
+<td><code>FixedArray.h</code></td>
+<td>Fixed-capacity array.</td>
+</tr>
+<tr>
+<td><code>TFixedBuffer</code> (<code>TBuffer&lt;Policy&gt;</code>)</td>
+<td><code>FixedBuffer.h</code></td>
+<td>Byte buffer with read and write cursors, not a typed container.</td>
+</tr>
+<tr>
+<td><code>TFixedQueue&lt;T&gt;</code> (<code>TQueue&lt;T, Policy, AllowOverwrite&gt;</code>)</td>
+<td><code>FixedQueue.h</code></td>
+<td>Fixed-capacity FIFO.</td>
+</tr>
+<tr>
+<td><code>TFixedCircularBuffer&lt;T&gt;</code> (<code>TQueue&lt;..., true&gt;</code>)</td>
+<td><code>FixedCircularBuffer.h</code></td>
+<td>The queue with overwrite allowed: a ring buffer.</td>
+</tr>
+<tr>
+<td><code>TFixedMap&lt;K, V&gt;</code> (<code>TMap</code>)</td>
+<td><code>FixedMap.h</code></td>
+<td>Fixed-capacity hash map; places keys by <code>TStableHash&lt;K&gt;</code>, which depends on the key alone, so slots are laid out the same on every platform.</td>
+</tr>
+<tr>
+<td><code>TFixedSet&lt;K&gt;</code> (<code>TSet</code>)</td>
+<td><code>FixedSet.h</code></td>
+<td>Fixed-capacity hash set.</td>
+</tr>
+<tr>
+<td><code>TFixedSortedList&lt;T, GetKey&gt;</code> (<code>TSortedList</code>)</td>
+<td><code>FixedSortedList.h</code></td>
+<td>Fixed-capacity list kept sorted by a key.</td>
+</tr>
+<tr>
+<td><code>TFixedWeightedSet&lt;T, TWeight, TRandom&gt;</code></td>
+<td><code>FixedWeightedSet.h</code></td>
+<td>Weighted random selection set.</td>
+</tr>
+<tr>
+<td><code>TFixedLeaderboard&lt;T, TRank&gt;</code></td>
+<td><code>FixedLeaderboard.h</code></td>
+<td>Fixed-capacity ranked structure.</td>
+</tr>
+<tr>
+<td><code>FixedBlockAllocator</code> / <code>TContiguousStorage</code></td>
+<td><code>FixedBlockAllocator.h/.cpp</code>, <code>FixedMemory.h</code></td>
+<td><code>FixedBlockAllocator</code> hands out fixed-size blocks from block storage. <code>TContiguousStorage&lt;T, Policy&gt;</code> (<code>TFixedStorage</code>, <code>TInlineStorage</code>, <code>THeapStorage</code>) is the storage every container above is built on.</td>
+</tr>
+</tbody>
+</table>
+<p>A container that is full refuses an add and reports it through <code>ReportCapacityDrop</code> (<code>CapacityDrops.h</code>): the first drop per world and block logs an error naming the block, its capacity and the tick; <code>GetCapacityDrops()</code> lists every (world, block) that has dropped something. The record lives beside the simulation and is never hashed.</p>
+<p>Do <strong>not</strong> put <code>std::vector</code>, <code>std::map</code>, or any other heap-allocating STL container inside a block struct - see <a href="../../architecture/constraints/">Constraints &amp; Determinism</a> for the determinism argument in full.</p>
+<h2 id="action-typeddata">Action / TypedData<a class="headerlink" href="#action-typeddata" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Actions.h</code>. The command/action-dispatch pipeline's payload types:</p>
+<div class="highlight"><pre><span></span><code><span class="k">enum</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">EDataType</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">UInt32</span><span class="p">,</span><span class="w"> </span><span class="n">Int32</span><span class="p">,</span><span class="w"> </span><span class="n">Name</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="n">Degrees</span><span class="p">,</span><span class="w"> </span><span class="n">Speed</span><span class="p">,</span><span class="w"> </span><span class="n">Bool</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">union</span><span class="w"> </span><span class="nc">Data</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">AsUInt32</span><span class="p">;</span><span class="w">  </span><span class="n">int32</span><span class="w"> </span><span class="n">AsInt32</span><span class="p">;</span><span class="w">   </span><span class="n">FName</span><span class="w"> </span><span class="n">AsName</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Value</span><span class="w">  </span><span class="n">AsValue</span><span class="p">;</span><span class="w">   </span><span class="n">Distance</span><span class="w"> </span><span class="n">AsDistance</span><span class="p">;</span><span class="w">  </span><span class="n">Angle</span><span class="w"> </span><span class="n">AsDegrees</span><span class="p">;</span><span class="w">  </span><span class="n">Speed</span><span class="w"> </span><span class="n">AsSpeed</span><span class="p">;</span><span class="w">  </span><span class="kt">bool</span><span class="w"> </span><span class="n">AsBool</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">TypedData</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">EDataType</span><span class="w"> </span><span class="n">Type</span><span class="p">;</span><span class="w"> </span><span class="n">Data</span><span class="w"> </span><span class="n">Value</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">Action</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">FName</span><span class="w">       </span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FName</span><span class="o">::</span><span class="n">None</span><span class="p">;</span>
+<span class="w">    </span><span class="n">PlayerIndex</span><span class="w"> </span><span class="n">Sender</span><span class="p">;</span><span class="w">             </span><span class="c1">// the player it's from; None for the session</span>
+<span class="w">    </span><span class="n">uint8</span><span class="w">       </span><span class="n">Padding</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span><span class="w">    </span><span class="c1">// written, so an action's bytes are the same wherever it was built</span>
+<span class="w">    </span><span class="n">Data</span><span class="w">        </span><span class="n">Args</span><span class="p">[</span><span class="mi">6</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{};</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>Action</code> is intentionally a flat, fixed-size POD - six untyped <code>Data</code> slots addressed by convention per <code>Verb</code>, not a variant-typed argument list - which keeps it trivially copyable and block-buffer-safe (it's the payload type <code>Session::ActionQueue</code> and every <code>HandleAction</code>/<code>HandleWorldAction</code> channel hook pass around). <code>TypedData</code> pairs a <code>Data</code> with its <code>EDataType</code> where the type needs to travel with the value (e.g. across a script boundary); <code>Action::Args</code> itself carries no per-slot type tag - call sites agree on the shape by convention, keyed off <code>Verb</code>.</p>
+<p><code>Action</code> also has <code>operator==</code>/<code>!=</code>, and <code>Data</code> has <code>operator==</code>. The dispatch path: <code>Session::EnqueueAction</code> / <code>EnqueueActionAt</code> queue it with a tick → <code>Session::TakeDueActions</code> takes the tick's actions in order → <code>Session::ApplySessionActions</code> (player changes, then the <code>PreHandleAction</code>/<code>HandleAction</code>/<code>PostHandleAction</code> channels) → <code>WorldManager::InitializeWorlds</code> → <code>Session::ApplyWorldActions</code> → <code>WorldManager::SendAction</code> (all worlds, or one named world) → <code>WorldManager::SendActionToWorld</code> → the <code>PreHandleWorldAction</code>/<code>HandleWorldAction</code>/<code>PostHandleWorldAction</code> channels in that order. Every hook receives the tick in <code>FeatureActionArgs</code>, and the sender in its <code>Action</code>.</p>
+<h2 id="hosting-sessioninstance-and-sessiondriver">Hosting: SessionInstance and SessionDriver<a class="headerlink" href="#hosting-sessioninstance-and-sessiondriver" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Sessions/</code>, <code>Phoenix.Sim/Worlds/</code>. A <code>Session</code> has no thread of its own. <code>SessionInstance</code> runs one on a sim thread (<code>Start</code>; a WebAssembly build without pthreads has none, and <code>Tick</code> steps the session on the calling thread instead), steps it under an <code>ISessionController</code>, and publishes each world to the game thread through a <code>WorldDoubleBuffer</code> (<code>WorldInstance::GetWorldView</code>, <code>SessionInstance::Tick</code> on the game thread). <code>SessionDriver</code> creates and destroys <code>SessionInstance</code>s by <code>SessionHandle</code>; the FFI and Unity layers go through it.</p>
+<p><code>ISessionController::Update(elapsedMicros)</code> decides when to step: the instance's own clock by default (<code>SetTicking</code>, <code>Step(n)</code>, <code>SetSimSpeed</code>), an open replay, or one given to <code>SetController</code>, such as a lockstep driver that steps only once every peer's input for the next tick has arrived. <code>SessionInstance::EnqueueAction</code> is thread-safe and is refused while a replay drives the session. <code>StartRecording</code>, <code>OpenReplay</code>, <code>PlayReplay</code>, <code>SeekReplay</code>, <code>GoLive</code> and the rest each run on the sim thread, and <code>GetReplayStatus</code> reports the outcome.</p>
+<h2 id="recording-playback-and-state-capture">Recording, playback and state capture<a class="headerlink" href="#recording-playback-and-state-capture" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Determinism/</code>. A recording is the session's inputs plus a hash of its state, enough to replay it and to find the tick where two runs part.</p>
+<ul>
+<li><strong><code>SessionRecorder</code></strong> attaches with <code>Session::SetRecorder</code> and <code>Start(session, path, options)</code>. <code>Session</code> calls <code>OnAction</code> as a step applies each action (refused ones too) and <code>OnStep</code> at the end of a step. <code>Options::Level</code> is <code>ECaptureLevel::Inputs</code> (actions and hashes; replay from the start), <code>Keyframes</code> (adds a keyframe of every buffer every <code>KeyframeEvery</code> ticks, default 300, stored whole every <code>WholeKeyframeEvery</code>th time and as a page patch otherwise) or <code>Scrubbable</code> (adds each tick's byte changes in both directions, so playback can step backwards). <code>HashEvery</code> (default 1) is the tick interval between hashes. Starting mid-session needs <code>Keyframes</code> or above.</li>
+<li><strong>What is recorded.</strong> One stream per buffer: stream 0 is the session buffer, and a world's stream is keyed by its id. Hashes, keyframes and deltas cover the <code>Dynamic</code> blocks only (<code>StateOf</code>, <code>BlockBuffer::GetTypeRange</code>). World creation, activation and destruction are records too (<code>ERecordKind</code>). The file has a versioned header (<code>RecordingHeader</code>: magic, version, <code>sizeof(Action)</code>, level, start tick, hash interval, tick rate, the session's state span) and is written deflated on a writer thread (inline on a build without threads). A recording only plays in a build that lays its buffers out the same way.</li>
+<li><strong><code>Recording</code></strong> reads one back: <code>GetActionsForTick</code>, <code>TryGetHash</code>/<code>TryGetCombinedHash</code>, <code>RestoreKeyframe</code>, <code>TryRestore</code> (a keyframe plus deltas) and <code>TryStep</code> (one delta, either direction).</li>
+<li><strong><code>PlaybackTransport</code></strong> plays a recording through a live session. <code>Open(session, path)</code>, <code>Play(ratePercent)</code>, <code>Pause</code>, <code>Seek</code>, <code>StepForward</code>/<code>StepBackward</code>, <code>Update(elapsedMicros)</code>. The playhead is the session itself: moving it writes recorded state into the session and world buffers through <code>Session::ApplyState</code>. With deltas a move walks deltas or restores the nearest keyframe; with keyframes alone it restores one and simulates the rest; with inputs only it can play forward only. A move across a world's creation or destruction is refused. It checks the session's hash against the recording at each tick the recording hashed (<code>IsInSync</code>, <code>HasChecked</code>; <code>SetVerify(false)</code> turns that off), and <code>GoLive</code> hands the session back to live simulation from the playhead.</li>
+<li><strong><code>CaptureSessionState</code> / <code>RestoreSessionState</code></strong> (<code>SessionState.h</code>) turn a session's whole state, the session buffer and every world's, into bytes and back through <code>Session::ApplyState</code>, for a process running the same build and data to take up where another left off. Pages that are zero or repeat are stored as table entries and the rest deflated.</li>
+<li><strong><code>FindUnwrittenBytes</code></strong> (<code>PaddingCheck.h</code>) finds bytes of a reflected type that its constructor never writes. Those bytes are hashed state, so a type that leaves a member uninitialized can differ between machines; reflection zeroes storage before construction, so padding is not reported.</li>
+</ul>
+<h2 id="config">Config<a class="headerlink" href="#config" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Config.h</code>. JSON-backed configuration, scoped three ways:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">JsonConfig</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* nlohmann::json Data + json_pointer + source file path */</span><span class="w"> </span><span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureJsonConfig</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">JsonConfig</span><span class="w"> </span><span class="p">{};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WorldJsonConfig</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">JsonConfig</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FeatureJsonConfig</span><span class="o">*</span><span class="w"> </span><span class="nf">GetFeatureConfig</span><span class="p">(</span><span class="n">FName</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SessionJsonConfig</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">JsonConfig</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">WorldJsonConfig</span><span class="o">*</span><span class="w">   </span><span class="nf">GetWorldConfig</span><span class="p">(</span><span class="n">FName</span><span class="w"> </span><span class="n">worldType</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">FeatureJsonConfig</span><span class="o">*</span><span class="w"> </span><span class="nf">GetFeatureConfig</span><span class="p">(</span><span class="n">FName</span><span class="w"> </span><span class="n">featureId</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+<p><code>IConfigService</code> (an <code>ISessionService</code>) is the resolvable service interface; <code>DefaultConfigService</code> is the file-system-backed implementation <code>Session::Create</code> registers into whichever <code>ServiceContainerBuilder</code> it uses, the caller's or its own. <code>LoadConfig(dataDir, configName, overrides)</code> merges the optional <code>SessionCtorArgs::CustomConfig</code> over the file as a JSON merge patch. <code>Session::LoadConfig</code>/<code>ApplyConfig</code> push the loaded <code>FeatureJsonConfig</code> into each feature's <code>Config</code> member (<code>IFeature::Config</code>, a raw <code>nlohmann::json</code>) every time config is (re)loaded; <code>WorldManager::ApplyConfig</code> does the equivalent per-world.</p>
+<h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Sim/Scripting/</code>. This is a VM-agnostic <em>contract</em>, not an implementation - the concrete Lua and WASM runtimes live in <code>Phoenix.Script.Sim</code>/<code>Phoenix.Lua.Sim</code> and are covered in <a href="../scripting/">Scripting</a> and <a href="../scripting-wasm-internals/">Scripting Internals (WASM)</a>. Three pieces define the contract:</p>
+<ul>
+<li><strong><code>IScriptBindings</code></strong> (<code>IScriptBindings.h</code>) - a declarative DDL interface for script surface that reflection alone can't express (namespace remapping, OOP wrapper metatables, glue functions with no C++ equivalent). Implementations are discovered via <code>TypeRegistry::GetAllDerivedFrom&lt;IScriptBindings&gt;()</code> and asked to <code>Describe(ScriptModuleBuilder&amp;)</code>.</li>
+<li><strong><code>ScriptModuleBuilder</code></strong> (<code>ScriptModuleBuilder.h</code>) - the builder <code>Describe</code> populates: <code>.Namespace("Phoenix.Foo").Function(...)</code> for free functions, <code>.Class&lt;THandle&gt;("Phoenix.Foo").Method(...)</code> for OOP-style bindings, plus <code>TemplateMethod</code>/<code>TemplateFunction</code> variants that stamp out one binding per type in a <code>TypePack&lt;...&gt;</code> (e.g. one <code>GetBlackboardValue_&lt;Type&gt;</code> per supported blackboard value type).</li>
+<li><strong><code>IScriptRuntime</code></strong> (<code>IScriptRuntime.h</code>) - the runtime-side contract a concrete VM implements: <code>RegisterType(TypeDescriptor)</code> for reflection-driven types (anything with <code>Namespace</code> metadata), <code>OpenNamespace</code>/<code>RegisterFunction</code> for manual <code>IScriptBindings</code> registration, <code>SetCurrentWorld</code> for the implicit-world convention world-scoped script callbacks rely on.</li>
+</ul>
+<h2 id="profiler-counters-per-session">Profiler counters per session<a class="headerlink" href="#profiler-counters-per-session" title="Permanent link">&para;</a></h2>
+<p>A step writes three profiler counters: <code>Sim Step</code> (nanoseconds), <code>Sim Rate</code> and <code>Sim Job Workers</code>. Unlabelled sessions share them, so with several sessions in one process the values interleave. <code>SessionCtorArgs::ProfileLabel</code> (FFI <code>Phoenix_SessionInstance_SetProfileLabel</code>, Unity <code>SessionDriver.CreateSession(profileLabel:)</code>) gives a session its own <code>Sim Step [label]</code>, <code>Sim Rate [label]</code> and <code>Sim Job Workers [label]</code>.</p>
+<ul>
+<li>A labelled session no longer writes the shared three. A host whose sessions are all labelled sees nothing under <code>Sim Step</code>; the usual shape is one unlabelled session (the one the host reads) and labelled background sessions.</li>
+<li><code>PhoenixProfilerModule</code> charts only the three fixed names; labelled counters are read through <code>ProfilerRecorder</code> by name.</li>
+<li>The Unity profiler never frees a counter cell. A labelled session leaks one cell per counter, and two sessions with the same label, or a session recreated under a label, make duplicate counters under one name. Use unique labels, and do not mint a fresh label per session in a long-running process.</li>
+</ul>
+<h2 id="dependency-summary">Dependency summary<a class="headerlink" href="#dependency-summary" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Depends on <code>Phoenix.Sim</code></th>
+<th>Not</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Phoenix.ECS.Sim</code>, <code>Phoenix.Blackboard.Sim</code>, <code>Phoenix.Tasks.Sim</code>, <code>Phoenix.Steering.Sim</code>, <code>Phoenix.Physics.Sim</code>, <code>Phoenix.RTS.Sim</code>, <code>Phoenix.Script.Sim</code>, <code>Phoenix.Lua.Sim</code></td>
+<td>-</td>
+<td>Every gameplay/scripting module builds on <code>Session</code>/<code>World</code>/<code>IFeature</code>/<code>BlockBuffer</code>.</td>
+</tr>
+<tr>
+<td>-</td>
+<td><code>Phoenix.Sim</code></td>
+<td>Has no dependency on any gameplay module - it doesn't know ECS, physics, or scripting exist.</td>
+</tr>
+</tbody>
+</table>
+<p>See also: <a href="../foundation/">Foundation</a> for the <code>Phoenix</code>-level primitives this library builds on (job system, profiler, reflection, <code>FName</code>, fixed-point math), <a href="../../architecture/sessions-worlds-features/">Sessions, Worlds &amp; Features</a> for the architectural narrative, and <a href="../../architecture/constraints/">Constraints &amp; Determinism</a> for the rules this design exists to uphold.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../foundation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Foundation Libraries">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Foundation Libraries
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../write-tracking/" class="md-footer__link md-footer__link--next" aria-label="Next: Write Tracking">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Write Tracking
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>

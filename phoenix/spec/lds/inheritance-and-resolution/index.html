@@ -1,0 +1,4073 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+      
+      
+      
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/spec/lds/inheritance-and-resolution/">
+      
+      
+        <link rel="prev" href="../terms/">
+      
+      
+        <link rel="next" href="../catalog-files/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>1. Inheritance and resolution - Phoenix</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-1-inheritance-and-resolution" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Phoenix" class="md-header__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Phoenix
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              1. Inheritance and resolution
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="orange"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../../getting-started/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Getting Started
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.Sim
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../projects/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Integration Projects
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../proposals/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Proposals & Roadmap Detail
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Specifications
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../contributing/feature-development-workflow/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contributing
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Phoenix" class="md-nav__button md-logo" aria-label="Phoenix" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Phoenix
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../architecture/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/sessions-worlds-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sessions, Worlds & Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/constraints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/integration-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../architecture/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.Sim
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/gameplay-rts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../projects/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Integration Projects
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Integration Projects
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/phoenix-engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/world-view-sync/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    World View Sync
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/cinder/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cinder UI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/rts-demo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Demo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../projects/unity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unity Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../../proposals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proposals & Roadmap Detail
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Proposals & Roadmap Detail
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Platform
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/matchmaking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Matchmaking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/host-messages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Host messages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/async-world-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asynchronous World Lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/incremental-state-hash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Incremental State Hash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/asset-system/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Asset System
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/job-system-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Job System Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/multi-target-modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Target Module Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/unreal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Unreal Integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/licensee-gaps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Licensee Gaps, October 2026
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/stats-and-modifiers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats and Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/expressions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/skill-and-tech-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skill Trees and Tech Trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/retaliation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retaliation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/call-for-help/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Call for Help
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/projectile-motion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Projectile Motion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons and Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/cross-world-actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-World Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/internet-safe-networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Internet-Safe Lockstep
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/world-subsets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulating a Subset of Worlds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/vital-thresholds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vital Thresholds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/browser-multiplayer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser Multiplayer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lobby-game-params/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lobby Game Parameters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-polymorphic-inline-objects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Polymorphic Inline Objects in LDS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-editor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS Authoring in Unity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../proposals/lds-authoring-library/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    An LDS Authoring Library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specifications
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Specifications
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LDS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    LDS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../terms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Inheritance and resolution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-applicability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Applicability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-records-and-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Records and stores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-bases-and-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Bases and chains
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-layers-and-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Layers and scopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-redeclaration-across-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Redeclaration across scopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-resolved-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Resolved views
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-descendants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Descendants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-query-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Query flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-summary-of-an-object-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 Summary of an object read
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../catalog-files/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Catalog files and grammar
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../types-and-property-kinds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Types and property kinds
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../identity-and-ids/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Identity and ids
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../queries-and-flags/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Queries and flags
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../runtime-writes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Runtime writes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../formulas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Formulas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../validation-and-errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Validation and errors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../determinism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../divergences/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Open divergences
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contributing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/feature-development-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing a Feature
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contributing/before-you-push/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Before You Push
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#11-applicability" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 Applicability
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-records-and-stores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 Records and stores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#13-bases-and-chains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.3 Bases and chains
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#14-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.4 Defaults
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#15-layers-and-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.5 Layers and scopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#16-redeclaration-across-scopes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.6 Redeclaration across scopes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#17-resolved-views" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.7 Resolved views
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#18-descendants" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.8 Descendants
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#19-query-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.9 Query flags
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#110-summary-of-an-object-read" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.10 Summary of an object read
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="chapter-1-inheritance-and-resolution">Chapter 1: Inheritance and resolution<a class="headerlink" href="#chapter-1-inheritance-and-resolution" title="Permanent link">&para;</a></h1>
+<p>This chapter defines which record answers a read. It is normative except where a block is marked
+<em>Example</em> or <em>Note</em>. Terms in <em>italics</em> on first use are defined in <a href="../terms/">Terms</a>. Rules are
+cited by id, such as <code>LDS-1.3.2</code>. See the <a href="../">index</a> for how rules are numbered and what
+<em>must</em>, <em>must not</em> and <em>may</em> mean.</p>
+<p>Each rule ends with its evidence: the code that implements it and the tests that check it, as of
+the v1 commit. <code>Tests: none</code> marks a rule that the code implies and no test pins. A conformance
+suite must cover those first.</p>
+<p>Evidence abbreviations. Source files are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code>, tests
+under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim.Tests/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Short</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>QFC</code></td>
+<td><code>LDSFeatureQueryContext.cpp</code></td>
+</tr>
+<tr>
+<td><code>RV</code></td>
+<td><code>LDSResolvedView.cpp</code></td>
+</tr>
+<tr>
+<td><code>FL</code></td>
+<td><code>FeatureLDS.cpp</code></td>
+</tr>
+<tr>
+<td><code>CAT</code></td>
+<td><code>LDSCatalog.h</code></td>
+</tr>
+<tr>
+<td><code>OB</code></td>
+<td><code>Json/JsonCatalogObjectBuilder.cpp</code></td>
+</tr>
+<tr>
+<td><code>TB</code></td>
+<td><code>Json/JsonCatalogTypeBuilder.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-res</code></td>
+<td><code>test_lds_resolution.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-view</code></td>
+<td><code>test_lds_resolved_view.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-scope</code></td>
+<td><code>test_lds_feature_query_scopes.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-load</code></td>
+<td><code>test_lds_catalog_load.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-ctx</code></td>
+<td><code>test_lds_feature_query_context.cpp</code></td>
+</tr>
+<tr>
+<td><code>t-ship</code></td>
+<td><code>test_lds_resolution_shipped.cpp</code> (compares every read of the shipped catalogs with an independent reference resolver in <code>LDSResolutionFixtures.h</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Places where today's behaviour looks accidental, or where two code paths disagree, are not rules.
+They are listed in <a href="../divergences/">Divergences</a> and cited here as <code>D-n</code>.</p>
+<h2 id="11-applicability">1.1 Applicability<a class="headerlink" href="#11-applicability" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.1.1"></a><strong>LDS-1.1.1</strong> A <em>read</em> names a <em>query context</em>, a <em>store</em> (object or type), an id, a
+<em>property path</em> and <em>flags</em>. This chapter defines the <em>answer</em> to a read: one <em>record</em>, or
+nothing.
+<small>Evidence: QFC 220-273. Tests: t-res throughout.</small></p>
+<p><a id="LDS-1.1.2"></a><strong>LDS-1.1.2</strong> Resolution selects a record. It must not evaluate it. A record whose
+value type is Expression is returned as that record; evaluating it is defined in the formulas
+chapter.
+<small>Evidence: QFC 220-273 return <code>const LDSRecord*</code>; evaluation is <code>ResolveFormula</code>, QFC 156-193. Tests: none for this chapter.</small></p>
+<p><a id="LDS-1.1.3"></a><strong>LDS-1.1.3</strong> A read does not change any <em>catalog</em>, <em>layer</em> or <em>view</em>.
+<small>Evidence: the read functions are <code>const</code> (QFC 220-273). Observed from the code only. Tests: none.</small></p>
+<p><a id="LDS-1.1.4"></a><strong>LDS-1.1.4</strong> This chapter governs reads through a context that <code>FeatureLDS</code> builds for
+the session or for a world, and through a context built directly from catalogs (the test and
+tooling constructor). It does not govern the lookups the loaders make while a catalog is being
+built. Those use <code>LDSCatalogQueryContext</code>, which resolves across scopes differently (see D-3).
+<small>Evidence: FL 218-241, 285-335; <code>LDSCatalogQueryContext.cpp</code> 25-39; <code>Json/JsonCatalogBuilderBase.cpp</code> 123-127.
+Tests: none.</small></p>
+<h2 id="12-records-and-stores">1.2 Records and stores<a class="headerlink" href="#12-records-and-stores" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.2.1"></a><strong>LDS-1.2.1</strong> A record is an id, a property path and a typed value. In one store of
+one layer, at most one record has a given id and path. Writing a record whose id and path exist
+replaces the value.
+<small>Evidence: <code>LDSRecordStore.h</code> 131-139. Tests: none.</small></p>
+<p><a id="LDS-1.2.2"></a><strong>LDS-1.2.2</strong> Every layer has an <em>object store</em> and a <em>type store</em>. The same id may
+appear in both. A read addresses exactly one of them, chosen by the context's mode: object mode
+reads the object store, type mode reads the type store.
+<small>Evidence: QFC 220-228. Tests: t-scope 146, 158, 172.</small></p>
+<p><a id="LDS-1.2.3"></a><strong>LDS-1.2.3</strong> Resolution compares property paths whole. It must not treat a path as a
+hierarchy: the record for <code>/stats/max</code> is found independently of the records for <code>/stats</code>,
+<code>/stats/min</code> or any other path. An object that states <code>/stats/max</code> therefore leaves <code>/stats/min</code>
+to be inherited.
+<small>Evidence: records are keyed by a hash of the whole path, <code>LDSRecordStore.h</code> 97-100, 151-154.
+Tests: t-res 120 (nested properties), 130 (array items).</small></p>
+<p><a id="LDS-1.2.4"></a><strong>LDS-1.2.4</strong> An object <em>exists</em> in a layer when the layer's object store holds at least one
+record with that id. A type exists in a layer when the layer's type store does. A context says an
+object exists when it exists in any layer the context's flags allow, <em>dynamic layers</em> included. In
+type mode the same question asks about types.
+<small>Evidence: QFC 356-399; <code>LDSCatalog.h</code> 132-135, 246-249.
+Tests: t-scope 126, 172; t-res 171, 535.</small></p>
+<p><a id="LDS-1.2.5"></a><strong>LDS-1.2.5</strong> Every object loaded from a catalog file has a <code>/base</code> record, whose value is
+an id. A type has one only when its file states <code>base</code>. Chains (1.3) read <code>/base</code> records and
+nothing else.
+<small>Evidence: OB 57-62 (base required); TB 55-78. Tests: t-res 104.</small></p>
+<h2 id="13-bases-and-chains">1.3 Bases and chains<a class="headerlink" href="#13-bases-and-chains" title="Permanent link">&para;</a></h2>
+<p>Resolution of <em>static layers</em> runs over an ordered list of layers, most specific first. For the
+session scope the list is the session's static layer. For a world scope it is the world's static
+layer, then the session's.</p>
+<p><a id="LDS-1.3.1"></a><strong>LDS-1.3.1</strong> The <em>own record</em> of an id at a path is the record in the first layer of the
+list that holds one for that id and path. Later layers are not consulted for that id and path.
+The one exception is a read made through a context that excludes records (<code>ExcludingRecord</code>, used by a
+formula's <code>super</code>): it skips the excluded records, so the next layer's record can be the own record,
+and it walks the catalogs instead of reading views.
+<small>Evidence: RV 23-35; QFC 102-113, 449-462, 464-471. Tests: t-res 242; the exception: none in this module (formulas chapter).</small></p>
+<p><a id="LDS-1.3.2"></a><strong>LDS-1.3.2</strong> The <em>base</em> of an object is the value of its own <code>/base</code> record in the object
+store. The base of a type is the value of its own <code>/base</code> record in the type store. An id with
+no own <code>/base</code> record has no base.
+<small>Evidence: RV 38-42; QFC 489, 520. Tests: t-res 104.</small></p>
+<p><a id="LDS-1.3.3"></a><strong>LDS-1.3.3</strong> The <em>object chain</em> of object O starts with O. Let X be the last object so far
+and B its base. The chain continues with B when an object with id B exists in the list's
+layers (1.2.4) and B is not X. Otherwise the chain ends at X and B is the chain's <em>root type</em>. A
+base that names both an object and a type is the object. An object with no base is outside these
+rules (D-7).
+<small>Evidence: RV 188-216; QFC 479-508. Tests: t-res 150 (a base naming both), t-view 108, t-ship.</small></p>
+<p><a id="LDS-1.3.4"></a><strong>LDS-1.3.4</strong> An object whose base is its own id ends its chain at itself. Its root type is
+that id. Reading such an object must terminate.
+<small>Evidence: RV 198-202; QFC 497-502. Tests: t-ctx 32, 87; t-res 150.</small></p>
+<p><a id="LDS-1.3.5"></a><strong>LDS-1.3.5</strong> A chain has at most 256 objects (<code>MaxChainLength</code>). A chain that is still
+continuing after 256 steps, or that returns to an object it has already passed, has no root type
+(the root type is None). The records of the objects it passed still answer; no type default does.
+<small>Evidence: <code>LDSCatalog.h</code> 18; RV 188; QFC 482, 506. The loader refuses a cycle, so only
+catalogs built by other means reach this. Tests: none. See D-9 for other bounds.</small></p>
+<p><a id="LDS-1.3.6"></a><strong>LDS-1.3.6</strong> The <em>type chain</em> of type T starts with T. It continues with the base of the
+last type when that type has one and it differs from the last type, with the same bound and cycle
+rule as 1.3.5. It does not check that the base exists in the type store: a base with no records
+adds none.
+<small>Evidence: RV 188-216 (type store); QFC 510-529. Tests: t-res 182; t-view 108.</small></p>
+<p><a id="LDS-1.3.7"></a><strong>LDS-1.3.7</strong> The <em>static answer</em> of an object read is the own record (1.3.1) at the read's
+path of the first object of the chain that has one. An object's own records are checked in every
+layer of the list before its base's are. The static answer of a type read is found the same way
+over the type chain in the type store.
+<small>Evidence: RV 188-196; QFC 479-490, 510-521. Tests: t-res 72, 285 (child of a redeclared parent), t-ship.</small></p>
+<p><a id="LDS-1.3.8"></a><strong>LDS-1.3.8</strong> Chains are read from static layers only. A <code>/base</code> record in a dynamic
+layer has no effect on any chain.
+<small>Evidence: QFC 489 reads static catalogs; the views are built from static catalogs, FL 237, 316-317.
+Tests: none.</small></p>
+<p><em>Note.</em> A type property written <code>Object#X</code> copies X's properties into the owning type's records. Whether the keys on that property are read, and whether X's own base is followed, is open (D-1, D-2).</p>
+<p><em>Example.</em> One scope. Types are declared in a type file, objects in object files.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Widget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span><span class="w"> </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Int32"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Int32"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span><span class="w"> </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Int32"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"list"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Array"</span><span class="p">,</span><span class="w"> </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Int32"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gadget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Widget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Object"</span><span class="p">,</span><span class="w"> </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"extra"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Int32"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Parent"</span><span class="p">,</span><span class="w">     </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Widget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="nt">"stats"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="nt">"list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Child"</span><span class="p">,</span><span class="w">      </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Parent"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Grandchild"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Child"</span><span class="p">,</span><span class="w">  </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Short"</span><span class="p">,</span><span class="w">      </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Parent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"list"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">9</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Leaf"</span><span class="p">,</span><span class="w">       </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Gadget"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Read (object, path)</th>
+<th>Result</th>
+<th>Because</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grandchild <code>/value</code></td>
+<td>10</td>
+<td>Parent states it (1.3.7)</td>
+</tr>
+<tr>
+<td>Grandchild <code>/other</code></td>
+<td>7</td>
+<td>its own record</td>
+</tr>
+<tr>
+<td>Child <code>/other</code></td>
+<td>2</td>
+<td>no object states it; Widget's default (1.4.1)</td>
+</tr>
+<tr>
+<td>Leaf <code>/extra</code></td>
+<td>3</td>
+<td>Leaf's chain ends at the type Gadget</td>
+</tr>
+<tr>
+<td>Leaf <code>/value</code></td>
+<td>1</td>
+<td>Gadget inherits Widget's default (1.4.4)</td>
+</tr>
+<tr>
+<td>Leaf <code>/stats/max</code></td>
+<td>5</td>
+<td>the default of <code>/stats/max</code> is a path of its own (1.2.3)</td>
+</tr>
+<tr>
+<td>Child <code>/nothing</code></td>
+<td>nothing</td>
+<td>no record, no default</td>
+</tr>
+<tr>
+<td>Short <code>/list/size</code></td>
+<td>1</td>
+<td>Short states its size</td>
+</tr>
+<tr>
+<td>Short <code>/list/1</code></td>
+<td>2</td>
+<td>Short states no item 1, so Parent's answers (1.2.3)</td>
+</tr>
+</tbody>
+</table>
+<p>Source: t-res 72-148.</p>
+<h2 id="14-defaults">1.4 Defaults<a class="headerlink" href="#14-defaults" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.4.1"></a><strong>LDS-1.4.1</strong> When no record answers an object read (not in any dynamic layer, and no static
+answer) and the read does not carry <code>IgnoreDefaultValue</code>, the read takes a <em>default step</em>: a
+type-mode read of the chain's root type at the read's path followed by <code>/default</code>. That read
+follows every rule of this chapter for type reads, including the layers (1.5) and the flags in
+force (1.9), except that it is not <code>Exact</code>.
+<small>Evidence: QFC 251-256. Tests: t-res 72, 109, 485.</small></p>
+<p><a id="LDS-1.4.2"></a><strong>LDS-1.4.2</strong> A type default never outranks a record of the object. The default step is
+taken only after every layer has failed to answer for the object itself.
+<small>Evidence: QFC 246-256. Tests: t-res 470 (a session dynamic record of the object beats the default).</small></p>
+<p><a id="LDS-1.4.3"></a><strong>LDS-1.4.3</strong> If the root type is None the default step finds nothing.
+<small>Evidence: QFC 251-254. Tests: none.</small></p>
+<p><a id="LDS-1.4.4"></a><strong>LDS-1.4.4</strong> A default declared on a type is inherited by every type whose type chain
+contains it, because the default step is a type read (1.3.7).
+<small>Evidence: QFC 259-273, 510-529. Tests: t-res 171, 182.</small></p>
+<p><a id="LDS-1.4.5"></a><strong>LDS-1.4.5</strong> An object-mode read of an id that no layer allowed by the flags holds as a
+static object reads that id as a type: the root type is the id itself. Its answer is any dynamic
+object record of the id, then the id's type defaults (1.4.1). An id known only to a dynamic layer
+is such an id.
+<small>Evidence: QFC 241-257, 308-317 (a view covers no such id). Tests: t-res 171, 535.</small></p>
+<p><a id="LDS-1.4.6"></a><strong>LDS-1.4.6</strong> A type-mode read takes no default step. It reads the type store at exactly the
+path given, so the path of a default includes <code>/default</code>.
+<small>Evidence: QFC 259-273. Tests: t-res 182, t-scope 146.</small></p>
+<p><a id="LDS-1.4.7"></a><strong>LDS-1.4.7</strong> <code>IgnoreDefaultValue</code> follows the whole chain and skips the default step. It has
+no effect on a type-mode read.
+<small>Evidence: QFC 251; <code>LDSCatalog.h</code> 125-128. Tests: t-res 109, 171-178.</small></p>
+<p><a id="LDS-1.4.8"></a><strong>LDS-1.4.8</strong> The path of a type's default is the property's path followed by <code>/default</code>,
+character for character. A read of an array item (<code>/list/2</code>) therefore looks for
+<code>/list/2/default</code>. The type declares an array's item default at <code>/list/items/default</code>, which
+no object-mode read reaches (see D-12).
+<small>Evidence: QFC 256; TB 373, 455-478. Tests: <code>test_lds_json.cpp</code> 509 (the declaration only).</small></p>
+<p><em>Example.</em> With the catalogs of the example in 1.3: Child <code>/other</code> is 2, and Child <code>/other</code> with
+<code>IgnoreDefaultValue</code> is nothing. Child <code>/value</code> with <code>IgnoreDefaultValue</code> is 10, because the chain
+(Child, Parent) is still followed. The object read Gadget <code>/extra</code>, where Gadget is a type and no
+object has that id, is 3; with <code>IgnoreDefaultValue</code> it is nothing. Source: t-res 109, 171.</p>
+<h2 id="15-layers-and-scopes">1.5 Layers and scopes<a class="headerlink" href="#15-layers-and-scopes" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.5.1"></a><strong>LDS-1.5.1</strong> There are two scopes. A <em>session scope</em> context reads the session's layers.
+A <em>world scope</em> context reads the world's layers and the session's. A context must not read
+another world's layers.
+<small>Evidence: QFC 21-55; FL 316-328. Tests: t-res 253; t-view 317-319.</small></p>
+<p><a id="LDS-1.5.2"></a><strong>LDS-1.5.2</strong> Each scope has one static layer and one dynamic layer. In a world scope read
+the layers rank, highest first: the world's dynamic layer, the world's static layer, the session's
+dynamic layer, the session's static layer. In a session scope read only the last two exist.
+<small>Evidence: QFC 275-294. Tests: t-res 447.</small></p>
+<p><a id="LDS-1.5.3"></a><strong>LDS-1.5.3</strong> A read is answered by the first of these that exists:</p>
+<ol>
+<li>The world dynamic layer's own record of the id and path.</li>
+<li>The static answer (1.3.7), if the record is held by the world's static layer.</li>
+<li>The session dynamic layer's own record of the id and path.</li>
+<li>The static answer, if the record is held by the session's static layer.</li>
+</ol>
+<p>If none exists the read continues with the default step (1.4.1). The same four steps apply to
+object reads and type reads, each in its own store.
+<small>Evidence: QFC 230-257, 259-273, 275-294, 338-354. Tests: t-res 447, 470; t-scope 49.</small></p>
+<p><a id="LDS-1.5.4"></a><strong>LDS-1.5.4</strong> A <em>dynamic record</em> answers only the read of exactly its id and path in its
+store. It is not inherited: an object based on the id does not see an object record written for the id,
+and a type derived from the id does not see a type record written for the id. A dynamic type record is
+read by an object only through the default step (1.4.1), so only for objects whose root type is exactly
+that type.
+<small>Evidence: QFC 251-256, 281-293 (dynamic layers read with <code>Exact</code>, 439-450). Tests: t-res 411, 423, 434; 485-498 (dynamic <code>Widget /other/default</code> is read by <code>Child /other</code>, whose root type is Widget, and not by <code>Leaf /other</code>, whose root type is Gadget).</small></p>
+<p><a id="LDS-1.5.5"></a><strong>LDS-1.5.5</strong> Which scope's <em>data</em> a static answer is decides its rank, not which object was
+read. A record held by the world's static layer outranks the session dynamic layer, whatever object
+the read named. A record held by the session's static layer ranks below it.
+<small>Evidence: QFC 245-246, 338-354. Tests: t-res 470, 447.</small></p>
+<p><a id="LDS-1.5.6"></a><strong>LDS-1.5.6</strong> A world with no configured catalog has an empty static layer. Its reads are answered by
+the session's layers and its own dynamic layer.
+<small>Evidence: FL 285-295, 316-317. Tests: none.</small></p>
+<p><a id="LDS-1.5.7"></a><strong>LDS-1.5.7</strong> The model has a session dynamic layer. A context <code>FeatureLDS</code> builds has one only
+if a session block of the dynamic-layer type was registered; <code>FeatureLDS</code> registers none and
+offers no write for it (see D-5).
+<small>Evidence: QFC 41-44; FL 267-283, 365-370. Tests: t-res 447-483 build the layer by hand.</small></p>
+<p><em>Example.</em> The session declares <code>Thing</code> (<code>value</code> 3, <code>other</code> 4) and the <code>Parent</code>, <code>Child</code> and
+<code>Grandchild</code> of the example in 1.3. The world declares <code>Thing</code> with <code>value</code> 7, and <code>Parent</code> with
+<code>value</code> 20.</p>
+<table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Context</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thing <code>/value</code></td>
+<td>world</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Thing <code>/value</code></td>
+<td>session</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Child <code>/value</code></td>
+<td>world</td>
+<td>20</td>
+</tr>
+<tr>
+<td>Child <code>/value</code></td>
+<td>session</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p>Now give the session dynamic layer <code>Thing</code> <code>/value</code> 50 and <code>Thing</code> <code>/other</code> 51, and the world dynamic
+layer nothing. In the world, Thing <code>/value</code> is still 7 (the world's static record outranks the
+session's dynamic one) and Thing <code>/other</code> is 51 (the world states no <code>other</code>, so the session dynamic
+record outranks the session's static 4). Then write <code>Thing</code> <code>/value</code> 60 to the world dynamic layer:
+the world reads 60. Source: t-res 242-303, 447-483.</p>
+<h2 id="16-redeclaration-across-scopes">1.6 Redeclaration across scopes<a class="headerlink" href="#16-redeclaration-across-scopes" title="Permanent link">&para;</a></h2>
+<p>A <em>redeclaration</em> is a world's static layer holding records for an id that the session's static
+layer also holds, in the same store.</p>
+<p><a id="LDS-1.6.1"></a><strong>LDS-1.6.1</strong> A redeclaration is merged with the session's declaration of the same id,
+path by path (1.3.1): each path takes the world's record if the world's layer holds one, and the
+session's otherwise. This holds in both stores.
+<small>Evidence: RV 23-35, 57-71 (every layer's own records enter the view); QFC 464-471.
+Tests: t-res 242, 334; t-load 238.</small></p>
+<p><a id="LDS-1.6.2"></a><strong>LDS-1.6.2</strong> A world's declaration of an object always states <code>/base</code>, so it replaces the
+session's base for that id. The session's other own records of the id stay in the merge. Each
+path the world does not state resolves, in order, from the session's own record of the id, then
+down the chain of the new base.
+<small>Evidence: OB 57-62; RV 198. Tests: t-load 408 (typed by the world's base); t-res 242.</small></p>
+<p><a id="LDS-1.6.3"></a><strong>LDS-1.6.3</strong> A world's declaration of an object takes part in the chain of every object
+of that world whose chain passes through the id, whichever scope's catalog declares the child.
+It answers ahead of the session's declaration of the same id.
+<small>Evidence: RV 156-166; QFC 296-318. Tests: t-res 285; t-view 87.</small></p>
+<p><a id="LDS-1.6.4"></a><strong>LDS-1.6.4</strong> A world's declaration of a type is merged with the session's by 1.6.1. It
+applies to every type in that world whose chain passes through the id, and to the default step
+(1.4.1) of every object in that world whose root type is that id.
+<small>Evidence: RV 156-166; QFC 259-273. Tests: t-res 334; t-view 87.</small></p>
+<p><a id="LDS-1.6.5"></a><strong>LDS-1.6.5</strong> If the world's declaration of a type does not state <code>/base</code>, the type's base is
+the session's. Unlike an object, a type needs no base (see D-4).
+<small>Evidence: RV 38-42. Tests: none.</small></p>
+<p><a id="LDS-1.6.6"></a><strong>LDS-1.6.6</strong> A world that declares an object with the id of a session type changes the chain of
+every session object whose root type is that id: in that world the object is their base, and the
+world's object continues the chain by its own base. Objects whose chains end at other types are
+unaffected. In the session scope nothing changes.
+<small>Evidence: RV 143-154; QFC 479-508. Tests: t-res 369.</small></p>
+<p><a id="LDS-1.6.7"></a><strong>LDS-1.6.7</strong> A world's layers do not change what the session scope, or another world, reads: a world's catalog and view belong to that world alone.
+<small>Evidence: FL 285-335. Tests: t-res 253, 358-361, 401 (session context only; another world is not tested).</small></p>
+<p><a id="LDS-1.6.8"></a><strong>LDS-1.6.8</strong> Within one scope the static layer is one <em>flattened catalog</em>: a manifest's catalog
+and all it depends on. If a dependent catalog and a dependency both declare an id in the same
+store, the dependent's declaration replaces the dependency's whole. Nothing is merged. If two
+catalogs that neither depends on the other declare the same id, the load fails.
+<small>Evidence: FL 459-512; OB 50-52; TB 49-53; <code>Json/LDSCatalogGraph.cpp</code> 161-195.
+Tests: t-load 84, 98, 111; <code>test_lds_catalog_graph.cpp</code> 165, 181.</small></p>
+<p><a id="LDS-1.6.9"></a><strong>LDS-1.6.9</strong> A world's static layer holds only the declarations of catalogs the session has
+not already flattened. A catalog both the session and the world's manifest depend on is read through
+the session's layer.
+<small>Evidence: FL 500-512. Tests: t-load 162, 200.</small></p>
+<p><em>Note.</em> 1.6.1 and 1.6.8 differ on purpose. A dependent catalog replaces; a world adjusts. A map
+raises one weapon's range by declaring the session's object id and base with that one property.</p>
+<p><em>Example.</em> The world's <code>Thing</code> redeclares the session's with only <code>value</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// session</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Widget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"other"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="p">}</span>
+<span class="c1">// world</span>
+<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Thing"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Widget"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mi">7</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+<p>World reads: <code>/value</code> is 7 and <code>/other</code> is 4. Exact reads give the same two answers (1.9.1).
+Source: t-res 242, t-load 238.</p>
+<p><em>Example.</em> The world's <code>Parent</code> states <code>value</code> 20 and has <code>Widget</code> as its base. The session's
+<code>Child</code> is based on <code>Parent</code>, and <code>Grandchild</code> on <code>Child</code>. In the world, Child <code>/value</code> and
+Grandchild <code>/value</code> are 20, and Child <code>/stats/max</code> is 50 (the world's <code>Parent</code> states no
+<code>stats</code>, so the session's <code>Parent</code> supplies it). In the session they are 10 and 50. Source: t-res 285.</p>
+<p><em>Example.</em> The world declares <code>{ "id": "Widget", "base": "Widget", "other": 50 }</code>, an object that
+shares the session type's id. In that world <code>Parent</code> <code>/other</code> and <code>Child</code> <code>/other</code> are 50,
+<code>Grandchild</code> <code>/other</code> is 7 (it states its own), and <code>Leaf</code> (a <code>Gadget</code>) <code>/other</code> is 2. In the
+session, <code>Child</code> <code>/other</code> is 2. Source: t-res 369.</p>
+<h2 id="17-resolved-views">1.7 Resolved views<a class="headerlink" href="#17-resolved-views" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.7.1"></a><strong>LDS-1.7.1</strong> A <em>resolved view</em> holds the static answer of 1.3.7 ahead of time, for one scope:
+for every object it covers, each path any object of its chain states mapped to the answering
+record, and the chain's root type; for every type it covers, each path any type of its chain
+states. An implementation may answer reads from views or by walking the catalogs. For the same
+layers and flags the two give the same answers, with the exceptions D-3 (<code>LDSCatalogQueryContext</code>,
+which this chapter does not govern, 1.1.4) and D-7 (an object with no <code>/base</code>).
+<small>Evidence: <code>LDSResolvedView.h</code> 14-27; RV 116-229. Tests: t-view 138 (every combination of seven ids, five paths and three flag sets); t-ship 166, 171.</small></p>
+<p><a id="LDS-1.7.2"></a><strong>LDS-1.7.2</strong> The session view covers every object and every type the session's static layer holds.
+<small>Evidence: RV 126-132. Tests: t-view 87.</small></p>
+<p><a id="LDS-1.7.3"></a><strong>LDS-1.7.3</strong> A world's view covers, in each store:</p>
+<ol>
+<li>every id the world's static layer declares;</li>
+<li>for objects, every session object whose root type is such an id;</li>
+<li>for each such id the session view also covers, every session object (or type) whose chain
+   passes through it.</li>
+</ol>
+<p>It covers nothing else. A read of an id the world's view does not cover is answered by the
+session's view.
+<small>Evidence: RV 133-168; QFC 296-336. Tests: t-view 87; t-res 369.</small></p>
+<p><a id="LDS-1.7.4"></a><strong>LDS-1.7.4</strong> A covered id's entry is built by walking its chain over the scope's layer list
+(1.3), so it equals the static answer the walk gives.
+<small>Evidence: RV 171-220. Tests: t-view 138.</small></p>
+<p><a id="LDS-1.7.5"></a><strong>LDS-1.7.5</strong> The session view is built once, when the session's catalog has loaded. A world's view
+is built once, when that world's catalog has loaded, and discarded with the world. A view is never
+rebuilt. Static layers do not change after their view is built.
+<small>Evidence: FL 237-238, 316-317, 360; <code>LDSResolvedView.h</code> 27. There is no reload path:
+<code>docs/sim/data-lds.md</code>. Tests: none.</small></p>
+<p><a id="LDS-1.7.6"></a><strong>LDS-1.7.6</strong> Dynamic writes and removals do not rebuild or change a view; views hold static records only. A dynamic layer
+is read live: a write is visible to every later read, and a removal uncovers the static answer.
+<small>Evidence: FL 372-435. Tests: t-view 189, 231.</small></p>
+<p><a id="LDS-1.7.7"></a><strong>LDS-1.7.7</strong> A read restricted by <code>WorldOnly</code> or <code>SessionOnly</code> must give the answer that resolving
+over only the allowed layers gives (1.9.5, 1.9.6). A view built across both scopes must not be
+used for it.
+<small>Evidence: QFC 407-415. Tests: t-res 305.</small></p>
+<p><em>Note.</em> A view holds pointers into its catalogs, so the catalogs must outlive it. A formula's
+<code>super</code> read excludes records and therefore walks instead (QFC 102-113).</p>
+<h2 id="18-descendants">1.8 Descendants<a class="headerlink" href="#18-descendants" title="Permanent link">&para;</a></h2>
+<p><a id="LDS-1.8.1"></a><strong>LDS-1.8.1</strong> The <em>descendants</em> of object A in a scope are the objects whose
+object chain in that scope contains A as a later element. Types are not descendants of an object. A base
+cycle, which the loader refuses, makes an object its own descendant.
+<small>Evidence: RV 198-212 (an entry for each base that is an object, before the cycle check at 188); <code>LDSResolvedView.h</code> 53-56. Tests: t-view 127.</small></p>
+<p><a id="LDS-1.8.2"></a><strong>LDS-1.8.2</strong> The descendants of A in a world are the objects the world's view lists under A,
+and the objects the session's view lists under A that the world's view does not cover. An object
+the world's view covers is judged by its chain in the world only: a session object whose chain no
+longer passes through A in the world is not a descendant there.
+<small>Evidence: RV 267-287; <code>FeatureLDS.cpp</code> 437-444. Tests: t-view 127, 231; t-res 369.</small></p>
+<p><a id="LDS-1.8.3"></a><strong>LDS-1.8.3</strong> An object is listed at most once. The order is unspecified.
+<small>Evidence: RV 222-225 (sorted by id in practice). Tests: t-view 74 (checks uniqueness).</small></p>
+<p><a id="LDS-1.8.4"></a><strong>LDS-1.8.4</strong> Dynamic layers never add or remove a descendant (1.3.8).
+<small>Evidence: same as 1.3.8. Tests: none.</small></p>
+<p><em>Example.</em> The session has <code>Parent</code>, <code>Child</code> (base <code>Parent</code>), <code>Grandchild</code> (base <code>Child</code>) and <code>Other</code>
+(base <code>Gadget</code>). The world redeclares <code>Parent</code> and adds <code>WorldChild</code> (base <code>Child</code>). Descendants of
+<code>Parent</code>: <code>Child</code>, <code>Grandchild</code> in the session; <code>Child</code>, <code>Grandchild</code>, <code>WorldChild</code> in the world. Of
+<code>Child</code>: <code>Grandchild</code>, <code>WorldChild</code> in the world. Of <code>Other</code>: none. Source: t-view 127.</p>
+<h2 id="19-query-flags">1.9 Query flags<a class="headerlink" href="#19-query-flags" title="Permanent link">&para;</a></h2>
+<p>A read carries per-read flags (<code>ELDSRecordQueryFlags</code>: <code>Exact</code>, <code>IgnoreDefaultValue</code>) and its context
+carries context flags (<code>ELDSFeatureRecordQueryFlags</code>: <code>Exact</code>, <code>DynamicOnly</code>, <code>StaticOnly</code>,
+<code>WorldOnly</code>, <code>SessionOnly</code>). <code>FeatureLDS::QueryObjectRecord</code> takes both.</p>
+<p><a id="LDS-1.9.1"></a><strong>LDS-1.9.1</strong> <code>Exact</code>, as a per-read flag or a context flag, restricts a read to the own
+records of the id (1.3.1; the <code>ExcludingRecord</code> exception applies here too). It follows no base and takes no default step. The layers rank as in
+1.5.3, with the own record of the static layers (world's first) in the place of the static answer.
+<small>Evidence: QFC 232-239, 261-268, 401-405. Tests: t-res 93, 190, 249; t-view 179.</small></p>
+<p><a id="LDS-1.9.2"></a><strong>LDS-1.9.2</strong> <code>IgnoreDefaultValue</code> is defined by 1.4.7.</p>
+<p><a id="LDS-1.9.3"></a><strong>LDS-1.9.3</strong> <code>StaticOnly</code> removes the dynamic layers from the read: steps 1 and 3 of 1.5.3 do
+not run, and neither does the dynamic part of the default step.
+<small>Evidence: QFC 377-387. Tests: t-res 500; t-scope 114.</small></p>
+<p><a id="LDS-1.9.4"></a><strong>LDS-1.9.4</strong> <code>DynamicOnly</code> removes the static layers. No chain is walked and no static
+answer exists. An object-mode read then takes the root type to be the read's own id (as in
+1.4.5) and its default step reads only dynamic type records. It does not reach the default of the
+type the object's real chain ends at (see D-6).
+<small>Evidence: QFC 296-301, 241-257. Tests: t-res 500, 519; t-scope 100.</small></p>
+<p><a id="LDS-1.9.5"></a><strong>LDS-1.9.5</strong> <code>WorldOnly</code> removes the session's layers, static and dynamic. Resolution runs over
+the world's static layer alone: a base that is not an object in the world's layer ends the chain,
+and is the root type, and the default step reads the world's type store only.
+<small>Evidence: QFC 377-399, 407-415, 479-529. Tests: t-res 305 (lines 313-314 assert Child <code>/value</code> and Thing <code>/other</code> are nothing); t-scope 85.</small></p>
+<p><a id="LDS-1.9.6"></a><strong>LDS-1.9.6</strong> <code>SessionOnly</code> removes the world's layers. The read is answered as a session scope
+read, whatever the context's scope.
+<small>Evidence: same. Tests: t-res 305; t-scope 71.</small></p>
+<p><a id="LDS-1.9.7"></a><strong>LDS-1.9.7</strong> Context flags apply to every part of a read, the default step included, and to
+existence checks (1.2.4). <code>Exact</code> and <code>IgnoreDefaultValue</code> do not apply to existence checks.
+<small>Evidence: QFC 251-256, 356-399. Tests: t-scope 126.</small></p>
+<p><a id="LDS-1.9.8"></a><strong>LDS-1.9.8</strong> Flags compose. A combination that removes every layer (<code>WorldOnly</code> with
+<code>SessionOnly</code>, or <code>StaticOnly</code> with <code>DynamicOnly</code>) reads nothing.
+<small>Evidence: QFC 377-399. Tests: none.</small></p>
+<p><em>Example.</em> With the example of 1.3 declared in the session, and a dynamic layer that holds
+<code>Parent</code> <code>/value</code> 40 and <code>Child</code> <code>/other</code> 41:</p>
+<table>
+<thead>
+<tr>
+<th>Read</th>
+<th>Flag</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parent <code>/value</code></td>
+<td>none</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Child <code>/value</code></td>
+<td>none</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Parent <code>/value</code></td>
+<td><code>DynamicOnly</code></td>
+<td>40</td>
+</tr>
+<tr>
+<td>Child <code>/other</code></td>
+<td><code>DynamicOnly</code></td>
+<td>41</td>
+</tr>
+<tr>
+<td>Child <code>/value</code></td>
+<td><code>DynamicOnly</code></td>
+<td>nothing</td>
+</tr>
+<tr>
+<td>Parent <code>/value</code></td>
+<td><code>StaticOnly</code></td>
+<td>10</td>
+</tr>
+<tr>
+<td>Child <code>/other</code></td>
+<td><code>StaticOnly</code></td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Source: t-res 500-517.</p>
+<h2 id="110-summary-of-an-object-read">1.10 Summary of an object read<a class="headerlink" href="#110-summary-of-an-object-read" title="Permanent link">&para;</a></h2>
+<p><em>Note.</em> Not normative. A read of object O at path P in a world, with no flags.</p>
+<ol>
+<li>Look in the world dynamic layer for the record (O, P). If found, it is the answer.</li>
+<li>Compute the static answer of (O, P) over [world static, session static] (1.3.7). If the record
+   is in the world's static layer, it is the answer.</li>
+<li>Look in the session dynamic layer for (O, P). If found, it is the answer.</li>
+<li>If step 2 found a record (necessarily in the session's static layer), it is the answer.</li>
+<li>Take the chain's root type R (R is O when O is not an object). Repeat steps 1 to 4 as a type read
+   of (R, P followed by <code>/default</code>). If found, it is the answer. Otherwise the answer is nothing.</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../terms/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Terms">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Terms
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../catalog-files/" class="md-footer__link md-footer__link--next" aria-label="Next: 2. Catalog files and grammar">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                2. Catalog files and grammar
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+    
+  </body>
+</html>
