@@ -37,7 +37,31 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/building/designing-in-data/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/desyncs/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/many-worlds/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/building/memory/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/new-module/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/testing-and-replays/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/testing-gameplay/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -50,6 +74,18 @@
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/building/writing-features/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/evaluating/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/evaluating/comparisons/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/evaluating/licensing-and-support/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -222,6 +258,10 @@
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/scripting/lua/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/new-language/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
