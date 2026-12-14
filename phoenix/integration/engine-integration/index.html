@@ -1276,6 +1276,8 @@
       
         
       
+        
+      
     
     
     
@@ -1541,6 +1543,34 @@
     
   
     Desync Detection and Diagnosis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving Phoenix with Agents
   
 
     
@@ -5198,24 +5228,7 @@ Engine's inspectors read them.</p>
 <p>A studio's own editor on another engine builds its UI on that engine and reuses the three pieces
 above. The editor must not write to a running session except through an action.</p>
 <h2 id="ai-agents-and-a-running-sim">AI agents and a running sim<a class="headerlink" href="#ai-agents-and-a-running-sim" title="Permanent link">&para;</a></h2>
-<p>An agent can inspect and drive a running sim in the Phoenix Engine. <code>--automation [port]</code> starts an
-MCP server on <code>127.0.0.1</code> (port 8765 by default) inside the app
-(<a href="../phoenix-engine/#module-glue">Phoenix Engine</a>). It serves tools that:</p>
-<ul>
-<li>read: <code>list_worlds</code>, <code>inspect</code>, <code>find_entities</code>, <code>selection</code>, <code>systems</code>, <code>screenshot</code>,
-  <code>nav_path</code>, <code>nav_probe</code>, <code>nav_obstacles</code>;</li>
-<li>control the clock: <code>session</code> sets whether a live session ticks, its speed, and steps it a number
-  of ticks while paused;</li>
-<li>drive: <code>spawn_units</code>, <code>order</code>, <code>camera</code>, <code>editor</code>, <code>window</code>, <code>wait_frames</code>;</li>
-<li>use recordings: <code>replay</code> records, plays, pauses, steps forwards and back, and seeks a recording,
-  and <code>open_replay</code> opens a <code>.phxr</code> file.</li>
-</ul>
-<p>Each module's glue adds its own tools by deriving from <code>IAutomationTools</code> and registering them when
-the server starts. A game's module adds tools the same way. Writes go through actions, so an agent's
-orders are recorded like a player's. Other hosts have no agent surface: the Unity and Unreal glue have no automation server, and a headless run
-(<code>tests/Phoenix.Harness</code>, a game's headless runner) is driven by its own command line and prints
-its world hashes. Bringing the tools to another host is tools work
-(<a href="../../building/#tools-engineer">Working with Phoenix</a>).</p>
+<p>An agent can inspect and drive a running sim in the Phoenix Engine through its MCP server, started with <code>--automation</code>: run, pause and step a session, play a recording backwards and seek, read entities and systems, and change the game through actions. <a href="../../building/agents/">Driving Phoenix with Agents</a> lists the tools and how to add your own. The Unity and Unreal glue have no automation server; bringing the tools to another host is tools work (<a href="../../building/#tools-engineer">Working with Phoenix</a>).</p>
 
 
 
