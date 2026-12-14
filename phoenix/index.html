@@ -633,8 +633,6 @@
       
         
       
-        
-      
     
     
     
@@ -760,34 +758,6 @@
     
   
     Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="architecture/roadmap/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Roadmap
   
 
     
@@ -4157,7 +4127,7 @@
 <h2 id="why-this-exists">Why this exists<a class="headerlink" href="#why-this-exists" title="Permanent link">&para;</a></h2>
 <p>Building a real-time strategy game means solving the same set of hard problems before a single unit ever moves on screen:</p>
 <ul>
-<li><strong>Determinism</strong>: if you want lockstep multiplayer, replays, or reliable rollback, every system in the sim has to produce bit-identical results on every machine, every time. That's a constraint that has to be designed in from day one; it can't be bolted on later. Phoenix's simulation state is fixed-point end to end for exactly this reason, and a CI check rejects floating point in the simulation modules. The lockstep layer is built on top (<a href="sim/networking/">Networking</a>): a driver with fixed or adaptive input delay, a state hash exchanged every tick, and rejoin for a peer that left, over ENet, Steam or WebSocket transports, with a match server for play over the internet. A headless harness runs the same session on Windows, Linux (x64 and ARM64), WebAssembly and macOS ARM64 and compares the traces (<a href="architecture/constraints/">Constraints &amp; Determinism</a>). Rollback is designed for and not yet built (<a href="architecture/roadmap/#networking-lockstep">Roadmap</a>).</li>
+<li><strong>Determinism</strong>: if you want lockstep multiplayer, replays, or reliable rollback, every system in the sim has to produce bit-identical results on every machine, every time. That's a constraint that has to be designed in from day one; it can't be bolted on later. Phoenix's simulation state is fixed-point end to end for exactly this reason, and a CI check rejects floating point in the simulation modules. The lockstep layer is built on top (<a href="sim/networking/">Networking</a>): a driver with fixed or adaptive input delay, a state hash exchanged every tick, and rejoin for a peer that left, over ENet, Steam or WebSocket transports, with a match server for play over the internet. A headless harness runs the same session on Windows, Linux (x64 and ARM64), WebAssembly and macOS ARM64 and compares the traces (<a href="architecture/constraints/">Constraints &amp; Determinism</a>). Rollback is designed for and not yet built (<a href="sim/networking/#limits-and-what-is-not-built">Networking</a>).</li>
 <li><strong>Scale</strong>: hundreds to thousands of units, each with abilities, buffs, cooldowns, physics, and pathfinding, updating every tick without stalling the frame. The RTS demo's scale and battle maps (300 to 20,000 units) and the headless harness's <code>--timings</code> measure where Phoenix stands; <a href="integration/rts-demo/#scale-maps">the RTS demo</a> lists them.</li>
 <li><strong>Iteration speed</strong>: designers need to tune unit stats, abilities, and balance without waiting on a recompile, and without an engineer in the loop for every number change.</li>
 <li><strong>Safety at the edges</strong>: modding or gameplay scripting that can't corrupt memory, leak the host process, or introduce nondeterminism.</li>
@@ -4195,7 +4165,7 @@
 </li>
 <li>
 <p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 15a3 3 0 0 1 3 3 3 3 0 0 1-3 3 2.99 2.99 0 0 1-2.83-2H14v-2h1.17c.41-1.17 1.52-2 2.83-2m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m0-9a1.43 1.43 0 0 0 1.43-1.43 1.43 1.43 0 1 0-2.86 0A1.43 1.43 0 0 0 18 8m0-5.43a4 4 0 0 1 4 4C22 9.56 18 14 18 14s-4-4.44-4-7.43a4 4 0 0 1 4-4M8.83 17H10v2H8.83A2.99 2.99 0 0 1 6 21a3 3 0 0 1-3-3c0-1.31.83-2.42 2-2.83V14h2v1.17c.85.3 1.53.98 1.83 1.83M6 17a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1M6 3a3 3 0 0 1 3 3c0 1.31-.83 2.42-2 2.83V10H5V8.83A2.99 2.99 0 0 1 3 6a3 3 0 0 1 3-3m0 2a1 1 0 0 0-1 1 1 1 0 0 0 1 1 1 1 0 0 0 1-1 1 1 0 0 0-1-1m5 14v-2h2v2zm-4-6H5v-2h2z"/></svg></span> <strong>Pluggable pathfinding</strong></p>
-<p>Pathfinding providers plug into one navigation contract, and steering walks units along the paths it returns, two waypoints at a time from a cache that units heading the same way share. The first provider is a grid with jump point search; a navmesh and a distance field are on the <a href="architecture/roadmap/#navigation-has-one-provider-so-far">roadmap</a>.</p>
+<p>Pathfinding providers plug into one navigation contract, and steering walks units along the paths it returns, two waypoints at a time from a cache that units heading the same way share. The first provider is a grid with jump point search; no navmesh or distance-field provider is built yet (<a href="sim/nav/">Phoenix.Nav</a>).</p>
 <p><a href="sim/nav/">Navigation <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06"/></svg></span></a></p>
 </li>
 <li>
@@ -4262,8 +4232,8 @@
 <td><a href="integration/embedding/">Embedding Phoenix.Sim</a>, then <a href="integration/engine-integration/">Engine Integration</a></td>
 </tr>
 <tr>
-<td>Know where the project is headed before committing</td>
-<td><a href="architecture/roadmap/">Roadmap</a></td>
+<td>See what is designed but not yet built</td>
+<td><a href="proposals/">Proposals</a></td>
 </tr>
 <tr>
 <td>Look up exactly what LDS does when a read inherits, defaults or crosses worlds</td>
