@@ -3259,8 +3259,7 @@
 where each role works and what Phoenix gives each of them; the pages after it are the guides:
 <a href="writing-features/">Writing Gameplay Features</a>, <a href="combat-quick-start/">Combat Quick Start</a>,
 <a href="threading/">Multi-threading Phoenix.Sim</a>, and the
-<a href="tower-of-the-dead/">Tower of the Dead case study</a>, one game's whole path on Phoenix. The client roles are written for Unreal; on Unity or a custom engine
-the same split applies.</p>
+<a href="tower-of-the-dead/">Tower of the Dead case study</a>, one game's whole path on Phoenix. The same split applies on Unreal, Unity or a custom engine.</p>
 <table>
 <thead>
 <tr>
@@ -3287,7 +3286,7 @@ the same split applies.</p>
 </tr>
 <tr>
 <td>Client engineer</td>
-<td>The Unreal project</td>
+<td>The game's engine project</td>
 <td>Entity mirroring, the same read API as the sim, input as actions</td>
 </tr>
 <tr>
@@ -3323,10 +3322,21 @@ uses (entity counts, script memory, physics contacts), and profile the sim in th
 profiler (<a href="../integration/host-services/">Your Logger, Profiler and Job System</a>). When the game needs an engine
 change, they extend a module or request it from Triggerforge as a general mechanism.</p>
 <h2 id="gameplay-engineer">Gameplay engineer<a class="headerlink" href="#gameplay-engineer" title="Permanent link">&para;</a></h2>
-<p>Writes the game's rules as Features in the game's own C++ module, built beside Phoenix's modules
-with no engine fork: a game mode, an economy, a custom effect or order handler, the game's own
-components and systems. Each Feature declares its memory, hooks into the world's update and exposes
-a static API that the sim, the UI and tools all call.
+<p>Builds what the designers ask for, and hands it back to them as knobs and levers. The work is
+Features in the game's own C++ module, built beside Phoenix's modules with no engine fork: a game
+mode, an economy, a custom effect or order handler, the game's own components and systems.</p>
+<p>What a gameplay engineer builds reaches designers in three ways:</p>
+<ul>
+<li><strong>Data.</strong> New LDS types and properties, so a designer sets the numbers and makes new variants
+  without code.</li>
+<li><strong>Building blocks.</strong> Effect, response and order handlers a designer composes into abilities and
+  buffs in data, and values a formula can read.</li>
+<li><strong>Script.</strong> Functions bound to the scripting language, Lua today, so a designer drives the system
+  from map and event scripts. Bindings are generated from the reflected API.</li>
+</ul>
+<p>Once a system is exposed, tuning it is the designer's work, and the engineer moves to the next
+system. Each Feature declares its memory, hooks into the world's update and exposes a static API
+that the sim, the UI, scripts and tools all call.
 <a href="writing-features/">Writing Gameplay Features</a> is their guide.</p>
 <p>Most combat they don't write. Phoenix's RTS layer has units, orders, staged abilities, effects,
 buffs, stats, vitals, weapons, projectiles, skill and tech trees and experience
@@ -3341,10 +3351,12 @@ needs a session restart; there is no live data editor yet
 (<a href="../proposals/lds-editor/">LDS Authoring in Unity</a> is a proposal). See
 <a href="../sim/data-lds/">LDS and data</a> and <a href="../sim/scripting/">Scripting</a>.</p>
 <h2 id="client-engineer">Client engineer<a class="headerlink" href="#client-engineer" title="Permanent link">&para;</a></h2>
-<p>Draws the sim in Unreal. The plugin mirrors sim entities into actors and their transforms, with
+<p>Draws the sim in the game's engine: Unreal, Unity or the studio's own. The engine's glue mirrors
+sim entities into actors and their transforms, with
 interpolation between ticks. Their code reads the sim through the same Feature APIs the sim uses, on
-a synced copy of each world, and sends player input as actions; nothing in Unreal writes the sim.
-UI and HUD read the same way. See <a href="../integration/unreal/">Unreal</a> and
+a synced copy of each world, and sends player input as actions; nothing in the engine writes the sim.
+UI and HUD read the same way. See <a href="../integration/engine-integration/">Engine Integration</a>, the
+<a href="../integration/unreal/">Unreal</a> and <a href="../integration/unity/">Unity</a> pages, and
 <a href="threading/">Multi-threading Phoenix.Sim</a>.</p>
 <h2 id="technical-artist">Technical artist<a class="headerlink" href="#technical-artist" title="Permanent link">&para;</a></h2>
 <p>Decides how the sim looks. Which actor stands for which unit, where its sockets are, and the effects
