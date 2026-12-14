@@ -25,6 +25,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/architecture/write-tracking/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/building/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -213,11 +217,35 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/lua/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/script/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/wasm-internals/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/scripting/wasm-linear-memory/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/sim/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/actor-and-utilities/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/actor/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/sim/blackboard/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -229,6 +257,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/sim/debug/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/sim/ecs/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -237,11 +269,23 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/sim/expression/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/sim/foundation/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/navigation/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/mesh/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/sim/nav/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/sim/navgrid/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -249,27 +293,19 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/physics-and-steering/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/physics/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/scripting-wasm-internals/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/steering/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/scripting/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/strings/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/tasks-and-blackboard/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/sim/wasm-linear-memory/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/sim/write-tracking/</loc>
+         <loc>https://triggerforge.dev/phoenix/sim/tasks/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>

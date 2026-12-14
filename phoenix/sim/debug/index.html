@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/actor-and-utilities/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/debug/">
       
       
-        <link rel="prev" href="../scripting-wasm-internals/">
+        <link rel="prev" href="../actor/">
       
       
-        <link rel="next" href="../../rts/">
+        <link rel="next" href="../strings/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Actor & Utilities - Phoenix</title>
+        <title>Phoenix.Debug - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#actor-utilities" class="md-skip">
+        <a href="#phoenixdebug" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Actor & Utilities
+              Phoenix.Debug
             
           </span>
         </div>
@@ -341,6 +341,28 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../scripting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Scripting
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../rts/" class="md-tabs__link">
           
   
@@ -521,6 +543,8 @@
       
         
       
+        
+      
     
     
     
@@ -618,6 +642,34 @@
     
   
     Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
   
 
     
@@ -1217,6 +1269,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1288,7 +1346,7 @@
   <span class="md-ellipsis">
     
   
-    Foundation Libraries
+    Phoenix
   
 
     
@@ -1316,63 +1374,7 @@
   <span class="md-ellipsis">
     
   
-    Core (Session/World/Feature)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../write-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../wasm-linear-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    WASM Linear Memory
+    Phoenix.Sim
   
 
     
@@ -1400,7 +1402,7 @@
   <span class="md-ellipsis">
     
   
-    ECS
+    Phoenix.ECS
   
 
     
@@ -1428,91 +1430,7 @@
   <span class="md-ellipsis">
     
   
-    Data (LDS)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../physics-and-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physics & Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Navigation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tasks-and-blackboard/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tasks & Blackboard
+    Phoenix.LDS
   
 
     
@@ -1540,7 +1458,7 @@
   <span class="md-ellipsis">
     
   
-    Events
+    Phoenix.Events
   
 
     
@@ -1561,14 +1479,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../networking/" class="md-nav__link">
+      <a href="../tasks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Networking (Lockstep)
+    Phoenix.Tasks
   
 
     
@@ -1589,14 +1507,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripting/" class="md-nav__link">
+      <a href="../blackboard/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Scripting
+    Phoenix.Blackboard
   
 
     
@@ -1617,14 +1535,154 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripting-wasm-internals/" class="md-nav__link">
+      <a href="../expression/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Scripting Internals (WASM)
+    Phoenix.Expression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nav/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Nav
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.NavGrid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Actor
   
 
     
@@ -1661,7 +1719,7 @@
   <span class="md-ellipsis">
     
   
-    Actor & Utilities
+    Phoenix.Debug
   
 
     
@@ -1679,7 +1737,7 @@
   <span class="md-ellipsis">
     
   
-    Actor & Utilities
+    Phoenix.Debug
   
 
     
@@ -1705,79 +1763,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#phoenixactorsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Actor.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Actor.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#actorcomponent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ActorComponent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#featureactor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureActor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#animationsystem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AnimationSystem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lds-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LDS data
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#phoenixdebugsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Debug.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Debug.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#idebugrenderer-idebugstate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1787,8 +1772,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#debugshape-and-the-per-frame-scratch-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1798,8 +1783,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#exposed-to-scripting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1809,67 +1794,12 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
       
         <li class="md-nav__item">
-  <a href="#phoenixstringssim" class="md-nav__link">
+  <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Phoenix.Strings.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Strings.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#stringtable-tstringtable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        StringTable / TStringTable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#featurestring" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureString
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#phoenixmeshsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Mesh.Sim
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
+        Scope
       
     </span>
   </a>
@@ -1880,6 +1810,284 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mesh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Mesh
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Net
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../scripting/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Script
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/lua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Lua
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -1928,7 +2136,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1950,14 +2158,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2194,7 +2402,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2216,14 +2424,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2994,10 +3202,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -3015,8 +3223,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3078,7 +3286,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3100,14 +3308,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10_1" id="__nav_10_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3525,79 +3733,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#phoenixactorsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Actor.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Actor.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#actorcomponent" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        ActorComponent
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#featureactor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureActor
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#animationsystem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        AnimationSystem
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#lds-data" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        LDS data
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#phoenixdebugsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Debug.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Debug.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
   <a href="#idebugrenderer-idebugstate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3607,8 +3742,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#debugshape-and-the-per-frame-scratch-block" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3618,8 +3753,8 @@
   </a>
   
 </li>
-        
-          <li class="md-nav__item">
+      
+        <li class="md-nav__item">
   <a href="#exposed-to-scripting" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3629,67 +3764,12 @@
   </a>
   
 </li>
-        
-      </ul>
-    </nav>
-  
-</li>
       
         <li class="md-nav__item">
-  <a href="#phoenixstringssim" class="md-nav__link">
+  <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Phoenix.Strings.Sim
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Phoenix.Strings.Sim">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#stringtable-tstringtable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        StringTable / TStringTable
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#featurestring" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        FeatureString
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#phoenixmeshsim" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Phoenix.Mesh.Sim
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
+        Scope
       
     </span>
   </a>
@@ -3713,56 +3793,32 @@
 
 
 
-<h1 id="actor-utilities">Actor &amp; Utilities<a class="headerlink" href="#actor-utilities" title="Permanent link">&para;</a></h1>
-<p>Four small, single-purpose modules that sit directly on <code>Phoenix.Sim</code> (plus ECS and LDS for Actor): <code>Phoenix.Actor.Sim</code> (entity-to-visual-actor linkage and sim-driven animation timing), <code>Phoenix.Debug.Sim</code> (immediate-mode debug drawing), <code>Phoenix.Strings.Sim</code> (an interned string table that lives inside <code>BlockBuffer</code> memory instead of the heap) and <code>Phoenix.Mesh.Sim</code> (a header-only triangle mesh with path search). This page covers all four.</p>
-<h2 id="phoenixactorsim">Phoenix.Actor.Sim<a class="headerlink" href="#phoenixactorsim" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Actor/Phoenix.Actor.Sim/</code>. Links an ECS entity to an LDS actor definition and owns the deterministic side of animation timing: the <em>when</em>, not the <em>how it looks</em>. It has no rendering code; it produces numbers (a playback time, an animation name, a set of tags) that a render or animation layer samples. Per-target glue sits in sibling folders: <code>Phoenix.Actor.Engine</code> (<code>AnimSyncSystem</code>, which mirrors the component into the engine's <code>AnimationComponent</code>), <code>Phoenix.Actor.Unity</code> and <code>Phoenix.Actor.Unity.Editor</code> (actor and animation sync systems, animator view, portrait framing tool), <code>Phoenix.Actor.Unreal</code> (sync subsystem, anim instance) and <code>Phoenix.Actor.FFI</code> (a layout check for the component).</p>
-<h3 id="actorcomponent"><code>ActorComponent</code><a class="headerlink" href="#actorcomponent" title="Permanent link">&para;</a></h3>
-<p><code>ActorComponent.h</code>, <code>ECS::IComponent</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">ActorComponent</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">ECS</span><span class="o">::</span><span class="n">IComponent</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Actor</span><span class="p">;</span><span class="w">                        </span><span class="c1">// key into the LDS actor catalog</span>
-<span class="w">    </span><span class="n">EAnimationFlags</span><span class="w"> </span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">None</span><span class="p">;</span><span class="w">       </span><span class="c1">// Playback | LoopRange | ScalePlaybackRateByWorldScale</span>
-<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">Animation</span><span class="p">;</span><span class="w">                    </span><span class="c1">// current animation name</span>
-<span class="w">    </span><span class="n">FName</span><span class="w"> </span><span class="n">AnimationOwner</span><span class="p">;</span><span class="w">               </span><span class="c1">// non-None while another system has forced a specific clip</span>
-<span class="w">    </span><span class="n">TInlineArray</span><span class="o">&lt;</span><span class="n">FName</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="o">&gt;</span><span class="w"> </span><span class="n">Tags</span><span class="p">;</span><span class="w">        </span><span class="c1">// variant-selection tags (e.g. Walk.Fast)</span>
-<span class="w">    </span><span class="n">Vec2</span><span class="w"> </span><span class="n">MotionVector</span><span class="p">;</span><span class="w">                  </span><span class="c1">// written by the host game's system (RTS: from SteeringComponent velocity)</span>
-<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">WalkSpeed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w">              </span><span class="c1">// speed above which the engine adds the Fast tag; 0 for none</span>
-<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">PlaybackRate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
-<span class="w">    </span><span class="n">Time</span><span class="w"> </span><span class="n">PlaybackTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span><span class="w">            </span><span class="c1">// sim-owned clip clock; valid only under Playback</span>
-<span class="w">    </span><span class="n">TFixedRange</span><span class="o">&lt;</span><span class="n">Time</span><span class="o">&gt;</span><span class="w"> </span><span class="n">LoopRange</span><span class="p">;</span><span class="w">        </span><span class="c1">// valid only under LoopRange</span>
-<span class="p">};</span>
-</code></pre></div>
-<p>Everything here is plain fixed-point and <code>FName</code> data, with no pointers and no <code>std::string</code>, so the component is block-buffer-safe like every other ECS component (see <a href="../ecs/">ECS</a>). <code>Phoenix.Actor.Sim</code> itself never writes <code>MotionVector</code> or <code>WalkSpeed</code>. In the RTS module, <code>Phoenix.RTS.Sim/Actor/ActorSystem.cpp</code> copies <code>SteeringComponent::Velocity</code> into <code>MotionVector</code> every tick.</p>
-<h3 id="featureactor"><code>FeatureActor</code><a class="headerlink" href="#featureactor" title="Permanent link">&para;</a></h3>
-<p><code>FeatureActor.h/.cpp</code> exposes the usual static surface: <code>GetActorComponent</code>/<code>GetOrAddActorComponent</code>, <code>GetActor</code> (an <code>ActorPtr</code>)/<code>SetActor</code>, <code>GetAnimation</code>/<code>SetAnimation</code>, and <code>GetNumAnimTags</code>/<code>GetAnimTag</code>/<code>AddAnimTag</code>/<code>RemoveAnimTag</code>/<code>ClearAnimTags</code>. They are thin wrappers over the entity's <code>ActorComponent</code>.</p>
-<p>The one piece of actual policy is <strong>owned-playback handoff</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">BeginOwnedPlayback</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">EntityId</span><span class="w"> </span><span class="n">entity</span><span class="p">,</span><span class="w"> </span><span class="n">Time</span><span class="w"> </span><span class="n">startTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">Value</span><span class="w"> </span><span class="n">rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">EndOwnedPlayback</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">EntityId</span><span class="w"> </span><span class="n">entity</span><span class="p">);</span>
-</code></pre></div>
-<p><code>BeginOwnedPlayback</code>'s doc comment states the rationale:</p>
-<blockquote>
-<p>Hands animation playback timing to the sim: raises <code>EAnimationFlags::Playback</code> so <code>AnimationSystem</code> advances <code>PlaybackTime</code> deterministically and <code>AnimSyncSystem</code> mirrors it to the engine. [...] Because the engine samples the clip purely from the synced <code>PlaybackTime</code>, the pose is reconstructable from the sim snapshot alone - rollback and save-load restore it with the rest of sim state.</p>
-</blockquote>
-<p>Most of the time, animation playback is the host's business (walk cycles, idle loops: cosmetic, not deterministic). For anything gameplay-relevant, such as an attack windup whose hit frame matters or a cast animation a game system reasons about, <code>BeginOwnedPlayback</code> moves the playback clock into <code>ActorComponent::PlaybackTime</code>, which lives in the block buffer and so rolls back and saves with the rest of the sim. It adds the <code>Playback</code> flag, clears <code>LoopRange</code>, and sets <code>PlaybackTime</code> to <code>startTime</code> and <code>PlaybackRate</code> to <code>rate</code>, adding the component if the entity has none. <code>EndOwnedPlayback</code> clears <code>EAnimationFlags::Playback</code> and hands timing back to the host.</p>
-<h3 id="animationsystem"><code>AnimationSystem</code><a class="headerlink" href="#animationsystem" title="Permanent link">&para;</a></h3>
-<p><code>AnimationSystem.h/.cpp</code>, an <code>ECS::ISystem</code> that <code>FeatureActor::Initialize</code> registers and <code>Shutdown</code> unregisters. Its one job (<code>ActorDetail::PlaybackJob</code>, registered into <code>EJobPhase::PostUpdate</code> in <code>OnWorldInitialize</code>) runs over every <code>(TransformComponent, ActorComponent)</code> pair each tick:</p>
-<div class="highlight"><pre><span></span><code><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HasAnyFlags</span><span class="p">(</span><span class="n">actorComp</span><span class="p">.</span><span class="n">Flags</span><span class="p">,</span><span class="w"> </span><span class="n">EAnimationFlags</span><span class="o">::</span><span class="n">Playback</span><span class="p">))</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">Value</span><span class="w"> </span><span class="n">timeScale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0</span><span class="p">;</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HasAnyFlags</span><span class="p">(</span><span class="n">actorComp</span><span class="p">.</span><span class="n">Flags</span><span class="p">,</span><span class="w"> </span><span class="n">EAnimationFlags</span><span class="o">::</span><span class="n">ScalePlaybackRateByWorldScale</span><span class="p">))</span>
-<span class="w">        </span><span class="n">timeScale</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">transformComp</span><span class="p">.</span><span class="n">Transform</span><span class="p">.</span><span class="n">Scale</span><span class="p">;</span>
-<span class="w">    </span><span class="n">actorComp</span><span class="p">.</span><span class="n">PlaybackTime</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">actorComp</span><span class="p">.</span><span class="n">PlaybackRate</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">timeScale</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">world</span><span class="p">.</span><span class="n">GetDeltaTime</span><span class="p">();</span>
-<span class="p">}</span>
-<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">HasAnyFlags</span><span class="p">(</span><span class="n">actorComp</span><span class="p">.</span><span class="n">Flags</span><span class="p">,</span><span class="w"> </span><span class="n">EAnimationFlags</span><span class="o">::</span><span class="n">LoopRange</span><span class="p">))</span>
-<span class="w">    </span><span class="n">actorComp</span><span class="p">.</span><span class="n">PlaybackTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">actorComp</span><span class="p">.</span><span class="n">LoopRange</span><span class="p">.</span><span class="n">Modulo</span><span class="p">(</span><span class="n">actorComp</span><span class="p">.</span><span class="n">PlaybackTime</span><span class="p">);</span>
-</code></pre></div>
-<p>Fixed-point arithmetic throughout (<code>Time</code>, <code>Value</code>), one tick's worth of advance per update (<code>World::GetDeltaTime</code>, from the session's <a href="../core/">tick rate</a>).</p>
-<h3 id="lds-data">LDS data<a class="headerlink" href="#lds-data" title="Permanent link">&para;</a></h3>
-<p><code>Phoenix.Actor.Sim/Data/DataActor.h</code> defines the C++ type <code>Actor { FName Asset; Value Scale = 1.0; Color Tint; }</code>, exposed through the lazy <code>ActorPtr</code> (<code>TLDSObjectPtr&lt;Actor&gt;</code>); see <a href="../data-lds/">Data (LDS)</a>. The catalog (<code>modules/Phoenix.Actor/Phoenix.Actor.Data/</code>, types <code>Actor</code> and <code>PortraitFraming</code>) also gives an <code>Actor</code> a <code>portrait</code> framing (<code>yaw</code>, <code>pitch</code>, <code>fov</code>, <code>padding</code>, <code>offset_x</code>, <code>offset_y</code>) that the Unity glue reads for portraits; the C++ type does not carry it.</p>
-<h2 id="phoenixdebugsim">Phoenix.Debug.Sim<a class="headerlink" href="#phoenixdebugsim" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Debug/Phoenix.Debug.Sim/</code>. Immediate-mode debug drawing: gameplay/systems code calls <code>DrawCircle</code>/<code>DrawLine</code>/etc. during a tick, and a render layer picks the accumulated shapes up once per frame through a small interface. Nothing here touches a graphics API.</p>
-<h3 id="idebugrenderer-idebugstate"><code>IDebugRenderer</code> / <code>IDebugState</code><a class="headerlink" href="#idebugrenderer-idebugstate" title="Permanent link">&para;</a></h3>
+<h1 id="phoenixdebug">Phoenix.Debug<a class="headerlink" href="#phoenixdebug" title="Permanent link">&para;</a></h1>
+<p>Immediate-mode debug drawing: sim code queues shapes during a tick, and a render layer draws them once per frame through a small interface.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target</td>
+<td><code>Phoenix.Debug.Sim</code> (<code>modules/Phoenix.Debug/Phoenix.Debug.Sim/</code>)</td>
+</tr>
+<tr>
+<td>Links</td>
+<td><code>Phoenix.Sim</code>, <code>Phoenix.Strings.Sim</code></td>
+</tr>
+<tr>
+<td>Engine glue</td>
+<td><code>Phoenix.Debug.Engine</code> (<code>DebugRenderSystem</code>, the Phoenix Engine's <code>IDebugRenderer</code> host)</td>
+</tr>
+</tbody>
+</table>
+<p>Gameplay and systems code calls <code>DrawCircle</code>/<code>DrawLine</code>/etc. during a tick, and a render layer picks the accumulated shapes up once per frame. Nothing here touches a graphics API.</p>
+<h2 id="idebugrenderer-idebugstate"><code>IDebugRenderer</code> / <code>IDebugState</code><a class="headerlink" href="#idebugrenderer-idebugstate" title="Permanent link">&para;</a></h2>
 <p><code>Debug.h</code>. Two pure-virtual interfaces the <em>consuming</em> render layer implements. This module defines the contract, not a renderer:</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IDebugRenderer</span>
 <span class="p">{</span>
@@ -3780,7 +3836,7 @@
 <span class="p">};</span>
 </code></pre></div>
 <p><code>IDebugState</code> is the read side: keyboard and mouse queries (<code>KeyDown</code>, <code>KeyUp</code>, <code>KeyPressed</code>, <code>KeyReleased</code>, the <code>MouseButton*</code> equivalents, <code>GetWorldMousePos</code>) a debug tool needs, with no implementation in this module.</p>
-<h3 id="debugshape-and-the-per-frame-scratch-block"><code>DebugShape</code> and the per-frame scratch block<a class="headerlink" href="#debugshape-and-the-per-frame-scratch-block" title="Permanent link">&para;</a></h3>
+<h2 id="debugshape-and-the-per-frame-scratch-block"><code>DebugShape</code> and the per-frame scratch block<a class="headerlink" href="#debugshape-and-the-per-frame-scratch-block" title="Permanent link">&para;</a></h2>
 <p><code>DebugShape.h</code> is a tagged union (<code>Line</code>/<code>Circle</code>/<code>Ellipse</code>/<code>Box</code>/<code>Text</code>) plus a <code>Color</code>: one shape record.</p>
 <p><code>FeatureDebug</code> (<code>FeatureDebug.h/.cpp</code>) queues these into a <strong><code>Scratch</code></strong>-classified world block:</p>
 <div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">FeatureDebugScratchBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">BlockBufferBlock</span>
@@ -3791,10 +3847,10 @@
 <span class="w">    </span><span class="n">Color</span><span class="w"> </span><span class="n">Colors</span><span class="p">[</span><span class="mi">256</span><span class="p">];</span>
 <span class="p">};</span>
 </code></pre></div>
-<p>The lifecycle is immediate mode: <code>OnPreWorldUpdate</code> resets <code>Shapes</code> and stamps <code>DrawnAt</code> with the sim time, so anything drawn has to be re-submitted every tick it should stay visible. The <code>Draw*</code> calls <code>EmplaceBack</code> into <code>Shapes</code>; <code>DrawLines</code> with points closes the loop (the last point joins the first), and a full queue drops shapes. <code>OnDebugRender</code> (the <code>DebugRender</code> feature channel, see <a href="../core/#execution-channels">Core: execution channels</a>) walks <code>Shapes</code> once and calls the matching <code>IDebugRenderer</code> method for each. It draws nothing when <code>DrawnAt</code> differs from the world's sim time, because scratch blocks are not part of a recording and a replay would otherwise show shapes left from another tick. A box is drawn with <code>DrawRect</code>.</p>
-<p><code>DrawDebugText</code> stores only an <code>FName</code> of the text, <code>FName(str, len)</code>, in the shape. At render time the text is looked up with <code>FeatureString::Get</code>, which finds it only if something stored the string under that name with <code>FeatureString::Store</code>/<code>StoreAs</code> (or the string service). <code>DrawDebugText</code> does not store it.</p>
+<p>The lifecycle is immediate mode: <code>OnPreWorldUpdate</code> resets <code>Shapes</code> and stamps <code>DrawnAt</code> with the sim time, so anything drawn has to be re-submitted every tick it should stay visible. The <code>Draw*</code> calls <code>EmplaceBack</code> into <code>Shapes</code>; <code>DrawLines</code> with points closes the loop (the last point joins the first), and a full queue drops shapes. <code>OnDebugRender</code> (the <code>DebugRender</code> feature channel, see <a href="../core/#execution-channels">Phoenix.Sim: execution channels</a>) walks <code>Shapes</code> once and calls the matching <code>IDebugRenderer</code> method for each. It draws nothing when <code>DrawnAt</code> differs from the world's sim time, because scratch blocks are not part of a recording and a replay would otherwise show shapes left from another tick. A box is drawn with <code>DrawRect</code>.</p>
+<p><code>DrawDebugText</code> stores only an <code>FName</code> of the text, <code>FName(str, len)</code>, in the shape. At render time the text is looked up with <code>FeatureString::Get</code> (<a href="../strings/#featurestring">Phoenix.Strings</a>), which finds it only if something stored the string under that name with <code>FeatureString::Store</code>/<code>StoreAs</code> (or the string service). <code>DrawDebugText</code> does not store it.</p>
 <p><code>Colors[256]</code> is a per-world palette drawn once in <code>OnWorldInitialize</code> from <code>world.GetRandom()</code>. <code>GetColor(world, index)</code> returns entry <code>index % 256</code>: a stable, per-world color for index-keyed debug visualization (for example one color per unit id). <code>Phoenix.Debug.Engine</code>'s <code>DebugRenderSystem</code> is the Phoenix Engine's <code>IDebugRenderer</code> host; it takes its own palette for <code>IDebugRenderer::GetColor</code>.</p>
-<h3 id="exposed-to-scripting">Exposed to scripting<a class="headerlink" href="#exposed-to-scripting" title="Permanent link">&para;</a></h3>
+<h2 id="exposed-to-scripting">Exposed to scripting<a class="headerlink" href="#exposed-to-scripting" title="Permanent link">&para;</a></h2>
 <p><code>FeatureDebug</code> registers script functions with plain reflection metadata rather than an <code>IScriptBindings</code> implementation. <code>DrawLines</code> and <code>DrawDebugText</code> are not exposed:</p>
 <div class="highlight"><pre><span></span><code><span class="n">PHX_DEFINE_TYPE</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">FeatureDebug</span><span class="p">)</span>
 <span class="p">{</span>
@@ -3808,77 +3864,9 @@
 <span class="w">        </span><span class="p">.</span><span class="n">StaticMethod</span><span class="w">       </span><span class="p">(</span><span class="s">"GetColor(world, index)"</span><span class="p">,</span><span class="w">              </span><span class="o">&amp;</span><span class="n">FeatureDebug</span><span class="o">::</span><span class="n">GetColor</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>So <code>Phoenix.Debug.DrawCircle(...)</code> and the others are callable from Lua. See <a href="../scripting/">Scripting</a> for how <code>Namespace()</code> metadata is picked up by the host-import generator.</p>
-<h2 id="phoenixstringssim">Phoenix.Strings.Sim<a class="headerlink" href="#phoenixstringssim" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Strings/Phoenix.Strings.Sim/</code>. An interned string table backed by <code>BlockBuffer</code> memory. It lets sim state reference strings (debug labels, data-driven names) without putting <code>std::string</code> inside a block, which the <a href="../../architecture/constraints/">no-heap-containers-in-blocks rule</a> forbids.</p>
-<h3 id="stringtable-tstringtable"><code>StringTable</code> / <code>TStringTable</code><a class="headerlink" href="#stringtable-tstringtable" title="Permanent link">&para;</a></h3>
-<p><code>StringTable.h</code>. <code>TStringTable&lt;TBufferStoragePolicy, TMapStoragePolicy&gt;</code> pairs a flat byte buffer with an <code>FName → offset</code> map:</p>
-<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="k">class</span><span class="w"> </span><span class="nc">TBufferStoragePolicy</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">TMapStoragePolicy</span><span class="o">&gt;</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">TStringTable</span>
-<span class="p">{</span>
-<span class="k">public</span><span class="o">:</span>
-<span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">Contains</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Get</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span><span class="w">                       </span><span class="c1">// nullptr if absent</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Store</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">);</span><span class="w">                 </span><span class="c1">// name = FName(str, len)</span>
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">StoreAs</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="p">};</span>
-
-<span class="k">using</span><span class="w"> </span><span class="n">FixedStringTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TStringTable</span><span class="o">&lt;</span><span class="n">FixedStoragePolicy</span><span class="p">,</span><span class="w"> </span><span class="n">FixedStoragePolicy</span><span class="o">&gt;</span><span class="p">;</span><span class="w">  </span><span class="c1">// block-buffer-backed</span>
-<span class="k">using</span><span class="w"> </span><span class="n">InlineStringTable</span><span class="o">&lt;</span><span class="n">N</span><span class="p">,</span><span class="w"> </span><span class="n">Cap</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TStringTable</span><span class="o">&lt;</span><span class="n">InlineStoragePolicy</span><span class="o">&lt;</span><span class="n">N</span><span class="o">&gt;</span><span class="p">,</span><span class="w"> </span><span class="n">InlineStoragePolicy</span><span class="o">&lt;</span><span class="n">Cap</span><span class="o">&gt;&gt;</span><span class="p">;</span>
-<span class="k">using</span><span class="w"> </span><span class="n">HeapStringTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TStringTable</span><span class="o">&lt;</span><span class="n">HeapStoragePolicy</span><span class="p">,</span><span class="w"> </span><span class="n">HeapStoragePolicy</span><span class="o">&gt;</span><span class="p">;</span><span class="w">     </span><span class="c1">// opt-in heap variant</span>
-</code></pre></div>
-<p><code>StoreAs</code> is idempotent: if <code>name</code> already maps to a stored string, the existing pointer is returned and nothing is written. It returns <code>nullptr</code> when the table is full (no free name slot or no buffer space), and the full check comes first, so a full table returns <code>nullptr</code> even for a name it already holds. Storage is append-only within the fixed capacity (each string takes <code>len + 1</code> bytes, with a null terminator so <code>Get</code> returns an ordinary C string); there is no removal or compaction.</p>
-<h3 id="featurestring"><code>FeatureString</code><a class="headerlink" href="#featurestring" title="Permanent link">&para;</a></h3>
-<p><code>FeatureString.h/.cpp</code> registers a <strong>session-level</strong> <code>FeatureStringDynamicBlock</code> in <code>OnSessionLayout</code> (default: 8192 strings and 512 KiB of buffer, set by the <code>max_num_strings</code> and <code>max_buffer_capacity</code> feature config keys; a <code>max_num_strings</code> of 0 registers none). A world gets its own table only if its config sets <code>max_num_strings</code> above zero (the world default is 0):</p>
-<div class="highlight"><pre><span></span><code><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Get</span><span class="p">(</span><span class="n">SessionConstRef</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Get</span><span class="p">(</span><span class="n">WorldConstRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">);</span><span class="w">       </span><span class="c1">// checks world table, then falls back to session</span>
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Store</span><span class="p">(</span><span class="n">SessionRef</span><span class="w"> </span><span class="n">session</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">Store</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">);</span>
-<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="nf">StoreAs</span><span class="p">(</span><span class="n">SessionRef</span><span class="o">|</span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">str</span><span class="p">,</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">len</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FName</span><span class="o">&amp;</span><span class="w"> </span><span class="n">name</span><span class="p">);</span>
-</code></pre></div>
-<p>The world-scoped <code>Get</code> and <code>Contains</code> check the world's own table first, then the world's session table, then a process-global <code>IStringService</code> (<code>GetStringService()</code>; <code>StringService.cpp</code> supplies a default backed by an <code>std::unordered_map&lt;FName, std::string&gt;</code>, and <code>SetStringService</code> replaces it). <code>Get</code> returns <code>nullptr</code> when no table has the name. The <code>Store</code> functions write only to the block table of their scope and return <code>nullptr</code> when that scope has none. The global service is outside the sim state, so a string found only there is not rolled back. Sim-owned text belongs in the block tables.</p>
-<p><code>FeatureDebug</code> reads its text labels back through <code>FeatureString::Get</code> (see above): <code>DebugShape::TextShape::Name</code> is an <code>FName</code> that references text content without owning a <code>std::string</code>.</p>
-<h2 id="phoenixmeshsim">Phoenix.Mesh.Sim<a class="headerlink" href="#phoenixmeshsim" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Mesh/Phoenix.Mesh.Sim/</code>. A header-only constrained Delaunay triangulation (CDT) mesh and a path search over it (<code>Mesh2.h</code>, <code>Mesh2.inl</code>, <code>MeshPath.h</code>). The CMake target is an <code>INTERFACE</code> library that links <code>Phoenix.Sim</code>. No module links it yet, and it has no tests, so it is not compiled by a normal build.</p>
-<p><code>TFixedCDTMesh2&lt;NFaces, TFaceData, TVecComp, TIdx&gt;</code> stores a half-edge mesh in inline arrays: <code>NFaces</code> faces and <code>3 * NFaces</code> vertices and half-edges. <code>DefaultFixedCDTMesh2</code> is 8192 faces of <code>uint32</code> data, <code>Distance</code> coordinates and 16-bit indices. A <code>TMeshHalfEdge</code> has its two vertices, its twin, the next half-edge around its face and its face; the <code>Locked</code> flag marks a constraint edge that a path may not cross.</p>
-<ul>
-<li><strong>Vertices, half-edges, faces</strong>: <code>InsertVertex</code> (with a merge threshold), <code>FindVertex</code>, <code>InsertHalfEdge</code>, <code>FindHalfEdge</code>, <code>InsertFace</code> (counter-clockwise), <code>RemoveFace</code> (does not re-triangulate), <code>SplitFace</code>, <code>SplitEdge</code>, neighbour and per-face iteration, and <code>FindFaceContainingPoint</code>.</li>
-<li><strong>Triangulation</strong>: <code>CDT_InsertPoint</code> and <code>CDT_InsertEdge</code> insert a point or a constraint edge and restore the Delaunay condition (<code>FixDelaunayConditions</code>).</li>
-<li><strong>Queries</strong>: <code>LineCast</code> returns the first locked edge a segment crosses. Its <code>radius</code> argument is not implemented.</li>
-</ul>
-<p><code>TMeshPath</code> searches the mesh: <code>FindPath(mesh, start, goal, radius, stepping)</code> runs an A* over the half-edges of the faces between the start and goal faces, never crossing a locked edge, then <code>TMeshFunnel</code> pulls the corridor into a waypoint list in <code>Path</code>, keeping <code>Radius</code> clear of the portal ends. With <code>stepping</code> set, the caller advances the search with <code>Step</code>. The <code>Path</code> and <code>Nodes</code> containers are inline and fixed size (4098 entries).</p>
-<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Module</th>
-<th>Owns</th>
-<th>Doesn't own</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Phoenix.Actor.Sim</code></td>
-<td>Entity↔actor-catalog link, sim-authoritative animation clock for gameplay-relevant clips</td>
-<td>Rendering, skeletal animation sampling, cosmetic-only playback</td>
-</tr>
-<tr>
-<td><code>Phoenix.Debug.Sim</code></td>
-<td>Per-frame immediate-mode shape queue, <code>IDebugRenderer</code>/<code>IDebugState</code> contracts, a deterministic per-world debug color palette</td>
-<td>Any actual drawing - that's the host's <code>IDebugRenderer</code> implementation (for the Phoenix Engine, <code>Phoenix.Debug.Engine</code>'s <code>DebugRenderSystem</code>)</td>
-</tr>
-<tr>
-<td><code>Phoenix.Strings.Sim</code></td>
-<td>Block-buffer-backed string interning at session and world scope, idempotent <code>Store</code>/<code>StoreAs</code>/<code>Get</code></td>
-<td>String mutation (append-only), removal/compaction</td>
-</tr>
-<tr>
-<td><code>Phoenix.Mesh.Sim</code></td>
-<td>A header-only fixed-capacity CDT triangle mesh, <code>TMeshPath</code> face-graph A* and funnel</td>
-<td>Obstacle bookkeeping, a navigation provider (none uses it yet)</td>
-</tr>
-</tbody>
-</table>
+<p>So <code>Phoenix.Debug.DrawCircle(...)</code> and the others are callable from Lua. See <a href="../../scripting/#the-binding-contract-phoenixsimscripting">Scripting: the binding contract</a> for how <code>Namespace()</code> metadata is picked up by the host-import generator.</p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Debug.Sim</code> owns the per-frame immediate-mode shape queue, the <code>IDebugRenderer</code>/<code>IDebugState</code> contracts and a deterministic per-world debug color palette. It does no drawing itself: that is the host's <code>IDebugRenderer</code> implementation (for the Phoenix Engine, <code>Phoenix.Debug.Engine</code>'s <code>DebugRenderSystem</code>).</p>
 
 
 
@@ -3914,7 +3902,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../scripting-wasm-internals/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Scripting Internals (WASM)">
+          <a href="../actor/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Phoenix.Actor">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3924,20 +3912,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Scripting Internals (WASM)
+                Phoenix.Actor
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../rts/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../strings/" class="md-footer__link md-footer__link--next" aria-label="Next: Phoenix.Strings">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Phoenix.Strings
               </div>
             </div>
             <div class="md-footer__button md-icon">

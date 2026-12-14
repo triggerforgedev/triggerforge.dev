@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/scripting/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/mesh/">
       
       
-        <link rel="prev" href="../networking/">
+        <link rel="prev" href="../strings/">
       
       
-        <link rel="next" href="../scripting-wasm-internals/">
+        <link rel="next" href="../networking/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Scripting - Phoenix</title>
+        <title>Phoenix.Mesh - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#scripting" class="md-skip">
+        <a href="#phoenixmesh" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Scripting
+              Phoenix.Mesh
             
           </span>
         </div>
@@ -341,6 +341,28 @@
     
     
       <li class="md-tabs__item">
+        <a href="../../scripting/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Scripting
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="../../rts/" class="md-tabs__link">
           
   
@@ -521,6 +543,8 @@
       
         
       
+        
+      
     
     
     
@@ -618,6 +642,34 @@
     
   
     Constraints & Determinism
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
   
 
     
@@ -1217,6 +1269,12 @@
       
         
       
+        
+      
+        
+      
+        
+      
     
     
     
@@ -1288,7 +1346,7 @@
   <span class="md-ellipsis">
     
   
-    Foundation Libraries
+    Phoenix
   
 
     
@@ -1316,63 +1374,7 @@
   <span class="md-ellipsis">
     
   
-    Core (Session/World/Feature)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../write-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../wasm-linear-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    WASM Linear Memory
+    Phoenix.Sim
   
 
     
@@ -1400,7 +1402,7 @@
   <span class="md-ellipsis">
     
   
-    ECS
+    Phoenix.ECS
   
 
     
@@ -1428,91 +1430,7 @@
   <span class="md-ellipsis">
     
   
-    Data (LDS)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../physics-and-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physics & Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Navigation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tasks-and-blackboard/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tasks & Blackboard
+    Phoenix.LDS
   
 
     
@@ -1540,7 +1458,7 @@
   <span class="md-ellipsis">
     
   
-    Events
+    Phoenix.Events
   
 
     
@@ -1561,14 +1479,266 @@
   
   
     <li class="md-nav__item">
-      <a href="../networking/" class="md-nav__link">
+      <a href="../tasks/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Networking (Lockstep)
+    Phoenix.Tasks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../expression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Expression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../physics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Physics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nav/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Nav
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navgrid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.NavGrid
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../actor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Actor
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../debug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Debug
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Strings
   
 
     
@@ -1605,7 +1775,7 @@
   <span class="md-ellipsis">
     
   
-    Scripting
+    Phoenix.Mesh
   
 
     
@@ -1623,7 +1793,7 @@
   <span class="md-ellipsis">
     
   
-    Scripting
+    Phoenix.Mesh
   
 
     
@@ -1649,98 +1819,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#layer-1-phoenixsimscripting-the-binding-contract" class="md-nav__link">
+  <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layer 1 — Phoenix.Sim/Scripting: the binding contract
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-2-phoenixscriptsim-the-wasm-execution-engine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 — Phoenix.Script.Sim: the WASM execution engine
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-3-phoenixluasim-lua-on-wasm-not-an-embedded-lua-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 3 — Phoenix.Lua.Sim: Lua-on-WASM, not an embedded Lua VM
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-this-shape-is-worth-calling-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why this shape is worth calling out
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-scripthost-and-hostscript-cover-today" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What script→host and host→script cover today
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-structs-fields-and-what-a-mistake-does" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A struct's fields, and what a mistake does
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-lua-api-surface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Lua API surface
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-consumer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A consumer
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#further-reading" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Further reading
+        Scope
       
     </span>
   </a>
@@ -1763,14 +1845,124 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripting-wasm-internals/" class="md-nav__link">
+      <a href="../networking/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Scripting Internals (WASM)
+    Phoenix.Net
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../scripting/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scripting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/script/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.Script
   
 
     
@@ -1791,14 +1983,70 @@
   
   
     <li class="md-nav__item">
-      <a href="../actor-and-utilities/" class="md-nav__link">
+      <a href="../../scripting/lua/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Actor & Utilities
+    Phoenix.Lua
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../scripting/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
   
 
     
@@ -1855,7 +2103,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1877,14 +2125,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2121,7 +2369,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2143,14 +2391,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2921,10 +3169,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
         
           
-          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
             
   
   
@@ -2942,8 +3190,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3005,7 +3253,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -3027,14 +3275,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_10_1" id="__nav_10_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_9_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3452,98 +3700,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#layer-1-phoenixsimscripting-the-binding-contract" class="md-nav__link">
+  <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Layer 1 — Phoenix.Sim/Scripting: the binding contract
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-2-phoenixscriptsim-the-wasm-execution-engine" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 2 — Phoenix.Script.Sim: the WASM execution engine
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#layer-3-phoenixluasim-lua-on-wasm-not-an-embedded-lua-vm" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Layer 3 — Phoenix.Lua.Sim: Lua-on-WASM, not an embedded Lua VM
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-this-shape-is-worth-calling-out" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why this shape is worth calling out
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-scripthost-and-hostscript-cover-today" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What script→host and host→script cover today
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-structs-fields-and-what-a-mistake-does" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A struct's fields, and what a mistake does
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-lua-api-surface" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Lua API surface
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-consumer" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A consumer
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#further-reading" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Further reading
+        Scope
       
     </span>
   </a>
@@ -3567,171 +3727,44 @@
 
 
 
-<h1 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">&para;</a></h1>
-<p>Phoenix's scripting stack is split into three libraries with a hard dependency direction: a VM-agnostic binding <em>contract</em> at the bottom, a WASM <em>execution engine</em> in the middle, and a thin Lua-specific <em>consumer</em> on top. Nothing below <code>Phoenix.Script.Sim</code> knows WASM exists; nothing below <code>Phoenix.Lua.Sim</code> knows Lua exists.</p>
-<pre class="mermaid"><code>flowchart TB
-    subgraph L3["Phoenix.Lua.Sim — Lua-on-WASM consumer"]
-        FeatureLua["FeatureLua"]
-        LuaWasmEnvironment["LuaWasmEnvironment : WasmEnvironment"]
-    end
-
-    subgraph L2["Phoenix.Script.Sim — WASM execution engine (wasm3)"]
-        FeatureScript["FeatureScript"]
-        WasmRuntime["WasmRuntime\n(shared .wasm bytes + host registrations)"]
-        WasmEnvironment["WasmEnvironment\n(per-world IM3Runtime)"]
-    end
-
-    subgraph L1["Phoenix.Sim/Scripting — VM-agnostic contract"]
-        IScriptBindings["IScriptBindings\n(declarative host-function DDL)"]
-        ScriptModuleBuilder["ScriptModuleBuilder\n(fluent Namespace/Class builder)"]
-        IScriptRuntime["IScriptRuntime\n(runtime-side contract)"]
-    end
-
-    Bindings["SimScriptBindings, RTSScriptBindings,\nreflection Namespace() metadata\n(any module, discovered via TypeRegistry)"]
-
-    FeatureLua --&gt; LuaWasmEnvironment --&gt; WasmEnvironment
-    FeatureLua -. RegisterWorldRuntime .-&gt; FeatureScript
-    FeatureScript --&gt; WasmRuntime
-    FeatureScript --&gt; WasmEnvironment
-    WasmRuntime --&gt; IScriptBindings
-    WasmEnvironment --&gt; IScriptBindings
-    IScriptBindings --&gt; ScriptModuleBuilder
-    Bindings -.implements.-&gt; IScriptBindings</code></pre>
-<p>Deep implementation detail (wasm3 stack conventions, Emscripten quirks, signature generation) lives in <a href="../scripting-wasm-internals/">Scripting Internals (WASM)</a> — this page is the architecture and the "why."</p>
-<h2 id="layer-1-phoenixsimscripting-the-binding-contract">Layer 1 — <code>Phoenix.Sim/Scripting</code>: the binding contract<a class="headerlink" href="#layer-1-phoenixsimscripting-the-binding-contract" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Sim/Phoenix.Sim/Scripting/</code>. This layer defines <em>what a binding is</em>, not how any particular VM executes it. It has no WASM or Lua headers anywhere in it, and it's also covered from the API-reference angle in <a href="../core/#scripting">Core → Scripting</a> — this section is the narrative version.</p>
-<p><strong><code>IScriptBindings</code></strong> (<code>IScriptBindings.h</code>) is a declarative interface for script surface that plain reflection can't express — namespace remapping, OOP-style handle wrappers, glue functions with no direct C++ equivalent:</p>
-<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IScriptBindings</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">PHX_DECLARE_TYPE_INTERFACE</span><span class="p">(</span><span class="n">IScriptBindings</span><span class="p">)</span>
-<span class="k">public</span><span class="o">:</span>
-<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">Describe</span><span class="p">(</span><span class="n">ScriptModuleBuilder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-<span class="p">};</span>
-</code></pre></div>
-<p>Every concrete implementation is discovered via <code>TypeRegistry::GetAllDerivedFrom&lt;IScriptBindings&gt;()</code>, default-constructed, asked to <code>Describe()</code>, then destroyed. Three call sites do this scan independently today: <code>WasmRuntime::LoadFile</code> (runtime, every time a <code>.wasm</code> is loaded), and the <code>Phoenix.Build.WasmGen</code>/<code>Phoenix.Build.LuaGen</code> code generators (build time). All three walk the same <code>IScriptBindings</code> set and must agree — which is exactly what makes the WASM signature-matching problem in the internals doc load-bearing.</p>
-<p><strong><code>ScriptModuleBuilder</code></strong> (<code>ScriptModuleBuilder.h</code>) is the fluent builder <code>Describe()</code> populates:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">// Free functions under a namespace — declaration string is validated at</span>
-<span class="c1">// compile time against the actual function signature (MethodDeclarationString).</span>
-<span class="n">builder</span><span class="p">.</span><span class="n">Namespace</span><span class="p">(</span><span class="s">"Phoenix.World"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">Function</span><span class="p">(</span><span class="s">"GetId(world)"</span><span class="p">,</span><span class="w">   </span><span class="o">&amp;</span><span class="n">PhxSim_World_GetId</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">Function</span><span class="p">(</span><span class="s">"GetType(world)"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">PhxSim_World_GetType</span><span class="p">);</span>
-
-<span class="c1">// A class of entity: its methods take the entity first. WasmGen flattens them to plain host</span>
-<span class="c1">// imports, and LuaGen puts them on the class table: Phoenix.Unit.IsAlive(unit).</span>
-<span class="c1">// Phoenix.Unit falls through to Phoenix.Entity for what it doesn't have.</span>
-<span class="n">builder</span><span class="p">.</span><span class="n">Class</span><span class="o">&lt;</span><span class="n">UnitId</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Phoenix.Unit"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">Inherits</span><span class="p">(</span><span class="s">"Phoenix.Entity"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="s">"IsAlive(world, unit)"</span><span class="p">,</span><span class="w">               </span><span class="o">&amp;</span><span class="n">FeatureUnit</span><span class="o">::</span><span class="n">UnitIsAlive</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">Method</span><span class="p">(</span><span class="s">"IssueCommand(world, unit, command)"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">);</span>
-
-<span class="c1">// One binding per type in a TypePack — e.g. GetBlackboardValue_int32,</span>
-<span class="c1">// GetBlackboardValue_FName, GetBlackboardValue_Vec2, ...</span>
-<span class="n">builder</span><span class="p">.</span><span class="n">Namespace</span><span class="p">(</span><span class="s">"Phoenix.World"</span><span class="p">)</span>
-<span class="w">    </span><span class="p">.</span><span class="n">TEMPLATE_FUNCTION</span><span class="p">(</span><span class="s">"GetBlackboardValue(world, key, defaultValue)"</span><span class="p">,</span>
-<span class="w">                        </span><span class="o">&amp;</span><span class="n">PhxSim_GetBlackboardValue</span><span class="p">,</span><span class="w"> </span><span class="n">BlackboardTypes</span><span class="p">);</span>
-</code></pre></div>
-<p><code>WorldRef</code>/<code>WorldConstRef</code> parameters are a convention, not something the builder special-cases: any host function that takes one gets the current world injected automatically at the trampoline layer (Layer 2) — Lua callers never pass a world argument.</p>
-<p>Reflection is the other on-ramp: any type registered with <code>PHX_DEFINE_TYPE</code> that carries <code>Namespace(...)</code> metadata gets its static methods picked up automatically — <code>FeatureDebug</code> does exactly this (<code>modules/Phoenix.Debug/Phoenix.Debug.Sim/FeatureDebug.h</code>):</p>
-<div class="highlight"><pre><span></span><code><span class="n">PHX_DEFINE_TYPE</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">FeatureDebug</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">registration</span>
-<span class="w">        </span><span class="p">.</span><span class="n">Namespace</span><span class="p">(</span><span class="s">"Phoenix.Debug"</span><span class="p">)</span>
-<span class="w">        </span><span class="p">.</span><span class="n">StaticMethod</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">,</span><span class="w"> </span><span class="n">WorldRef</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Vec2</span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="n">Distance</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Color</span><span class="o">&amp;&gt;</span>
-<span class="w">            </span><span class="p">(</span><span class="s">"DrawCircle(world, pt, radius, color)"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">FeatureDebug</span><span class="o">::</span><span class="n">DrawCircle</span><span class="p">)</span>
-<span class="w">        </span><span class="c1">// ...</span>
-<span class="p">}</span>
-</code></pre></div>
-<p><code>IScriptBindings</code> is for the cases reflection can't cover (namespace remapping, <code>Inherits</code>, per-type template variants); plain <code>Namespace()</code> reflection metadata is for everything else. Both funnel into the same registration list.</p>
-<p><strong><code>IScriptRuntime</code></strong> (<code>IScriptRuntime.h</code>) declares a VM-agnostic contract — <code>RegisterType</code>, <code>OpenNamespace</code>/<code>RegisterFunction</code>, <code>SetCurrentWorld</code>, <code>OnBindingsComplete</code> — sized for a world where more than one script VM (Lua, QuickJS, Wren, …) could be registered against the same binding surface. <strong>No concrete class implements <code>IScriptRuntime</code> today.</strong> <code>WasmEnvironment</code> includes the header (for the doc-comment context) but does not derive from it; the actual wasm3 registration pipeline in <code>WasmRuntime::LoadFile</code> and <code>WasmEnvironment</code>'s constructor collects <code>TypeRegistry</code> + <code>IScriptBindings</code> entries directly rather than going through this interface. It is a seam for a second VM, not yet exercised.</p>
-<h2 id="layer-2-phoenixscriptsim-the-wasm-execution-engine">Layer 2 — <code>Phoenix.Script.Sim</code>: the WASM execution engine<a class="headerlink" href="#layer-2-phoenixscriptsim-the-wasm-execution-engine" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Script/Phoenix.Script.Sim/</code>. This is where a VM runs — but it is VM-specific only in the sense of "runs WASM," not "runs Lua." Nothing in this library parses <code>.lua</code>, calls into a Lua C API, or knows what language produced the <code>.wasm</code> file it loads. Any language that compiles to WASM (C, Rust, AssemblyScript, a hand-written Lua-to-WASM toolchain) is a legitimate consumer.</p>
-<p><strong><code>FeatureScript</code></strong> (<code>FeatureScript.h/.cpp</code>) is the <code>IFeature</code> that owns the WASM layer:</p>
-<div class="highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">TEnv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WasmEnvironment</span><span class="o">&gt;</span>
-<span class="n">TEnv</span><span class="o">*</span><span class="w"> </span><span class="n">RegisterWorldRuntime</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="o">&amp;</span><span class="w"> </span><span class="n">wasmPath</span><span class="p">);</span>
-
-<span class="n">WasmEnvironment</span><span class="o">*</span><span class="w"> </span><span class="nf">GetEnvironment</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
-</code></pre></div>
-<p><code>RegisterWorldRuntime</code> is how another feature (in practice, <code>FeatureLua</code>) pre-creates a <code>WasmEnvironment</code> (or a subclass) for a world before <code>FeatureScript::OnWorldInitialize</code> runs; <code>FeatureScript</code> then finds the pre-created environment and drives its lifecycle exports rather than creating a second one. If nothing pre-creates an environment, <code>FeatureScript</code> falls back to its own <code>"script"</code> world-config key and creates a plain <code>WasmEnvironment</code> itself — so <code>Phoenix.Script.Sim</code> is usable standalone, with no Lua involved at all.</p>
-<p>Lifecycle exports <code>FeatureScript</code> calls on every valid environment, all optional (a missing export is silently skipped):</p>
+<h1 id="phoenixmesh">Phoenix.Mesh<a class="headerlink" href="#phoenixmesh" title="Permanent link">&para;</a></h1>
+<p>A header-only constrained Delaunay triangulation (CDT) mesh with a path search and funnel over it.</p>
 <table>
 <thead>
 <tr>
-<th>Export</th>
-<th>Args</th>
-<th>Fired from</th>
+<th></th>
+<th></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>OnPreUpdate</code> / <code>OnUpdate</code> / <code>OnPostUpdate</code></td>
-<td>—</td>
-<td><code>FeatureScript::On[Pre\|Post]Update</code> (session-level, once per tick, over every world's environment)</td>
+<td>Target</td>
+<td><code>Phoenix.Mesh.Sim</code> (<code>modules/Phoenix.Mesh/Phoenix.Mesh.Sim/</code>), an <code>INTERFACE</code> library</td>
 </tr>
 <tr>
-<td><code>OnWorldInitialize</code> / <code>OnWorldShutdown</code></td>
-<td>—</td>
-<td>world init/shutdown</td>
+<td>Key files</td>
+<td><code>Mesh2.h</code>, <code>Mesh2.inl</code>, <code>MeshPath.h</code></td>
 </tr>
 <tr>
-<td><code>OnPreWorldUpdate</code> / <code>OnWorldUpdate</code> / <code>OnPostWorldUpdate</code></td>
-<td><code>float dt</code></td>
-<td>once per world per tick (<code>dt</code> is the tick's length in seconds, from the session's tick rate)</td>
+<td>Links</td>
+<td><code>Phoenix.Sim</code></td>
+</tr>
+<tr>
+<td>Engine glue</td>
+<td>None</td>
 </tr>
 </tbody>
 </table>
-<p>A module that exports <code>GetCallbackMask</code> keeps one bit per per-tick callback (in <code>EScriptCallback</code> order) at the address it returns, and the host skips a callback whose bit is clear (<code>WasmEnvironment::HasCallback</code>), so a script that defines no <code>OnPreWorldUpdate</code> costs no call. A module without the mask is called for every callback. With <code>FeatureEvents</code> in the session, <code>FeatureScript</code> also registers each world's script as an event listener source, and events its handlers subscribe to reach the module's <code>OnEvent</code> export (see <a href="../events/">Events</a>).</p>
-<p><code>FeatureScript</code> seeds each environment's own random generator from the world's random seed (<code>WasmEnvironment::SeedScriptRandom</code>; for Lua that is <code>math.random</code>), so every machine simulating a world draws the same numbers. The <code>FeatureScript</code> session config keys <code>memory_capacity</code> (bytes of linear memory a world's block holds) and <code>max_event_subscriptions</code> (default 256) size its Dynamic block.</p>
-<p><strong><code>WasmRuntime</code></strong> (<code>WasmRuntime.h/.cpp</code>) owns one <code>.wasm</code> file's raw bytes plus its resolved host-function registrations (<code>WasmHostEntry { ImportModule; MethodDescriptor; }</code>), built once in <code>LoadFile</code> (or <code>LoadBytes</code>, for bytes the host already holds) by scanning <code>TypeRegistry::GetAll()</code> for script-visible static methods and every <code>IScriptBindings</code> implementation. It is immutable and shared — <code>FeatureScript</code> keys a <code>Runtimes</code> map by file path, so multiple worlds loading the same <code>.wasm</code> (e.g. every world running <code>lua.wasm</code>) reuse one <code>WasmRuntime</code>.</p>
-<p><strong><code>WasmEnvironment</code></strong> (<code>WasmEnvironment.h/.cpp</code>) is the per-world instance: its own wasm3 <code>IM3Environment</code> + <code>IM3Runtime</code>, i.e. its own linear memory, built from the shared <code>WasmRuntime</code>'s bytes and registrations. Because every world gets an independent runtime with no shared mutable scripting state, worlds can in principle be stepped in parallel with no cross-world scripting contention — the header states this as the reason for the per-world split, not an incidental side effect.</p>
-<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">CallExport</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">name</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">**</span><span class="w"> </span><span class="n">argPtrs</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">retc</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">void</span><span class="o">**</span><span class="w"> </span><span class="n">retPtrs</span><span class="p">);</span>
-<span class="kt">uint8_t</span><span class="o">*</span><span class="w"> </span><span class="nf">GetMemory</span><span class="p">(</span><span class="kt">uint32_t</span><span class="o">*</span><span class="w"> </span><span class="n">outSize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">IsLinearMemoryInWorldBuffer</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="p">;</span>
-</code></pre></div>
-<p>A world's script memory is part of its <code>BlockBuffer</code> (see <a href="../core/#block-buffer">Core → Block Buffer</a>). When the environment loads, it moves the module's linear memory into <code>FeatureScript</code>'s Dynamic block, sized by the <code>FeatureScript</code> <code>memory_capacity</code> config, so script state is hashed, synced to the engine, recorded in replays and restored on rejoin along with every other piece of simulation state. A block too small for the module is refused and the script is not loaded; a module whose memory can grow keeps wasm3's own allocation and logs it. <a href="../wasm-linear-memory/">WASM Linear Memory</a> explains the wasm3 patch this depends on. <code>WasmEnvironment::Snapshot</code>/<code>Restore</code> copy linear memory on a path of their own; nothing in the engine calls them.</p>
-<h2 id="layer-3-phoenixluasim-lua-on-wasm-not-an-embedded-lua-vm">Layer 3 — <code>Phoenix.Lua.Sim</code>: Lua-on-WASM, not an embedded Lua VM<a class="headerlink" href="#layer-3-phoenixluasim-lua-on-wasm-not-an-embedded-lua-vm" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Lua/Phoenix.Lua.Sim/</code>. This is deliberately a small library — it adds Lua-specific <em>orchestration</em> on top of <code>Phoenix.Script.Sim</code>'s generic WASM primitives, and nothing else. It is not a native Lua interpreter linked into the process; the actual Lua 5.4 interpreter is itself compiled to WASM (<code>lua.wasm</code>, built by the <code>build/LuaRuntime</code> CMake module — see the internals page) and run through the exact same <code>WasmEnvironment</code> machinery as any other <code>.wasm</code> module.</p>
-<p><strong><code>FeatureLua</code></strong> (<code>FeatureLua.h/.cpp</code>) reads a <code>"script"</code> key from a world's config - one path relative to the worlds directory, or a list of them - and an optional <code>"globals"</code> object of names to numbers, booleans or strings, which it sets ahead of the script so one script can serve maps that differ in a number or two (<code>PER_SIDE = PER_SIDE or 500</code>). The globals and then each file run in order in one Lua state, each as its own chunk named after its file: an error names the file and its own line (<code>second.lua:6: ...</code>), and a file's <code>local</code>s stay its own, so files share through globals, as with separate files. There is no <code>require</code>; the list is how a prelude, a mode and a bot become one script. Loading opens a fresh Lua state, so nothing set in the one before survives to it. It finds <code>lua.wasm</code> in this order - bytes or a path the host handed over, next to the running executable, the session's data directory - and calls <code>FeatureScript::RegisterWorldRuntime&lt;LuaWasmEnvironment&gt;(world, ...)</code> to get a typed environment it can load a script into. It also exposes a thread-safe <code>EnqueueScript(session, code)</code> queue, drained every <code>OnWorldUpdate</code> tick by calling <code>RunString</code> on each pending snippet - the mechanism a console uses to inject Lua at runtime. The queue belongs to the session, not a world: the first world to update after a snippet is queued runs it.</p>
-<p><code>FeatureLua::Reload(session)</code>, also thread-safe, makes every world re-read its script files at its next <code>OnWorldUpdate</code>, ahead of that update's snippets, and start a fresh Lua state on them. The fresh state has no event subscriptions until its script makes them again (see <a href="../events/">Events</a>). What the script keeps in blocks carries over; its Lua locals and globals do not. Hosts reach it through <code>Phoenix_Lua_Reload(instance)</code> (<code>Phoenix.Lua.FFI</code>) and <code>LuaRuntime.Reload(session)</code> in C#. It is a development tool: a reload on one lockstep peer and not the others desyncs them.</p>
-<div class="highlight"><pre><span></span><code><span class="c1">// Process-wide, before the session is created; copied, so the caller's buffer may go.</span>
-<span class="n">FeatureLua</span><span class="o">::</span><span class="n">SetRuntimeBytes</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">span</span><span class="o">&lt;</span><span class="k">const</span><span class="w"> </span><span class="n">uint8</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bytes</span><span class="p">);</span>
-<span class="n">FeatureLua</span><span class="o">::</span><span class="n">SetRuntimePath</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="w"> </span><span class="n">path</span><span class="p">);</span>
-</code></pre></div>
-<p>These exist for a host that embeds Phoenix: Unity's Editor and Player have no <code>lua.wasm</code> beside their executable, and inside an Android APK it is not a file at all, so the C# side reads the bytes out of <code>StreamingAssets</code> and hands them over (<code>modules/Phoenix.Lua/Phoenix.Lua.Unity/LuaRuntime.cs</code>, through the hand-rolled <code>Phoenix.Lua.FFI</code> exports <code>Phoenix_Lua_SetRuntimeBytes</code>/<code>Phoenix_Lua_SetRuntimePath</code> - pointers and strings are outside what FFIGen marshals). <code>WasmRuntime::LoadBytes</code> is the generic half: <code>FeatureScript::RegisterWorldRuntime(world, name, bytes)</code> shares the runtime among worlds by name as the path overload does by path; <code>FeatureLua</code> names each hand-over of bytes apart from any file and from the bytes before it.</p>
-<p><code>lua.wasm</code> binds the modules the generators link. <code>Phoenix.Build.LuaGen</code>/<code>WasmGen</code> pass <code>EXTRA_MODULES</code> to <code>phx_add_reflection_tool</code>, which adds every <code>&lt;Module&gt;.Sim</code> that <code>PHX_EXTRA_MODULE_DIRS</code> brought in, plus any target named in <code>PHX_EXTRA_SCRIPT_MODULES</code>; so a build configured with a game's module directory produces a <code>lua.wasm</code> (the harness's, the Lua tests', and <code>src/Phoenix.LuaWasm</code>'s, which builds for any native build with extra modules) whose host API includes the game's reflected types and <code>IScriptBindings</code>, and whose <code>Phoenix.Events</code> tables include the events the game's modules declare with <code>PHX_DECLARE_SIM_EVENT</code>. A <code>lua.wasm</code> built without them still runs the game's scripts; a call into the missing namespace fails at its Lua line.</p>
-<p>The Lua state opens only the <code>base</code>, <code>math</code>, <code>string</code> and <code>table</code> libraries, plus the generated <code>Phoenix</code> API (<code>build/LuaRuntime/lua_wasm.c</code>, <code>ensure_state</code>). There is no <code>io</code>, <code>os</code>, <code>package</code> (so no <code>require</code>), <code>coroutine</code> or <code>utf8</code>, so a script has no clock, file or environment to read.</p>
-<p><strong><code>LuaWasmEnvironment</code></strong> (<code>LuaWasmEnvironment.h/.cpp</code>) is a <code>WasmEnvironment</code> subclass adding the Lua operations, all built on the inherited <code>CallExport</code>/<code>GetMemory</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kt">bool</span><span class="w"> </span><span class="nf">LoadLuaScript</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="o">&amp;</span><span class="w"> </span><span class="n">path</span><span class="p">);</span><span class="w">                </span><span class="c1">// one file</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">LoadLuaScripts</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">paths</span><span class="p">);</span><span class="w"> </span><span class="c1">// several, each its own chunk</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">ReloadLuaScript</span><span class="p">();</span><span class="w">                                               </span><span class="c1">// re-reads the last files</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">RunString</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">code</span><span class="p">);</span><span class="w">                              </span><span class="c1">// runs a snippet in the live lua_State</span>
-<span class="kt">void</span><span class="w"> </span><span class="nf">SetScriptPrelude</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">prelude</span><span class="p">);</span><span class="w">                           </span><span class="c1">// Lua run ahead of the files on every load (FeatureLua's globals)</span>
-<span class="kt">bool</span><span class="w"> </span><span class="nf">SeedScriptRandom</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">seed</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">                        </span><span class="c1">// seeds math.random for every state it opens</span>
-</code></pre></div>
-<p>The script (every chunk together) and each snippet must fit the 128 KiB script buffer inside <code>lua.wasm</code>; a longer one is refused with an error naming its size.</p>
-<p><code>FeatureLua</code> must be registered before <code>FeatureScript</code> in the service container so <code>RegisterWorldRuntime</code> runs before <code>FeatureScript::OnWorldInitialize</code> looks for an existing environment — an ordering dependency, not a style preference (see the internals page for the failure mode if it's violated).</p>
-<h2 id="why-this-shape-is-worth-calling-out">Why this shape is worth calling out<a class="headerlink" href="#why-this-shape-is-worth-calling-out" title="Permanent link">&para;</a></h2>
-<p>Two properties fall out of the architecture rather than being bolted on:</p>
+<p>No module links <code>Phoenix.Mesh.Sim</code> yet, and it has no tests, so a normal build does not compile it. No <a href="../nav/">Phoenix.Nav</a> provider uses it yet; <a href="../navgrid/">Phoenix.NavGrid</a> is the provider Phoenix ships.</p>
+<p><code>TFixedCDTMesh2&lt;NFaces, TFaceData, TVecComp, TIdx&gt;</code> stores a half-edge mesh in inline arrays: <code>NFaces</code> faces and <code>3 * NFaces</code> vertices and half-edges. <code>DefaultFixedCDTMesh2</code> is 8192 faces of <code>uint32</code> data, <code>Distance</code> coordinates and 16-bit indices. A <code>TMeshHalfEdge</code> has its two vertices, its twin, the next half-edge around its face and its face; the <code>Locked</code> flag marks a constraint edge that a path may not cross.</p>
 <ul>
-<li><strong>Per-world sandboxing enforced by the memory model.</strong> Each world's <code>WasmEnvironment</code> has its own wasm3 linear memory — a script in one world cannot reach into another world's script memory, because there is no shared address space between them, not just a convention against doing so.</li>
-<li><strong>Deterministic-leaning by construction, with real evidence in the build.</strong> The libraries a script gets leave out every source of host state, and <code>math.random</code> starts from a seed derived from the world's. <code>lua.wasm</code> is compiled with <code>-sALLOW_MEMORY_GROWTH=0</code> and a fixed <code>INITIAL_MEMORY</code> (16 MiB by default, settable per build with <code>MEMORY_BYTES</code>) specifically so the entire interpreter state — Lua's <code>lua_State*</code> is a 32-bit offset into that memory, not a native heap pointer — is capturable by one <code>memcpy</code> (<code>lua_wasm.c</code>'s own header comment states this rationale directly). Lua keeps its default 64-bit integers and double floats: WebAssembly computes both the same way on every platform, so the width is not what makes a script deterministic. A name's 32-bit hash fits as a positive integer, and a fixed-point value converts to a double exactly.</li>
+<li><strong>Vertices, half-edges, faces</strong>: <code>InsertVertex</code> (with a merge threshold), <code>FindVertex</code>, <code>InsertHalfEdge</code>, <code>FindHalfEdge</code>, <code>InsertFace</code> (counter-clockwise), <code>RemoveFace</code> (does not re-triangulate), <code>SplitFace</code>, <code>SplitEdge</code>, neighbour and per-face iteration, and <code>FindFaceContainingPoint</code>.</li>
+<li><strong>Triangulation</strong>: <code>CDT_InsertPoint</code> and <code>CDT_InsertEdge</code> insert a point or a constraint edge and restore the Delaunay condition (<code>FixDelaunayConditions</code>).</li>
+<li><strong>Queries</strong>: <code>LineCast</code> returns the first locked edge a segment crosses. Its <code>radius</code> argument is not implemented.</li>
 </ul>
-<p>Keep the claim scoped, though: this buys you <em>sandbox isolation</em>, and with the linear memory in the world buffer, script state that is captured and restored with the world. The gameplay effects a script triggers are only as deterministic as the C++ they call into (<code>FeatureUnit</code>, <code>FeatureOrders</code>, etc.), which is the same determinism contract as any other feature code.</p>
-<h2 id="what-scripthost-and-hostscript-cover-today">What script→host and host→script cover today<a class="headerlink" href="#what-scripthost-and-hostscript-cover-today" title="Permanent link">&para;</a></h2>
-<p>Binding direction is asymmetric:</p>
-<ul>
-<li><strong>Script calling host (script → C++)</strong> is the fully built-out surface: <code>IScriptBindings</code> + reflection <code>Namespace()</code> metadata, flattened to WASM host imports, callable from Lua by name.</li>
-<li><strong>Host calling script (C++ → script)</strong> is the fixed lifecycle export list in the table above, called by literal name (<code>OnWorldUpdate</code>, etc.), and events: with <code>FeatureEvents</code> in the session, a script's <code>Phoenix.Events</code> handlers hear any event raised through it, in priority order with C++ listeners. See <a href="../events/">Events</a>.</li>
-</ul>
-<h2 id="a-structs-fields-and-what-a-mistake-does">A struct's fields, and what a mistake does<a class="headerlink" href="#a-structs-fields-and-what-a-mistake-does" title="Permanent link">&para;</a></h2>
-<p>A reflected struct crosses into Lua as a table, built with its <code>.new</code> (<code>Phoenix.RTS.Command.new{ ... }</code>) or written by hand, and a field that is itself a struct is a table inside it. An entity is the exception: <code>EntityId</code> and every handle derived from it (<code>UnitId</code>, ...) is its integer id everywhere in script - field, argument or return - so a command's target is <code>TargetEntity = unit</code>. Entities compare with <code>==</code> and work as table keys.</p>
-<p>A name is its 32-bit hash, held in Lua as the unsigned integer <code>Phoenix.Hash</code> returns: an <code>FName</code> return, field and event payload all give that same integer, so a name compares equal to itself and works as a table key. An <code>FName</code> parameter or field takes the string, which the bridge hashes, or the hash as an integer in either sign, which passes through as it is.</p>
-<p>A field given something it cannot hold is a Lua error naming the field - <code>Phoenix.RTS.Command.TargetLocation is a table, got number</code> - raised by <code>.new</code>, which checks every field it is given, and again where the struct is unpacked for a host call. A field left out reads as zero, and a struct left out as all of its fields left out, so a command written by hand needs only what it uses. The error is logged with the script's line, the call into the script that raised it is abandoned (a Lua <code>pcall</code> does not catch it, see <a href="../events/#errors-in-handlers">Events</a>), the state is put back in order with its globals kept, and <code>WasmEnvironment::GetErrorCount()</code> counts it: <code>Phoenix.Harness</code> exits with an error after a run whose script raised any, in whatever mode, since nothing in a trace would otherwise say so.</p>
-<h2 id="the-lua-api-surface">The Lua API surface<a class="headerlink" href="#the-lua-api-surface" title="Permanent link">&para;</a></h2>
-<p><code>Phoenix.Build.LuaGen</code> writes the API into <code>lua_bridge.c</code> from the same registrations the runtime links, and a <code>Phoenix.d.lua</code> of LuaLS annotations (<code>modules/Phoenix.Lua/Phoenix.Lua.Sim/Phoenix.d.lua</code>, refreshed by the <code>lua.wasm</code> builds that name it as <code>DEFS_DEST</code>) lists exactly what a build exposes. For the in-tree modules the function namespaces are <code>Phoenix</code> (<code>Phoenix.Hash</code>), <code>Phoenix.World</code>, <code>Phoenix.Entity</code>, <code>Phoenix.Unit</code>, <code>Phoenix.ECS</code>, <code>Phoenix.LDS</code>, <code>Phoenix.Events</code>, <code>Phoenix.Timers</code>, <code>Phoenix.Random</code>, <code>Phoenix.Debug</code>, <code>Phoenix.Nav</code>, <code>Phoenix.Steering</code>, <code>Phoenix.Physics</code>, <code>Phoenix.Orders</code>, <code>Phoenix.Abilities</code>, <code>Phoenix.Effects</code>, <code>Phoenix.Buffs</code>, <code>Phoenix.Stats</code>, <code>Phoenix.Vitals</code>, <code>Phoenix.Weapons</code>, <code>Phoenix.Projectile</code>, <code>Phoenix.Resources</code>, <code>Phoenix.Unlocks</code>, <code>Phoenix.Selection</code>, <code>Phoenix.Vec2</code> and <code>Phoenix.Box2</code>. Each reflected struct is a table with a <code>.new</code>, under <code>Phoenix.RTS</code>, <code>Phoenix.Events.&lt;Event&gt;</code> and the like.</p>
-<h2 id="a-consumer">A consumer<a class="headerlink" href="#a-consumer" title="Permanent link">&para;</a></h2>
-<p><code>RTSScriptBindings</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.h/.cpp</code>) is a concrete example — it registers a <code>Phoenix.Unit</code> class inheriting <code>Phoenix.Entity</code> with <code>Phoenix.Unit.IsAlive(unit)</code> and <code>Phoenix.Unit.IssueCommand(unit, command)</code> methods on top of <code>FeatureUnit</code>/<code>FeatureOrders</code>. See <a href="../../rts/reference/">RTS Gameplay</a> for the feature it's binding against.</p>
-<h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
-<p><a href="../scripting-wasm-internals/">Scripting Internals (WASM)</a> covers the wasm3 raw-function stack convention, Emscripten <code>STANDALONE_WASM</code> quirks, WASM signature generation, and the build pipeline (<code>Phoenix.Build.WasmGen</code>, <code>Phoenix.Build.LuaGen</code>, <code>build/LuaRuntime</code>) in full technical depth.</p>
+<p><code>TMeshPath</code> searches the mesh: <code>FindPath(mesh, start, goal, radius, stepping)</code> runs an A* over the half-edges of the faces between the start and goal faces, never crossing a locked edge, then <code>TMeshFunnel</code> pulls the corridor into a waypoint list in <code>Path</code>, keeping <code>Radius</code> clear of the portal ends. With <code>stepping</code> set, the caller advances the search with <code>Step</code>. The <code>Path</code> and <code>Nodes</code> containers are inline and fixed size (4098 entries).</p>
+<h2 id="scope">Scope<a class="headerlink" href="#scope" title="Permanent link">&para;</a></h2>
+<p><code>Phoenix.Mesh.Sim</code> owns a fixed-capacity CDT triangle mesh and the <code>TMeshPath</code> face-graph A* and funnel. It does not keep an obstacle list and is not a navigation provider.</p>
 
 
 
@@ -3767,7 +3800,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../networking/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Networking (Lockstep)">
+          <a href="../strings/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Phoenix.Strings">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3777,20 +3810,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Networking (Lockstep)
+                Phoenix.Strings
               </div>
             </div>
           </a>
         
         
           
-          <a href="../scripting-wasm-internals/" class="md-footer__link md-footer__link--next" aria-label="Next: Scripting Internals (WASM)">
+          <a href="../networking/" class="md-footer__link md-footer__link--next" aria-label="Next: Phoenix.Net">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Scripting Internals (WASM)
+                Phoenix.Net
               </div>
             </div>
             <div class="md-footer__button md-icon">
