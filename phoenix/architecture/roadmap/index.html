@@ -3473,7 +3473,7 @@
 <h2 id="explicit-proposals">Explicit proposals<a class="headerlink" href="#explicit-proposals" title="Permanent link">&para;</a></h2>
 <p>Two documents track planned work in detail rather than summary form:</p>
 <ul>
-<li><strong><a href="../../proposals/asset-system/">Asset System</a></strong> - unifying the current Asset/Resource split into one system. Stages 1–2 (manager merge, name unification) are implemented; stages 3–4 (model import rework, animation clip references) are pending.</li>
+<li><strong><a href="../../proposals/asset-system/">Asset System</a></strong> - unifying the current Asset/Resource split into one system. Stages 1–4 (manager merge, name unification, model import rework, animation clip references) are built.</li>
 <li><strong><a href="../../proposals/job-system-roadmap/">Job System Roadmap</a></strong> - a gap analysis against modern work-stealing job system designs. Most of the high-impact items (cache-line padding, Chase-Lev work-stealing deques, inline task storage, PAUSE backoff) have landed; fibers are explicitly deferred with documented reasoning (no current use case justifies the maintenance cost), and an ECS-level <code>ParallelForEntities</code> primitive plus an ARM/Apple-Silicon memory-ordering audit remain open.</li>
 </ul>
 <h2 id="the-throughline">The throughline<a class="headerlink" href="#the-throughline" title="Permanent link">&para;</a></h2>

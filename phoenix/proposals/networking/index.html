@@ -3659,8 +3659,8 @@
 <h1 id="networking-lockstep-session-layer">Networking: Lockstep Session Layer<a class="headerlink" href="#networking-lockstep-session-layer" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: partly built</p>
-<p>Built: players, checked senders, same-tick order and scheduled actions in <code>Phoenix.Sim</code>; the symmetric lockstep driver, simulated network, disconnect agreement, computer seats and late join or rejoin in <code>Phoenix.Net.Sim</code>; ENet, Steam and WebSocket transports and a match server.
-Not built: host-ordered mode and rollback.
+<p>Built: players, checked senders, same-tick order and scheduled actions in <code>Phoenix.Sim</code>; the symmetric lockstep driver, simulated network, disconnect agreement, computer seats and rejoin by a seated peer in <code>Phoenix.Net.Sim</code>; ENet, Steam and WebSocket transports and a match server.
+Not built: host-ordered mode, rollback and late join by a new player.
 Reference: <a href="../../sim/networking/">Networking</a>. Code: <code>modules/Phoenix.Net/</code>.</p>
 </div>
 <h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>

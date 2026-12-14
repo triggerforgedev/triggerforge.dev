@@ -3704,7 +3704,7 @@
 <ul>
 <li><strong>Don't add/remove components inside <code>ForEachEntity</code>.</strong> Structural changes are deferred via <code>CommandBuffer</code>, but mutating the archetype list you're actively iterating is undefined behavior regardless - queue the change and let it apply after the phase.</li>
 <li><strong>Build queries once.</strong> Construct <code>EntityQuery</code> (or register jobs) in <code>OnWorldInitialize</code> and keep them as members.</li>
-<li><strong>Filter with a none-set.</strong> Filtering dead/dormant entities out of the query (<code>ComponentsNone</code>) is cheaper than checking inside the loop body.</li>
+<li><strong>Filter with a none-set.</strong> Filtering dead/dormant entities out of the query (<code>ComponentsNone</code>) is cheaper than checking inside the loop body. Build the none-set with <code>RequireNoneComponents(const EntityQueryFilterComponentSet&amp;)</code>: the templated <code>RequireNoneComponents&lt;T...&gt;()</code> forwards to <code>RequireAnyComponents</code>, so it matches entities that have the components instead.</li>
 <li><strong><code>GetComponent&lt;T&gt;</code> is O(1) but not free.</strong> It's a direct offset lookup, not a hash lookup - but in a tight loop, resolve the pointer once rather than re-calling per access.</li>
 </ul>
 <h2 id="scripting-and-per-target-glue">Scripting and per-target glue<a class="headerlink" href="#scripting-and-per-target-glue" title="Permanent link">&para;</a></h2>
