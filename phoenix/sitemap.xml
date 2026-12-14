@@ -17,10 +17,6 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/architecture/integration-guide/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://triggerforge.dev/phoenix/architecture/roadmap/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -29,47 +25,47 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/contributing/before-you-push/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/contributing/feature-development-workflow/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/embedding/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/engine-integration/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/cinder/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/phoenix-engine/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/phoenix-engine/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/rts-demo/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/rts-demo/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/tower-of-the-dead/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/tower-of-the-dead/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/unity/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/unity/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/unreal/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/projects/world-view-sync/</loc>
+         <loc>https://triggerforge.dev/phoenix/integration/world-view-sync/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/integration/writing-features/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/proposals/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/proposals/asset-system/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -162,10 +158,6 @@
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/proposals/stats-and-modifiers/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/proposals/unreal/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
