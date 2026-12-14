@@ -2071,6 +2071,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#actorcomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4110,6 +4121,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#actorcomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4183,6 +4205,9 @@
 
 <h1 id="phoenixactor">Phoenix.Actor<a class="headerlink" href="#phoenixactor" title="Permanent link">&para;</a></h1>
 <p>Links an ECS entity to an LDS actor definition and owns the deterministic side of animation timing: the <em>when</em>, not the <em>how it looks</em>.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>The simulation decides when a unit attacks or dies, and the engine decides how that looks. If the engine guesses the timing, the animation drifts from what the sim did. <code>Phoenix.Actor</code> links an entity to an actor definition in data and keeps animation timing in the sim, so every machine plays the same animation at the same tick.</p>
+<p>A project describes each unit's look as an LDS actor and lets the sim set the animation and its playback time. Each engine's glue reads that state and drives its own animation system: an Animator in Unity, an anim instance in Unreal, the Phoenix Engine's animation component.</p>
 <table>
 <thead>
 <tr>

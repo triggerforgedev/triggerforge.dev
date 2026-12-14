@@ -2155,6 +2155,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4066,6 +4077,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#scope" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4095,6 +4117,9 @@
 
 <h1 id="phoenixmesh">Phoenix.Mesh<a class="headerlink" href="#phoenixmesh" title="Permanent link">&para;</a></h1>
 <p>A header-only constrained Delaunay triangulation (CDT) mesh with a path search and funnel over it.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>A grid is a poor fit for open maps with irregular obstacles. A constrained Delaunay triangulation describes such a map with far fewer cells. <code>Phoenix.Mesh</code> holds the triangulation, a path search over it and a funnel that straightens the result, in fixed-size memory.</p>
+<p>No project uses it yet. It is the starting point for a navigation-mesh provider behind <a href="../nav/">Phoenix.Nav</a>, for a game whose maps do not suit a grid.</p>
 <table>
 <thead>
 <tr>

@@ -1931,6 +1931,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#featureexpression" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4132,6 +4143,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#featureexpression" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4227,6 +4249,9 @@
 
 <h1 id="phoenixexpression">Phoenix.Expression<a class="headerlink" href="#phoenixexpression" title="Permanent link">&para;</a></h1>
 <p>Designer-written formulas over live simulation state: a compiler and a stack VM in integer fixed point, and the evaluator for formulas that LDS properties hold.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Designers often need a value that depends on the game's state, such as damage that grows with a unit's level or a cooldown that shrinks with a stat. Hard-coding each case moves balance work back into code. <code>Phoenix.Expression</code> lets any LDS property hold a formula instead of a number, compiled once and evaluated in fixed point so every machine gets the same result.</p>
+<p>A project registers <code>FeatureExpression</code>, and from then on its data can write <code>=</code> formulas in place of literals. Phoenix.RTS uses formulas for ability levels, stats, damage rules and switch conditions, and a game can add its own functions and scope values.</p>
 <table>
 <thead>
 <tr>

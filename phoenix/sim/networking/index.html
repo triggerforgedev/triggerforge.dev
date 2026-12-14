@@ -2183,6 +2183,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4353,6 +4364,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#modules" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4669,6 +4691,9 @@
 
 <h1 id="phoenixnet">Phoenix.Net<a class="headerlink" href="#phoenixnet" title="Permanent link">&para;</a></h1>
 <p>Deterministic lockstep across machines, and the transports that carry it.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Lockstep multiplayer sends only player input, so an RTS with thousands of units needs little bandwidth. It relies on every peer running the same deterministic sim and on detecting the moment two peers differ. <code>Phoenix.Net</code> drives a session in lockstep, exchanges each tick's input and state hash, and provides transports for LAN, a match server, browsers and Steam.</p>
+<p>A project wraps its <code>Session</code> in a <code>LockstepDriver</code> and picks a transport for its platform. Players' input becomes actions on every peer, and a hash mismatch reports a desync. A single-player game does not link it.</p>
 <p>Phoenix.Net runs a Phoenix session in deterministic lockstep across machines. Every peer runs the
 whole simulation. Only input crosses the network: each seat's actions for each tick, and a state
 hash every tick to prove the peers still agree. It also carries the transports those messages

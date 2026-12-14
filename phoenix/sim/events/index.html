@@ -1847,6 +1847,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#declaring-an-event" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4204,6 +4215,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#declaring-an-event" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4371,6 +4393,9 @@
 
 <h1 id="phoenixevents">Phoenix.Events<a class="headerlink" href="#phoenixevents" title="Permanent link">&para;</a></h1>
 <p>Events with reflected payloads, dispatched immediately to listeners in priority order.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Gameplay systems need to react to things that happen elsewhere ("a unit died", "a wave started") without each system calling the others directly. <code>Phoenix.Events</code> lets any Feature or script raise a named event with a payload and lets any number of listeners react, in a fixed priority order, so the result is the same on every machine.</p>
+<p>A project declares the events its game raises, and its Features and Lua scripts listen to them. Phoenix.RTS raises events such as unit deaths and level-ups through it, and scripts hook game rules onto them.</p>
 <p>Events say "this happened" to whoever listens: features, scripts, and later the trigger system. An
 event is an <code>FName</code> id with a payload. Raising one dispatches it immediately, and listeners run in
 priority order. A listener that raises nests on top, so execution is a stack, and the event being

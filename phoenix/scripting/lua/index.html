@@ -2323,6 +2323,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#building-luawasm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4287,6 +4298,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#building-luawasm" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4537,6 +4559,9 @@
 
 <h1 id="phoenixlua">Phoenix.Lua<a class="headerlink" href="#phoenixlua" title="Permanent link">&para;</a></h1>
 <p>Lua on WASM: runs a world's Lua scripts in <code>lua.wasm</code>, the Lua 5.4 interpreter compiled to WebAssembly, through Phoenix.Script. Lua is one guest of the WASM host, and the only one built; <a href="../new-language/">Adding a scripting language</a> separates what is Lua's from what any guest shares.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Designers and modders write game rules faster in a scripting language than in C++, and Lua is the common choice for games. <code>Phoenix.Lua</code> runs Lua 5.4 inside the sim, compiled to WebAssembly so it keeps the sim's determinism, and gives scripts generated bindings to Phoenix's gameplay API and events.</p>
+<p>A project registers <code>FeatureLua</code>, ships <code>lua.wasm</code> with the game, and gives each world its <code>.lua</code> source. Scripts listen to events, issue commands and read game state. The game can add bindings for its own Features to the same <code>lua.wasm</code>.</p>
 <table>
 <thead>
 <tr>

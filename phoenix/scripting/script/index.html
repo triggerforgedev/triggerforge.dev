@@ -2295,6 +2295,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#featurescript" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4144,6 +4155,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#featurescript" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4251,6 +4273,9 @@
 
 <h1 id="phoenixscript">Phoenix.Script<a class="headerlink" href="#phoenixscript" title="Permanent link">&para;</a></h1>
 <p>The WASM execution engine: runs a WebAssembly module per world on wasm3, with its memory in the world's block buffer.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Gameplay scripts must run the same way on every machine, stay inside fixed memory and be saved and restored with the rest of the sim. A native interpreter cannot guarantee those things. <code>Phoenix.Script</code> runs scripts as WebAssembly inside each world, with the VM's memory in the world's block buffer, so scripts are deterministic, hashed, recorded and rolled back like any other state.</p>
+<p>A project does not use it directly unless it adds a new scripting language. It uses it through <a href="../lua/">Phoenix.Lua</a>, the language built on it.</p>
 <table>
 <thead>
 <tr>

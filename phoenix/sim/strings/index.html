@@ -2127,6 +2127,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stringtable-tstringtable" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4088,6 +4099,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#stringtable-tstringtable" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4139,6 +4161,9 @@
 
 <h1 id="phoenixstrings">Phoenix.Strings<a class="headerlink" href="#phoenixstrings" title="Permanent link">&para;</a></h1>
 <p>An interned string table backed by <code>BlockBuffer</code> memory, at session and world scope.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Sim state sometimes needs strings, such as debug labels or names that come from data, but block memory cannot hold <code>std::string</code>. <code>Phoenix.Strings</code> stores strings once in block memory and hands out small ids, so sim state holds the id and is still hashed, recorded and copied like everything else.</p>
+<p>A project uses it when a component or block needs to reference text. <code>Phoenix.Debug</code> uses it for its labels.</p>
 <table>
 <thead>
 <tr>

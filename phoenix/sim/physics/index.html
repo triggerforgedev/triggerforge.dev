@@ -1959,6 +1959,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bodycomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4099,6 +4110,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#bodycomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4161,6 +4183,9 @@
 
 <h1 id="phoenixphysics">Phoenix.Physics<a class="headerlink" href="#phoenixphysics" title="Permanent link">&para;</a></h1>
 <p>A position-based 2D rigid-body solver: circle bodies, forces and impulses, and contact resolution, in fixed point.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Some gameplay needs real forces: knockback, explosions, units pushed apart by collision. Floating-point physics engines give different results on different machines, which breaks lockstep. <code>Phoenix.Physics</code> is a small 2D solver in fixed point, built for many circular bodies and the same result everywhere.</p>
+<p>A project uses it for impulses and collision between units. It gives entities a <code>BodyComponent</code> and calls <code>AddForce</code> or <code>AddExplosionForceToEntitiesInRange</code>. Everyday unit movement is Steering's job, and physics runs as a separate pass after it.</p>
 <table>
 <thead>
 <tr>

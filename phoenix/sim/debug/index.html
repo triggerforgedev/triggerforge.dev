@@ -2099,6 +2099,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idebugrenderer-idebugstate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4099,6 +4110,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#idebugrenderer-idebugstate" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4161,6 +4183,9 @@
 
 <h1 id="phoenixdebug">Phoenix.Debug<a class="headerlink" href="#phoenixdebug" title="Permanent link">&para;</a></h1>
 <p>Immediate-mode debug drawing: sim code queues shapes during a tick, and a render layer draws them once per frame through a small interface.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>When sim code misbehaves, the fastest check is often to draw what it computed: a search radius, a path, a target line. Sim code cannot call a graphics API. <code>Phoenix.Debug</code> lets any sim code queue shapes during a tick, and the host draws them once per frame.</p>
+<p>A project calls <code>DrawCircle</code>, <code>DrawLine</code> and similar functions from its Features while developing them. Each engine supplies the renderer that draws the queued shapes; the Phoenix Engine's glue provides one.</p>
 <table>
 <thead>
 <tr>

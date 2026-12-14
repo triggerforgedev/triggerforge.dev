@@ -1875,6 +1875,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#declaring-a-task" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4088,6 +4099,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#declaring-a-task" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4139,6 +4161,9 @@
 
 <h1 id="phoenixtasks">Phoenix.Tasks<a class="headerlink" href="#phoenixtasks" title="Permanent link">&para;</a></h1>
 <p>A generic ticking-state primitive: small fixed-size payloads in a pool, each ticked on its own interval and finished by itself.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Much gameplay state is "do something every N ticks until done": a cooldown, a damage-over-time effect, a projectile in flight. Writing a separate timer system for each is repetitive and costs memory per unit. <code>Phoenix.Tasks</code> provides one pooled, fixed-size mechanism for state that ticks on its own interval and ends itself.</p>
+<p>A project uses it when it needs timed or periodic behaviour that is not a component on every entity. Phoenix.RTS builds abilities, vitals, projectiles and persistent effects on it, and a game can register its own task types the same way.</p>
 <table>
 <thead>
 <tr>

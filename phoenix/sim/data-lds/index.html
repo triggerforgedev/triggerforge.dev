@@ -1819,6 +1819,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-core-idea" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4177,6 +4188,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#the-core-idea" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4317,6 +4339,9 @@
 
 <h1 id="phoenixlds">Phoenix.LDS<a class="headerlink" href="#phoenixlds" title="Permanent link">&para;</a></h1>
 <p>The Layered Data System: a hierarchical, JSON-authored game-data catalog of types and objects.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Game balance changes far more often than game code, and designers need to change it without a programmer. LDS keeps game data (units, weapons, abilities and their numbers) in JSON catalogs outside the code. Objects inherit from types and override only what differs, and the catalog resolves inheritance once at load.</p>
+<p>A project describes its content as LDS types and objects, and its code reads them through typed pointers. Several catalogs can layer on each other, so a map or a mode can override the base game's values without copying them.</p>
 <p>LDS is Phoenix's game-data catalog: a hierarchical, JSON-authored store of <strong>Types</strong> (shared templates — "Marine", "PlasmaRifle") and <strong>Objects</strong> (concrete instances that inherit from a type or another object and override individual properties). Gameplay code never touches JSON or the catalog directly — it goes through typed pointer accessors (<code>Data::UnitPtr</code>, <code>Data::WeaponPtr</code>, …) that resolve their records when read.</p>
 <p>Source: <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code>.</p>
 <p>This page is the guide. The rules, as precise statements with numbered ids, are in the <a href="../../spec/lds/">LDS specification</a>: <a href="../../spec/lds/inheritance-and-resolution/">inheritance and resolution</a> covers everything under "Catalog layering" below, and the <a href="../../spec/lds/terms/">terms</a> define the words used here.</p>

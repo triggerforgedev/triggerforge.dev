@@ -2043,6 +2043,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cells-and-clearance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4088,6 +4099,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#cells-and-clearance" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4139,6 +4161,9 @@
 
 <h1 id="phoenixnavgrid">Phoenix.NavGrid<a class="headerlink" href="#phoenixnavgrid" title="Permanent link">&para;</a></h1>
 <p>Grid pathfinding: a uniform grid in the style of Warcraft III, with a clearance field and jump point search. It is a provider behind the <a href="../nav/">Phoenix.Nav</a> contract.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Most RTS maps are laid out on a grid, and a grid with a clearance value per cell lets units of different sizes find paths through the same map. <code>Phoenix.NavGrid</code> is the grid provider Phoenix ships: it keeps the grid in step with obstacles and answers path queries with jump point search.</p>
+<p>A project registers <code>FeatureNavGrid</code> alongside <code>FeatureNavigation</code> and describes the map's blocked cells. Buildings and other obstacles added during play update the grid. The RTS demo uses it.</p>
 <table>
 <thead>
 <tr>

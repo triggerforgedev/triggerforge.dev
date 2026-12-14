@@ -1735,6 +1735,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#parallel-the-work-stealing-job-system" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4326,6 +4337,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#parallel-the-work-stealing-job-system" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4615,6 +4637,9 @@
 
 <h1 id="phoenix">Phoenix<a class="headerlink" href="#phoenix" title="Permanent link">&para;</a></h1>
 <p>The foundation library: the job system, logging, profiling, reflection, serialization, dependency injection, names, delegates and fixed-point math.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Every Phoenix module needs the same groundwork: deterministic numbers, names that hash the same on every machine, a way to run jobs, and a way to log and profile. <code>Phoenix</code> holds that groundwork once, with no dependency on the simulation, so every other module builds on one shared set of types.</p>
+<p>A project uses it indirectly by linking any other module. It uses it directly when it writes gameplay math in fixed point, names things with <code>FName</code>, reflects its own types for tools and serialization, or installs its engine's logger, profiler or task system in place of the defaults.</p>
 <p><code>Phoenix</code> is the bottom of the module stack - a static library with no dependency on any other Phoenix module (<code>modules/Phoenix/Phoenix/CMakeLists.txt</code> links nothing but the standard library, plus <code>log</code> on Android). Everything above it, starting with <a href="../core/"><code>Phoenix.Sim</code></a>, links against <code>Phoenix</code> and inherits these pieces for free: the job system, logging, the profiler abstraction, the reflection system, serialization, the DI container, <code>FName</code>, delegates, and the fixed-point math that makes lockstep simulation possible at all.</p>
 <p>This page is the reference for what lives in <code>modules/Phoenix/Phoenix/</code>. For how <code>Phoenix.Sim</code> builds <code>Session</code>/<code>World</code>/<code>Feature</code> on top of it, see <a href="../core/">Phoenix.Sim Core</a>; for the project-wide determinism rules this library exists to support, see <a href="../../architecture/constraints/">Constraints &amp; Determinism</a>.</p>
 <h2 id="parallel-the-work-stealing-job-system">Parallel - the work-stealing job system<a class="headerlink" href="#parallel-the-work-stealing-job-system" title="Permanent link">&para;</a></h2>

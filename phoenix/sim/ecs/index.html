@@ -1791,6 +1791,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entities-and-components" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4193,6 +4204,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#entities-and-components" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4349,6 +4371,9 @@
 
 <h1 id="phoenixecs">Phoenix.ECS<a class="headerlink" href="#phoenixecs" title="Permanent link">&para;</a></h1>
 <p>An archetype-based entity component system with a dependency-graph job scheduler.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>RTS games simulate thousands of similar entities each tick, so entity data must be laid out for fast iteration and spread across cores safely. <code>Phoenix.ECS</code> stores entities by component set in block memory and schedules systems as jobs whose declared reads and writes decide what runs in parallel.</p>
+<p>A project uses it to hold its units, projectiles and other simulated objects. It declares components as plain structs, writes systems that query them, and registers those systems with <code>FeatureECS</code>. Physics, Steering, Actor and Phoenix.RTS all store their state as components.</p>
 <p>Phoenix.ECS.Sim is an archetype-based ECS with a dependency-graph job scheduler built in from the start - not bolted on. Entities that share a component set live together in one contiguous, block-allocated buffer (<code>FixedArchetypeList</code>), and the same access declarations that resolve a job's pointers at schedule time also tell the scheduler which jobs can run concurrently and which must serialize. There is no separate "safety system" layered on top, and no runtime handle-validation step comparable to Unity's <code>AtomicSafetyHandle</code> - read/write conflicts are resolved once, when the job graph is built, not checked per-access at runtime.</p>
 <p>Source: <code>modules/Phoenix.ECS/Phoenix.ECS.Sim/</code>.</p>
 <h2 id="entities-and-components">Entities and components<a class="headerlink" href="#entities-and-components" title="Permanent link">&para;</a></h2>

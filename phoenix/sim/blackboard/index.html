@@ -1903,6 +1903,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixedblackboard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4110,6 +4121,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#fixedblackboard" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4183,6 +4205,9 @@
 
 <h1 id="phoenixblackboard">Phoenix.Blackboard<a class="headerlink" href="#phoenixblackboard" title="Permanent link">&para;</a></h1>
 <p>A key/value store for cross-system communication within a world, sorted once per tick and never cleared on its own.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Features sometimes need to share a value without depending on each other's code: a target chosen by one system and read by another, or a flag set by a script. <code>Phoenix.Blackboard</code> is a key/value store per world for that kind of loose communication, kept in block memory so it is hashed and recorded with the rest of the sim.</p>
+<p>A project uses it for values that several Features or scripts read and write and that do not belong in a component. <code>FeatureECS</code> adds helpers that key entries by entity. Entries stay until something removes them.</p>
 <table>
 <thead>
 <tr>

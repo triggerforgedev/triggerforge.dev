@@ -1987,6 +1987,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#steeringcomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4132,6 +4143,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#steeringcomponent" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4227,6 +4249,9 @@
 
 <h1 id="phoenixsteering">Phoenix.Steering<a class="headerlink" href="#phoenixsteering" title="Permanent link">&para;</a></h1>
 <p>A goal-seeking, locally avoiding mover built for RTS-scale unit counts: it walks entities along paths, turns them aside from each other and pushes overlapping ones apart.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Moving hundreds of units along paths without them stacking on each other is most of what makes an RTS feel right. <code>Phoenix.Steering</code> moves entities toward their goals, follows paths from the navigation provider, steers them around each other and separates units that overlap, in fixed point and across worker threads.</p>
+<p>A project gives a moving entity a <code>SteeringComponent</code> and sets its goal through <code>FeatureSteering</code>. Phoenix.RTS uses it for every move and attack order. A game with different movement rules can replace it and keep the rest.</p>
 <table>
 <thead>
 <tr>

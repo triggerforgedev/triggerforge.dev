@@ -2015,6 +2015,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inavigationprovider" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4088,6 +4099,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#inavigationprovider" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4139,6 +4161,9 @@
 
 <h1 id="phoenixnav">Phoenix.Nav<a class="headerlink" href="#phoenixnav" title="Permanent link">&para;</a></h1>
 <p>The pathfinding contract: the provider interface movement code talks to, the obstacle list, and a path cache shared by every agent in a world.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Pathfinding methods differ by game: a grid suits a Warcraft-style map, a navigation mesh suits open terrain. Movement code should not care which one runs. <code>Phoenix.Nav</code> defines the questions movement asks (a path, a line of sight, the nearest obstacle), keeps the obstacle list, and caches paths so units going the same way share them.</p>
+<p>A project links it together with one provider, which registers itself behind the contract. Steering and gameplay code then ask <code>FeatureNavigation</code> and work with whichever provider the session runs. A team that needs another pathfinding method writes a provider without changing the movement code.</p>
 <table>
 <thead>
 <tr>
