@@ -3187,10 +3187,10 @@
 
 
 <h1 id="phoenixsim-domain-overview">Phoenix.Sim - Domain Overview<a class="headerlink" href="#phoenixsim-domain-overview" title="Permanent link">&para;</a></h1>
-<p>Phoenix.Sim is the product. Everything else in this site, the <a href="../projects/">integration projects</a>, the demo game, exists to demonstrate embedding it into a real application. This section is the module-by-module reference for the simulation domain itself.</p>
+<p>Phoenix.Sim is the product. Everything else in this site, the <a href="../projects/">integration projects</a>, the demo game, exists to demonstrate embedding it into an application. This section is the module-by-module reference for the simulation domain itself.</p>
 <p>If you want the conceptual story first (what a Session/World/Feature is, why the architecture is shaped this way), read <a href="../architecture/sessions-worlds-features/">Sessions, Worlds &amp; Features</a> before this page. This page is the map of the library family.</p>
 <h2 id="the-module-family">The module family<a class="headerlink" href="#the-module-family" title="Permanent link">&para;</a></h2>
-<p>Phoenix.Sim is not one library. It is a <code>Phoenix</code> foundation layer, <code>Phoenix.Sim</code> (the core), and a set of independent feature libraries, one per module and named <code>Phoenix.&lt;Module&gt;.Sim</code>, that a consumer links selectively. Want physics but not scripting? Link <code>Phoenix.Physics.Sim</code> and skip <code>Phoenix.Script.Sim</code>. Want the RTS gameplay layer, which pulls in the modules it actually needs? Link <code>Phoenix.RTS.Sim</code> and CMake brings in the rest.</p>
+<p>Phoenix.Sim is not one library. It is a <code>Phoenix</code> foundation layer, <code>Phoenix.Sim</code> (the core), and a set of independent feature libraries, one per module and named <code>Phoenix.&lt;Module&gt;.Sim</code>, that a consumer links selectively. Want physics but not scripting? Link <code>Phoenix.Physics.Sim</code> and skip <code>Phoenix.Script.Sim</code>. Want the RTS gameplay layer, which pulls in the modules it needs? Link <code>Phoenix.RTS.Sim</code> and CMake brings in the rest.</p>
 <pre class="mermaid"><code>flowchart TB
     Phoenix["Phoenix\n(foundation: job system, reflection,\nDI, fixed-point math, profiling)"]
     Core["Phoenix.Sim\n(Session / World / Feature / BlockBuffer)"]
@@ -3335,7 +3335,7 @@
 <li><strong>A custom ECS-driven sim without RTS gameplay</strong>: add <code>Phoenix.ECS.Sim</code>, <code>Phoenix.Physics.Sim</code>, <code>Phoenix.Steering.Sim</code> as needed.</li>
 <li><strong>The full RTS/MOBA stack</strong>: link <code>Phoenix.RTS.Sim</code>, which pulls in everything it depends on transitively.</li>
 </ul>
-<p>None of this requires rendering, windowing, or GPU dependencies - see the <a href="../architecture/integration-guide/">Integration Guide</a> for how a from-scratch, headless integration is actually wired.</p>
+<p>None of this requires rendering, windowing, or GPU dependencies - see the <a href="../architecture/integration-guide/">Integration Guide</a> for how a from-scratch, headless integration is wired.</p>
 
 
 

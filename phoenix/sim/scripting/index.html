@@ -1343,10 +1343,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-scripthost-and-hostscript-actually-cover-today" class="md-nav__link">
+  <a href="#what-scripthost-and-hostscript-cover-today" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What script→host and host→script actually cover today
+        What script→host and host→script cover today
       
     </span>
   </a>
@@ -1376,10 +1376,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-real-consumer" class="md-nav__link">
+  <a href="#a-consumer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A real consumer
+        A consumer
       
     </span>
   </a>
@@ -3327,10 +3327,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-scripthost-and-hostscript-actually-cover-today" class="md-nav__link">
+  <a href="#what-scripthost-and-hostscript-cover-today" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What script→host and host→script actually cover today
+        What script→host and host→script cover today
       
     </span>
   </a>
@@ -3360,10 +3360,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-real-consumer" class="md-nav__link">
+  <a href="#a-consumer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A real consumer
+        A consumer
       
     </span>
   </a>
@@ -3473,9 +3473,9 @@
 <span class="p">}</span>
 </code></pre></div>
 <p><code>IScriptBindings</code> is for the cases reflection can't cover (namespace remapping, <code>Inherits</code>, per-type template variants); plain <code>Namespace()</code> reflection metadata is for everything else. Both funnel into the same registration list.</p>
-<p><strong><code>IScriptRuntime</code></strong> (<code>IScriptRuntime.h</code>) declares a VM-agnostic contract — <code>RegisterType</code>, <code>OpenNamespace</code>/<code>RegisterFunction</code>, <code>SetCurrentWorld</code>, <code>OnBindingsComplete</code> — sized for a world where more than one script VM (Lua, QuickJS, Wren, …) could be registered against the same binding surface. Worth being direct about it: <strong>no concrete class implements <code>IScriptRuntime</code> today.</strong> <code>WasmEnvironment</code> includes the header (for the doc-comment context) but does not derive from it; the actual wasm3 registration pipeline in <code>WasmRuntime::LoadFile</code> and <code>WasmEnvironment</code>'s constructor collects <code>TypeRegistry</code> + <code>IScriptBindings</code> entries directly rather than going through this interface. It reads as a deliberate seam for a second VM, not yet exercised.</p>
+<p><strong><code>IScriptRuntime</code></strong> (<code>IScriptRuntime.h</code>) declares a VM-agnostic contract — <code>RegisterType</code>, <code>OpenNamespace</code>/<code>RegisterFunction</code>, <code>SetCurrentWorld</code>, <code>OnBindingsComplete</code> — sized for a world where more than one script VM (Lua, QuickJS, Wren, …) could be registered against the same binding surface. <strong>No concrete class implements <code>IScriptRuntime</code> today.</strong> <code>WasmEnvironment</code> includes the header (for the doc-comment context) but does not derive from it; the actual wasm3 registration pipeline in <code>WasmRuntime::LoadFile</code> and <code>WasmEnvironment</code>'s constructor collects <code>TypeRegistry</code> + <code>IScriptBindings</code> entries directly rather than going through this interface. It is a seam for a second VM, not yet exercised.</p>
 <h2 id="layer-2-phoenixscriptsim-the-wasm-execution-engine">Layer 2 — <code>Phoenix.Script.Sim</code>: the WASM execution engine<a class="headerlink" href="#layer-2-phoenixscriptsim-the-wasm-execution-engine" title="Permanent link">&para;</a></h2>
-<p><code>modules/Phoenix.Script/Phoenix.Script.Sim/</code>. This is where a VM actually runs — but it is VM-specific only in the sense of "runs WASM," not "runs Lua." Nothing in this library parses <code>.lua</code>, calls into a Lua C API, or knows what language produced the <code>.wasm</code> file it loads. Any language that compiles to WASM (C, Rust, AssemblyScript, a hand-written Lua-to-WASM toolchain) is a legitimate consumer.</p>
+<p><code>modules/Phoenix.Script/Phoenix.Script.Sim/</code>. This is where a VM runs — but it is VM-specific only in the sense of "runs WASM," not "runs Lua." Nothing in this library parses <code>.lua</code>, calls into a Lua C API, or knows what language produced the <code>.wasm</code> file it loads. Any language that compiles to WASM (C, Rust, AssemblyScript, a hand-written Lua-to-WASM toolchain) is a legitimate consumer.</p>
 <p><strong><code>FeatureScript</code></strong> (<code>FeatureScript.h/.cpp</code>) is the <code>IFeature</code> that owns the WASM layer:</p>
 <div class="highlight"><pre><span></span><code><span class="k">template</span><span class="o">&lt;</span><span class="k">typename</span><span class="w"> </span><span class="nc">TEnv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">WasmEnvironment</span><span class="o">&gt;</span>
 <span class="n">TEnv</span><span class="o">*</span><span class="w"> </span><span class="n">RegisterWorldRuntime</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">filesystem</span><span class="o">::</span><span class="n">path</span><span class="o">&amp;</span><span class="w"> </span><span class="n">wasmPath</span><span class="p">);</span>
@@ -3539,16 +3539,16 @@
 <span class="kt">bool</span><span class="w"> </span><span class="nf">SeedScriptRandom</span><span class="p">(</span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">seed</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span><span class="w">                        </span><span class="c1">// seeds math.random for every state it opens</span>
 </code></pre></div>
 <p>The script (every chunk together) and each snippet must fit the 128 KiB script buffer inside <code>lua.wasm</code>; a longer one is refused with an error naming its size.</p>
-<p><code>FeatureLua</code> must be registered before <code>FeatureScript</code> in the service container so <code>RegisterWorldRuntime</code> runs before <code>FeatureScript::OnWorldInitialize</code> looks for an existing environment — a real ordering dependency, not just a style preference (see the internals page for the failure mode if it's violated).</p>
+<p><code>FeatureLua</code> must be registered before <code>FeatureScript</code> in the service container so <code>RegisterWorldRuntime</code> runs before <code>FeatureScript::OnWorldInitialize</code> looks for an existing environment — an ordering dependency, not a style preference (see the internals page for the failure mode if it's violated).</p>
 <h2 id="why-this-shape-is-worth-calling-out">Why this shape is worth calling out<a class="headerlink" href="#why-this-shape-is-worth-calling-out" title="Permanent link">&para;</a></h2>
 <p>Two properties fall out of the architecture rather than being bolted on:</p>
 <ul>
-<li><strong>Per-world sandboxing that's actually enforced by the memory model.</strong> Each world's <code>WasmEnvironment</code> has its own wasm3 linear memory — a script in one world cannot reach into another world's script memory, because there is no shared address space between them, not just a convention against doing so.</li>
+<li><strong>Per-world sandboxing enforced by the memory model.</strong> Each world's <code>WasmEnvironment</code> has its own wasm3 linear memory — a script in one world cannot reach into another world's script memory, because there is no shared address space between them, not just a convention against doing so.</li>
 <li><strong>Deterministic-leaning by construction, with real evidence in the build.</strong> The libraries a script gets leave out every source of host state, and <code>math.random</code> starts from a seed derived from the world's. <code>lua.wasm</code> is compiled with <code>-sALLOW_MEMORY_GROWTH=0</code> and a fixed <code>INITIAL_MEMORY</code> (16 MiB by default, settable per build with <code>MEMORY_BYTES</code>) specifically so the entire interpreter state — Lua's <code>lua_State*</code> is a 32-bit offset into that memory, not a native heap pointer — is capturable by one <code>memcpy</code> (<code>lua_wasm.c</code>'s own header comment states this rationale directly). Lua keeps its default 64-bit integers and double floats: WebAssembly computes both the same way on every platform, so the width is not what makes a script deterministic. A name's 32-bit hash fits as a positive integer, and a fixed-point value converts to a double exactly.</li>
 </ul>
 <p>Keep the claim scoped, though: this buys you <em>sandbox isolation</em>, and with the linear memory in the world buffer, script state that is captured and restored with the world. The gameplay effects a script triggers are only as deterministic as the C++ they call into (<code>FeatureUnit</code>, <code>FeatureOrders</code>, etc.), which is the same determinism contract as any other feature code.</p>
-<h2 id="what-scripthost-and-hostscript-actually-cover-today">What script→host and host→script actually cover today<a class="headerlink" href="#what-scripthost-and-hostscript-actually-cover-today" title="Permanent link">&para;</a></h2>
-<p>Binding direction is asymmetric, and it's worth being precise about the boundary:</p>
+<h2 id="what-scripthost-and-hostscript-cover-today">What script→host and host→script cover today<a class="headerlink" href="#what-scripthost-and-hostscript-cover-today" title="Permanent link">&para;</a></h2>
+<p>Binding direction is asymmetric:</p>
 <ul>
 <li><strong>Script calling host (script → C++)</strong> is the fully built-out surface: <code>IScriptBindings</code> + reflection <code>Namespace()</code> metadata, flattened to WASM host imports, callable from Lua by name.</li>
 <li><strong>Host calling script (C++ → script)</strong> is the fixed lifecycle export list in the table above, called by literal name (<code>OnWorldUpdate</code>, etc.), and events: with <code>FeatureEvents</code> in the session, a script's <code>Phoenix.Events</code> handlers hear any event raised through it, in priority order with C++ listeners. See <a href="../events/">Events</a>.</li>
@@ -3559,8 +3559,8 @@
 <p>A field given something it cannot hold is a Lua error naming the field - <code>Phoenix.RTS.Command.TargetLocation is a table, got number</code> - raised by <code>.new</code>, which checks every field it is given, and again where the struct is unpacked for a host call. A field left out reads as zero, and a struct left out as all of its fields left out, so a command written by hand needs only what it uses. The error is logged with the script's line, the call into the script that raised it is abandoned (a Lua <code>pcall</code> does not catch it, see <a href="../events/#errors-in-handlers">Events</a>), the state is put back in order with its globals kept, and <code>WasmEnvironment::GetErrorCount()</code> counts it: <code>Phoenix.Harness</code> exits with an error after a run whose script raised any, in whatever mode, since nothing in a trace would otherwise say so.</p>
 <h2 id="the-lua-api-surface">The Lua API surface<a class="headerlink" href="#the-lua-api-surface" title="Permanent link">&para;</a></h2>
 <p><code>Phoenix.Build.LuaGen</code> writes the API into <code>lua_bridge.c</code> from the same registrations the runtime links, and a <code>Phoenix.d.lua</code> of LuaLS annotations (<code>modules/Phoenix.Lua/Phoenix.Lua.Sim/Phoenix.d.lua</code>, refreshed by the <code>lua.wasm</code> builds that name it as <code>DEFS_DEST</code>) lists exactly what a build exposes. For the in-tree modules the function namespaces are <code>Phoenix</code> (<code>Phoenix.Hash</code>), <code>Phoenix.World</code>, <code>Phoenix.Entity</code>, <code>Phoenix.Unit</code>, <code>Phoenix.ECS</code>, <code>Phoenix.LDS</code>, <code>Phoenix.Events</code>, <code>Phoenix.Timers</code>, <code>Phoenix.Random</code>, <code>Phoenix.Debug</code>, <code>Phoenix.Nav</code>, <code>Phoenix.Steering</code>, <code>Phoenix.Physics</code>, <code>Phoenix.Orders</code>, <code>Phoenix.Abilities</code>, <code>Phoenix.Effects</code>, <code>Phoenix.Buffs</code>, <code>Phoenix.Stats</code>, <code>Phoenix.Vitals</code>, <code>Phoenix.Weapons</code>, <code>Phoenix.Projectile</code>, <code>Phoenix.Resources</code>, <code>Phoenix.Unlocks</code>, <code>Phoenix.Selection</code>, <code>Phoenix.Vec2</code> and <code>Phoenix.Box2</code>. Each reflected struct is a table with a <code>.new</code>, under <code>Phoenix.RTS</code>, <code>Phoenix.Events.&lt;Event&gt;</code> and the like.</p>
-<h2 id="a-real-consumer">A real consumer<a class="headerlink" href="#a-real-consumer" title="Permanent link">&para;</a></h2>
-<p><code>RTSScriptBindings</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.h/.cpp</code>) is the concrete example worth reading end to end — it registers a <code>Phoenix.Unit</code> class inheriting <code>Phoenix.Entity</code> with <code>Phoenix.Unit.IsAlive(unit)</code> and <code>Phoenix.Unit.IssueCommand(unit, command)</code> methods on top of <code>FeatureUnit</code>/<code>FeatureOrders</code>. See <a href="../gameplay-rts/">RTS Gameplay</a> for the feature it's binding against.</p>
+<h2 id="a-consumer">A consumer<a class="headerlink" href="#a-consumer" title="Permanent link">&para;</a></h2>
+<p><code>RTSScriptBindings</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.h/.cpp</code>) is a concrete example — it registers a <code>Phoenix.Unit</code> class inheriting <code>Phoenix.Entity</code> with <code>Phoenix.Unit.IsAlive(unit)</code> and <code>Phoenix.Unit.IssueCommand(unit, command)</code> methods on top of <code>FeatureUnit</code>/<code>FeatureOrders</code>. See <a href="../gameplay-rts/">RTS Gameplay</a> for the feature it's binding against.</p>
 <h2 id="further-reading">Further reading<a class="headerlink" href="#further-reading" title="Permanent link">&para;</a></h2>
 <p><a href="../scripting-wasm-internals/">Scripting Internals (WASM)</a> covers the wasm3 raw-function stack convention, Emscripten <code>STANDALONE_WASM</code> quirks, WASM signature generation, and the build pipeline (<code>Phoenix.Build.WasmGen</code>, <code>Phoenix.Build.LuaGen</code>, <code>build/LuaRuntime</code>) in full technical depth.</p>
 

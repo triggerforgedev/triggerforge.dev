@@ -3176,7 +3176,7 @@
 
 
 <h1 id="integration-projects-overview">Integration Projects - Overview<a class="headerlink" href="#integration-projects-overview" title="Permanent link">&para;</a></h1>
-<p>Everything in this section sits <strong>on top of</strong> <a href="../sim/">Phoenix.Sim</a>, the actual product. None of it is required to use Phoenix.Sim, and none of it is what you'd ship if you're integrating Phoenix into an existing engine of your own. Read it as a set of reference integrations - worked examples of the patterns described in the <a href="../architecture/integration-guide/">Integration Guide</a>, not a framework you're expected to adopt wholesale.</p>
+<p>Everything in this section sits <strong>on top of</strong> <a href="../sim/">Phoenix.Sim</a>, the product. None of it is required to use Phoenix.Sim, and none of it is what you'd ship if you're integrating Phoenix into an existing engine of your own. Read it as a set of reference integrations - worked examples of the patterns described in the <a href="../architecture/integration-guide/">Integration Guide</a>, not a framework you're expected to adopt wholesale.</p>
 <h2 id="why-this-layer-exists">Why this layer exists<a class="headerlink" href="#why-this-layer-exists" title="Permanent link">&para;</a></h2>
 <p>A simulation core with no rendering, no input, and no editor is correct but not directly playable. Phoenix's answer is a layered set of projects, each answering a specific integration question:</p>
 <table>
@@ -3201,11 +3201,11 @@
 </tr>
 <tr>
 <td><a href="rts-demo/">The RTS demo</a></td>
-<td>Does all of this actually work together, in a real playable game?</td>
+<td>Does all of this work together in a playable game?</td>
 </tr>
 <tr>
 <td><a href="unity/">Unity Integration</a></td>
-<td>What does embedding Phoenix in a <em>foreign</em> engine actually look like, end to end?</td>
+<td>What does embedding Phoenix in a <em>foreign</em> engine look like, end to end?</td>
 </tr>
 <tr>
 <td><a href="../proposals/unreal/">Unreal Integration</a></td>
@@ -3214,9 +3214,9 @@
 </tbody>
 </table>
 <h2 id="the-host-line">The host line<a class="headerlink" href="#the-host-line" title="Permanent link">&para;</a></h2>
-<p>There's a real architectural boundary here, not just a naming convention: <a href="../sim/">Phoenix.Sim</a> and its modules know nothing about any host. The <a href="phoenix-engine/">Phoenix Engine</a> is one host - Phoenix's own reference host and fast iteration loop, locked to SDL3 + SDL_GPU + Dear ImGui + EnTT - and it consumes Phoenix exactly the way any other host would. It's deliberately <em>not</em> something a third party embedding Phoenix into their own engine would take as-is; they'd write their own equivalent against their own renderer. <a href="unity/">Unity Integration</a> is what that looks like when the engine on the other side isn't Phoenix's. Each module's per-host glue (<code>Phoenix.ECS.Engine</code>, <code>Phoenix.ECS.Unity</code>, <code>Phoenix.ECS.Unreal</code>, ...) sits beside the module, one folder per host.</p>
-<p><code>demos/RTS</code> sits at the top: one game with a host on each of the Phoenix Engine (<code>PhoenixEngine/</code>), Unity (<code>Unity/</code>) and Unreal (<code>Unreal/</code>), the proof that the whole stack (simulation, thread bridge, rendering, UI, editor, scripting) works together in a playable game.</p>
-<p>See the <a href="../architecture/integration-guide/">Integration Guide</a> for the practical "what do I actually link and implement" walkthrough.</p>
+<p>There's an architectural boundary here, not just a naming convention: <a href="../sim/">Phoenix.Sim</a> and its modules know nothing about any host. The <a href="phoenix-engine/">Phoenix Engine</a> is one host - Phoenix's own reference host and fast iteration loop, locked to SDL3 + SDL_GPU + Dear ImGui + EnTT - and it consumes Phoenix exactly the way any other host would. It's deliberately <em>not</em> something a third party embedding Phoenix into their own engine would take as-is; they'd write their own equivalent against their own renderer. <a href="unity/">Unity Integration</a> is what that looks like when the engine on the other side isn't Phoenix's. Each module's per-host glue (<code>Phoenix.ECS.Engine</code>, <code>Phoenix.ECS.Unity</code>, <code>Phoenix.ECS.Unreal</code>, ...) sits beside the module, one folder per host.</p>
+<p><code>demos/RTS</code> sits at the top: one game with a host on each of the Phoenix Engine (<code>PhoenixEngine/</code>), Unity (<code>Unity/</code>) and Unreal (<code>Unreal/</code>), which runs the whole stack (simulation, thread bridge, rendering, UI, editor, scripting) together in a playable game.</p>
+<p>See the <a href="../architecture/integration-guide/">Integration Guide</a> for the practical "what do I link and implement" walkthrough.</p>
 
 
 

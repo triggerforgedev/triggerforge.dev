@@ -3441,13 +3441,13 @@ of these conflict with how world initialization works today.</p>
 <p><strong>The initial state must be a pure function of the request.</strong> World type, config, map data,
 seed, and the request tick — never the tick loading happens to finish on, the thread it ran on,
 or anything about the machine.</p>
-<p><strong>The seed derives from the request, not from initialization.</strong> <code>InitializeWorld</code> used to seed a
-world's generator from the tick it initialized on, which an off-thread load reaches at a
-different moment on every machine. It now seeds from <code>WorldBufferBlock::CreationTick</code>, stamped
-when the world is created. <em>(Landed.)</em></p>
-<p><strong>Ids have to be assigned deterministically.</strong> A generated id comes from a counter, and that
-counter used to be a C++ member of <code>WorldManager</code>, outside any buffer. It now lives in
-<code>SessionBufferBlock::WorldIdGen</code>, so it is simulation state: hashed, recorded and restored.
+<p><strong>The seed derives from the request, not from initialization.</strong> <code>InitializeWorld</code> seeds a
+world's generator from <code>WorldBufferBlock::CreationTick</code>, stamped when the world is created, not
+from the tick it initializes on, which an off-thread load reaches at a different moment on every
+machine. <em>(Landed.)</em></p>
+<p><strong>Ids have to be assigned deterministically.</strong> A generated id comes from a counter. The
+counter lives in <code>SessionBufferBlock::WorldIdGen</code>, not in a C++ member of <code>WorldManager</code>, so it is
+simulation state: hashed, recorded and restored.
 <em>(Landed.)</em></p>
 <p><strong>Initialization has to be isolated.</strong> Today <code>InitializeWorld</code> runs every feature's
 <code>OnWorldInitialize</code> on the calling thread, and nothing stops a feature from reading or writing

@@ -3729,8 +3729,8 @@ and from its buffs' <code>responses</code> (<code>FeatureBuffs::ForEachGrantedRe
 <code>GetPrioritizedResponseHandlers</code>. Damage lands at the end of the tick from the deferred list, one
 hit at a time.</p>
 <p><strong>Validators run.</strong> Responses, buffs, effects, staged abilities, unlocks and weapons all call
-<code>Validators::Check</code>. Tower of the Dead's boss design says nothing runs them ("What is not here
-yet"). That is out of date.</p>
+<code>Validators::Check</code>. Tower of the Dead's boss design lists them under "What is not here
+yet"; they are built.</p>
 <p><strong>FR-84 (#258), an open issue,</strong> proposes <code>on_max_change</code> on a unit's <code>vitals</code> entry, over the
 <code>Vital</code> object's own. It isn't built: on <code>main</code>, <code>VitalStatsPair</code> has only <code>vital</code> and <code>stats</code>, and
 <code>OnStatChanged</code> reads <code>OnMaxChange()</code> from the <code>Vital</code> object. <code>thresholds</code> would be the entry's
@@ -4076,7 +4076,7 @@ and <code>UnitHealed</code> today, with no core change. But that listener runs o
 the world, hundreds a tick in a crowd, to find the few that belong to the boss. It also misses
 regeneration and maximum changes, which raise nothing. A threshold costs a bit test per hit and a
 script call per crossing.</p>
-<p><strong>The general case is real.</strong> Boss phases, "berserk below 30%" passives, an AI that retreats at
+<p><strong>The general case is common.</strong> Boss phases, "berserk below 30%" passives, an AI that retreats at
 low health, a shield that breaks open at 0: Warcraft III, StarCraft II and Dota-likes all have
 them, and today each one polls. Data-driven, it needs no script at all.</p>
 <p><strong>The real cost is the funnel, not the threshold.</strong> Five Phoenix write sites change, and game code

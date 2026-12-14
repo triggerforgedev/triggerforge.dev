@@ -2083,10 +2083,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-physicssystem-actually-does" class="md-nav__link">
+  <a href="#what-physicssystem-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What PhysicsSystem actually does
+        What PhysicsSystem does
       
     </span>
   </a>
@@ -3533,10 +3533,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-physicssystem-actually-does" class="md-nav__link">
+  <a href="#what-physicssystem-does" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What PhysicsSystem actually does
+        What PhysicsSystem does
       
     </span>
   </a>
@@ -3764,8 +3764,8 @@ Reference: <a href="../../sim/foundation/">Foundation Libraries</a>. Code: <code
 </table>
 <p>45 tests / 15,505 assertions, 10+ consecutive clean runs as of <code>af0069b</code>.</p>
 <h2 id="5-fibers-deferred-with-reasoning">#5 fibers — deferred, with reasoning<a class="headerlink" href="#5-fibers-deferred-with-reasoning" title="Permanent link">&para;</a></h2>
-<p>The initial roadmap entry justified fibers with "PhysicsSystem's iterative solver and Phoenix.Lua.Sim reentrancy." A close read of <code>modules/Phoenix.Physics/Phoenix.Physics.Sim/PhysicsSystem.cpp</code> and <code>modules/Phoenix.ECS/Phoenix.ECS.Sim/JobScheduler.cpp</code> shows that the PhysicsSystem half of that justification is <strong>wrong</strong> — fibers wouldn't change anything there.</p>
-<h3 id="what-physicssystem-actually-does">What PhysicsSystem actually does<a class="headerlink" href="#what-physicssystem-actually-does" title="Permanent link">&para;</a></h3>
+<p>The initial roadmap entry justified fibers with "PhysicsSystem's iterative solver and Phoenix.Lua.Sim reentrancy." <code>modules/Phoenix.Physics/Phoenix.Physics.Sim/PhysicsSystem.cpp</code> and <code>modules/Phoenix.ECS/Phoenix.ECS.Sim/JobScheduler.cpp</code> show that the PhysicsSystem half of that justification does not hold: fibers would change nothing there.</p>
+<h3 id="what-physicssystem-does">What PhysicsSystem does<a class="headerlink" href="#what-physicssystem-does" title="Permanent link">&para;</a></h3>
 <p><code>PhysicsSystem</code> holds three bespoke <code>JobScheduler</code> instances (<code>IntegrateVelocitiesScheduler</code>, <code>CalculateContactPairsScheduler</code>, <code>IntegrateScheduler</code>). Each registers exactly one job and never uses the multi-job DAG features. They exist because:</p>
 <ul>
 <li><code>IJob&lt;TComponents...&gt;</code> gives free per-archetype batching and the per-entity <code>Execute(world, e, cb, comp...)</code> signature.</li>

@@ -3461,7 +3461,7 @@ short-vs-full name to remember for any compiled unit, ever.</p>
 literally be the string <code>Phoenix.Sim</code>, the other module's name) or stutter (<code>Phoenix.Sim</code> suffixed
 → <code>Phoenix.Sim.Sim</code>). Their leaf folders are <code>modules/Phoenix/Phoenix/</code> and
 <code>modules/Phoenix.Sim/Phoenix.Sim/</code> respectively — an accepted, harmless stutter given each one's
-target name genuinely is the whole leaf-folder-equals-target-name rule applied consistently, not a
+target name is the whole leaf-folder-equals-target-name rule applied consistently, not a
 special case.)</p>
 <h2 id="folder-layout">Folder layout<a class="headerlink" href="#folder-layout" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>modules/&lt;ModuleName&gt;/
@@ -3635,21 +3635,20 @@ Each module's own <code>target_include_directories</code> gained a per-module ro
 global <code>src</code>/<code>modules</code> roots — CMake's ordinary <code>target_link_libraries</code> PUBLIC propagation is what
 makes another module's short-form <code>#include</code> resolve for any consumer, no extra wiring beyond each
 module's own root declaration.</p>
-<p>Real bugs surfaced (and got fixed) along the way, all incidental to the move itself:
-- The stricter per-module include roots (replacing one blanket shared <code>modules/</code> root) exposed a
-  genuinely undeclared dependency — <code>Phoenix.Nav.Sim</code> <code>#include</code>d a <code>Phoenix.Debug.Sim</code> header
+<p>Bugs surfaced and fixed during the move, all incidental to it:
+- The stricter per-module include roots (replacing one blanket shared <code>modules/</code> root) exposed an
+  undeclared dependency — <code>Phoenix.Nav.Sim</code> <code>#include</code>d a <code>Phoenix.Debug.Sim</code> header
   without linking it, silently working before only because the old blanket root made every
   module's headers reachable from every other module regardless of any real <code>target_link_libraries</code>
-  edge. Fixed by adding the real link. Worth treating this class of stricter-include-root work as a
-  cheap way to audit for more undeclared dependencies like this, not just a rename mechanism.
+  edge. Fixed by adding the real link. Stricter include roots are a cheap way to find more undeclared dependencies.
 - Two pre-existing, unrelated bugs surfaced purely because this was the first time these code paths
   got exercised: <code>Phoenix.Sim.LDS</code>'s <code>JsonDataSource</code> class and <code>LDSRecord::GetItemKey</code> nested
   struct were missing <code>PHOENIX_LDS_API</code>, breaking <code>windows-shared</code> the first time <code>tests/unit</code> was
   actually built under it (fixed). A second <code>windows-shared</code> gap — <code>doctest</code> failing to run test
   executables (<code>Phoenix.Tests.exe</code>, the engine's tests, and eventually every other test
-  binary) post-build — was initially found and left alone as genuinely unrelated (none of the
+  binary) post-build — was first left alone as unrelated (none of the
   failing test binaries linked anything that moved), then fixed properly in a later pass: it was
-  exactly the suspected missing runtime-DLL-copy step for test binaries specifically
+  the missing runtime-DLL-copy step for test binaries specifically
   (<code>RTSDemo</code>/the <code>Phoenix.Build.*</code> tools already had one, test executables never got one).
   <code>phx_copy_runtime_dlls(TARGET)</code> (<code>build/PhoenixRuntimeDlls.cmake</code>) factors that copy step out of
   <code>phx_add_game</code> into a reusable function, called from each of the 5 test <code>CMakeLists.txt</code> files

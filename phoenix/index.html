@@ -502,10 +502,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#whats-actually-in-the-box" class="md-nav__link">
+  <a href="#whats-in-the-box" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What's actually in the box
+        What's in the box
       
     </span>
   </a>
@@ -3243,10 +3243,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#whats-actually-in-the-box" class="md-nav__link">
+  <a href="#whats-in-the-box" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What's actually in the box
+        What's in the box
       
     </span>
   </a>
@@ -3313,7 +3313,7 @@
 </div>
 <hr />
 <h2 id="why-this-exists">Why this exists<a class="headerlink" href="#why-this-exists" title="Permanent link">&para;</a></h2>
-<p>Building a real-time strategy or MOBA game means solving the same set of hard, load-bearing problems before a single unit ever moves on screen:</p>
+<p>Building a real-time strategy or MOBA game means solving the same set of hard problems before a single unit ever moves on screen:</p>
 <ul>
 <li><strong>Determinism</strong>: if you want lockstep multiplayer, replays, or reliable rollback, every system in the sim has to produce bit-identical results on every machine, every time. That's a constraint that has to be designed in from day one; it can't be bolted on later. Phoenix's simulation state is fixed-point end to end for exactly this reason, and a CI check rejects floating point in the simulation modules. The lockstep layer is built on top (<a href="sim/networking/">Networking</a>): a driver with fixed or adaptive input delay, a state hash exchanged every tick, and rejoin for a peer that left, over ENet, Steam or WebSocket transports, with a match server for play over the internet. A headless harness runs the same session on Windows, Linux (x64 and ARM64), WebAssembly and macOS ARM64 and compares the traces (<a href="architecture/constraints/">Constraints &amp; Determinism</a>). Rollback is designed for and not yet built (<a href="architecture/roadmap/#networking-lockstep">Roadmap</a>).</li>
 <li><strong>Scale</strong>: hundreds to thousands of units, each with abilities, buffs, cooldowns, physics, and pathfinding, updating every tick without stalling the frame. The RTS demo's scale and battle maps (300 to 20,000 units) and the headless harness's <code>--timings</code> measure where Phoenix stands; <a href="projects/rts-demo/#scale-maps">the RTS demo</a> lists them.</li>
@@ -3321,9 +3321,9 @@
 <li><strong>Safety at the edges</strong>: modding or gameplay scripting that can't corrupt memory, leak the host process, or introduce nondeterminism.</li>
 <li><strong>One API for sim and presentation</strong>: the renderer, UI and tools need the sim's state every frame. Phoenix keeps all of a world's state in one buffer, so a synced copy is a full world, and the game reads it with the same feature APIs the sim uses, at the same cost, with no parallel view model to maintain (<a href="architecture/sessions-worlds-features/#one-api-for-the-sim-and-the-game">Sessions, Worlds &amp; Features</a>).</li>
 </ul>
-<p>Phoenix's answer to each of these is a working subsystem, not a paper design. The rest of this site is the evidence, and each page says what is built and what is not.</p>
+<p>Phoenix answers each of these with a subsystem. Each page of this site says what is built and what is not.</p>
 <hr />
-<h2 id="whats-actually-in-the-box">What's actually in the box<a class="headerlink" href="#whats-actually-in-the-box" title="Permanent link">&para;</a></h2>
+<h2 id="whats-in-the-box">What's in the box<a class="headerlink" href="#whats-in-the-box" title="Permanent link">&para;</a></h2>
 <div class="grid cards">
 <ul>
 <li>
@@ -3416,7 +3416,7 @@
 <td><a href="architecture/constraints/">Constraints &amp; Determinism</a></td>
 </tr>
 <tr>
-<td>Know how to actually embed Phoenix.Sim in my own engine</td>
+<td>Know how to embed Phoenix.Sim in my own engine</td>
 <td><a href="architecture/integration-guide/">Integration Guide</a></td>
 </tr>
 <tr>
@@ -3436,7 +3436,7 @@
 <td><a href="sim/networking/">Networking</a></td>
 </tr>
 <tr>
-<td>See a real game built on the stack</td>
+<td>See a game built on the stack</td>
 <td><a href="projects/rts-demo/">The RTS demo</a></td>
 </tr>
 <tr>

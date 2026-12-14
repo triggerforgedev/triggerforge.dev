@@ -3769,10 +3769,10 @@
 <a href="../rts-demo/">RTSDemo</a> runs, on its own thread, with Unity acting purely as a renderer,
 input source, and asset host. This page describes how that integration is put together — what gets
 built, what gets generated, what is hand-written, and the constraints that shaped each decision.</p>
-<p>It is the second real integration in the repository, and the more interesting one: where
+<p>It is the second integration in the repository: where
 the <a href="../phoenix-engine/">Phoenix Engine</a> is Phoenix's own host, built directly on SDL3, Unity is a
 foreign engine with its own object model, threading rules, and build pipeline. Most of what follows
-exists because one of those refused to bend.</p>
+exists because of those differences.</p>
 <p>The architectural direction this follows — engine targets as peers rather than
 Unity-plus-hypotheticals — is described in
 <a href="../../proposals/multi-target-modules/">Multi-Target Module Architecture</a>. This page is the "what
@@ -4549,7 +4549,7 @@ if they are lost. Every package build stages it, including a Windows build
 with no xcframework, so a Windows export carries it. Nothing edits a manifest after the export:
 Unity does not support that. Phoenix collects no data and does no tracking; the game declares what
 it collects in its own manifest.</p>
-<p>What the plugin's code calls, audited from the sources of everything linked into a slice (Phoenix's
+<p>What the plugin's code calls, from the sources of everything linked into a slice (Phoenix's
 modules, <code>src/Phoenix.FFI.Bridges</code>, wasm3, zlib, ENet and libsodium): nothing, so the manifest
 declares no API.</p>
 <ul>

@@ -3469,7 +3469,7 @@
 <h1 id="write-tracking">Write Tracking<a class="headerlink" href="#write-tracking" title="Permanent link">&para;</a></h1>
 <p>The sim thread hands the game thread a snapshot of a world buffer every step. Copying the
 whole buffer costs milliseconds and scales with capacity rather than usage, so instead only
-the bytes that changed are copied. This page records what that actually costs, measured, per
+the bytes that changed are copied. This page records what that costs, measured, per
 target - so the numbers can be checked rather than trusted.</p>
 <p>For <em>why</em> the design looks like this, see <a href="../../projects/world-view-sync/">World View Sync</a>.</p>
 <hr />
@@ -3784,8 +3784,7 @@ smaller measurement above: same chunk size, 16x more chunks. The likely cause is
 fragmentation, since every chunk <code>mprotect</code> splits the VMA and later unprotects walk a longer
 list - making per-fault cost grow with the size of the dirty set. Linux x86 shows no such
 growth (4.08 → 4.15 µs), so it is platform-specific. This is a hypothesis, testable by sweeping
-region size at fixed chunk count, but it means the earlier per-fault figures were measured at a
-flatteringly small scale.</p>
+region size at fixed chunk count, but it means the per-fault figures from the smaller measurement apply at that scale only.</p>
 <h3 id="verdict">Verdict<a class="headerlink" href="#verdict" title="Permanent link">&para;</a></h3>
 <p>Against a ~5 ms full copy of the same buffer, fault handling alone costs 4–8.5 ms on Linux and
 7–16 ms on Android - before the copy amplification a coarse grid forces. A fault-based backend
@@ -3847,7 +3846,7 @@ world and a concurrent game thread - is not built. The measurement is kept here 
 a decision on record rather than an open question.</p>
 <h2 id="not-yet-measured">Not yet measured<a class="headerlink" href="#not-yet-measured" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>A real dirty-set profile.</strong> Everything above uses synthetic scatter, which is the most
+<li><strong>A dirty-set profile from a game.</strong> Everything above uses synthetic scatter, which is the most
   adversarial possible input. Capturing the actual dirty pages from a running match would
   replace the worst-case amplification table with a representative one, and is the only
   measurement here that could still change a decision.</li>

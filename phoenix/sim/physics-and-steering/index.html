@@ -1152,10 +1152,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#division-of-labor-what-actually-happens" class="md-nav__link">
+  <a href="#division-of-labor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Division of labor: what actually happens
+        Division of labor
       
     </span>
   </a>
@@ -3461,10 +3461,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#division-of-labor-what-actually-happens" class="md-nav__link">
+  <a href="#division-of-labor" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Division of labor: what actually happens
+        Division of labor
       
     </span>
   </a>
@@ -3489,7 +3489,7 @@
 
 
 <h1 id="physics-steering">Physics &amp; Steering<a class="headerlink" href="#physics-steering" title="Permanent link">&para;</a></h1>
-<p>Phoenix ships two movement systems that both operate on <code>TransformComponent</code> every tick: <strong><code>Phoenix.Physics.Sim</code></strong>, a position-based 2D rigid-body solver, and <strong><code>Phoenix.Steering.Sim</code></strong>, a goal-seeking / local-avoidance mover built for RTS-scale unit counts. They are not a strict producer/consumer pair - read <a href="#division-of-labor-what-actually-happens">Division of labor</a> below before assuming one "hands off" to the other.</p>
+<p>Phoenix ships two movement systems that both operate on <code>TransformComponent</code> every tick: <strong><code>Phoenix.Physics.Sim</code></strong>, a position-based 2D rigid-body solver, and <strong><code>Phoenix.Steering.Sim</code></strong>, a goal-seeking / local-avoidance mover built for RTS-scale unit counts. They are not a producer/consumer pair: see <a href="#division-of-labor">Division of labor</a> below.</p>
 <p>Both are deterministic fixed-point simulations (<code>Vec2</code>, <code>Distance</code>, <code>Value</code> from <code>Phoenix::FixedPoint</code>) driven off the ECS job scheduler, not <code>std::execution</code> or floating-point time deltas.</p>
 <table>
 <thead>
@@ -3661,14 +3661,14 @@
 </ul>
 <p>An entity is <code>Active</code>, and looked at by collision, when it moved this tick or was pushed in the last one, so a crowd settles and then drops out of the pass.</p>
 <hr />
-<h2 id="division-of-labor-what-actually-happens">Division of labor: what actually happens<a class="headerlink" href="#division-of-labor-what-actually-happens" title="Permanent link">&para;</a></h2>
-<p>The natural assumption is "steering computes a desired <code>LinearVelocity</code>, writes it into <code>BodyComponent</code>, and <code>PhysicsSystem</code> integrates and resolves collisions from there." <strong>That is not what the current code does.</strong> A repo-wide search turns up no write to <code>BodyComponent</code> anywhere under <code>modules/Phoenix.Steering/Phoenix.Steering.Sim/</code> outside a commented-out debug-render block. Instead:</p>
+<h2 id="division-of-labor">Division of labor<a class="headerlink" href="#division-of-labor" title="Permanent link">&para;</a></h2>
+<p>Steering does not write a desired <code>LinearVelocity</code> into <code>BodyComponent</code> for <code>PhysicsSystem</code> to integrate. Nothing under <code>modules/Phoenix.Steering/Phoenix.Steering.Sim/</code> writes to <code>BodyComponent</code> outside a commented-out debug-render block. Instead:</p>
 <ul>
 <li><code>SteeringSystem::SteeringJob::Integrate</code> writes <code>TransformComponent::Transform.Position</code> <strong>directly</strong>: <code>transformComp.Transform.Position += steerComp.Velocity * DeltaTime;</code>. Steering owns its own velocity, its own integration, and its own pairwise separation (<code>CollisionTask</code>) among entities carrying a <code>SteeringComponent</code> - all independent of <code>BodyComponent</code>.</li>
 <li><code>PhysicsSystem::IntegrateJob</code> also writes <code>TransformComponent::Transform.Position</code> <strong>directly</strong>, from <code>BodyComponent::LinearVelocity</code>, in <code>OnPostWorldUpdate</code> - which runs after <code>OnWorldUpdate</code> (where steering's jobs execute), since <code>FeatureECS</code> runs every system's <code>OnPreWorldUpdate</code>, then every system's <code>OnWorldUpdate</code>, then every system's <code>OnPostWorldUpdate</code>, in that order (<code>FeatureECS::OnPreWorldUpdate/OnWorldUpdate/OnPostWorldUpdate</code> in <code>FeatureECS.cpp</code>).</li>
 </ul>
 <p><code>FeatureUnit::SpawnUnit</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Units/FeatureUnit.cpp</code>) gives every unit <strong>both</strong> a <code>BodyComponent</code> and a <code>SteeringComponent</code>. Nothing in the RTS layer copies one into the other. In practice, for a unit walking under steering control, <code>BodyComponent::LinearVelocity</code> simply stays at <code>Vec2::Zero</code> (nothing sets it) and physics integration is a no-op for that entity's translation - but the entity still fully participates in the physics <strong>contact solver</strong>, because <code>PhysicsSystem</code> scatters every entity with a <code>BodyComponent</code> into its own sorted list regardless of who else is moving it, and resolves circle-overlap contacts using <code>BodyComponent::Radius</code>/<code>InvMass</code>.</p>
-<p>So the real division of labor is:</p>
+<p>The division of labor is:</p>
 <ul>
 <li><strong>Steering</strong> is the everyday locomotion authority for units and projectiles: goal-seeking, arrival, facing, and soft local avoidance among steerable entities - running during the <code>Update</code> phase.</li>
 <li><strong>Physics</strong> is the force/impulse layer (<code>AddForce</code>, <code>AddExplosionForceToEntitiesInRange</code>) and a second, independent hard-collision pass (circle-vs-circle PGS solver, circle-vs-<code>CollisionLine</code> separation) over every <code>BodyComponent</code>-bearing entity - running during <code>OnPostWorldUpdate</code>, i.e. <strong>after</strong> steering has already moved things that frame. For a unit, this means physics gets the last word on position within a tick, correcting overlaps steering's own <code>CollisionTask</code> didn't catch, but it does so through its own contact solver, not by consuming a velocity steering handed it.</li>

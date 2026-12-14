@@ -1241,10 +1241,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-moba-angle-precisely" class="md-nav__link">
+  <a href="#the-moba-angle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The MOBA angle, precisely
+        The MOBA angle
       
     </span>
   </a>
@@ -3527,10 +3527,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-moba-angle-precisely" class="md-nav__link">
+  <a href="#the-moba-angle" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The MOBA angle, precisely
+        The MOBA angle
       
     </span>
   </a>
@@ -3555,7 +3555,7 @@
 
 
 <h1 id="phoenixrtssim-rtsmoba-gameplay">Phoenix.RTS.Sim — RTS/MOBA Gameplay<a class="headerlink" href="#phoenixrtssim-rtsmoba-gameplay" title="Permanent link">&para;</a></h1>
-<p><code>Phoenix.RTS.Sim</code> is the flagship gameplay module — the layer a dota-like project would actually build a hero roster on top of. Everything below it (<code>Phoenix.Sim</code>, ECS, LDS, Tasks, Physics, Steering) is infrastructure; this is where units, abilities, combat, and death live as concrete, data-driven systems. It sits at the top of the module stack, linking Sim, Tasks, ECS, LDS, Expression, Physics, Steering and Actor; the RTS glue modules, the RTS demo, the harness and the code generators link it. It pulls those libraries together into unit-and-ability vocabulary: <code>Data::UnitPtr</code>, <code>FeatureOrders::StaticIssueCommand</code>, <code>FeatureEffects::AcquireEffectScope</code>, <code>FeatureVitals::ApplyDamage</code>.</p>
+<p><code>Phoenix.RTS.Sim</code> is the flagship gameplay module — the layer a dota-like project builds a hero roster on top of. Everything below it (<code>Phoenix.Sim</code>, ECS, LDS, Tasks, Physics, Steering) is infrastructure; this is where units, abilities, combat, and death live as concrete, data-driven systems. It sits at the top of the module stack, linking Sim, Tasks, ECS, LDS, Expression, Physics, Steering and Actor; the RTS glue modules, the RTS demo, the harness and the code generators link it. It pulls those libraries together into unit-and-ability vocabulary: <code>Data::UnitPtr</code>, <code>FeatureOrders::StaticIssueCommand</code>, <code>FeatureEffects::AcquireEffectScope</code>, <code>FeatureVitals::ApplyDamage</code>.</p>
 <p>Source: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>, about 175 files outside <code>Data/</code> and about 85 headers in <code>Data/</code>, across the subfolders below.</p>
 <h2 id="subfolder-map">Subfolder map<a class="headerlink" href="#subfolder-map" title="Permanent link">&para;</a></h2>
 <table>
@@ -3657,7 +3657,7 @@
 </tbody>
 </table>
 <h2 id="data-the-layer-everything-else-reads">Data — the layer everything else reads<a class="headerlink" href="#data-the-layer-everything-else-reads" title="Permanent link">&para;</a></h2>
-<p><code>Phoenix.RTS/Sim/Data/</code> is where a project actually authors content: unit stats, weapons, abilities, buffs, effects, responses, cooldowns, target filters, commands and command buttons. It's LDS all the way down — every <code>DataX</code> header is a thin <code>X</code> / <code>XPtr</code> pair (<code>XPtr : LDS::TLDSObjectPtr&lt;X&gt;</code>) whose accessors resolve lazily against a world's LDS query context. <code>Data::UnitPtr</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataUnit.h</code>) is representative: its <code>Unit</code> struct nests <code>UnitArmor</code>, <code>UnitMovement</code>, <code>UnitVision</code>, <code>UnitBuild</code>, <code>UnitCargo</code>, <code>UnitDeath</code>, <code>UnitEffects</code>, <code>UnitSupply</code>, plus arrays of <code>WeaponPtr</code>, <code>BuffPtr</code>, <code>TagPtr</code>, and <code>Command</code> — one root object touching nearly every other subfolder's data type.</p>
+<p><code>Phoenix.RTS/Sim/Data/</code> is where a project authors content: unit stats, weapons, abilities, buffs, effects, responses, cooldowns, target filters, commands and command buttons. It's LDS all the way down — every <code>DataX</code> header is a thin <code>X</code> / <code>XPtr</code> pair (<code>XPtr : LDS::TLDSObjectPtr&lt;X&gt;</code>) whose accessors resolve lazily against a world's LDS query context. <code>Data::UnitPtr</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataUnit.h</code>) is representative: its <code>Unit</code> struct nests <code>UnitArmor</code>, <code>UnitMovement</code>, <code>UnitVision</code>, <code>UnitBuild</code>, <code>UnitCargo</code>, <code>UnitDeath</code>, <code>UnitEffects</code>, <code>UnitSupply</code>, plus arrays of <code>WeaponPtr</code>, <code>BuffPtr</code>, <code>TagPtr</code>, and <code>Command</code> — one root object touching nearly every other subfolder's data type.</p>
 <p>This page doesn't re-explain LDS itself — see <a href="../data-lds/">Phoenix.LDS.Sim</a> for the catalog, inheritance-chain resolution, and typed pointer family. What's specific to RTS is the breadth of the schema: about 85 headers in <code>Data/</code> covering everything from <code>DataProjectileMovement</code> to <code>DataCommandGridSlot</code> (UI hotkey/grid placement for a unit's command card).</p>
 <h2 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h2>
 <p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Units/FeatureUnit.h</code></p>
@@ -3748,7 +3748,7 @@
 </ul>
 <h2 id="teams-targetfiltering-selection">Teams, TargetFiltering, Selection<a class="headerlink" href="#teams-targetfiltering-selection" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Teams</strong> (<code>Teams/Teams.h</code>) — <code>TeamMask</code> bit-mask helpers. <code>EnemiesOf</code> is a real bitwise complement; <code>AlliesOf</code> currently returns <code>Teams::All</code> unconditionally (<code>Teams.cpp</code>) — there's no team/alliance graph behind it yet, just per-unit team-equality checks elsewhere. A unit's team is its owning player.</li>
+<li><strong>Teams</strong> (<code>Teams/Teams.h</code>) — <code>TeamMask</code> bit-mask helpers. <code>EnemiesOf</code> is a bitwise complement; <code>AlliesOf</code> currently returns <code>Teams::All</code> unconditionally (<code>Teams.cpp</code>) — there's no team/alliance graph behind it yet, just per-unit team-equality checks elsewhere. A unit's team is its owning player.</li>
 <li><strong>TargetFiltering</strong> (<code>TargetFiltering/TargetFiltering.h</code>, <code>TargetScanner.h</code>) — <code>PassesTagFilter</code> (required/excluded tag lists) and <code>PassesTargetFilter</code> (tags, <code>state</code> flags and <code>ETargetFilterAllianceFlags</code>). <code>TargetScanner::ScanForTarget</code>/<code>ScanForAbilityTarget</code>/<code>ScanForWeaponTarget</code> drive auto-acquire for weapons and abilities.</li>
 </ul>
 <p>A scan is on the hot path - <code>UnitSystem</code> runs one for every unit that isn't under an order every 0.25 s (<code>ScanPeriod</code>), each unit in a tick slot its id picks - and is built to find nothing cheaply, which is what most scans do:</p>
@@ -3780,15 +3780,15 @@
     E-&gt;&gt;E: EffectDamageHandler::Execute/Finalize
     E-&gt;&gt;V: FeatureVitals::ApplyDamage(target, damage)
     V--&gt;&gt;V: vital.Current -= amount;&lt;br/&gt;if the health vital is at 0 → FeatureUnit::OnUnitKilled</code></pre>
-<p>Each arrow is a real call verified against source: <code>FeatureOrders::StaticIssueCommand</code> → <code>ICommandHandler::GetCommandPriority</code> → <code>FeatureOrders::ExecuteHeadOrder</code> → <code>AttackAbilityTask::ExecuteOrder</code>/<code>OnUpdate</code> (via the weapon ability states) → <code>FeatureEffects::AcquireEffectScope</code>/<code>StaticExecuteEffect</code> → <code>EffectDamageHandler::Finalize</code> → <code>FeatureVitals::ApplyDamage</code> → <code>FeatureUnit::OnUnitKilled</code>.</p>
+<p>The arrows are calls: <code>FeatureOrders::StaticIssueCommand</code> → <code>ICommandHandler::GetCommandPriority</code> → <code>FeatureOrders::ExecuteHeadOrder</code> → <code>AttackAbilityTask::ExecuteOrder</code>/<code>OnUpdate</code> (via the weapon ability states) → <code>FeatureEffects::AcquireEffectScope</code>/<code>StaticExecuteEffect</code> → <code>EffectDamageHandler::Finalize</code> → <code>FeatureVitals::ApplyDamage</code> → <code>FeatureUnit::OnUnitKilled</code>.</p>
 <h2 id="maturity">Maturity<a class="headerlink" href="#maturity" title="Permanent link">&para;</a></h2>
-<p>This reads as the most complete, most exercised gameplay module in the codebase. Outside <code>Data/</code> there are few <code>TODO</code>s, and the overwhelming majority are design-refinement notes ("should this be event-driven instead of polled?", "spawn an fx actor here", "validate the effect") rather than stubs blocking a real feature. That impression holds up under a closer look — but one concrete gap is worth naming precisely, since it lands directly on MOBA-relevant ground:</p>
+<p>Outside <code>Data/</code> there are few <code>TODO</code>s, and most are design-refinement notes ("should this be event-driven instead of polled?", "spawn an fx actor here", "validate the effect") rather than stubs blocking a feature. One gap bears on MOBA use:</p>
 <ul>
-<li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code> — it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema and never evaluated. <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than a real alliance graph.</li>
+<li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code> — it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema and never evaluated. <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than an alliance graph.</li>
 </ul>
-<h2 id="the-moba-angle-precisely">The MOBA angle, precisely<a class="headerlink" href="#the-moba-angle-precisely" title="Permanent link">&para;</a></h2>
-<p>The underlying primitives genuinely map onto hero-kit design: <code>Abilities</code> gives you named, targeted (<code>EAbilityTargetType::Entity/Location/EntityOrLocation</code>, <code>SmartCast</code>) capabilities per unit; <code>Effects</code>/<code>EffectSetHandler</code> gives you composable spell payloads (a single cast triggering damage + a debuff + a projectile); <code>Data::Buff</code> + <code>IResponseHandler</code>/<code>PeriodicEffectSystem</code> gives you the DoT/HoT/aura primitives a status-effect system needs; <code>TargetFiltering</code> gives you ally/enemy/self/tag-scoped targeting for spell design. None of that is RTS-specific — it's genre-flexible by construction.</p>
-<p>What's <em>not</em> here yet is a MOBA content set exercising it. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster — <code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code> — using the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage, not hero kits with multiple active spells, cooldowns, and mana costs. That's a data-authoring and cooldown-wiring gap, not an architecture gap — but it means the MOBA case is unproven at the "four-ability hero kit" scale, though the staged abilities in the determinism harness's <code>Abilities</code> world show the pieces composing. See <a href="../../projects/rts-demo/">RTSDemo Demo</a> for what's actually shipped.</p>
+<h2 id="the-moba-angle">The MOBA angle<a class="headerlink" href="#the-moba-angle" title="Permanent link">&para;</a></h2>
+<p>The underlying primitives map onto hero-kit design: <code>Abilities</code> gives you named, targeted (<code>EAbilityTargetType::Entity/Location/EntityOrLocation</code>, <code>SmartCast</code>) capabilities per unit; <code>Effects</code>/<code>EffectSetHandler</code> gives you composable spell payloads (a single cast triggering damage + a debuff + a projectile); <code>Data::Buff</code> + <code>IResponseHandler</code>/<code>PeriodicEffectSystem</code> gives you the DoT/HoT/aura primitives a status-effect system needs; <code>TargetFiltering</code> gives you ally/enemy/self/tag-scoped targeting for spell design. None of that is RTS-specific — it's genre-flexible by construction.</p>
+<p>What's <em>not</em> here yet is a MOBA content set exercising it. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster — <code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code> — using the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage, not hero kits with multiple active spells, cooldowns, and mana costs. That's a data-authoring and cooldown-wiring gap, not an architecture gap — but it means the MOBA case is unproven at the "four-ability hero kit" scale, though the staged abilities in the determinism harness's <code>Abilities</code> world show the pieces composing. See <a href="../../projects/rts-demo/">RTSDemo Demo</a> for what ships.</p>
 
 
 

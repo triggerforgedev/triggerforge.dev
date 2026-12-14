@@ -3733,7 +3733,7 @@
 <li>Block the sim, which is what already happens.</li>
 </ul>
 <p>The copy is synchronous on the sim thread (<code>SessionInstance::OnPostWorldUpdateImpl_Sim</code> to <code>WorldInstance::OnUpdate_Sim</code> to <code>WorldDoubleBuffer::OnUpdate_Sim</code> to <code>World::SyncTo</code>) and cannot be made otherwise without one of the above.</p>
-<p>What genuinely removes the cost is having no concurrent reader at all: a headless server needs no view.</p>
+<p>What removes the cost is having no concurrent reader at all: a headless server needs no view.</p>
 <hr />
 <h2 id="platform-summary">Platform Summary<a class="headerlink" href="#platform-summary" title="Permanent link">&para;</a></h2>
 <table>

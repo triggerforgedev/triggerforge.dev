@@ -3296,7 +3296,7 @@ the same CMake CLion uses, so run them rather than <code>cmake</code> directly:<
 <span class="p">&amp;</span> <span class="n">build</span><span class="p">\</span><span class="n">run_tests</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Preset</span> <span class="n">windows</span> <span class="n">-Config</span> <span class="n">Debug</span> <span class="n">-OutputOnFailure</span>
 </code></pre></div>
 <p>The full matrix builds the <code>windows-ci</code> preset: Release, unity build, no precompiled headers,
-which is where two files' file-scope names collide and where an include a PCH used to supply goes
+which is where two files' file-scope names collide and where an include a PCH supplies elsewhere goes
 missing. <code>&amp; build\build_cli.ps1 -Preset windows-ci</code> reproduces it; build it when a change adds
 files or file-scope names.</p>
 <h2 id="linux">Linux<a class="headerlink" href="#linux" title="Permanent link">&para;</a></h2>

@@ -3431,7 +3431,7 @@ wrong pointer. wasm3 dereferences both in its hot path:</p>
 </code></pre></div>
 <p>A buffer received from another machine, or restored into a runtime that has since been
 recreated, arrives carrying somebody else's addresses. Executing against them either traps on
-every call or fails to trap one that should have - a real stack overflow rather than a wrong
+every call or fails to trap one that should have - a stack overflow rather than a wrong
 checksum.</p>
 <hr />
 <h2 id="the-patch">The patch<a class="headerlink" href="#the-patch" title="Permanent link">&para;</a></h2>
@@ -3480,7 +3480,7 @@ reads the header for its bounds check:</p>
 the load should hit L1 every time.</p>
 <p>It does, and it is still not free - a dependent load the compiler cannot fold away, on the
 hottest instruction in an interpreter, costs something even when it hits.</p>
-<p>Measured, and the expectation was wrong. It costs about 3%.</p>
+<p>Measured, it costs about 3%.</p>
 <p><code>tests/Phoenix.Wasm.Bench</code> drives lua.wasm through a Lua array workload - in a wasm build every
 Lua value read is a load through <code>m3MemData</code> - and links <code>m3</code> alone, so the same source builds
 against either tree. Release, 50 calls per run, 20 runs, comparing the minimum of each run set:</p>
@@ -3513,12 +3513,11 @@ session, and interference only ever adds time, so the fastest run is the one car
 Run length matters for the same reason - at a second per run the frequency drift alone swamped
 the effect entirely. And the two builds have to be compared inside one session, alternating
 preserved binaries, because rebuilding between measurements lets the machine drift between them.
-Measured without those precautions, the effect disappears into noise, which is exactly what an
-earlier and less careful version of this benchmark concluded.</p>
+Measured without those precautions, the effect disappears into noise.</p>
 <p>Whether 3% matters depends on how much script work a tick does. This workload is close to a
 worst case: a tight Lua loop over a large table, which is almost pure linear memory traffic
 through the patched macro. A tick that calls a handful of script functions pays a far smaller
-share. It is a real cost, though, and it is the price of the property the patch buys - no host
+share. It is a cost, and it is the price of the property the patch buys - no host
 pointers in simulation state, and no per-block exceptions on the copy path.</p>
 <h3 id="maintenance">Maintenance<a class="headerlink" href="#maintenance" title="Permanent link">&para;</a></h3>
 <p>The dependency is pinned to a URL revision, so the patch is stable until someone bumps it. Each

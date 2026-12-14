@@ -3377,10 +3377,10 @@
 
 
 <h1 id="integration-guide">Integration Guide<a class="headerlink" href="#integration-guide" title="Permanent link">&para;</a></h1>
-<p>This page is for the third-party technical lead asking "what does it actually take to put Phoenix.Sim inside my engine?" It walks the dependency footprint from the smallest possible integration (a headless unit test linking only <code>Phoenix.Sim</code> and a couple of feature libraries) up to the wiring of Phoenix's own reference host, the <a href="../../projects/phoenix-engine/">Phoenix Engine</a> (<code>PhoenixMain</code> → <code>IAppModule</code> → <code>Application</code>), so you can pick the altitude that matches what you're actually building.</p>
-<p>Everything below is read directly from the build files and entry points named in each section - paths are given so you can verify independently.</p>
+<p>This page is for the third-party technical lead asking "what does it take to put Phoenix.Sim inside my engine?" It walks the dependency footprint from the smallest possible integration (a headless unit test linking only <code>Phoenix.Sim</code> and a couple of feature libraries) up to the wiring of Phoenix's own reference host, the <a href="../../projects/phoenix-engine/">Phoenix Engine</a> (<code>PhoenixMain</code> → <code>IAppModule</code> → <code>Application</code>), so you can pick the altitude that matches what you're building.</p>
+<p>Each section names the build files and entry points it describes.</p>
 <h2 id="the-minimal-footprint-what-phoenixsimtests-links">The minimal footprint: what <code>Phoenix.Sim.Tests</code> links<a class="headerlink" href="#the-minimal-footprint-what-phoenixsimtests-links" title="Permanent link">&para;</a></h2>
-<p>The clearest evidence for "how little do I actually need" is <code>modules/Phoenix.Sim/Phoenix.Sim.Tests/CMakeLists.txt</code>, which builds <code>Phoenix.Sim.Tests</code>, a headless doctest binary with <strong>no rendering, no platform layer, no app framework</strong>:</p>
+<p>The smallest footprint is the one <code>modules/Phoenix.Sim/Phoenix.Sim.Tests/CMakeLists.txt</code>, which builds <code>Phoenix.Sim.Tests</code>, a headless doctest binary with <strong>no rendering, no platform layer, no app framework</strong>:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">Phoenix.Sim.Tests</span>
 <span class="w">    </span><span class="s">PRIVATE</span>
 <span class="w">        </span><span class="s">Phoenix.Sim</span>
@@ -3431,9 +3431,9 @@
     G --&gt; H["Resolve Application"]
     H --&gt; I["Call Application::Run()"]
     I --&gt; J["Clear globals, release locator"]</code></pre>
-<p><code>PhoenixMain</code> names no module and no backend: the engine's own services and the game's arrive the same way, through the <code>Register()</code> of whichever <code>IAppModule</code>s the executable links. That's what makes the module list the actual extension surface, not <code>PhoenixMain</code> itself.</p>
+<p><code>PhoenixMain</code> names no module and no backend: the engine's own services and the game's arrive the same way, through the <code>Register()</code> of whichever <code>IAppModule</code>s the executable links. That's what makes the module list the extension surface, not <code>PhoenixMain</code> itself.</p>
 <h2 id="what-phx_add_game-generates">What <code>phx_add_game()</code> generates<a class="headerlink" href="#what-phx_add_game-generates" title="Permanent link">&para;</a></h2>
-<p><code>engine/build/PhoenixGame.cmake</code>'s <code>phx_add_game(TARGET)</code> function is how every game on the Phoenix Engine (<code>RTSDemo</code>, and any future one) turns into an executable. What it actually does, read from source:</p>
+<p><code>engine/build/PhoenixGame.cmake</code>'s <code>phx_add_game(TARGET)</code> function is how every game on the Phoenix Engine (<code>RTSDemo</code>, and any future one) turns into an executable. What it does:</p>
 <ul>
 <li>Generates a trivial <code>main.cpp</code> on the fly (<code>file(CONFIGURE OUTPUT ...)</code>) containing exactly:
   <div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Phoenix.Engine/Launch/PhoenixMain.h"</span>
@@ -3607,9 +3607,9 @@
 </tr>
 </tbody>
 </table>
-<p>The practical takeaway: <strong>a headless build of <code>Phoenix.Sim</code> and every module's <code>.Sim</code> library needs none of these options turned on</strong> - <code>find_package(SDL3 ...)</code> etc. are only invoked when <code>PHX_BUILD_ENGINE</code> is set. Set <code>PHX_BUILD_TESTAPP=OFF</code> (it defaults on) alongside the others staying off, and you get a pure simulation build with no platform or rendering dependency - the configuration closest to what an integration into someone else's engine actually wants.</p>
+<p>The practical takeaway: <strong>a headless build of <code>Phoenix.Sim</code> and every module's <code>.Sim</code> library needs none of these options turned on</strong> - <code>find_package(SDL3 ...)</code> etc. are only invoked when <code>PHX_BUILD_ENGINE</code> is set. Set <code>PHX_BUILD_TESTAPP=OFF</code> (it defaults on) alongside the others staying off, and you get a pure simulation build with no platform or rendering dependency - the configuration closest to what an integration into someone else's engine wants.</p>
 <h2 id="minimal-integration-walkthrough">Minimal integration walkthrough<a class="headerlink" href="#minimal-integration-walkthrough" title="Permanent link">&para;</a></h2>
-<p>Putting the above together, here's the decision a third-party integrator actually faces:</p>
+<p>Putting the above together, here's the decision a third-party integrator faces:</p>
 <ol>
 <li><strong>Decide how the simulation is driven.</strong> Call <code>Session::Step</code> directly from your engine's loop when a tick is due (see above), or run it on its own thread through <code>SessionDriver</code>/<code>SessionInstance</code> - whose controller decides when it steps: its own clock by default, a replay, or one you hand it, such as a lockstep driver - and read each world through its <code>WorldDoubleBuffer</code> view.</li>
 <li><strong>Link the right footprint.</strong> <code>Phoenix.Sim</code> + the <code>Phoenix.&lt;Module&gt;.Sim</code> feature libraries you need, with <code>phx_force_load</code> on the ones whose registrations you rely on. You don't link <code>Phoenix.Engine</code> - that's Phoenix's own SDL3/ImGui host.</li>
