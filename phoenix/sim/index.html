@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -4350,7 +4350,7 @@ of their own; hosts reach them through the feature APIs and the glue above.</p>
 <ul>
 <li><strong>Just the simulation core</strong>: link <code>Phoenix.Sim</code> alone (Session/World/Feature/BlockBuffer, no ECS, no gameplay).</li>
 <li><strong>A custom ECS-driven sim without RTS gameplay</strong>: add <code>Phoenix.ECS.Sim</code>, <code>Phoenix.Physics.Sim</code>, <code>Phoenix.Steering.Sim</code> as needed.</li>
-<li><strong>The full RTS/MOBA stack</strong>: link <code>Phoenix.RTS.Sim</code>, which pulls in everything it depends on transitively.</li>
+<li><strong>The full RTS stack</strong>: link <code>Phoenix.RTS.Sim</code>, which pulls in everything it depends on transitively.</li>
 </ul>
 <p>None of this requires rendering, windowing, or GPU dependencies - see the <a href="../integration/embedding/">Embedding Phoenix.Sim</a> for how a from-scratch, headless integration is wired.</p>
 

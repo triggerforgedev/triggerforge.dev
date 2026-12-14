@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -4335,7 +4335,7 @@
 <p>Each section below is labeled with its kind.</p>
 <h2 id="determinism-the-lockstep-requirement">Determinism / the lockstep requirement<a class="headerlink" href="#determinism-the-lockstep-requirement" title="Permanent link">&para;</a></h2>
 <p><strong>Category: determinism.</strong></p>
-<p>An RTS/MOBA sim has a choice for how state travels across the network: send full world snapshots every tick, or send only <em>inputs</em> and have every client simulate the same tick from the same starting state. The second - lockstep - is dramatically cheaper on bandwidth but has one non-negotiable requirement: every participating machine must compute <em>exactly</em> the same result from the same inputs, forever, or the simulations silently diverge and desync.</p>
+<p>An RTS sim has a choice for how state travels across the network: send full world snapshots every tick, or send only <em>inputs</em> and have every client simulate the same tick from the same starting state. The second - lockstep - is dramatically cheaper on bandwidth but has one non-negotiable requirement: every participating machine must compute <em>exactly</em> the same result from the same inputs, forever, or the simulations silently diverge and desync.</p>
 <p>That requirement is why <code>Phoenix</code> (the base library everything else links) exists as its own module below <code>Phoenix.Sim</code>, and why its centerpiece is fixed-point math (<code>modules/Phoenix/Phoenix/FixedPoint/</code>) instead of <code>float</code>/<code>double</code>. IEEE-754 floating point is not guaranteed bit-identical across compilers, optimization levels, or CPU architectures - the same expression can legitimately round differently on two machines. Fixed-point integer math has no such ambiguity: <code>TFixed&lt;Tb, T&gt;</code> (<code>FixedPoint.h</code>) is a <code>Tb</code>-fractional-bit value over a plain integer <code>T</code>, and integer arithmetic <em>is</em> portably deterministic.</p>
 <p>The domain aliases used throughout simulation code (<code>FixedPoint.h</code>/<code>FixedTypes.h</code>):</p>
 <table>

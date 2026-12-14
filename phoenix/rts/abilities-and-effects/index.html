@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -2575,6 +2575,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#staged-abilities" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4543,6 +4554,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#staged-abilities" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -5048,6 +5070,9 @@
 
 
 <h1 id="abilities-effects-and-buffs">Abilities, Effects and Buffs<a class="headerlink" href="#abilities-effects-and-buffs" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>An RTS has dozens of abilities, and their numbers change constantly during balancing. Writing each one in C++ is slow and keeps balance in code. Phoenix.RTS writes the mechanisms once (casting an ability, running an effect, keeping a buff) and lets data combine them into each ability, effect and buff.</p>
+<p>Designers add a spell, an aura or a passive as catalog objects built from the existing effects. A programmer writes C++ only for a new kind of effect, which every ability can then use.</p>
 <p>Phoenix.RTS splits gameplay into three layers. Each is a small C++ engine whose behavior is composed in data. The split follows the StarCraft II editor: Abilities, Effects, Behaviors.</p>
 <table>
 <thead>

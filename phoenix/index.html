@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -4175,8 +4175,8 @@
 
 
 <h1 id="phoenix">Phoenix<a class="headerlink" href="#phoenix" title="Permanent link">&para;</a></h1>
-<p><strong>A deterministic simulation core for real-time strategy and MOBA games, built for lockstep multiplayer and embedded in your engine.</strong></p>
-<p>Every studio that ships an RTS or a dota-like game ends up writing the same hard infrastructure twice: an entity system that scales to thousands of units, a data layer designers can iterate on without recompiling, physics and steering that stay in sync across every client, and a scripting sandbox that doesn't leak memory or nondeterminism into the sim. Phoenix provides that infrastructure as C++ libraries. A demo game runs on three engines (the Phoenix Engine, Unity and Unreal), and one game, Tower of the Dead, shipped test builds on it. Phoenix has no renderer: your engine draws the sim.</p>
+<p><strong>A deterministic simulation core for real-time strategy games, built for lockstep multiplayer and embedded in your engine.</strong></p>
+<p>Every studio that ships an RTS ends up writing the same hard infrastructure twice: an entity system that scales to thousands of units, a data layer designers can iterate on without recompiling, physics and steering that stay in sync across every client, and a scripting sandbox that doesn't leak memory or nondeterminism into the sim. Phoenix provides that infrastructure as C++ libraries. A demo game runs on three engines (the Phoenix Engine, Unity and Unreal), and one game, Tower of the Dead, shipped test builds on it. Phoenix has no renderer: your engine draws the sim.</p>
 <div class="hero-buttons">
 <p><a class="md-button md-button--primary" href="architecture/">Read the architecture <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a>
 <a class="md-button" href="sim/">Explore Phoenix.Sim <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg></span></a>
@@ -4184,7 +4184,7 @@
 </div>
 <hr />
 <h2 id="why-this-exists">Why this exists<a class="headerlink" href="#why-this-exists" title="Permanent link">&para;</a></h2>
-<p>Building a real-time strategy or MOBA game means solving the same set of hard problems before a single unit ever moves on screen:</p>
+<p>Building a real-time strategy game means solving the same set of hard problems before a single unit ever moves on screen:</p>
 <ul>
 <li><strong>Determinism</strong>: if you want lockstep multiplayer, replays, or reliable rollback, every system in the sim has to produce bit-identical results on every machine, every time. That's a constraint that has to be designed in from day one; it can't be bolted on later. Phoenix's simulation state is fixed-point end to end for exactly this reason, and a CI check rejects floating point in the simulation modules. The lockstep layer is built on top (<a href="sim/networking/">Networking</a>): a driver with fixed or adaptive input delay, a state hash exchanged every tick, and rejoin for a peer that left, over ENet, Steam or WebSocket transports, with a match server for play over the internet. A headless harness runs the same session on Windows, Linux (x64 and ARM64), WebAssembly and macOS ARM64 and compares the traces (<a href="architecture/constraints/">Constraints &amp; Determinism</a>). Rollback is designed for and not yet built (<a href="architecture/roadmap/#networking-lockstep">Roadmap</a>).</li>
 <li><strong>Scale</strong>: hundreds to thousands of units, each with abilities, buffs, cooldowns, physics, and pathfinding, updating every tick without stalling the frame. The RTS demo's scale and battle maps (300 to 20,000 units) and the headless harness's <code>--timings</code> measure where Phoenix stands; <a href="integration/rts-demo/#scale-maps">the RTS demo</a> lists them.</li>
@@ -4208,8 +4208,8 @@
 <p><a href="sim/data-lds/">Phoenix.LDS.Sim <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06"/></svg></span></a></p>
 </li>
 <li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.2 2.44 11.9 11.9 2.12-2.12 1.41 1.41-2.47 2.47 3.18 3.18c.39.39.39 1.02 0 1.41l-.71.71a.996.996 0 0 1-1.41 0L17 18.23l-2.44 2.47-1.41-1.41 2.12-2.12-11.9-11.9V2.44zM15.89 10l4.74-4.74V2.44H17.8l-4.74 4.74zm-4.95 5-2.83-2.87-2.21 2.21-2.12-2.12-1.41 1.41 2.47 2.47-3.18 3.19a.996.996 0 0 0 0 1.41l.71.71c.39.39 1.02.39 1.41 0L7 18.23l2.44 2.47 1.41-1.41-2.12-2.12z"/></svg></span> <strong>A full RTS/MOBA gameplay layer</strong></p>
-<p>Units, abilities, orders, a decoupled effects/response pipeline, vitals, weapons and auto-fire, cooldowns, buffs, stats and modifiers, skill and tech trees, resources, projectiles, target filtering, teams: the genre-specific systems a dota-like game is made of, already wired together. New abilities are data, built from effect building blocks.</p>
+<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m6.2 2.44 11.9 11.9 2.12-2.12 1.41 1.41-2.47 2.47 3.18 3.18c.39.39.39 1.02 0 1.41l-.71.71a.996.996 0 0 1-1.41 0L17 18.23l-2.44 2.47-1.41-1.41 2.12-2.12-11.9-11.9V2.44zM15.89 10l4.74-4.74V2.44H17.8l-4.74 4.74zm-4.95 5-2.83-2.87-2.21 2.21-2.12-2.12-1.41 1.41 2.47 2.47-3.18 3.19a.996.996 0 0 0 0 1.41l.71.71c.39.39 1.02.39 1.41 0L7 18.23l2.44 2.47 1.41-1.41-2.12-2.12z"/></svg></span> <strong>A full RTS gameplay layer</strong></p>
+<p>Units, abilities, orders, a decoupled effects/response pipeline, vitals, weapons and auto-fire, cooldowns, buffs, stats and modifiers, skill and tech trees, resources, projectiles, target filtering, teams: the systems an RTS is made of, already wired together. New abilities are data, built from effect building blocks.</p>
 <p><a href="rts/reference/">Phoenix.RTS.Sim <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06"/></svg></span></a></p>
 </li>
 <li>

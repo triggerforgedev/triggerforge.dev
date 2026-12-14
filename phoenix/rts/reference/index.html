@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -2547,6 +2547,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2691,10 +2702,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reuse-in-moba-like-games" class="md-nav__link">
+  <a href="#reuse-in-other-genres" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reuse in MOBA-like games
+        Reuse in other genres
       
     </span>
   </a>
@@ -4210,6 +4221,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4354,10 +4376,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reuse-in-moba-like-games" class="md-nav__link">
+  <a href="#reuse-in-other-genres" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reuse in MOBA-like games
+        Reuse in other genres
       
     </span>
   </a>
@@ -4382,6 +4404,9 @@
 
 
 <h1 id="rts-gameplay-reference">RTS Gameplay Reference<a class="headerlink" href="#rts-gameplay-reference" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Phoenix.RTS splits gameplay into features that each own one concern: units, orders, effects, vitals, weapons and target filtering. Game code calls several of them for a single action, such as an attack, so it needs to know what each one does and how they connect. This page is that reference.</p>
+<p>A programmer uses it when writing game code against Phoenix.RTS, or when deciding which part of it to change or replace for their game.</p>
 <p>This page is the reference for how Phoenix.RTS's systems work: units, orders, effects, vitals, weapons, target filtering and scripting. For what the module contains and how optional it is, see <a href="../">Phoenix.RTS</a>.</p>
 <p>Source: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>.</p>
 <h2 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h2>
@@ -4511,15 +4536,15 @@
 <ul>
 <li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code>: it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema, and <code>PassesTargetFilter</code> does not evaluate it. Only <code>FeatureAutoFire</code> reads it, to pick the enemy side of its own team check (<code>FeatureAutoFire.cpp</code>). <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than an alliance graph.</li>
 </ul>
-<h2 id="reuse-in-moba-like-games">Reuse in MOBA-like games<a class="headerlink" href="#reuse-in-moba-like-games" title="Permanent link">&para;</a></h2>
-<p>Phoenix.RTS was built for RTS-like games. A MOBA-like game can reuse these pieces, each of which is generic data and handlers over units:</p>
+<h2 id="reuse-in-other-genres">Reuse in other genres<a class="headerlink" href="#reuse-in-other-genres" title="Permanent link">&para;</a></h2>
+<p>Phoenix.RTS is built for RTS games. Another unit-based genre, such as a MOBA, can reuse these pieces, each of which is generic data and handlers over units:</p>
 <ul>
 <li>Staged abilities (<code>StagedAbilityHandler</code>) with per-ability cooldowns (<code>Cooldown/</code>) and vital costs, built from effect building blocks (<code>EffectSet</code>, <code>EffectDamage</code>, <code>EffectLaunchProjectile</code>, <code>EffectApplyBuff</code>).</li>
 <li>Buffs, responses and periodic effects, which cover damage and healing over time and auras.</li>
 <li><code>TargetFiltering</code> for ally, enemy, self and tag-scoped targeting.</li>
 <li>Experience, levels, skill trees (<code>FeatureUnlocks</code>, <code>FeatureResources</code>) and revival of a kept body (<code>ReviveUnit</code>).</li>
 </ul>
-<p>The pieces a MOBA needs beyond these, such as lanes, items, shops and an alliance model, are not built. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster (<code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code>) that uses the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage. The determinism harness's <code>Abilities</code> world exercises staged abilities. No shipped content is a hero kit with several active spells. See <a href="../../integration/rts-demo/">RTSDemo Demo</a> for what ships.</p>
+<p>The pieces such a game needs beyond these, such as lanes, items, shops and an alliance model, are not built. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster (<code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code>) that uses the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage. The determinism harness's <code>Abilities</code> world exercises staged abilities. No shipped content is a hero kit with several active spells. See <a href="../../integration/rts-demo/">RTSDemo Demo</a> for what ships.</p>
 
 
 

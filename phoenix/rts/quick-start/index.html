@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -2519,6 +2519,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-register-the-features-and-handlers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4182,6 +4193,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#1-register-the-features-and-handlers" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4326,6 +4348,9 @@
 
 
 <h1 id="rts-quick-start">RTS Quick Start<a class="headerlink" href="#rts-quick-start" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Phoenix.RTS is many features that work together, and a new game needs to know which ones to register and what data a fighting unit needs. This page is the shortest working path, from an empty session to two units fighting, taken from the RTS demo's own setup.</p>
+<p>A team follows it when it starts a game on Phoenix.RTS or adds combat to a prototype. Each step works on its own, so a game can stop at the step it needs and add the rest later.</p>
 <p>The shortest path from an empty session to <code>Phoenix.RTS</code> units fighting: the features and handlers to register, the unit and weapon data, how game code orders an attack, and what range means. Each step names the code it comes from. For the full module map see <a href="../reference/">RTS Gameplay</a>; for data-driven abilities and effects see <a href="../abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</p>
 <h2 id="1-register-the-features-and-handlers">1. Register the features and handlers<a class="headerlink" href="#1-register-the-features-and-handlers" title="Permanent link">&para;</a></h2>
 <p>Combat touches most of the stack. A session gets its features and handlers from the <code>ServiceContainerBuilder</code> it is created with. Every feature and handler is a session service, registered with <code>.AsInterfaces()</code>. <code>FeatureOrders</code>, <code>FeatureAbilities</code> and <code>FeatureEffects</code> find their handlers there when the session initializes; nothing else registers them.</p>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -4008,6 +4008,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#where-it-sits" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4185,13 +4196,14 @@
 
 
 <h1 id="phoenixrts-the-gameplay-layer">Phoenix.RTS: The Gameplay Layer<a class="headerlink" href="#phoenixrts-the-gameplay-layer" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
 <p>Phoenix.RTS is a gameplay layer for RTS-like games: units that players own, give orders to and
 fight with. It is a starting point. A game can use it as is, change any part of it, or leave it out.</p>
 <p>Like every Phoenix module, it is optional. It differs from the general modules (ECS, Blackboard,
 Events, Physics, Steering, Nav and the rest) in one way: it has opinions. The general modules fit
 any deterministic game. Phoenix.RTS decides what a unit is, how a command becomes an order, how
 damage, armor and death work, and how abilities, buffs and effects are described in data. Those
-decisions suit RTS, tower defense and MOBA-style games, and they are the game's to keep, change or
+decisions suit RTS and tower defense games, and they are the game's to keep, change or
 replace.</p>
 <h2 id="where-it-sits">Where it sits<a class="headerlink" href="#where-it-sits" title="Permanent link">&para;</a></h2>
 <p>The simulation library is <code>Phoenix.RTS.Sim</code>, in <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>. It links

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -4285,7 +4285,7 @@
 <p>If you're meeting Phoenix for the first time, this is the page to start with. It tells the story once - what a <code>Session</code> is, what a <code>World</code> is and why there can be more than one, what a <code>Feature</code> is and why it's the primary extension point, and what a <code>BlockBuffer</code> is and why simulation state doesn't live in ordinary heap containers.</p>
 <p>This page is deliberately not exhaustive - every type and method mentioned here has a full reference on <a href="../../sim/core/">Phoenix.Sim</a>. Follow the links for signatures, edge cases, and the parts of the source that back up each claim.</p>
 <h2 id="the-shape-of-the-problem">The shape of the problem<a class="headerlink" href="#the-shape-of-the-problem" title="Permanent link">&para;</a></h2>
-<p>Phoenix is built to run an RTS/MOBA simulation in <strong>lockstep</strong>: every client (or every node running the same match) executes the same inputs against the same starting state and produces bit-identical results, tick after tick, without exchanging full world snapshots. That constraint, that two machines never diverge, shapes almost everything described on this page and is unpacked in full on <a href="../constraints/">Constraints &amp; Determinism</a>. Keep it in mind as the throughline: a <code>Session</code> is the thing that owns a deterministic clock, a <code>World</code> is an isolated deterministic universe, a <code>Feature</code> is how you add deterministic behavior to it, and a <code>BlockBuffer</code> is how that behavior's state is laid out so it stays deterministic and cheap to synchronize.</p>
+<p>Phoenix is built to run an RTS simulation in <strong>lockstep</strong>: every client (or every node running the same match) executes the same inputs against the same starting state and produces bit-identical results, tick after tick, without exchanging full world snapshots. That constraint, that two machines never diverge, shapes almost everything described on this page and is unpacked in full on <a href="../constraints/">Constraints &amp; Determinism</a>. Keep it in mind as the throughline: a <code>Session</code> is the thing that owns a deterministic clock, a <code>World</code> is an isolated deterministic universe, a <code>Feature</code> is how you add deterministic behavior to it, and a <code>BlockBuffer</code> is how that behavior's state is laid out so it stays deterministic and cheap to synchronize.</p>
 <h2 id="session-the-thing-you-create-and-drive">Session - the thing you create and drive<a class="headerlink" href="#session-the-thing-you-create-and-drive" title="Permanent link">&para;</a></h2>
 <p>A <a href="../../sim/core/#session"><code>Session</code></a> (<code>Phoenix.Sim/Session.h</code>) is the top-level object an embedding application constructs. One <code>Session</code> owns:</p>
 <ul>

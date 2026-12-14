@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -2631,6 +2631,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#autofire-and-weapon" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4143,6 +4154,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#autofire-and-weapon" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4248,6 +4270,9 @@
 
 
 <h1 id="weapons-and-auto-fire">Weapons and Auto-Fire<a class="headerlink" href="#weapons-and-auto-fire" title="Permanent link">&para;</a></h1>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<p>Not every attack in an RTS comes from an order. Towers and turrets fire on their own, a unit can carry several weapons, and upgrades change a unit's weapons during a match. <code>FeatureWeapons</code> tracks each unit's current weapons, and <code>FeatureAutoFire</code> fires the ones that need no order.</p>
+<p>A tower defense game uses auto-fire for its towers. Tower of the Dead's towers fire this way. Any game uses <code>FeatureWeapons</code> to add, remove or swap a unit's weapons as it upgrades.</p>
 <p><strong>Key files:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Weapons/FeatureWeapons.h</code>, <code>Weapons/FeatureAutoFire.h</code>,
 <code>Data/DataAutoFire.h</code>, <code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Weapons/AutoFire.json</code></p>
 <p>A unit's <strong>weapons</strong> are its data's loadout with the changes made while the game runs applied: an

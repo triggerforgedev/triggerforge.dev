@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS and MOBA games.">
+        <meta name="description" content="A deterministic, lockstep-capable real-time simulation engine for RTS games.">
       
       
       
@@ -5037,7 +5037,7 @@ build does not link.</p>
 <p><code>PHX_DECLARE_DELEGATE</code>/<code>PHX_DECLARE_MULTICAST_DELEGATE</code> are the usual typedef-generating convenience macros.</p>
 <h2 id="fixedpoint-deterministic-math">FixedPoint - deterministic math<a class="headerlink" href="#fixedpoint-deterministic-math" title="Permanent link">&para;</a></h2>
 <p>Source: <code>modules/Phoenix/Phoenix/FixedPoint/</code>.</p>
-<p>This is why <code>Phoenix</code> exists as a separate library from everything above it: <strong>Phoenix is a lockstep simulation engine, and floating-point arithmetic is not guaranteed bit-identical across compilers, optimization levels, or CPU architectures.</strong> Combined with the project rule against <code>&lt;execution&gt;</code>/<code>std::execution::par</code> (nondeterministic scheduling - see <code>CLAUDE.md</code> and <a href="../../architecture/constraints/">Constraints &amp; Determinism</a>), fixed-point math is what lets two machines running the same simulation from the same inputs stay bit-for-bit in sync over a long session, which is the whole value proposition for an RTS/MOBA netcode model built on deterministic lockstep rather than full state sync.</p>
+<p>This is why <code>Phoenix</code> exists as a separate library from everything above it: <strong>Phoenix is a lockstep simulation engine, and floating-point arithmetic is not guaranteed bit-identical across compilers, optimization levels, or CPU architectures.</strong> Combined with the project rule against <code>&lt;execution&gt;</code>/<code>std::execution::par</code> (nondeterministic scheduling - see <code>CLAUDE.md</code> and <a href="../../architecture/constraints/">Constraints &amp; Determinism</a>), fixed-point math is what lets two machines running the same simulation from the same inputs stay bit-for-bit in sync over a long session, which is the whole value proposition for an RTS netcode model built on deterministic lockstep rather than full state sync.</p>
 <p><code>TFixed&lt;Tb, T&gt;</code> (<code>FixedPoint.h</code>) is the core type: <code>Tb</code> fractional bits, backing integer <code>T</code> (<code>int32</code> by default). The raw integer is the public <code>Value</code> member:</p>
 <div class="highlight"><pre><span></span><code><span class="k">template</span><span class="w"> </span><span class="o">&lt;</span><span class="n">uint8</span><span class="w"> </span><span class="n">Tb</span><span class="p">,</span><span class="w"> </span><span class="k">class</span><span class="w"> </span><span class="nc">T</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">int32</span><span class="o">&gt;</span>
 <span class="k">struct</span><span class="w"> </span><span class="nc">TFixed</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* ... */</span><span class="w"> </span><span class="p">};</span>
