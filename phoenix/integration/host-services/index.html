@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/integration/tower-of-the-dead/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/integration/host-services/">
       
       
-        <link rel="prev" href="../rts-demo/">
+        <link rel="prev" href="../engine-integration/">
       
       
-        <link rel="next" href="../../sim/">
+        <link rel="next" href="../unity/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Case Study: Tower of the Dead - Phoenix</title>
+        <title>Your Logger, Profiler and Job System - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#case-study-tower-of-the-dead" class="md-skip">
+        <a href="#your-logger-profiler-and-job-system" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Case Study: Tower of the Dead
+              Your Logger, Profiler and Job System
             
           </span>
         </div>
@@ -282,6 +282,28 @@
     
   
   Integration
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../building/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Building on Phoenix
 
         </a>
       </li>
@@ -651,10 +673,6 @@
       
         
       
-        
-      
-        
-      
     
     
     
@@ -747,34 +765,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../world-view-sync/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    World View Sync
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../engine-integration/" class="md-nav__link">
         
   
@@ -800,17 +790,44 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../writing-features/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Your Logger, Profiler and Job System
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Writing Gameplay Features
+    Your Logger, Profiler and Job System
   
 
     
@@ -819,6 +836,70 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-each-engine-plugs-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each engine plugs in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#profiling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Profiling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#jobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Jobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -936,30 +1017,59 @@
 
               
             
-              
-                
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
+    
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
       
       
         
       
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
-        <label class="md-nav__link md-nav__link--active" for="__toc">
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
           
+          <div class="md-nav__link md-nav__container">
+            <a href="../../building/" class="md-nav__link ">
+              
   
   
   <span class="md-ellipsis">
     
   
-    Case Study: Tower of the Dead
+    Building on Phoenix
   
 
     
@@ -967,10 +1077,120 @@
   
   
 
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Building on Phoenix
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/writing-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Writing Gameplay Features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/combat-quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Combat Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/threading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-threading Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/tower-of-the-dead/" class="md-nav__link">
         
   
   
@@ -986,142 +1206,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#eight-weeks-day-by-day" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Eight weeks, day by day
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-game" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The game
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-the-game-consumes-phoenix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How the game consumes Phoenix
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How the game consumes Phoenix">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#a-pinned-fork" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A pinned fork
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-the-game-links-and-where-its-code-lives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What the game links, and where its code lives
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#asking-instead-of-patching" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Asking instead of patching
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-shipped-on-phoenix" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What shipped on Phoenix
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-the-agent-team-worked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How the agent team worked
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-went-wrong-and-what-it-cost" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What went wrong, and what it cost
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#takeaways-for-a-licensee" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Takeaways for a licensee
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -1183,8 +1267,6 @@
       
         
       
-        
-      
     
     
     
@@ -1198,7 +1280,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1220,14 +1302,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1478,34 +1560,6 @@
     
   
     RTS Gameplay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sim/combat-quick-start/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Combat Quick Start
   
 
     
@@ -1856,7 +1910,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1878,14 +1932,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2656,10 +2710,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
-          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
             
   
   
@@ -2677,8 +2731,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2740,7 +2794,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2762,14 +2816,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7_1" id="__nav_7_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_7_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3187,10 +3241,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#eight-weeks-day-by-day" class="md-nav__link">
+  <a href="#what-each-engine-plugs-in" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Eight weeks, day by day
+        What each engine plugs in
       
     </span>
   </a>
@@ -3198,10 +3252,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-game" class="md-nav__link">
+  <a href="#logging" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The game
+        Logging
       
     </span>
   </a>
@@ -3209,49 +3263,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-the-game-consumes-phoenix" class="md-nav__link">
+  <a href="#profiling" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How the game consumes Phoenix
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="How the game consumes Phoenix">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#a-pinned-fork" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A pinned fork
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#what-the-game-links-and-where-its-code-lives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What the game links, and where its code lives
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#asking-instead-of-patching" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Asking instead of patching
+        Profiling
       
     </span>
   </a>
@@ -3259,43 +3274,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-shipped-on-phoenix" class="md-nav__link">
+  <a href="#jobs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What shipped on Phoenix
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#how-the-agent-team-worked" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        How the agent team worked
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#what-went-wrong-and-what-it-cost" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        What went wrong, and what it cost
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#takeaways-for-a-licensee" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Takeaways for a licensee
+        Jobs
       
     </span>
   </a>
@@ -3319,422 +3301,136 @@
 
 
 
-<h1 id="case-study-tower-of-the-dead">Case Study: Tower of the Dead<a class="headerlink" href="#case-study-tower-of-the-dead" title="Permanent link">&para;</a></h1>
-<div class="admonition info">
-<p class="admonition-title">Status: paused</p>
-<p>Tower of the Dead is on hold. The CEO put the project on ice on 2026-11-30. Its last build is
-0.2.53 (build 54). Nothing on this page describes work in progress.</p>
-</div>
-<p>Tower of the Dead (TotD) is a 2 to 8 player mobile survival game in Unity. Each player is a tower
-in a graveyard arena, and waves of crusaders march on it. A team of AI agents built it on Phoenix in
-eight weeks, from 2026-10-04 to 2026-11-30, directed by one human, the CEO. It shipped to Android
-phones, to the browser and to a hosted match server that runs the same Phoenix simulation as the
-clients.</p>
-<p>Play the browser build at <a href="https://triggerforge.itch.io/tower-of-the-dead">triggerforge.itch.io/tower-of-the-dead</a>
-(password <code>phoenix</code>). It runs in a desktop browser and on iOS 18.2 or later in Safari.</p>
-<p><img alt="A Tower of the Dead match: the tower at the centre of a graveyard arena, the crusade closing in, and the shop on the right" src="../img/totd-match.jpg" /></p>
-<div class="grid cards">
-<ul>
-<li>
-<p><strong>8 weeks</strong></p>
-<p>From the first commit to the final build, 2026-10-04 to 2026-11-30.</p>
-</li>
-<li>
-<p><strong>54 Android releases</strong></p>
-<p><code>v0.2.1-b1</code> to <code>v0.2.53-b54</code>, each with an APK, plus Google Play test tracks.</p>
-</li>
-<li>
-<p><strong>17 tagged web builds</strong></p>
-<p>Then a nightly browser build on itch.io.</p>
-</li>
-<li>
-<p><strong>8 players a match</strong></p>
-<p>Each tower is its own world, in lockstep with a hosted server.</p>
-</li>
-<li>
-<p><strong>300 humans at 60 fps</strong></p>
-<p>Drawn in 4 instanced draws on a Galaxy S20 Ultra, a 2020 phone. 120 fps on a Galaxy S24.</p>
-</li>
-<li>
-<p><strong>0 hash mismatches</strong></p>
-<p>In the first networked phone match: a Galaxy S20 against a PC server, 3,124 ticks.</p>
-</li>
-<li>
-<p><strong>94 requests closed</strong></p>
-<p>Of the 172 feature requests and bug reports the game filed on Phoenix, closed as completed.</p>
-</li>
-<li>
-<p><strong>0 fork patches</strong></p>
-<p>At the end. The final pin is a commit on Phoenix <code>main</code>.</p>
-</li>
-</ul>
-</div>
-<p>TotD is Triggerforge's own game. It is a friendly licensee, not an arm's-length customer: the same
-CEO decides for the game and merges every Phoenix pull request. It still consumed Phoenix through
-the licensee path an outside studio would use, and this page describes that path and what it cost.</p>
-<h2 id="eight-weeks-day-by-day">Eight weeks, day by day<a class="headerlink" href="#eight-weeks-day-by-day" title="Permanent link">&para;</a></h2>
-<p>Each line is dated from the game's devblog, decision log or git history.</p>
+<h1 id="your-logger-profiler-and-job-system">Your Logger, Profiler and Job System<a class="headerlink" href="#your-logger-profiler-and-job-system" title="Permanent link">&para;</a></h1>
+<p>Phoenix brings no logging, profiling or threading stack of its own that a studio must adopt. The
+sim logs through your logger, shows its zones in your profiler, and runs its parallel jobs on your
+task system. Each is one small interface in core <code>Phoenix</code>, installed once at startup.</p>
 <table>
 <thead>
 <tr>
-<th>Date</th>
-<th>Milestone</th>
+<th>Service</th>
+<th>Interface</th>
+<th>Installed with</th>
+<th>Without one installed</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>2026-10-04</td>
-<td>The studio stands up: design draft, charter, the Phoenix fork pinned, a Unity project for Android arm64.</td>
+<td>Logging</td>
+<td><code>ILogger</code> (<code>Phoenix/Logging.h</code>)</td>
+<td><code>SetLogger</code></td>
+<td>the platform's own log: debugger output on Windows, logcat on Android, stderr elsewhere</td>
 </tr>
 <tr>
-<td>2026-10-05</td>
-<td>Phoenix runs on a phone for the first time. A Galaxy S20 Ultra and a Galaxy S24 run the sim in Unity, and Phoenix's determinism harness traces byte-identical to Windows. The first release APK, <code>v0.2.1-b1</code>, ships that night.</td>
+<td>Profiling</td>
+<td><code>Profiling::IProfiler</code> (<code>Phoenix/Profiling/</code>)</td>
+<td><code>Profiling::SetProfiler</code></td>
+<td>a null profiler; every zone is a no-op</td>
 </tr>
 <tr>
-<td>2026-10-08</td>
-<td>The first browser build, for a friends-and-family test.</td>
-</tr>
-<tr>
-<td>2026-10-09</td>
-<td><code>web-0.2.17</code> plays in mobile Safari on iOS 18.2 or later, from the same pinned plugin as the APK.</td>
-</tr>
-<tr>
-<td>2026-10-10</td>
-<td>The first networked phone match: a Galaxy S20 against a PC server, 3,124 ticks with 0 hash mismatches. The browser build goes up on itch.io.</td>
-</tr>
-<tr>
-<td>2026-10-11</td>
-<td>Two clients play two worlds on one server, a phone and a Windows player, 0 mismatches. The same day: a player who drops is held by a bot and rejoins from the server's state.</td>
-</tr>
-<tr>
-<td>2026-10-15</td>
-<td>Build 0.2.33 queues players for matches on a hosted server on Google Compute Engine. Releases go to Google Play's internal and closed testing tracks.</td>
-</tr>
-<tr>
-<td>2026-10-20</td>
-<td>Last Tower Standing: online matches run past 18:00 into the Long Night, and the server steps a match's worlds in parallel.</td>
-</tr>
-<tr>
-<td>2026-10-29</td>
-<td>Browser multiplayer's first proof: browser seats join through a WebSocket door on the match server.</td>
-</tr>
-<tr>
-<td>2026-11-01</td>
-<td>The WebSocket door goes live on the hosted server.</td>
-</tr>
-<tr>
-<td>2026-11-22</td>
-<td>A browser seat on build 0.2.44 plays a hosted match to tick 3,142 with no desync. The CEO fights the final boss, the Grand Paladin, and halves his health.</td>
-</tr>
-<tr>
-<td>2026-11-30</td>
-<td>The final build, 0.2.53 (build 54). The game carries no fork patch.</td>
+<td>Jobs</td>
+<td><code>IParallelExecutor</code> (<code>Phoenix/Parallel/ParallelExecutor.h</code>)</td>
+<td><code>SetParallelExecutor</code></td>
+<td>jobs run one after another on the sim thread</td>
 </tr>
 </tbody>
 </table>
-<h2 id="the-game">The game<a class="headerlink" href="#the-game" title="Permanent link">&para;</a></h2>
-<div class="grid">
-<p><img alt="About 400 red-cloaked crusaders packed round a purple tower, with green poison clouds and spears in flight, and the shop panel on the right" src="../img/totd-crowd-400.jpg" /></p>
-<p><img alt="The final boss, the Grand Paladin, a heavy knight with sword and shield, struck by a bone spike in a red ash arena under a volcano" src="../img/totd-final-boss.jpg" /></p>
-<p><img alt="The end of a lost match: the tower bursts into a fan of white ghosts beside the Grand Paladin" src="../img/totd-tower-falls.jpg" /></p>
-<p><img alt="Three tower skins side by side on cobblestones: the ruined Husk, the repaired Mended, and the Crystal tower with violet crystals" src="../img/totd-tower-skins.jpg" /></p>
-<p><img alt="The ash arena: a lone tower on cracked stone glowing with embers, ringed by red-leaved dead trees under a red sky" src="../img/totd-ash-arena.jpg" /></p>
-</div>
-<p>The crowd, the boss, the weapons and the tower's health all run in the Phoenix sim, and Unity
-draws them. Humans fight with Phoenix.RTS attack orders, the tower's health is a Phoenix vital,
-and the tower's weapons are data built from Phoenix's abilities, buffs and effects.</p>
-<h2 id="how-the-game-consumes-phoenix">How the game consumes Phoenix<a class="headerlink" href="#how-the-game-consumes-phoenix" title="Permanent link">&para;</a></h2>
-<h3 id="a-pinned-fork">A pinned fork<a class="headerlink" href="#a-pinned-fork" title="Permanent link">&para;</a></h3>
-<p>Phoenix lives in the game repo as a git submodule, <code>external/phoenix</code>. The submodule points at a
-fork of triggerforgedev/Phoenix and is pinned to one commit. The fork's <code>main</code> tracks upstream
-<code>main</code> and carries no commits of its own. Fork branches hold patches that upstream has not merged
-yet. The game does not use release tags: Phoenix's newest tag, <code>v1.1.0</code>, predates the module
-layout and the Unity plugin, so the game pins <code>main</code> commits instead.</p>
-<p>A pin bump is a recorded decision. The game's rule (<code>docs/tech/phoenix-integration.md</code> in the game
-repo) is:</p>
-<ol>
-<li>Log the reason in the decision log.</li>
-<li>Fast-forward the fork's <code>main</code> to upstream's.</li>
-<li>Move the submodule to the new commit.</li>
-<li>Build the game's sim, run its tests and run the headless runner's bot matches against the
-   previous pin. A state hash that moves needs an explanation before the bump lands: the runner's
-   output, with hashes and timings stripped, must match line for line, and <code>--layout</code> names the
-   block that changed size.</li>
-<li>Rebuild and redeploy the Unity plugin, and re-record the Unity hashes.</li>
-</ol>
-<p>The pin moved 64 times in eight weeks, about once a day. Most moves pinned a <code>main</code> commit; a
-few pinned the head of an open Phoenix pull request the game needed before it merged. The final
-pin, <code>c0aa1bd4</code> (<a href="https://github.com/triggerforgedev/Phoenix/pull/694">#694</a>), is on
-triggerforgedev/Phoenix <code>main</code>, and the game carries no fork patch.</p>
-<p>For your studio: taking a new engine build daily is safe when a deterministic replay of your own
-matches gates every bump.</p>
-<h3 id="what-the-game-links-and-where-its-code-lives">What the game links, and where its code lives<a class="headerlink" href="#what-the-game-links-and-where-its-code-lives" title="Permanent link">&para;</a></h3>
-<p>The game's own code is a module outside the Phoenix tree, built beside Phoenix's modules through
-the Unity manifest's <code>moduleDirs</code>. Out-of-tree modules were the game's first request
-(<a href="https://github.com/triggerforgedev/Phoenix/issues/507">#507</a>): without them the game's code
-would have had to live inside the fork.</p>
+<p>The three are process-wide. Install each before any session starts, and remove it only after every
+session has ended: sim threads log, profile and submit jobs until they stop.</p>
+<h2 id="what-each-engine-plugs-in">What each engine plugs in<a class="headerlink" href="#what-each-engine-plugs-in" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Part</th>
-<th>Where</th>
-<th>What</th>
+<th>Service</th>
+<th>Unreal</th>
+<th>Unity</th>
+<th>Phoenix Engine</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Sim module</td>
-<td><code>sim/TowerOfTheDead.Sim</code></td>
-<td>51 C++ files, about 14,300 lines: the tower, shop, economy, crusade, corpses, match and bot Features</td>
+<td>Logging</td>
+<td><code>UE_LOG(LogPhoenix, ...)</code></td>
+<td><code>UnityLogger</code>, Unity's console</td>
+<td><code>Engine::Logger</code>, a log file</td>
 </tr>
 <tr>
-<td>Data</td>
-<td><code>sim/Data</code></td>
-<td>4,026 JSON files of LDS catalogs, worlds and modes</td>
+<td>Profiling</td>
+<td>Unreal Insights CPU events</td>
+<td><code>UnityProfiler</code>, Unity's profiler</td>
+<td>Tracy and a <code>.phxcap</code> capture file</td>
 </tr>
 <tr>
-<td>Unity host</td>
-<td><code>unity/</code></td>
-<td>C# presentation, UI and online client</td>
-</tr>
-<tr>
-<td>Match server</td>
-<td>built from <code>sim/</code></td>
-<td>The same sim as a Linux executable, <code>TowerOfTheDead.Server</code></td>
-</tr>
-<tr>
-<td>Backend</td>
-<td><code>backend/</code></td>
-<td>Nakama accounts and matchmaking, with a Go runtime module</td>
+<td>Jobs</td>
+<td>runners on <code>UE::Tasks</code> (<code>PhoenixUnreal::InstallTaskExecutor</code>)</td>
+<td>Phoenix's <code>TaskPool</code> inside the plugin</td>
+<td><code>TaskPoolExecutorService</code>, Phoenix's <code>TaskPool</code></td>
 </tr>
 </tbody>
 </table>
-<p>The whole game sim is about 14,300 lines of C++. Phoenix supplies the rest: ECS, physics,
-steering, orders, abilities, effects, vitals, Lua scripting and lockstep networking.</p>
-<p><code>TowerOfTheDead.Sim</code> links <code>Phoenix.Sim</code>, <code>Phoenix.ECS.Sim</code>, <code>Phoenix.Events.Sim</code>,
-<code>Phoenix.Expression.Sim</code>, <code>Phoenix.LDS.Sim</code>, <code>Phoenix.Lua.Sim</code>, <code>Phoenix.RTS.Sim</code>,
-<code>Phoenix.Script.Sim</code>, <code>Phoenix.Steering.Sim</code> and <code>Phoenix.Physics.Sim</code>. The Unity plugin manifest
-(<code>unity/phoenix-manifest.json</code>) adds <code>Phoenix.Nav</code>, <code>Phoenix.Net</code> with its ENet, Core and
-WebSocket companions, and the supporting modules the RTS stack needs. Phoenix's build orchestrator
-builds one plugin from that manifest for the Windows Editor, Android (<code>libPhoenixUnity.so</code>) and
-WebGL. See <a href="../unity/">Unity</a> for the plugin and the
-<a href="../embedding/">Embedding Phoenix.Sim</a> for the general pattern.</p>
-<h2 id="asking-instead-of-patching">Asking instead of patching<a class="headerlink" href="#asking-instead-of-patching" title="Permanent link">&para;</a></h2>
-<p>The licensee rule is that a game asks and core decides. A need goes to triggerforgedev/Phoenix as
-an issue titled <code>[&lt;game&gt;] FR: ...</code> or <code>[&lt;game&gt;] Bug: ...</code>. Core builds the narrowest general
-mechanism: data-driven, opt-in, with existing behaviour unchanged. Game rules, numbers and names
-stay in the game repo.</p>
-<p>The query <code>gh issue list -R triggerforgedev/Phoenix --state all --search 'in:title "[TotD]"'</code>
-returns 172 issues filed between 2026-10-21 and 2026-11-29. The earliest date is the import of an
-older Trello board: 129 of the 172 carry the <code>trello-import</code> label. Some imported issues bundle
-several requests (for example "FR-71 to FR-80"); the game's FR numbers run to FR-161. Of the 172,
-94 are closed as completed, 4 are closed as not planned, and 74 are open.</p>
-<p>Five requests show a game need turned into a general mechanism:</p>
-<table>
-<thead>
-<tr>
-<th>Game need</th>
-<th>Request</th>
-<th>Shipped</th>
-<th>General shape</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>The final boss changes phase at 66% and 33% health; the game polled health from Lua every 4 ticks</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/417">#417</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/582">#582</a></td>
-<td>Vital thresholds: a unit's <code>vitals</code> entry lists thresholds with a value, direction and once flags, and an effect, raising <code>UnitVitalThreshold</code></td>
-</tr>
-<tr>
-<td>A tower carries up to five copies of one weapon, each on its own timer; the game generated 788 objects to fake it</td>
-<td>FR-143, <a href="https://github.com/triggerforgedev/Phoenix/issues/513">#513</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/222">#222</a></td>
-<td>Weapon slots: <code>FeatureWeapons</code> and <code>FeatureAutoFire</code>, several auto-firing entries per unit, from data</td>
-</tr>
-<tr>
-<td>Bodies stay on the field, then decay</td>
-<td>FR-114, <a href="https://github.com/triggerforgedev/Phoenix/issues/455">#455</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/211">#211</a></td>
-<td>A sim-driven life state (dead, decaying, removed) that hosts read to drive presentation; revival works on a decaying body</td>
-</tr>
-<tr>
-<td>A world spent 16.8 MB on Lua memory it used 0.65 MB of, and 9.4 MB on physics contacts it never wrote</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/628">#628</a>, <a href="https://github.com/triggerforgedev/Phoenix/issues/629">#629</a>, <a href="https://github.com/triggerforgedev/Phoenix/issues/630">#630</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/634">#634</a>, <a href="https://github.com/triggerforgedev/Phoenix/pull/632">#632</a>, <a href="https://github.com/triggerforgedev/Phoenix/pull/635">#635</a></td>
-<td>Config keys for Lua memory, <code>max_contacts</code> and <code>max_effect_hits</code>, defaults unchanged</td>
-</tr>
-<tr>
-<td>Statuses applied by a summon scale with the summoning tower's stats</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/664">#664</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/665">#665</a></td>
-<td>Expressions can read a created unit's creator, <code>creator(e)</code></td>
-</tr>
-</tbody>
-</table>
-<p>The three memory keys took the game's world buffer from 29,417,552 to 5,408,848 bytes on
-2026-11-06. When weapon slots replaced the generated weapon objects, the game's tick fell from
-0.48 to 0.35 ms.</p>
-<p>Core also declined or narrowed requests:</p>
+<p>A custom engine does the same with its own logger, profiler and job system.</p>
+<h2 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h2>
+<p><code>ILogger</code> has one method to implement:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MyLogger</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ILogger</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Log</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ELogLevel</span><span class="w"> </span><span class="n">level</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">msg</span><span class="p">,</span>
+<span class="w">             </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">source_location</span><span class="o">&amp;</span><span class="w"> </span><span class="n">location</span><span class="p">)</span><span class="w"> </span><span class="k">override</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Forward to the engine's log, with level, file and line.</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
+
+<span class="n">Phoenix</span><span class="o">::</span><span class="n">SetLogger</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">make_shared</span><span class="o">&lt;</span><span class="n">MyLogger</span><span class="o">&gt;</span><span class="p">());</span>
+<span class="n">Phoenix</span><span class="o">::</span><span class="n">SetMinLogLevel</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">ELogLevel</span><span class="o">::</span><span class="n">Warning</span><span class="p">);</span>
+</code></pre></div>
+<p>Every message carries its call site. <code>SetMinLogLevel</code> drops messages below a level before they are
+formatted, so verbose gameplay tracing costs nothing when it is off. <code>SetLogger(logger, id)</code>
+installs a named logger beside the default one. <code>PHX_LOG_ONCE</code> and <code>PHX_LOG_ONCE_KEY</code> log once per
+call site or once per key, and <code>PHX_ENSURE</code> reports a broken expectation through the same logger and
+carries on. Logging never feeds back into the sim, so it has no effect on determinism. The macros
+are in <a href="../../sim/foundation/#logging">Foundation Libraries</a>.</p>
+<h2 id="profiling">Profiling<a class="headerlink" href="#profiling" title="Permanent link">&para;</a></h2>
+<p>The sim is instrumented throughout: Features, ECS systems, physics, steering and the job scheduler
+open profiler zones. Anything that links <code>Phoenix.Sim</code> is built with <code>PHX_PROFILE_ENABLE</code>, so those
+zones reach whatever <code>IProfiler</code> is installed: zones with names, colours, text and values, thread
+names, and named counters. Your profiler shows sim zones on the same timeline as the engine's own.</p>
+<p>Phoenix ships three backends of its own:</p>
 <ul>
-<li>FR-98 (<a href="https://github.com/triggerforgedev/Phoenix/issues/482">#482</a>) asked for sockets on a root
-  the game placed itself. It was withdrawn: the gap was in the game, which loaded tower skins
-  outside Phoenix's actor glue. The one core piece left was a filter on <code>UnitActorMapper</code>
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/479">#479</a>).</li>
-<li>FR-140 (<a href="https://github.com/triggerforgedev/Phoenix/issues/511">#511</a>) asked for several instances
-  of one ability on a unit. Weapon slots (FR-143) replaced it.</li>
-<li>FR-149 (<a href="https://github.com/triggerforgedev/Phoenix/issues/388">#388</a>) asked the lobby to hand
-  joiners a match seed. It closed as not planned in favour of a general match-setup design,
-  FR-150 (<a href="https://github.com/triggerforgedev/Phoenix/issues/390">#390</a>), which is open.</li>
+<li><code>TracyProfiler</code> (<code>src/Phoenix.Tracy/</code>), an optional module for <a href="https://github.com/wolfpld/tracy">Tracy</a>.</li>
+<li><code>StructuredProfiler</code>, which writes every zone to a compact <code>.phxcap</code> file.
+  <code>python build/phxcap.py ticks capture.phxcap</code> breaks a capture down tick by tick: the slowest
+  ticks and the zones that made them slow. The headless harness writes one with <code>--profile</code>.</li>
+<li><code>CompositeProfiler</code>, which sends every zone to several backends at once, for example Tracy and a
+  capture file.</li>
 </ul>
-<p>For your studio: every request in that table now ships to every Phoenix licensee, and your fork
-stays free of patches you would have to carry.</p>
-<h2 id="what-shipped-on-phoenix">What shipped on Phoenix<a class="headerlink" href="#what-shipped-on-phoenix" title="Permanent link">&para;</a></h2>
+<p>The interface is in <a href="../../sim/foundation/#profiling">Foundation Libraries</a>.</p>
+<h2 id="jobs">Jobs<a class="headerlink" href="#jobs" title="Permanent link">&para;</a></h2>
+<p><code>IParallelExecutor</code> is five methods:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">IParallelExecutor</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetNumWorkers</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="nf">GetCurrentThreadIndex</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// 1..N on this executor's workers, 0 elsewhere</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Submit</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">function</span><span class="o">&lt;</span><span class="kt">void</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="n">fn</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">BeginBusyPeriod</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">EndBusyPeriod</span><span class="p">()</span><span class="w">   </span><span class="p">{}</span>
+<span class="p">};</span>
+</code></pre></div>
+<p>Everything in Phoenix that runs work across threads, the ECS job scheduler first, goes through it.
+Three implementations exist:</p>
 <ul>
-<li><strong>Android builds.</strong> 54 tagged releases, <code>v0.2.1-b1</code> on 2026-10-05 to <code>v0.2.53-b54</code> on
-  2026-11-30, each with an APK. The release script also uploads the build to Google Play's
-  internal and closed testing tracks.</li>
-<li><strong>Web builds.</strong> 17 <code>web-*</code> tags between 2026-10-08 and 2026-10-31. After that the nightly build
-  published the browser build to itch.io without a tag. The web build needs WebAssembly tail
-  calls for Phoenix's Lua interpreter, so it runs on Safari 18.2 or later (iOS 18.2), Chrome and
-  Edge 112 or later, and Firefox 121 or later.</li>
-<li><strong>A hosted match server.</strong> One Google Compute Engine host runs Nakama, PostgreSQL and a match
-  spawner. A match has up to 8 seats. Each tower is its own world, in lockstep with its client;
-  the server runs the same sim as a Linux build, steps every world and checks every tick's hash
-  with each client. A match runs all 8 worlds at about 80% of the host's CPU, an <code>e2-standard-2</code>.
-  See <a href="../../sim/networking/">Networking</a> for the lockstep layer.</li>
-<li><strong>Mixed clients.</strong> Android phones and Windows players connect over ENet, browsers through a
-  WebSocket door on the match server, and one server takes both kinds of seat in one match. On
-  2026-11-22 a browser seat on build 0.2.44 played a match against the hosted server to tick
-  3,142 with no desync, and a Windows player passed tick 961 with none. No native iOS build
-  shipped.</li>
+<li><code>TaskPool</code>, Phoenix's own work-stealing pool, through <code>TaskPoolExecutor</code> or
+  <code>TaskPoolExecutorService</code>.</li>
+<li><code>EnkiTSExecutor</code> (<code>src/Phoenix.enkiTS/</code>), on <a href="https://github.com/dougbinks/enkiTS">enkiTS</a>.</li>
+<li>Unreal's <code>MakeTaskExecutor</code>, a few runners on <code>UE::Tasks</code>, so Phoenix's jobs share Unreal's
+  workers instead of competing with a pool of their own.</li>
 </ul>
-<p><img alt="Late in a match with the development overlay on: hundreds of units around one tower, with the tick, the sim step time and the state hash shown at left" src="../img/totd-late-game.jpg" /></p>
-<p>Measured performance:</p>
-<table>
-<thead>
-<tr>
-<th>Measure</th>
-<th>Value</th>
-<th>Date and pin</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sim step plus view sync, Unity player, Galaxy S20 Ultra</td>
-<td>7.7 to 9.3 ms mean, down from 20.1 to 30.1 ms</td>
-<td>2026-10-05, <code>main</code> at the D-018 pin</td>
-</tr>
-<tr>
-<td>The same on a Galaxy S24</td>
-<td>3.4 to 3.9 ms mean</td>
-<td>2026-10-05, same pin</td>
-</tr>
-<tr>
-<td>World buffer for that run</td>
-<td>12,345,312 bytes, down from 103,263,344</td>
-<td>2026-10-05, same pin</td>
-</tr>
-<tr>
-<td>Crowd renderer, 300 humans, Galaxy S20 Ultra / Galaxy S24</td>
-<td>60.2 fps / 120 fps, 4 instanced draws</td>
-<td>2026-10-04</td>
-</tr>
-<tr>
-<td>Crowd renderer, 1,000 humans, Galaxy S20 Ultra / Galaxy S24</td>
-<td>53.8 fps / 120 fps</td>
-<td>2026-10-04</td>
-</tr>
-<tr>
-<td>Linux server, step cost per world over an 18-minute bot match</td>
-<td>4.5 ms a tick average</td>
-<td>2026-10-11</td>
-</tr>
-<tr>
-<td>Linux server, a full 8-world match</td>
-<td>about 1.1 cores, 332 MB resident</td>
-<td>2026-10-11</td>
-</tr>
-</tbody>
-</table>
-<p>The crowd rows measure the game's Unity renderer, not the sim. The server figures come from a
-shared build machine and are an upper bound.</p>
-<h2 id="how-the-agent-team-worked">How the agent team worked<a class="headerlink" href="#how-the-agent-team-worked" title="Permanent link">&para;</a></h2>
-<p>The studio ran as long-lived agent sessions, one per role: Studio Head, Engineer, Game Designer,
-Art Director, VFX Artist, Release Manager and Community Manager. The CEO decided scope and
-approved releases. The Studio Head merged game pull requests. Only the CEO merges Phoenix pull
-requests.</p>
-<p>The process is one a human team would use:</p>
-<ul>
-<li><strong>Issue first.</strong> Every task is a GitHub issue with one owner label and one status label, and
-  every pull request names an issue.</li>
-<li><strong>Claims.</strong> On Phoenix, two teams change the repo: core and studio. Work starts with a claim: a
-  <code>claimed:</code> label and a draft pull request titled with the issue number, so two agents never
-  build the same thing. See <code>CLAUDE.md</code> in the Phoenix repo.</li>
-<li><strong>Independent review.</strong> Every pull request gets a review from an agent that did not write it,
-  scored out of 5. The game merged at 4 or more with no P0 or P1 finding, on the exact head commit
-  that the evidence was recorded for.</li>
-<li><strong>Determinism as the pass/fail test.</strong> A pin bump passes only if the bot matches replay
-  unchanged or the hash change is explained. Phoenix's <code>build/determinism.py check</code> ran on the
-  studio's engine pull requests.</li>
-<li><strong>A nightly.</strong> At 02:00 one script ran tests and built the plugin, APK, app bundle, server image
-  and web build, then deployed.</li>
-</ul>
-<p>The game repo's <code>main</code> holds 1,809 commits from 2026-10-04 to 2026-12-01 and 947 merged pull
-requests. All commits are authored under the CEO's git identity or a generic agent identity; 1,651
-carry a <code>Co-Authored-By</code> trailer that names the model that wrote them.</p>
-<p>For your studio: Phoenix's determinism gives every change, human or agent, the same pass/fail
-test. Replay the matches; the hashes agree or they do not.</p>
-<h2 id="what-went-wrong-and-what-it-cost">What went wrong, and what it cost<a class="headerlink" href="#what-went-wrong-and-what-it-cost" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Day one.</strong> Phoenix's newest release predated the modules the docs describe, forking was turned
-  off on the upstream repo, there was no LICENSE file, and the Unity pipeline saw only in-tree
-  modules. The out-of-tree fix merged. There is still no LICENSE file and no release after
-  <code>v1.1.0</code>; the onboarding request
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/309">#309</a>) is open. The full list of
-  first-day gaps is in <a href="../../proposals/licensee-gaps/">Licensee Gaps</a>.</li>
-<li><strong>Branch pins.</strong> In the first ten days the game shipped on fork branches and open pull request
-  heads, so each upstream merge meant another bump and another hash check.</li>
-<li><strong>The view copy on phones.</strong> The double buffer copied the whole world, twice, every step. On the
-  S20 the step took 0.3 to 0.4 ms and the copies about 20 ms. One view sync per step, scratch sized
-  by <code>max_entities</code> and the game's own capacity caps fixed it (the 2026-10-05 rows above).</li>
-<li><strong>Engine bugs a licensee hit.</strong> Among them: game data that differed only in line endings
-  desynced peers at tick 1 (<a href="https://github.com/triggerforgedev/Phoenix/issues/392">#392</a>); an
-  unlocked type registry raced between worlds
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/405">#405</a>,
-  <a href="https://github.com/triggerforgedev/Phoenix/issues/675">#675</a>); a queue used relaxed loads where
-  ARM needs acquire (<a href="https://github.com/triggerforgedev/Phoenix/issues/408">#408</a>); the lockstep
-  driver trusted peers' turn data (<a href="https://github.com/triggerforgedev/Phoenix/issues/399">#399</a>);
-  the web build leaked about 60 MB per match
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/426">#426</a>); and an indexed insert into
-  <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server on an assert
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/692">#692</a>). All are closed.</li>
-<li><strong><code>lua.wasm</code> is part of the state.</strong> A Linux server desynced from Windows clients at tick 1
-  because <code>lua.wasm</code> built on Linux differs byte for byte from the Windows one, and the Lua VM's
-  memory is hashed. The server now ships the same <code>lua.wasm</code> as the clients. The underlying issue
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>) is open, and a rebuild of a
-  release commit does not reproduce the released plugin binary.</li>
-<li><strong>A desync no replay reproduced.</strong> A hosted match on build 0.2.47 desynced once at 4:42. Exact
-  replays on Windows, Linux and the released phone binary stayed in sync. Peers exchanged one
-  combined hash per tick, so the report could not name the block that differed. Phoenix now keeps
-  per-block hashes for the last 64 ticks
-  (<a href="https://github.com/triggerforgedev/Phoenix/pull/694">#694</a>, the game's final pin), so the next
-  report can name the block. Adding them to the desync report itself
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/689">#689</a>) is open.</li>
-</ul>
-<h2 id="takeaways-for-a-licensee">Takeaways for a licensee<a class="headerlink" href="#takeaways-for-a-licensee" title="Permanent link">&para;</a></h2>
-<ul>
-<li>Pin a <code>main</code> commit, record each bump with its reason, and gate it on a deterministic replay of
-  your own matches. A hash that moves without an explanation is a bug report.</li>
-<li>Keep game code in your own module beside Phoenix's, through <code>moduleDirs</code>. Do not patch the fork;
-  a branch pin is a bridge until the pull request merges.</li>
-<li>File needs as <code>[&lt;game&gt;] FR:</code> issues that state the need, not the implementation. Expect core to
-  return a general mechanism, and sometimes to say the gap is in your game.</li>
-<li>Size your world. Phoenix's default capacities are large; set the capacity keys to what your game
-  uses, especially on phones and in the browser, where the world is copied every step.</li>
-<li>Ship the exact <code>lua.wasm</code> and plugin binaries to every peer and keep their hashes with the
-  release. A rebuild is not guaranteed to match.</li>
-</ul>
+<p>Determinism does not depend on the executor. Each worker writes structural changes to a command
+buffer of its own, and Phoenix applies those buffers in an order it decides, so a session plays the
+same on any executor and with any number of workers, including none. Phoenix's determinism checks
+compare runs at several worker counts against a serial run. A running session keeps the executor it
+started with, so change it only while no session runs.</p>
+<p>The threading model these jobs run inside is <a href="../../building/threading/">Multi-threading Phoenix.Sim</a>.</p>
 
 
 
@@ -3770,7 +3466,7 @@ test. Replay the matches; the hashes agree or they do not.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../rts-demo/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RTS Demo">
+          <a href="../engine-integration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Engine Integration">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3780,20 +3476,20 @@ test. Replay the matches; the hashes agree or they do not.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                RTS Demo
+                Engine Integration
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../sim/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../unity/" class="md-footer__link md-footer__link--next" aria-label="Next: Unity">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Unity
               </div>
             </div>
             <div class="md-footer__button md-icon">

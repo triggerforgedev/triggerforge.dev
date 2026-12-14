@@ -25,6 +25,26 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/building/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/combat-quick-start/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/threading/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/tower-of-the-dead/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/writing-features/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/integration/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -37,6 +57,10 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
+         <loc>https://triggerforge.dev/phoenix/integration/host-services/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
          <loc>https://triggerforge.dev/phoenix/integration/phoenix-engine/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -45,23 +69,11 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/integration/tower-of-the-dead/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://triggerforge.dev/phoenix/integration/unity/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/integration/unreal/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/integration/world-view-sync/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/integration/writing-features/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -182,10 +194,6 @@
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/sim/actor-and-utilities/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/sim/combat-quick-start/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
