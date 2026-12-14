@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/building/combat-quick-start/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/rts/quick-start/">
       
       
-        <link rel="prev" href="../writing-features/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../threading/">
+        <link rel="next" href="../reference/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Combat Quick Start - Phoenix</title>
+        <title>RTS Quick Start - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#combat-quick-start" class="md-skip">
+        <a href="#rts-quick-start" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Combat Quick Start
+              RTS Quick Start
             
           </span>
         </div>
@@ -291,13 +291,11 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../../building/" class="md-tabs__link">
           
   
   
@@ -325,7 +323,31 @@
   
     
   
-  Phoenix.Sim
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.RTS
 
         </a>
       </li>
@@ -932,8 +954,6 @@
       
   
   
-    
-  
   
   
     
@@ -951,27 +971,26 @@
       
         
       
-    
-    
-    
-      
-        
-        
-      
-      
         
       
     
     
-    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="../" class="md-nav__link ">
+            <a href="../../building/" class="md-nav__link ">
               
   
   
@@ -989,13 +1008,13 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
@@ -1015,7 +1034,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../writing-features/" class="md-nav__link">
+      <a href="../../building/writing-features/" class="md-nav__link">
         
   
   
@@ -1040,44 +1059,17 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Combat Quick Start
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../../building/memory/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Combat Quick Start
+    Memory: Blocks and the Block Buffer
   
 
     
@@ -1086,103 +1078,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#1-register-the-features-and-handlers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        1. Register the features and handlers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#2-give-units-abilities-through-commands" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        2. Give units abilities through commands
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#3-give-units-weapons" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        3. Give units weapons
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#4-order-an-attack-on-a-target" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        4. Order an attack on a target
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#5-projectiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        5. Projectiles
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#6-range" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        6. Range
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#7-example-a-crowd-attacks-one-target" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        7. Example: a crowd attacks one target
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -1195,7 +1090,35 @@
   
   
     <li class="md-nav__item">
-      <a href="../threading/" class="md-nav__link">
+      <a href="../../building/actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving the Sim from Outside: Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/threading/" class="md-nav__link">
         
   
   
@@ -1223,7 +1146,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../tower-of-the-dead/" class="md-nav__link">
+      <a href="../../building/tower-of-the-dead/" class="md-nav__link">
         
   
   
@@ -1292,14 +1215,6 @@
       
         
       
-        
-      
-        
-      
-        
-      
-        
-      
     
     
     
@@ -1324,7 +1239,7 @@
   <span class="md-ellipsis">
     
   
-    Phoenix.Sim
+    Modules
   
 
     
@@ -1346,7 +1261,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Phoenix.Sim
+    Modules
   
 
           </label>
@@ -1585,118 +1500,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../../sim/gameplay-rts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RTS Gameplay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sim/abilities-and-effects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Abilities, Effects & Buffs
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sim/stats/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Stats & Modifiers
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../sim/weapons-and-auto-fire/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Weapons & Auto-Fire
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
         
   
@@ -1869,6 +1672,409 @@
       
   
   
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.RTS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.RTS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Quick Start
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-register-the-features-and-handlers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Register the features and handlers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-give-units-abilities-through-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Give units abilities through commands
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-give-units-weapons" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Give units weapons
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-order-an-attack-on-a-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Order an attack on a target
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Order an attack on a target">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a Feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-lua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Lua
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smart-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-unit-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the unit does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-projectiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Projectiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-range" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Range
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-example-a-crowd-attacks-one-target" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Example: a crowd attacks one target
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
   
   
     
@@ -1943,7 +2149,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1965,14 +2171,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2743,10 +2949,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -2764,8 +2970,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2827,7 +3033,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2849,14 +3055,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3315,6 +3521,56 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="4. Order an attack on a target">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#from-a-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From a Feature
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#from-lua" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        From Lua
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#smart-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Smart commands
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-the-unit-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What the unit does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3367,8 +3623,8 @@
 
 
 
-<h1 id="combat-quick-start">Combat Quick Start<a class="headerlink" href="#combat-quick-start" title="Permanent link">&para;</a></h1>
-<p>What a game needs to get units fighting on <code>Phoenix.RTS.Sim</code>: the features and handlers to register, the unit and weapon data, how to order an attack, and what range means. Each step names the code it comes from. For the full module map see <a href="../../sim/gameplay-rts/">RTS Gameplay</a>; for data-driven abilities and effects see <a href="../../sim/abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</p>
+<h1 id="rts-quick-start">RTS Quick Start<a class="headerlink" href="#rts-quick-start" title="Permanent link">&para;</a></h1>
+<p>The shortest path from an empty session to <code>Phoenix.RTS</code> units fighting: the features and handlers to register, the unit and weapon data, how game code orders an attack, and what range means. Each step names the code it comes from. For the full module map see <a href="../reference/">RTS Gameplay</a>; for data-driven abilities and effects see <a href="../abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</p>
 <h2 id="1-register-the-features-and-handlers">1. Register the features and handlers<a class="headerlink" href="#1-register-the-features-and-handlers" title="Permanent link">&para;</a></h2>
 <p>Combat touches most of the stack. A session gets its features and handlers from the <code>ServiceContainerBuilder</code> it is created with. Every feature and handler is a session service, registered with <code>.AsInterfaces()</code>. <code>FeatureOrders</code>, <code>FeatureAbilities</code> and <code>FeatureEffects</code> find their handlers there when the session initializes; nothing else registers them.</p>
 <p>This is the set <code>RTSDemo::RegisterFeatures</code> (<code>demos/RTS/RTSDemo.Sim/RTSDemoFeatures.cpp</code>) registers, less its pathfinding provider and scripting:</p>
@@ -3433,7 +3689,7 @@
 <li>An effect whose type has no <code>IEffectHandler</code> does nothing. <code>FeatureEffects::ExecuteEffect</code> returns false, and a weapon whose effect fails ends its attack.</li>
 <li>An ability with no <code>IAbilityHandler</code> is never added to the unit, so commands naming it match nothing.</li>
 </ul>
-<p>Projectiles need <code>FeatureProjectiles</code> and <code>EffectLaunchProjectileHandler</code>. Damage needs <code>EffectDamageHandler</code>. <code>FeatureVitals</code> applies the damage, and <code>FeatureStats</code> supplies armor and the other stats; both are features, so register them. <code>FeatureVitals</code> reads the world's <code>damage_rules</code> config, and without it armor uses the default curve. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> are needed only for auto-fire entries and runtime weapon changes; see <a href="../../sim/weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</p>
+<p>Projectiles need <code>FeatureProjectiles</code> and <code>EffectLaunchProjectileHandler</code>. Damage needs <code>EffectDamageHandler</code>. <code>FeatureVitals</code> applies the damage, and <code>FeatureStats</code> supplies armor and the other stats; both are features, so register them. <code>FeatureVitals</code> reads the world's <code>damage_rules</code> config, and without it armor uses the default curve. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> are needed only for auto-fire entries and runtime weapon changes; see <a href="../weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</p>
 <h2 id="2-give-units-abilities-through-commands">2. Give units abilities through <code>commands</code><a class="headerlink" href="#2-give-units-abilities-through-commands" title="Permanent link">&para;</a></h2>
 <p>A unit's abilities come only from its data's <code>commands</code> list. When a unit spawns, <code>FeatureUnit::SpawnUnit</code> calls <code>FeatureAbilities::AddAbilitiesFromData</code>, which adds the <code>ability</code> of each entry in <code>commands</code> (<code>FeatureAbilities::GetAbilities</code>, <code>FeatureAbilities.cpp</code>). Nothing else is added: a unit with <code>weapons</code> and no <code>AttackAbility</code> command has weapons it never uses.</p>
 <p>The same list routes orders. <code>FeatureOrders</code> matches a command's <code>CommandId</code> against the unit's <code>commands</code>, so a unit can only be ordered to use an ability listed there.</p>
@@ -3524,34 +3780,106 @@
 <span class="p">}</span>
 </code></pre></div>
 <h2 id="4-order-an-attack-on-a-target">4. Order an attack on a target<a class="headerlink" href="#4-order-an-attack-on-a-target" title="Permanent link">&para;</a></h2>
-<p>An attack order is a <code>Command</code> whose <code>CommandId</code> is the ability's id, <code>"AttackAbility"</code>, with <code>TargetEntity</code> set. <code>CommandIndex</code> 0 (<code>AttackAbilityHandler::Commands::Attack</code>) attacks the target entity; with no target entity it is an attack-move to <code>TargetLocation</code>.</p>
-<p>A player's order is an action. It goes to the units the sender has selected and controls, so select first:</p>
-<div class="highlight"><pre><span></span><code><span class="n">Action</span><span class="w"> </span><span class="n">clear</span><span class="p">;</span>
-<span class="n">clear</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_clear"</span><span class="n">_n</span><span class="p">;</span>
-<span class="n">clear</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">clear</span><span class="p">);</span>
+<p>An attack order is a <code>Command</code> (<code>Orders/Commands.h</code>) whose <code>CommandId</code> is the ability's id, <code>"AttackAbility"</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Flags</code></td>
+<td><code>ECommandFlags::Replace</code> (the default) clears the unit's queue and starts this order; if the running order cannot be interrupted, it clears only the orders behind it. <code>Queue</code> appends it behind the orders already queued. <code>Smart</code> is described below.</td>
+</tr>
+<tr>
+<td><code>CommandId</code></td>
+<td>The ability that fulfils the command. It must be in the unit's <code>commands</code>.</td>
+</tr>
+<tr>
+<td><code>CommandIndex</code></td>
+<td>Which of the ability's behaviours. For <code>AttackAbility</code>, 0 (<code>AttackAbilityHandler::Commands::Attack</code>) attacks <code>TargetEntity</code>, or, with no target entity, attack-moves to <code>TargetLocation</code>. 1 (<code>AttackGround</code>) attacks the ground at <code>TargetLocation</code>.</td>
+</tr>
+<tr>
+<td><code>TargetEntity</code></td>
+<td>The unit to attack.</td>
+</tr>
+<tr>
+<td><code>TargetLocation</code></td>
+<td>The point to attack-move or attack.</td>
+</tr>
+</tbody>
+</table>
+<p>Game code that orders units runs inside the simulation, in a Feature or a script, and calls <code>FeatureOrders::StaticIssueCommand(world, unit, command)</code>. It orders one unit, returns whether the unit took the order, and checks nothing about which player controls the unit. It needs no <code>FeatureSelection</code>: the tests in <code>test_move_without_selection.cpp</code> order units in a session that has none.</p>
+<h3 id="from-a-feature">From a Feature<a class="headerlink" href="#from-a-feature" title="Permanent link">&para;</a></h3>
+<p>A wave feature that spawns ten swordsmen every 600 ticks and attack-moves them to the centre of the map:</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Phoenix.Sim/Features.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Phoenix.RTS.Sim/Orders/FeatureOrders.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"Phoenix.RTS.Sim/Units/FeatureUnit.h"</span>
 
-<span class="n">Action</span><span class="w"> </span><span class="n">select</span><span class="p">;</span>
-<span class="n">select</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_add"</span><span class="n">_n</span><span class="p">;</span>
-<span class="n">select</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="n">select</span><span class="p">.</span><span class="n">Args</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">AsUInt32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">unit</span><span class="p">);</span>
-<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">select</span><span class="p">);</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">Phoenix</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">Phoenix</span><span class="o">::</span><span class="nn">RTS</span><span class="p">;</span>
 
-<span class="n">Command</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
-<span class="n">attack</span><span class="p">.</span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ECommandFlags</span><span class="o">::</span><span class="n">Replace</span><span class="p">;</span><span class="w">     </span><span class="c1">// the "command" verb; Queue appends instead</span>
-<span class="n">attack</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span>
-<span class="n">attack</span><span class="p">.</span><span class="n">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">target</span><span class="p">;</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">FeatureWaves</span><span class="w"> </span><span class="k">final</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">IFeature</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_FEATURE_TYPE</span><span class="p">(</span><span class="n">FeatureWaves</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">FEATURE_CHANNEL</span><span class="p">(</span><span class="n">FeatureChannels</span><span class="o">::</span><span class="n">WorldUpdate</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
 
-<span class="n">Action</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span><span class="w">                     </span><span class="c1">// Command converts to its action</span>
-<span class="n">action</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">action</span><span class="p">);</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">OnWorldUpdate</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FeatureUpdateArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">FeatureWaves::OnWorldUpdate</span><span class="p">(</span><span class="n">WorldRef</span><span class="w"> </span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">FeatureUpdateArgs</span><span class="o">&amp;</span><span class="w"> </span><span class="n">args</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IFeature</span><span class="o">::</span><span class="n">OnWorldUpdate</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="n">simtime_t</span><span class="w"> </span><span class="n">WaveInterval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">args</span><span class="p">.</span><span class="n">SimTime</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">WaveInterval</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">Command</span><span class="w"> </span><span class="n">attackMove</span><span class="p">;</span>
+<span class="w">    </span><span class="n">attackMove</span><span class="p">.</span><span class="n">Flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ECommandFlags</span><span class="o">::</span><span class="n">Replace</span><span class="p">;</span>
+<span class="w">    </span><span class="n">attackMove</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">attackMove</span><span class="p">.</span><span class="n">TargetLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Vec2</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span><span class="w">    </span><span class="c1">// no TargetEntity: an attack-move</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">int32</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureUnit</span><span class="o">::</span><span class="n">SpawnUnit</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="s">"Swordsman"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">Vec2</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">Angle</span><span class="p">(</span><span class="mi">0</span><span class="p">));</span>
+<span class="w">        </span><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">attackMove</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre></div>
-<p>Actions from one sender apply in the order they were queued. The RTS tests (<code>AbilityGame::Order</code> in <code>test_staged_abilities.cpp</code>) step the session once between selecting and commanding.</p>
-<p>Simulation code, which runs inside a world update, orders one unit directly and checks nothing about who controls it:</p>
-<div class="highlight"><pre><span></span><code><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">attack</span><span class="p">);</span>
+<p>Register it with the others: <code>builder.Register&lt;FeatureWaves&gt;().AsInterfaces();</code>. <code>FEATURE_CHANNEL(FeatureChannels::WorldUpdate)</code> puts the feature on the world-update channel, so <code>OnWorldUpdate</code> runs once per tick for each world, after that tick's actions have been applied. To attack one unit instead, set <code>TargetEntity</code> to it. <code>IssueCommand</code> without the <code>Static</code> prefix is the member function; code outside <code>FeatureOrders</code> calls <code>StaticIssueCommand</code>.</p>
+<h3 id="from-lua">From Lua<a class="headerlink" href="#from-lua" title="Permanent link">&para;</a></h3>
+<p>A script orders a unit with <code>Phoenix.Unit.IssueCommand(unit, command)</code>, which <code>RTSScriptBindings</code> binds to <code>FeatureOrders::StaticIssueCommand</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.cpp</code>). The command is a table built with <code>Phoenix.RTS.Command.new</code>, or written by hand with only the fields it uses, and a unit is its integer id. The same wave in a world's script, in the pattern of RTSDemo's <code>demos/RTS/Data/Worlds/DefaultWorld/script.lua</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">WAVE_INTERVAL</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">10.0</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span>
+
+<span class="kr">function</span><span class="w"> </span><span class="nf">OnWorldUpdate</span><span class="p">()</span>
+<span class="w">    </span><span class="nv">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">timer</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">DeltaTime</span>
+<span class="w">    </span><span class="kr">if</span><span class="w"> </span><span class="nv">timer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nv">WAVE_INTERVAL</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="kr">end</span>
+<span class="w">    </span><span class="nv">timer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">timer</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nv">WAVE_INTERVAL</span>
+
+<span class="w">    </span><span class="kr">for</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">        </span><span class="kd">local</span><span class="w"> </span><span class="nv">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Unit</span><span class="p">.</span><span class="nf">SpawnUnit</span><span class="p">(</span><span class="s2">"Swordsman"</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">40.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">2.0</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="mf">0.0</span><span class="p">)</span>
+<span class="w">        </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Unit</span><span class="p">.</span><span class="nf">IssueCommand</span><span class="p">(</span><span class="nv">unit</span><span class="p">,</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">RTS</span><span class="p">.</span><span class="py">Command</span><span class="p">.</span><span class="py">new</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nv">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AttackAbility"</span><span class="p">,</span>
+<span class="w">            </span><span class="nv">TargetLocation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">X</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="nv">Y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="w">    </span><span class="kr">end</span>
+<span class="kr">end</span>
 </code></pre></div>
-<p><code>IssueCommand</code> without the <code>Static</code> prefix is the member function; callers outside the feature use <code>StaticIssueCommand</code>.</p>
-<p>A right-click is a smart command (<code>ECommandFlags::Smart</code>, verb <code>smart_command</code>): no <code>CommandId</code>, and each of the unit's abilities bids for it. <code>AttackAbility</code> bids its <code>smart_cast.priority</code> (100 by default) when the target is a live enemy.</p>
+<p><code>Phoenix.Unit.IssueCommand</code> returns the same bool as <code>StaticIssueCommand</code>. <code>Phoenix.DeltaTime</code> is the tick's length in seconds. See <a href="../../sim/scripting/">Scripting</a> for how a world loads its script.</p>
+<h3 id="smart-commands">Smart commands<a class="headerlink" href="#smart-commands" title="Permanent link">&para;</a></h3>
+<p>A command with <code>ECommandFlags::Smart</code> and no <code>CommandId</code> is a smart command, what a right-click sends: each of the unit's abilities bids for it, and the highest bid takes it (<code>FeatureOrders::GetPrioritizedHandlers</code>). <code>AttackAbility</code> bids its <code>smart_cast.priority</code> (100 by default) when the target is a live enemy.</p>
+<p>A human player's orders do not go through <code>IssueCommand</code>. The client sends them as actions, and they reach only the units the player has selected and controls. See <a href="../../building/actions/">Driving the Sim from Outside: Actions</a> for player input and tooling.</p>
+<h3 id="what-the-unit-does">What the unit does<a class="headerlink" href="#what-the-unit-does" title="Permanent link">&para;</a></h3>
 <p>From the order, <code>AttackAbilityTask</code> runs <code>AttackTargetState</code>: approach the target, face it, wait out the weapon's cooldown, then pre-swing, swing, execute (the weapon's <code>effect</code>) and backswing. After the backswing it picks the best weapon for the same target again and returns to the cooldown, repeating until the target is lost or the order is replaced. Each weapon stage checks the target again: out of range sends the unit back to approaching, and facing away sends it back to turning.</p>
 <h2 id="5-projectiles">5. Projectiles<a class="headerlink" href="#5-projectiles" title="Permanent link">&para;</a></h2>
 <p>A ranged weapon's <code>effect</code> is an <code>EffectLaunchProjectile</code>. It spawns a <code>Projectile</code> at the attacker that homes on the target, and runs <code>impact_effect</code> (usually the damage) where it arrives:</p>
@@ -3573,7 +3901,7 @@
 <li>It arrives when its centre is within 0.1 of its target's centre (<code>SpawnProjectileArgs::ArrivalThreshold</code>).</li>
 <li>If the target dies or is released in flight, the projectile fails by default and <code>impact_effect</code> never runs. With <code>on_target_lost</code> set to <code>Continue</code> in the projectile's <code>movement</code>, it flies on to where the target was last and lands there on no unit.</li>
 <li><code>ProjectileTask</code> updates every third tick, or every tick for a projectile that orbits or has contact effects or a lifetime.</li>
-<li>Orbit, arc, contact and pierce motion are in <a href="../../sim/abilities-and-effects/#projectiles">Abilities, Effects &amp; Buffs</a>.</li>
+<li>Orbit, arc, contact and pierce motion are in <a href="../abilities-and-effects/#projectiles">Abilities, Effects &amp; Buffs</a>.</li>
 <li><code>launch_effect</code> runs as it spawns and <code>periodic_effect</code> every <code>periodic_time</code> in flight.</li>
 </ul>
 <h2 id="6-range">6. Range<a class="headerlink" href="#6-range" title="Permanent link">&para;</a></h2>
@@ -3622,35 +3950,23 @@
 <p>So <code>range_max</code> is the gap left between the two units' edges. An archer of radius 0.5 with <code>range_max</code> 5 stops 6 from the centre of a radius-0.5 footman, and 6.5 from the centre of a radius-1 building: the same 5 from its edge either way. A swordsman of radius 0.5 with <code>range_max</code> 0.5 closes to 1.5 from the footman's centre.</p>
 <p>A unit walks until it is within the approach distance, then turns, and the turn holds as far as the weapon stages do: <code>range_max</code> + <code>range_slop</code> + both radii. Each backswing leads straight into the next cooldown and pre-swing without approaching again. So a target that steps back keeps being hit until its edge is more than <code>range_max</code> + <code>range_slop</code> from the attacker's, and a target within the slop at the moment of facing is attacked without a further step in. With <code>range_slop</code> 0, any step back past the approach distance sends the attacker back to approaching.</p>
 <h2 id="7-example-a-crowd-attacks-one-target">7. Example: a crowd attacks one target<a class="headerlink" href="#7-example-a-crowd-attacks-one-target" title="Permanent link">&para;</a></h2>
-<p>Twenty swordsmen (melee, <code>range_max</code> 0.5, <code>range_slop</code> 1.5, radius 0.5) are ordered at one enemy of radius 0.5. Select them all and send one command:</p>
-<div class="highlight"><pre><span></span><code><span class="n">Action</span><span class="w"> </span><span class="n">clear</span><span class="p">;</span>
-<span class="n">clear</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_clear"</span><span class="n">_n</span><span class="p">;</span>
-<span class="n">clear</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">clear</span><span class="p">);</span>
-
-<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">swordsmen</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">    </span><span class="n">Action</span><span class="w"> </span><span class="n">select</span><span class="p">;</span>
-<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Verb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"player_selection_add"</span><span class="n">_n</span><span class="p">;</span>
-<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="w">    </span><span class="n">select</span><span class="p">.</span><span class="n">Args</span><span class="p">[</span><span class="mi">1</span><span class="p">].</span><span class="n">AsUInt32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="n">uint32</span><span class="o">&gt;</span><span class="p">(</span><span class="n">unit</span><span class="p">);</span>
-<span class="w">    </span><span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">select</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="n">Command</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
+<p>Twenty swordsmen (melee, <code>range_max</code> 0.5, <code>range_slop</code> 1.5, radius 0.5) are ordered at one enemy of radius 0.5. The feature or script that spawned them orders each one in turn. In a Feature's <code>OnWorldUpdate</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="n">Command</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
 <span class="n">attack</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span>
 <span class="n">attack</span><span class="p">.</span><span class="n">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">enemy</span><span class="p">;</span>
 
-<span class="n">Action</span><span class="w"> </span><span class="n">action</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attack</span><span class="p">;</span>
-<span class="n">action</span><span class="p">.</span><span class="n">Sender</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">player</span><span class="p">;</span>
-<span class="n">session</span><span class="o">-&gt;</span><span class="n">EnqueueAction</span><span class="p">(</span><span class="n">action</span><span class="p">);</span>
-</code></pre></div>
-<p>Or, from simulation code inside an update:</p>
-<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">swordsmen</span><span class="p">)</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">UnitId</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">swordsmen</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">FeatureOrders</span><span class="o">::</span><span class="n">StaticIssueCommand</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">,</span><span class="w"> </span><span class="n">attack</span><span class="p">);</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>In Lua, where <code>swordsmen</code> is a table of unit ids and <code>enemy</code> a unit id:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">attack</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">RTS</span><span class="p">.</span><span class="py">Command</span><span class="p">.</span><span class="py">new</span><span class="p">{</span><span class="w"> </span><span class="nv">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"AttackAbility"</span><span class="p">,</span><span class="w"> </span><span class="nv">TargetEntity</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">enemy</span><span class="w"> </span><span class="p">}</span>
+<span class="kr">for</span><span class="w"> </span><span class="nv">_</span><span class="p">,</span><span class="w"> </span><span class="nv">unit</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nb">ipairs</span><span class="p">(</span><span class="nv">swordsmen</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<span class="w">    </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Unit</span><span class="p">.</span><span class="nf">IssueCommand</span><span class="p">(</span><span class="nv">unit</span><span class="p">,</span><span class="w"> </span><span class="nv">attack</span><span class="p">)</span>
+<span class="kr">end</span>
+</code></pre></div>
+<p>A player who selects the twenty and right-clicks the enemy sends one <code>smart_command</code> action, which reaches each selected swordsman the player controls; see <a href="../../building/actions/#player-input">Actions</a>.</p>
 <p>What each swordsman does:</p>
 <ol>
 <li><strong>Approach.</strong> It walks toward the enemy until its centre is within 0.5 + 0.5 + 0.5 = 1.5 of the enemy's (<code>range_max</code> plus both radii: its edge 0.5 from the enemy's), or until its steering stops moving it. Steering keeps the crowd from overlapping, so only a ring of them gets that close.</li>
@@ -3695,7 +4011,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../writing-features/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writing Gameplay Features">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3705,20 +4021,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Writing Gameplay Features
+                Overview
               </div>
             </div>
           </a>
         
         
           
-          <a href="../threading/" class="md-footer__link md-footer__link--next" aria-label="Next: Multi-threading Phoenix.Sim">
+          <a href="../reference/" class="md-footer__link md-footer__link--next" aria-label="Next: RTS Gameplay Reference">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Multi-threading Phoenix.Sim
+                RTS Gameplay Reference
               </div>
             </div>
             <div class="md-footer__button md-icon">

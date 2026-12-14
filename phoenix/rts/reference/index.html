@@ -10,10 +10,10 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/gameplay-rts/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/rts/reference/">
       
       
-        <link rel="prev" href="../navigation/">
+        <link rel="prev" href="../quick-start/">
       
       
         <link rel="next" href="../abilities-and-effects/">
@@ -27,7 +27,7 @@
     
     
       
-        <title>RTS Gameplay - Phoenix</title>
+        <title>RTS Gameplay Reference - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#phoenixrtssim-rtsmoba-gameplay" class="md-skip">
+        <a href="#rts-gameplay-reference" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              RTS Gameplay
+              RTS Gameplay Reference
             
           </span>
         </div>
@@ -313,6 +313,28 @@
   
   
   
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -325,7 +347,7 @@
   
     
   
-  Phoenix.Sim
+  Phoenix.RTS
 
         </a>
       </li>
@@ -949,6 +971,8 @@
       
         
       
+        
+      
     
     
     
@@ -1038,14 +1062,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../building/combat-quick-start/" class="md-nav__link">
+      <a href="../../building/memory/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Combat Quick Start
+    Memory: Blocks and the Block Buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving the Sim from Outside: Actions
   
 
     
@@ -1126,8 +1178,6 @@
       
   
   
-    
-  
   
   
     
@@ -1161,6 +1211,476 @@
       
         
       
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
         
       
         
@@ -1189,7 +1709,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1200,7 +1720,7 @@
   <span class="md-ellipsis">
     
   
-    Phoenix.Sim
+    Phoenix.RTS
   
 
     
@@ -1211,18 +1731,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Phoenix.Sim
+    Phoenix.RTS
   
 
           </label>
@@ -1237,210 +1757,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../foundation/" class="md-nav__link">
+      <a href="../quick-start/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Foundation Libraries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../core/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Core (Session/World/Feature)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../write-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../wasm-linear-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    WASM Linear Memory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ecs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ECS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../data-lds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data (LDS)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../physics-and-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physics & Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Navigation
+    RTS Quick Start
   
 
     
@@ -1477,7 +1801,7 @@
   <span class="md-ellipsis">
     
   
-    RTS Gameplay
+    RTS Gameplay Reference
   
 
     
@@ -1495,7 +1819,7 @@
   <span class="md-ellipsis">
     
   
-    RTS Gameplay
+    RTS Gameplay Reference
   
 
     
@@ -1519,28 +1843,6 @@
       Table of contents
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#subfolder-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Subfolder map
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#data-the-layer-everything-else-reads" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Data — the layer everything else reads
-      
-    </span>
-  </a>
-  
-</li>
       
         <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
@@ -1687,10 +1989,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-moba-angle" class="md-nav__link">
+  <a href="#reuse-in-moba-like-games" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The MOBA angle
+        Reuse in MOBA-like games
       
     </span>
   </a>
@@ -1790,174 +2092,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tasks-and-blackboard/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tasks & Blackboard
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../events/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Events
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../networking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Networking (Lockstep)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scripting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scripting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scripting-wasm-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scripting Internals (WASM)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../actor-and-utilities/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Actor & Utilities
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -2043,7 +2177,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2065,14 +2199,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2843,10 +2977,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -2864,8 +2998,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2927,7 +3061,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2949,14 +3083,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3374,28 +3508,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#subfolder-map" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Subfolder map
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#data-the-layer-everything-else-reads" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Data — the layer everything else reads
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#units" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3540,10 +3652,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-moba-angle" class="md-nav__link">
+  <a href="#reuse-in-moba-like-games" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The MOBA angle
+        Reuse in MOBA-like games
       
     </span>
   </a>
@@ -3567,114 +3679,12 @@
 
 
 
-<h1 id="phoenixrtssim-rtsmoba-gameplay">Phoenix.RTS.Sim — RTS/MOBA Gameplay<a class="headerlink" href="#phoenixrtssim-rtsmoba-gameplay" title="Permanent link">&para;</a></h1>
-<p><code>Phoenix.RTS.Sim</code> is the flagship gameplay module — the layer a dota-like project builds a hero roster on top of. Everything below it (<code>Phoenix.Sim</code>, ECS, LDS, Tasks, Physics, Steering) is infrastructure; this is where units, abilities, combat, and death live as concrete, data-driven systems. It sits at the top of the module stack, linking Sim, Tasks, ECS, LDS, Expression, Physics, Steering and Actor; the RTS glue modules, the RTS demo, the harness and the code generators link it. It pulls those libraries together into unit-and-ability vocabulary: <code>Data::UnitPtr</code>, <code>FeatureOrders::StaticIssueCommand</code>, <code>FeatureEffects::AcquireEffectScope</code>, <code>FeatureVitals::ApplyDamage</code>.</p>
-<p>Source: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>, about 175 files outside <code>Data/</code> and about 85 headers in <code>Data/</code>, across the subfolders below.</p>
-<h2 id="subfolder-map">Subfolder map<a class="headerlink" href="#subfolder-map" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Folder</th>
-<th>Purpose</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>Data/</code></td>
-<td>LDS-backed data-object layer — <code>DataUnit</code>, <code>DataAbility</code>, <code>DataWeapon</code>, <code>DataEffect</code>, <code>DataBuff</code>, <code>DataCommand</code>, <code>DataProjectile</code>, and 40+ more. The largest subfolder; nearly every other system reads through it.</td>
-</tr>
-<tr>
-<td><code>Units/</code></td>
-<td><code>FeatureUnit</code> / <code>UnitComponent</code> — spawning, querying, and lifecycle state for the unit entity type.</td>
-</tr>
-<tr>
-<td><code>Abilities/</code></td>
-<td>Named unit capabilities implemented as <code>Phoenix.Tasks.Sim</code> state machines. Handlers exist for <code>Move</code> (move, patrol), <code>Attack</code> (attack, attack ground), <code>Staged</code> and <code>Research</code>; <code>HoldPosition</code> and <code>Stop</code> have data types but no handler; <code>IAbilityHandler</code> is also the <code>ICommandHandler</code> that resolves a player command into a queued order.</td>
-</tr>
-<tr>
-<td><code>Orders/</code></td>
-<td><code>FeatureOrders</code> — the per-unit order queue and the command → order dispatch that sits above abilities.</td>
-</tr>
-<tr>
-<td><code>Abilities/Staged/</code></td>
-<td><code>StagedAbilityHandler</code> — one handler for every data-defined ability: approach, face, then the data's stages. See <a href="../abilities-and-effects/">Abilities, Effects &amp; Buffs</a>.</td>
-</tr>
-<tr>
-<td><code>Effects/</code></td>
-<td>The double-buffered deferred effect/response pipeline — <code>EffectScope</code>, <code>IEffectHandler</code>/<code>IResponseHandler</code>, and the building-block effects (search area, bounce, persistent, heal, apply/remove buff).</td>
-</tr>
-<tr>
-<td><code>Buffs/</code></td>
-<td><code>FeatureBuffs</code> — timed state on a unit that runs effects, grants responses and tags, and modifies its stats; auras are built from it.</td>
-</tr>
-<tr>
-<td><code>Stats/</code></td>
-<td><code>FeatureStats</code> — named values of units, players and the world that modifiers change, written into steering, attacks, armor and vitals. See <a href="../stats/">Stats &amp; Modifiers</a>.</td>
-</tr>
-<tr>
-<td><code>Vitals/</code></td>
-<td><code>FeatureVitals</code> — health/shield-style vitals, damage application, death detection.</td>
-</tr>
-<tr>
-<td><code>Weapons/</code></td>
-<td>Static <code>Weapons::</code> API (usability, cooldown, range, facing arc, ammo, target-filter checks) plus <code>FeatureWeapons</code> (a unit's loadout and runtime changes) and <code>FeatureAutoFire</code> (entries that fire on their own). See <a href="../weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</td>
-</tr>
-<tr>
-<td><code>Projectiles/</code></td>
-<td><code>FeatureProjectiles</code> — physics-driven projectile entities (<code>ProjectileTask</code>, another Tasks consumer) and on-impact effect execution.</td>
-</tr>
-<tr>
-<td><code>Cooldown/</code></td>
-<td>Generic ability/response cooldowns keyed off <code>Data::Cooldown</code> (<code>ECooldownScope::Ability/Unit/Player/Global</code>), kept in <code>FeatureAbilities</code>' world block. Distinct from <code>Weapons</code>' own cooldown tracking.</td>
-</tr>
-<tr>
-<td><code>Unlocks/</code>, <code>Resources/</code>, <code>Owners/</code></td>
-<td><code>FeatureUnlocks</code> (skill and tech trees), <code>FeatureResources</code> (what ranks cost) and the <code>Owner</code> kinds (unit, player, world) they share. See <a href="../abilities-and-effects/#skill-trees-and-tech-trees">Abilities, Effects &amp; Buffs</a>.</td>
-</tr>
-<tr>
-<td><code>Events/</code></td>
-<td>The RTS event types raised through <code>Phoenix.Events</code> (<code>OrderIssued</code>, <code>WeaponFired</code>, <code>BuffApplied</code>, <code>StatChanged</code>, <code>TimerExpired</code>, ...). Unit and vital events are in <code>Units/UnitEvents.h</code>.</td>
-</tr>
-<tr>
-<td><code>Shapes/</code>, <code>Validation/</code></td>
-<td>Search shapes for area effects, and validators that gate abilities and weapons with formulas.</td>
-</tr>
-<tr>
-<td><code>Timers/</code></td>
-<td><code>FeatureTimers</code> / <code>FixedTimerManager</code> — session- and world-scoped named timers.</td>
-</tr>
-<tr>
-<td><code>TargetFiltering/</code></td>
-<td><code>TargetFiltering::PassesTagFilter/PassesTargetFilter</code> and <code>TargetScanner</code> — tag and alliance filtering plus target acquisition scans for weapons and abilities.</td>
-</tr>
-<tr>
-<td><code>Teams/</code></td>
-<td><code>Teams::AlliesOf/EnemiesOf</code> — team-mask helpers used by unit queries and target filters.</td>
-</tr>
-<tr>
-<td><code>Selection/</code></td>
-<td><code>FeatureSelection</code> — per-player selection groups (control groups).</td>
-</tr>
-<tr>
-<td><code>Actor/</code></td>
-<td><code>RTS::FeatureActor</code>, a thin RTS-specific extension of <code>Phoenix.Actor.Sim</code>'s <code>FeatureActor</code> for visual/actor binding.</td>
-</tr>
-<tr>
-<td><code>ECS/</code></td>
-<td>RTS-specific <code>ECS::Commands</code> payloads (<code>RequestAcquireOrder</code>, <code>ExecuteEffectCommand</code>) that ride the generic world action bus.</td>
-</tr>
-<tr>
-<td><code>Scripting/</code></td>
-<td><code>RTSScriptBindings</code> — exposes <code>Phoenix.Unit</code> methods to the WASM/Lua scripting layer.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="data-the-layer-everything-else-reads">Data — the layer everything else reads<a class="headerlink" href="#data-the-layer-everything-else-reads" title="Permanent link">&para;</a></h2>
-<p><code>Phoenix.RTS/Sim/Data/</code> is where a project authors content: unit stats, weapons, abilities, buffs, effects, responses, cooldowns, target filters, commands and command buttons. It's LDS all the way down — every <code>DataX</code> header is a thin <code>X</code> / <code>XPtr</code> pair (<code>XPtr : LDS::TLDSObjectPtr&lt;X&gt;</code>) whose accessors resolve lazily against a world's LDS query context. <code>Data::UnitPtr</code> (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataUnit.h</code>) is representative: its <code>Unit</code> struct nests <code>UnitArmor</code>, <code>UnitMovement</code>, <code>UnitVision</code>, <code>UnitBuild</code>, <code>UnitCargo</code>, <code>UnitDeath</code>, <code>UnitEffects</code>, <code>UnitSupply</code>, plus arrays of <code>WeaponPtr</code>, <code>BuffPtr</code>, <code>TagPtr</code>, and <code>Command</code> — one root object touching nearly every other subfolder's data type.</p>
-<p>This page doesn't re-explain LDS itself — see <a href="../data-lds/">Phoenix.LDS.Sim</a> for the catalog, inheritance-chain resolution, and typed pointer family. What's specific to RTS is the breadth of the schema: about 85 headers in <code>Data/</code> covering everything from <code>DataProjectileMovement</code> to <code>DataCommandGridSlot</code> (UI hotkey/grid placement for a unit's command card).</p>
+<h1 id="rts-gameplay-reference">RTS Gameplay Reference<a class="headerlink" href="#rts-gameplay-reference" title="Permanent link">&para;</a></h1>
+<p>This page is the reference for how Phoenix.RTS's systems work: units, orders, effects, vitals, weapons, target filtering and scripting. For what the module contains and how optional it is, see <a href="../">Phoenix.RTS</a>.</p>
+<p>Source: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/</code>.</p>
 <h2 id="units">Units<a class="headerlink" href="#units" title="Permanent link">&para;</a></h2>
 <p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Units/FeatureUnit.h</code></p>
-<p>A unit is an ECS entity carrying a <code>UnitComponent</code>: <code>OwningPlayer</code> (<code>uint8</code>), <code>UnitData</code> (an <code>FName</code> back into the LDS catalog) and <code>Flags</code> (<code>EUnitFlags</code>: <code>Dead</code>, <code>Expires</code>, <code>ScanNow</code>, <code>SettingUp</code>, <code>Stunned</code>, <code>Decaying</code>). Level, experience, creator and timers live in the entity's blackboard. Everything else — physics body, steering state, vitals, abilities — lives in other components attached to the same entity.</p>
+<p>A unit is an ECS entity carrying a <code>UnitComponent</code>: <code>OwningPlayer</code> (<code>uint8</code>), <code>UnitData</code> (an <code>FName</code> back into the LDS catalog) and <code>Flags</code> (<code>EUnitFlags</code>: <code>Dead</code>, <code>Expires</code>, <code>ScanNow</code>, <code>SettingUp</code>, <code>Stunned</code>, <code>Decaying</code>). Level, experience, creator and timers live in the entity's blackboard. Everything else: physics body, steering state, vitals, abilities: lives in other components attached to the same entity.</p>
 <div class="highlight"><pre><span></span><code><span class="n">UnitId</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureUnit</span><span class="o">::</span><span class="n">SpawnUnit</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">unitDataName</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">facing</span><span class="p">,</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
 
 <span class="n">FeatureUnit</span><span class="o">::</span><span class="n">UnitIsAlive</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
@@ -3685,7 +3695,7 @@
 <span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">UnitId</span><span class="o">&gt;</span><span class="w"> </span><span class="n">nearby</span><span class="p">;</span>
 <span class="n">FeatureUnit</span><span class="o">::</span><span class="n">QueryUnitsInRange</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">pos</span><span class="p">,</span><span class="w"> </span><span class="n">range</span><span class="p">,</span><span class="w"> </span><span class="n">nearby</span><span class="p">,</span><span class="w"> </span><span class="n">UnitRangeQueryArgs</span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">TeamMask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Teams</span><span class="o">::</span><span class="n">EnemiesOf</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">ownerTeam</span><span class="p">)</span><span class="w"> </span><span class="p">});</span>
 </code></pre></div>
-<p><code>SpawnUnits</code> (plural) batch-spawns <code>num</code> units in one call. Unit death, expiration timers (<code>SetExpirationTimer</code>/<code>HasExpired</code>), detection (<code>UnitIsDetected</code>), and target-scan level (<code>GetTargetScanLevel</code>/<code>SetTargetScanLevel</code>) are all tracked here too — <code>FeatureUnit</code> is the hub, not just a spawner. <code>SpawnUnitArgs</code> carries <code>Flags</code>, a <code>MaxRange</code> and a <code>Creator</code>; <code>GetCreator</code> reads it back, as does the <code>creator()</code> formula function.</p>
+<p><code>SpawnUnits</code> (plural) batch-spawns <code>num</code> units in one call. Unit death, expiration timers (<code>SetExpirationTimer</code>/<code>HasExpired</code>), detection (<code>UnitIsDetected</code>), and target-scan level (<code>GetTargetScanLevel</code>/<code>SetTargetScanLevel</code>) are all tracked here too: <code>FeatureUnit</code> is the hub, not just a spawner. <code>SpawnUnitArgs</code> carries <code>Flags</code>, a <code>MaxRange</code> and a <code>Creator</code>; <code>GetCreator</code> reads it back, as does the <code>creator()</code> formula function.</p>
 <p>A spawn sets a unit up in this order: vitals and their thresholds, tags, stats (<code>FeatureStats::OnUnitSpawned</code>), unlock trees, abilities, the unlocks' granted buffs, the data's buffs, weapons (<code>FeatureWeapons::OnUnitSpawned</code>), scan level and actor, then the data's <code>Spawned</code> effect and the <code>UnitSpawned</code> event.</p>
 <p><code>FeatureUnit</code> raises <code>UnitSpawned</code>, <code>UnitDied</code>, <code>UnitDamaged</code>, <code>UnitDodged</code>, <code>UnitHealed</code>, <code>UnitVitalThreshold</code>, <code>UnitLeveled</code>, <code>UnitExpired</code>, <code>UnitDecaying</code>, <code>UnitRemoved</code>, <code>UnitRevived</code> and <code>BountyPaid</code> (<code>Units/UnitEvents.h</code>).</p>
 <h3 id="experience-death-and-revival">Experience, death and revival<a class="headerlink" href="#experience-death-and-revival" title="Permanent link">&para;</a></h3>
@@ -3693,11 +3703,11 @@
 <h3 id="skill-trees-and-tech-trees">Skill trees and tech trees<a class="headerlink" href="#skill-trees-and-tech-trees" title="Permanent link">&para;</a></h3>
 <p><code>FeatureUnlocks</code> attaches the <code>skill_tree</code> of a unit, the <code>tech_tree</code> of a player's faction, or a tree on any owner, and unlocks its entries rank by rank (<code>Unlock</code>, or the <code>unlock_skill</code> and <code>unlock_upgrade</code> actions), paid from <code>FeatureResources</code>. A skill's grants give commands, ability levels, buffs and stat modifiers. The data and rules are in <a href="../abilities-and-effects/#skill-trees-and-tech-trees">Abilities, Effects &amp; Buffs</a>.</p>
 <h2 id="orders-vs-abilities">Orders vs. Abilities<a class="headerlink" href="#orders-vs-abilities" title="Permanent link">&para;</a></h2>
-<p>The old mental model — "Command is intent, Order is execution, and abilities are a separate registry" — is close but understates how tightly the two are coupled in the real code. <code>IAbilityHandler</code> (<code>Abilities/AbilityHandler.h</code>) <strong>is-a</strong> <code>ICommandHandler</code> (<code>Orders/CommandHandler.h</code>):</p>
+<p><code>IAbilityHandler</code> (<code>Abilities/AbilityHandler.h</code>) derives from <code>ICommandHandler</code> (<code>Orders/CommandHandler.h</code>), so a command and an ability share one handler:</p>
 <div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">IAbilityHandler</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">ICommandHandler</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* AddAbility/RemoveAbility/HasAbility, ScanForTarget */</span><span class="w"> </span><span class="p">};</span>
 </code></pre></div>
-<p>So there is one handler interface, registered in two places: <code>FeatureOrders::RegisterCommandHandler</code> (routes a <code>Command</code> to a handler via <code>GetCommandPriority</code>/<code>AcquireOrder</code>) and <code>FeatureAbilities::RegisterAbilityHandler</code> (tracks which units have which ability via <code>AbilityComponent</code>). <code>AttackAbilityHandler</code> and <code>MoveAbilityHandler</code> (<code>Abilities/Attack/</code>, <code>Abilities/Move/</code>) implement both roles at once: they decide whether they can fulfill a <code>Command</code>, turn it into an <code>Order</code>, and then execute that <code>Order</code> tick-by-tick.</p>
-<p><strong>The execution side is built on <code>Phoenix.Tasks.Sim</code>.</strong> <code>AttackAbilityTask</code> and <code>MoveAbilityTask</code> (<code>Abilities/Attack/AttackAbilityTask.h</code>, <code>Abilities/Move/MoveAbilityTask.h</code>) both derive from <code>Tasks::TaskBase</code> and declare <code>OnCreate</code>/<code>OnUpdate</code>/<code>OnFinish</code> — the handler's <code>ExecuteOrder</code> allocates the task, and the task's <code>OnUpdate</code> runs the actual state machine (<code>EAttackAbilityState</code>, a union of <code>AttackTargetState</code>/<code>AttackLocationState</code>/<code>AttackMoveState</code>/<code>FollowEntityState</code>). <code>FeatureVitals</code> and <code>FeatureProjectiles</code> follow the same pattern (<code>VitalsTask</code>, <code>ProjectileTask</code>). See <a href="../tasks-and-blackboard/">Tasks &amp; Blackboard</a> for the primitive itself — this module is its primary consumer.</p>
+<p>That one handler interface is registered in two places: <code>FeatureOrders::RegisterCommandHandler</code> (routes a <code>Command</code> to a handler via <code>GetCommandPriority</code>/<code>AcquireOrder</code>) and <code>FeatureAbilities::RegisterAbilityHandler</code> (tracks which units have which ability via <code>AbilityComponent</code>). <code>AttackAbilityHandler</code> and <code>MoveAbilityHandler</code> (<code>Abilities/Attack/</code>, <code>Abilities/Move/</code>) implement both roles at once. They decide whether they can fulfill a <code>Command</code>, turn it into an <code>Order</code>, and then execute that <code>Order</code> tick-by-tick.</p>
+<p><strong>The execution side is built on <code>Phoenix.Tasks.Sim</code>.</strong> <code>AttackAbilityTask</code> and <code>MoveAbilityTask</code> (<code>Abilities/Attack/AttackAbilityTask.h</code>, <code>Abilities/Move/MoveAbilityTask.h</code>) both derive from <code>Tasks::TaskBase</code> and declare <code>OnCreate</code>/<code>OnUpdate</code>/<code>OnFinish</code>: the handler's <code>ExecuteOrder</code> allocates the task, and the task's <code>OnUpdate</code> runs the actual state machine (<code>EAttackAbilityState</code>, a union of <code>AttackTargetState</code>/<code>AttackLocationState</code>/<code>AttackMoveState</code>/<code>FollowEntityState</code>). <code>FeatureVitals</code> and <code>FeatureProjectiles</code> follow the same pattern (<code>VitalsTask</code>, <code>ProjectileTask</code>). See <a href="../../sim/tasks-and-blackboard/">Tasks &amp; Blackboard</a> for the primitive itself: this module is its primary consumer.</p>
 <p><code>FeatureOrders</code> (<code>Orders/FeatureOrders.h</code>) owns the per-unit <code>FixedOrderQueue</code> and the command-resolution machinery:</p>
 <div class="highlight"><pre><span></span><code><span class="n">Command</span><span class="w"> </span><span class="n">cmd</span><span class="p">;</span>
 <span class="n">cmd</span><span class="p">.</span><span class="n">CommandId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"AttackAbility"</span><span class="n">_n</span><span class="p">;</span><span class="w">   </span><span class="c1">// an ability id from the unit's `commands`</span>
@@ -3707,13 +3717,13 @@
 <span class="c1">// → builds an Order from the Command, enqueued or replacing per Command::Flags</span>
 <span class="c1">// → FeatureOrders::ExecuteHeadOrder ticks the active order's handler-&gt;ExecuteOrder each frame</span>
 </code></pre></div>
-<p>A command's <code>CommandId</code> names an ability the unit has, by id, not a handler: <code>AttackAbility</code> is the data object every attacking unit lists in its <code>commands</code>. <code>ICommandHandler::AcquireOrder</code> is the other way in: an idle unit's target scan asks its abilities for an order (<code>FeatureOrders::StaticRequestAcquireOrder</code>). See <a href="../../building/combat-quick-start/">Combat Quick Start</a> for the whole path from registration to a crowd attacking one target.</p>
-<p>A player's command arrives as an action (<code>command</code>, <code>smart_command</code>, …) and goes to that player's selection. Who sent it is the action's <code>Sender</code>, not a field of <code>Command</code>, and <code>FeatureOrders</code> passes it only to the selected units that player controls (<code>FeatureUnit::PlayerControlsUnit</code>) — anyone can select an enemy to look at it, but only its controller commands it. Today a player controls the units they own, and the session (<code>Sender</code> of <code>PlayerIndex::None</code>) controls everything; shared control between allies belongs in that one predicate. <code>StaticIssueCommand</code> targets one unit directly and is for simulation code, which checks nothing.</p>
-<p><code>Order</code> (<code>Orders/Orders.h</code>) is deliberately small — <code>OrderId</code>, <code>TargetEntity</code>, <code>TargetLocation</code>, <code>Kind</code>, <code>OrderIndex</code>, <code>Serial</code>, <code>EOrderFlags</code> (<code>Replace</code>/<code>Queued</code>/<code>Acquire</code>/<code>Held</code>) — the handler owns whatever richer state it needs (in the Task).</p>
+<p>A command's <code>CommandId</code> names an ability the unit has, by id, not a handler: <code>AttackAbility</code> is the data object every attacking unit lists in its <code>commands</code>. <code>ICommandHandler::AcquireOrder</code> is the other way in: an idle unit's target scan asks its abilities for an order (<code>FeatureOrders::StaticRequestAcquireOrder</code>). See <a href="../quick-start/">RTS Quick Start</a> for the whole path from registration to a crowd attacking one target.</p>
+<p>A player's command arrives as an action (<code>command</code>, <code>smart_command</code>, …) and goes to that player's selection. Who sent it is the action's <code>Sender</code>, not a field of <code>Command</code>, and <code>FeatureOrders</code> passes it only to the selected units that player controls (<code>FeatureUnit::PlayerControlsUnit</code>): anyone can select an enemy to look at it, but only its controller commands it. Today a player controls the units they own, and the session (<code>Sender</code> of <code>PlayerIndex::None</code>) controls everything; shared control between allies belongs in that one predicate. <code>StaticIssueCommand</code> targets one unit directly and is for simulation code, which checks nothing.</p>
+<p><code>Order</code> (<code>Orders/Orders.h</code>) is deliberately small: <code>OrderId</code>, <code>TargetEntity</code>, <code>TargetLocation</code>, <code>Kind</code>, <code>OrderIndex</code>, <code>Serial</code>, <code>EOrderFlags</code> (<code>Replace</code>/<code>Queued</code>/<code>Acquire</code>/<code>Held</code>): the handler owns whatever richer state it needs (in the Task).</p>
 <p>A stun holds a unit's head order through its handler's <code>PauseOrder</code> and carries it on with <code>ResumeOrder</code>; an order that reaches the head while its unit is stunned is <code>Held</code>, unstarted, until the stun ends. See <a href="../abilities-and-effects/#stuns">Stuns</a>.</p>
 <h2 id="effects-and-responses">Effects and Responses<a class="headerlink" href="#effects-and-responses" title="Permanent link">&para;</a></h2>
 <p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Effects/FeatureEffects.h</code></p>
-<p>Effects are gameplay consequences — damage, launching a projectile, applying a buff — dispatched through a scope/node tree and executed deferred, double-buffered within <code>FeatureEffectsScratchBlock::DeferredEffects[2]</code> (<code>OnPostWorldUpdate</code> drains one buffer while new effects can be queued into the other). <code>AcquireEffectScope</code> captures source/target context; <code>AcquireEffectNode</code>/<code>ExecuteEffect</code> build a small tree of effect nodes under that scope (an <code>EffectSetHandler</code> fans a single node out into several child effects — e.g. one weapon hit both damaging and knocking back).</p>
+<p>Effects are gameplay consequences: damage, launching a projectile, applying a buff. They are dispatched through a scope/node tree and executed deferred, double-buffered within <code>FeatureEffectsScratchBlock::DeferredEffects[2]</code> (<code>OnPostWorldUpdate</code> drains one buffer while new effects can be queued into the other). <code>AcquireEffectScope</code> captures source/target context; <code>AcquireEffectNode</code>/<code>ExecuteEffect</code> build a small tree of effect nodes under that scope (an <code>EffectSetHandler</code> fans a single node out into several child effects: e.g. one weapon hit both damaging and knocking back).</p>
 <div class="highlight"><pre><span></span><code><span class="n">ExecuteEffectArgs</span><span class="w"> </span><span class="n">args</span><span class="p">;</span>
 <span class="n">args</span><span class="p">.</span><span class="n">EffectId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">weaponId</span><span class="p">;</span>
 <span class="n">args</span><span class="p">.</span><span class="n">SourceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">attacker</span><span class="p">;</span>
@@ -3724,10 +3734,10 @@
 </code></pre></div>
 <p>Two independently-registered handler interfaces keep execution and reaction decoupled:</p>
 <ul>
-<li><code>IEffectHandler</code> — <code>Execute</code>/<code>CanExecute</code>/<code>Finalize</code>. Built-ins: <code>EffectDamageHandler</code>, <code>EffectLaunchProjectileHandler</code>, <code>EffectSetHandler</code>.</li>
-<li><code>IResponseHandler</code> — a target reacts to an effect landing on it (<code>RegisterResponse</code>/<code>ForEachResponse</code> per entity). Built-in: <code>ResponseDamageHandler</code> (clamps, offsets and scales the damage, per <code>DataResponseDamage</code>).</li>
+<li><code>IEffectHandler</code>: <code>Execute</code>/<code>CanExecute</code>/<code>Finalize</code>. Built-ins: <code>EffectDamageHandler</code>, <code>EffectLaunchProjectileHandler</code>, <code>EffectSetHandler</code>.</li>
+<li><code>IResponseHandler</code>: a target reacts to an effect landing on it (<code>RegisterResponse</code>/<code>ForEachResponse</code> per entity). Built-in: <code>ResponseDamageHandler</code> (clamps, offsets and scales the damage, per <code>DataResponseDamage</code>).</li>
 </ul>
-<p><code>PeriodicEffectSystem</code> + <code>PeriodicEffectComponent</code> (<code>EffectNode</code>, <code>PeriodicEffectTime</code>, <code>NextPeriodicEffectTime</code>) re-fire an effect node on an interval — the DOT/HOT primitive a buff or channeled ability builds on.</p>
+<p><code>PeriodicEffectSystem</code> + <code>PeriodicEffectComponent</code> (<code>EffectNode</code>, <code>PeriodicEffectTime</code>, <code>NextPeriodicEffectTime</code>) re-fire an effect node on an interval: the DOT/HOT primitive a buff or channeled ability builds on.</p>
 <h2 id="vitals">Vitals<a class="headerlink" href="#vitals" title="Permanent link">&para;</a></h2>
 <p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Vitals/FeatureVitals.h</code></p>
 <p><code>VitalsComponent</code> holds up to <code>PHX_RTS_MAX_VITALS</code> (default 3) named <code>Vital{Current, Max, Regen}</code> entries per entity. <code>FeatureVitals</code> is a feature: register it so the world's <code>damage_rules</code> config is read. Damage flows through a <code>Damage</code> struct (<code>VitalId</code>, <code>SourceId</code>, <code>BaseAmount</code>, <code>Amount</code>, <code>ArmorMultiplier</code>, <code>EffectId</code>, <code>Player</code>), not a raw float:</p>
@@ -3754,15 +3764,15 @@
 <p><code>ApplyDamage</code> wraps <code>DealDamage</code>, which returns <code>DamageDealt</code> (<code>Applied</code>, <code>Killed</code>). <code>DealDamage</code> takes the hit from the vital, clamped at 0, raises <code>UnitDamaged</code>, and when the <code>HealthVital</code> is at 0 and no listener saved the unit calls <code>FeatureUnit::OnUnitKilled(world, target, source, player)</code>. <code>Degenerate</code> takes negative regeneration with no armor or shields. <code>VitalsTask</code> applies regeneration once a second. <code>EffectDamageHandler::Finalize</code> is the normal caller, so damage almost always flows command → order → effect → vitals rather than being applied directly.</p>
 <h2 id="weapons-projectiles-cooldown-timers">Weapons, Projectiles, Cooldown, Timers<a class="headerlink" href="#weapons-projectiles-cooldown-timers" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Weapons</strong> (<code>Weapons/Weapons.h</code>) is a static, stateless-call API layered over data + blackboard-style component state: <code>CanUseWeapon</code>, ammo (<code>GetAmmoRemaining</code>/<code>ExpendAmmo</code>), cooldown (<code>GetCooldownEndTime</code>/<code>StartCooldown</code>/<code>IsCoolingDown</code> — tracked as a sim-time end-time, fully implemented), range (<code>GetMinRange</code>/<code>GetMaxRange</code>/<code>TargetIsInRange</code>, all measured edge to edge: a weapon's range plus both units' outer radii is the centre-to-centre distance <code>GetCentreDistance</code> and <code>TargetIsWithin</code> test, melee and ranged alike, and against a point only the attacker's radius is added), facing arc (<code>GetWeaponArcMin</code>/<code>IsFacingTarget</code>), and target filtering (<code>TargetPassesFilter</code>/<code>TargetPassesAcquireFilter</code>). <code>FindBestEnabledWeapon</code> picks the best weapon for a target among a unit's loadout. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> add weapons that fire without an order, and loadout changes at runtime. The weapon-fire state machine (<code>Abilities/States/WeaponAbilityStates.h</code>) chains <code>WeaponCooldownState → WeaponPreSwingState → WeaponSwingState → WeaponExecuteState → WeaponBackSwingState</code>, then back to the cooldown. A weapon's <code>period</code> is the time from one hit to the next: the hit starts its cooldown (<code>StartCooldown</code>), and the unit stands ready (idle, stage <code>Cooldown</code>) until a wind-up of its pre-swing and swing started then would land as the cooldown ends (<code>CanStartAttack</code>), so a 1.0 s period with a 0.2 s swing strikes every second and waits 0.8 s minus the backswing in between. An attack longer than its period plays out whole, the next starting as its backswing ends, and a wind-up broken off before its hit owes nothing. <code>AttackSpeed</code> divides the period and each part of the attack.</li>
+<li><strong>Weapons</strong> (<code>Weapons/Weapons.h</code>) is a static, stateless-call API layered over data + blackboard-style component state: <code>CanUseWeapon</code>, ammo (<code>GetAmmoRemaining</code>/<code>ExpendAmmo</code>), cooldown (<code>GetCooldownEndTime</code>/<code>StartCooldown</code>/<code>IsCoolingDown</code>: tracked as a sim-time end-time, fully implemented), range (<code>GetMinRange</code>/<code>GetMaxRange</code>/<code>TargetIsInRange</code>, all measured edge to edge: a weapon's range plus both units' outer radii is the centre-to-centre distance <code>GetCentreDistance</code> and <code>TargetIsWithin</code> test, melee and ranged alike, and against a point only the attacker's radius is added), facing arc (<code>GetWeaponArcMin</code>/<code>IsFacingTarget</code>), and target filtering (<code>TargetPassesFilter</code>/<code>TargetPassesAcquireFilter</code>). <code>FindBestEnabledWeapon</code> picks the best weapon for a target among a unit's loadout. <code>FeatureWeapons</code> and <code>FeatureAutoFire</code> add weapons that fire without an order, and loadout changes at runtime. The weapon-fire state machine (<code>Abilities/States/WeaponAbilityStates.h</code>) chains <code>WeaponCooldownState → WeaponPreSwingState → WeaponSwingState → WeaponExecuteState → WeaponBackSwingState</code>, then back to the cooldown. A weapon's <code>period</code> is the time from one hit to the next: the hit starts its cooldown (<code>StartCooldown</code>), and the unit stands ready (idle, stage <code>Cooldown</code>) until a wind-up of its pre-swing and swing started then would land as the cooldown ends (<code>CanStartAttack</code>), so a 1.0 s period with a 0.2 s swing strikes every second and waits 0.8 s minus the backswing in between. An attack longer than its period plays out whole, the next starting as its backswing ends, and a wind-up broken off before its hit owes nothing. <code>AttackSpeed</code> divides the period and each part of the attack.</li>
 <li><strong>Projectiles</strong> (<code>Projectiles/FeatureProjectile.h</code>) are physics-driven entities spawned by <code>EffectLaunchProjectileHandler</code>, tracked by <code>ProjectileTask</code> (Tasks-based), that execute an on-hit effect (<code>ImpactEffectId</code>) when they arrive. A projectile homes on a target entity, flies to a location, orbits its source or arcs; it can run effects on contact, pierce, and carry on to the target's last position when the target is lost (<code>on_target_lost</code>). See <a href="../abilities-and-effects/#projectiles">Abilities, Effects &amp; Buffs</a>.</li>
-<li><strong>Cooldown</strong> (<code>Cooldown/Cooldown.h</code>) is the <em>generic</em> cooldown for responses and staged abilities beyond weapon attack speed — <code>ECooldownScope::Ability/Unit/Player/Global</code>. <code>StartCooldown</code> records an end time; <code>IsCooldownActive</code> and <code>GetCooldownRemaining</code> read it.</li>
+<li><strong>Cooldown</strong> (<code>Cooldown/Cooldown.h</code>) is the <em>generic</em> cooldown for responses and staged abilities beyond weapon attack speed: <code>ECooldownScope::Ability/Unit/Player/Global</code>. <code>StartCooldown</code> records an end time; <code>IsCooldownActive</code> and <code>GetCooldownRemaining</code> read it.</li>
 <li><strong>Timers</strong> (<code>Timers/FeatureTimers.h</code>) keeps named timers in a <code>FixedTimerManager</code>, one for the session and one per world, ticked at the start of each update. A timer starts, stops, pauses, resumes and repeats; A one-shot timer stays expired until it is started again or released, so a caller that acts on <code>IsExpired</code> once has to restart or release it; a repeating timer is expired for the tick it runs out on, then runs again from when it ran out. Nothing else in Phoenix.RTS reads them: cooldowns and weapons record their own end times. A timer running out raises <code>TimerExpired</code>, and scripts reach world timers through <code>Phoenix.Timers</code> (<code>Start</code>, <code>Stop</code>, <code>IsRunning</code>, <code>GetTimeRemaining</code>). Capacity is <code>max_session_timers</code> (default 1024) and <code>max_world_timers</code> (default 8192) under <code>"FeatureTimers"</code>.</li>
 </ul>
 <h2 id="teams-targetfiltering-selection">Teams, TargetFiltering, Selection<a class="headerlink" href="#teams-targetfiltering-selection" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Teams</strong> (<code>Teams/Teams.h</code>) — <code>TeamMask</code> bit-mask helpers. <code>EnemiesOf</code> is a bitwise complement; <code>AlliesOf</code> currently returns <code>Teams::All</code> unconditionally (<code>Teams.cpp</code>) — there's no team/alliance graph behind it yet, just per-unit team-equality checks elsewhere. A unit's team is its owning player.</li>
-<li><strong>TargetFiltering</strong> (<code>TargetFiltering/TargetFiltering.h</code>, <code>TargetScanner.h</code>) — <code>PassesTagFilter</code> (required/excluded tag lists) and <code>PassesTargetFilter</code> (tags, <code>state</code> flags and <code>ETargetFilterAllianceFlags</code>). <code>TargetScanner::ScanForTarget</code>/<code>ScanForAbilityTarget</code>/<code>ScanForWeaponTarget</code> drive auto-acquire for weapons and abilities.</li>
+<li><strong>Teams</strong> (<code>Teams/Teams.h</code>): <code>TeamMask</code> bit-mask helpers. <code>EnemiesOf</code> is a bitwise complement; <code>AlliesOf</code> currently returns <code>Teams::All</code> unconditionally (<code>Teams.cpp</code>). There is no team/alliance graph behind it yet, just per-unit team-equality checks elsewhere. A unit's team is its owning player.</li>
+<li><strong>TargetFiltering</strong> (<code>TargetFiltering/TargetFiltering.h</code>, <code>TargetScanner.h</code>): <code>PassesTagFilter</code> (required/excluded tag lists) and <code>PassesTargetFilter</code> (tags, <code>state</code> flags and <code>ETargetFilterAllianceFlags</code>). <code>TargetScanner::ScanForTarget</code>/<code>ScanForAbilityTarget</code>/<code>ScanForWeaponTarget</code> drive auto-acquire for weapons and abilities.</li>
 </ul>
 <p>A scan is on the hot path - <code>UnitSystem</code> runs one for every unit that isn't under an order every 0.25 s (<code>ScanPeriod</code>), each unit in a tick slot its id picks - and is built to find nothing cheaply, which is what most scans do:</p>
 <ul>
@@ -3770,11 +3780,11 @@
 <li><strong>The nearest enemy wins.</strong> Enemies inside the scan range are ordered by distance, by entity id where two are as near, and tested nearest first - alive, not cargo, not hidden, then the weapon's target and acquire filters - and the first to pass is the target. At most 16 are tested, which bounds a scan among enemies it cannot attack. A unit's scan level is <code>Offensive</code> by default, <code>None</code> while it executes an order, and a weapon scan needs <code>Offensive</code> or higher. It looks as far as the largest <code>range_acquire</code> among the unit's weapons and acquires through <code>AcquireOrder</code> with the verb <code>Attack</code>.</li>
 <li><strong>A unit kind's weapons are resolved once per batch</strong>, not per scan: <code>TargetScanCache</code>, which the job clears before each batch, since data can change between ticks. <code>Weapons::CanUseWeapon</code> is still asked of the unit, when there is an enemy to test.</li>
 <li><strong>Abilities are asked only if one looks.</strong> <code>IAbilityHandler::ScansForTargets()</code> says whether a handler finds targets of its own; with none registered a scan skips abilities entirely.</li>
-<li><strong>Selection</strong> (<code>Selection/FeatureSelection.h</code>) — <code>FeatureSelection::GetOrCreatePlayerSelection</code>/<code>AddToPlayerSelection</code>/<code>GetNumSelected</code>, up to <code>MaxNumGroupsPerPlayer</code> (4) named groups per player. The <code>player_selection_clear</code>/<code>_add</code>/<code>_remove</code> actions change their sender's own selection — <code>Args[0]</code> is the group, <code>Args[1]</code> the entity — so a player can't touch anyone else's.</li>
+<li><strong>Selection</strong> (<code>Selection/FeatureSelection.h</code>): <code>FeatureSelection::GetOrCreatePlayerSelection</code>/<code>AddToPlayerSelection</code>/<code>GetNumSelected</code>, up to <code>MaxNumGroupsPerPlayer</code> (4) named groups per player. The <code>player_selection_clear</code>/<code>_add</code>/<code>_remove</code> actions change their sender's own selection: <code>Args[0]</code> is the group, <code>Args[1]</code> the entity, so a player can't touch anyone else's.</li>
 </ul>
 <h2 id="scripting">Scripting<a class="headerlink" href="#scripting" title="Permanent link">&para;</a></h2>
 <p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Scripting/RTSScriptBindings.h</code></p>
-<p><code>RTSScriptBindings</code> exposes a <code>Phoenix.Unit</code> class to Lua, inheriting <code>Phoenix.Entity</code>, with <code>IsAlive</code>, <code>IsStunned</code> and <code>IssueCommand</code>. <code>IssueCommand</code> is deliberately placed on <code>Unit</code> rather than under <code>Phoenix.Orders</code> for script ergonomics, though <code>Phoenix.Orders.IssueCommand</code> still exists via reflection for parity — <code>FeatureUnit</code> and <code>FeatureOrders</code> register their static methods under <code>Phoenix.Unit</code> and <code>Phoenix.Orders</code> via <code>PHX_DEFINE_TYPE</code>. See <a href="../scripting/">Scripting</a> for how <code>IScriptBindings</code> wires into the WASM/Lua runtime generally.</p>
+<p><code>RTSScriptBindings</code> exposes a <code>Phoenix.Unit</code> class to Lua, inheriting <code>Phoenix.Entity</code>, with <code>IsAlive</code>, <code>IsStunned</code> and <code>IssueCommand</code>. <code>IssueCommand</code> is deliberately placed on <code>Unit</code> rather than under <code>Phoenix.Orders</code> for script ergonomics, though <code>Phoenix.Orders.IssueCommand</code> still exists via reflection for parity: <code>FeatureUnit</code> and <code>FeatureOrders</code> register their static methods under <code>Phoenix.Unit</code> and <code>Phoenix.Orders</code> via <code>PHX_DEFINE_TYPE</code>. See <a href="../../sim/scripting/">Scripting</a> for how <code>IScriptBindings</code> wires into the WASM/Lua runtime generally.</p>
 <h2 id="worked-example-attack-command-to-a-vitals-change">Worked example: attack command to a vitals change<a class="headerlink" href="#worked-example-attack-command-to-a-vitals-change" title="Permanent link">&para;</a></h2>
 <pre class="mermaid"><code>sequenceDiagram
     participant P as Player/Script
@@ -3795,13 +3805,19 @@
     V--&gt;&gt;V: vital.Current -= amount;&lt;br/&gt;if the health vital is at 0 → FeatureUnit::OnUnitKilled</code></pre>
 <p>The arrows are calls: <code>FeatureOrders::StaticIssueCommand</code> → <code>ICommandHandler::GetCommandPriority</code> → <code>FeatureOrders::ExecuteHeadOrder</code> → <code>AttackAbilityTask::ExecuteOrder</code>/<code>OnUpdate</code> (via the weapon ability states) → <code>FeatureEffects::AcquireEffectScope</code>/<code>StaticExecuteEffect</code> → <code>EffectDamageHandler::Finalize</code> → <code>FeatureVitals::ApplyDamage</code> → <code>FeatureUnit::OnUnitKilled</code>.</p>
 <h2 id="maturity">Maturity<a class="headerlink" href="#maturity" title="Permanent link">&para;</a></h2>
-<p>Outside <code>Data/</code> there are few <code>TODO</code>s, and most are design-refinement notes ("should this be event-driven instead of polled?", "spawn an fx actor here", "validate the effect") rather than stubs blocking a feature. One gap bears on MOBA use:</p>
+<p>Outside <code>Data/</code> there are few <code>TODO</code>s, and most are design-refinement notes ("should this be event-driven instead of polled?", "spawn an fx actor here", "validate the effect") rather than stubs blocking a feature. One gap bears on games with more than two sides:</p>
 <ul>
-<li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code> — it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema and never evaluated. <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than an alliance graph.</li>
+<li><strong>Alliance filtering is a placeholder.</strong> <code>TargetFiltering::PassesTargetFilter</code> (<code>TargetFiltering.cpp</code>) has an explicit <code>// TODO implement alliance filtering, for now treat same team as allies and different team as enemies</code>: it checks <code>Ally</code>/<code>Enemy</code>/<code>Self</code> flags against simple team equality and treats <code>Player</code> like <code>Ally</code>; <code>ETargetFilterAllianceFlags::Neutral</code> is defined in the data schema, and <code>PassesTargetFilter</code> does not evaluate it. Only <code>FeatureAutoFire</code> reads it, to pick the enemy side of its own team check (<code>FeatureAutoFire.cpp</code>). <code>Teams::AlliesOf</code> likewise just returns "all teams" rather than an alliance graph.</li>
 </ul>
-<h2 id="the-moba-angle">The MOBA angle<a class="headerlink" href="#the-moba-angle" title="Permanent link">&para;</a></h2>
-<p>The underlying primitives map onto hero-kit design: <code>Abilities</code> gives you named, targeted (<code>EAbilityTargetType::Entity/Location/EntityOrLocation</code>, <code>SmartCast</code>) capabilities per unit; <code>Effects</code>/<code>EffectSetHandler</code> gives you composable spell payloads (a single cast triggering damage + a debuff + a projectile); <code>Data::Buff</code> + <code>IResponseHandler</code>/<code>PeriodicEffectSystem</code> gives you the DoT/HoT/aura primitives a status-effect system needs; <code>TargetFiltering</code> gives you ally/enemy/self/tag-scoped targeting for spell design. None of that is RTS-specific — it's genre-flexible by construction.</p>
-<p>What's <em>not</em> here yet is a MOBA content set exercising it. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster — <code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code> — using the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage, not hero kits with multiple active spells, cooldowns, and mana costs. That's a data-authoring and cooldown-wiring gap, not an architecture gap — but it means the MOBA case is unproven at the "four-ability hero kit" scale, though the staged abilities in the determinism harness's <code>Abilities</code> world show the pieces composing. See <a href="../../integration/rts-demo/">RTSDemo Demo</a> for what ships.</p>
+<h2 id="reuse-in-moba-like-games">Reuse in MOBA-like games<a class="headerlink" href="#reuse-in-moba-like-games" title="Permanent link">&para;</a></h2>
+<p>Phoenix.RTS was built for RTS-like games. A MOBA-like game can reuse these pieces, each of which is generic data and handlers over units:</p>
+<ul>
+<li>Staged abilities (<code>StagedAbilityHandler</code>) with per-ability cooldowns (<code>Cooldown/</code>) and vital costs, built from effect building blocks (<code>EffectSet</code>, <code>EffectDamage</code>, <code>EffectLaunchProjectile</code>, <code>EffectApplyBuff</code>).</li>
+<li>Buffs, responses and periodic effects, which cover damage and healing over time and auras.</li>
+<li><code>TargetFiltering</code> for ally, enemy, self and tag-scoped targeting.</li>
+<li>Experience, levels, skill trees (<code>FeatureUnlocks</code>, <code>FeatureResources</code>) and revival of a kept body (<code>ReviveUnit</code>).</li>
+</ul>
+<p>The pieces a MOBA needs beyond these, such as lanes, items, shops and an alliance model, are not built. The shipped demo, <code>demos/RTS</code>, is a base-building RTS roster (<code>Archer</code>, <code>Crossbowman</code>, <code>Commander</code>) that uses the <code>Move</code> and <code>Attack</code> abilities and weapon-driven damage. The determinism harness's <code>Abilities</code> world exercises staged abilities. No shipped content is a hero kit with several active spells. See <a href="../../integration/rts-demo/">RTSDemo Demo</a> for what ships.</p>
 
 
 
@@ -3837,7 +3853,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../navigation/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Navigation">
+          <a href="../quick-start/" class="md-footer__link md-footer__link--prev" aria-label="Previous: RTS Quick Start">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3847,7 +3863,7 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Navigation
+                RTS Quick Start
               </div>
             </div>
           </a>

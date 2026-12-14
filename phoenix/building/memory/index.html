@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/weapons-and-auto-fire/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/building/memory/">
       
       
-        <link rel="prev" href="../stats/">
+        <link rel="prev" href="../writing-features/">
       
       
-        <link rel="next" href="../tasks-and-blackboard/">
+        <link rel="next" href="../actions/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Weapons & Auto-Fire - Phoenix</title>
+        <title>Memory: Blocks and the Block Buffer - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#weapons-and-auto-fire" class="md-skip">
+        <a href="#memory-blocks-and-the-block-buffer" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Weapons & Auto-Fire
+              Memory: Blocks and the Block Buffer
             
           </span>
         </div>
@@ -291,11 +291,13 @@
   
   
   
+    
+  
   
     
     
-      <li class="md-tabs__item">
-        <a href="../../building/" class="md-tabs__link">
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
           
   
   
@@ -313,19 +315,39 @@
   
   
   
-    
-  
   
     
     
-      <li class="md-tabs__item md-tabs__item--active">
-        <a href="../" class="md-tabs__link">
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
           
   
   
     
   
-  Phoenix.Sim
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../rts/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Phoenix.RTS
 
         </a>
       </li>
@@ -932,200 +954,6 @@
       
   
   
-  
-  
-    
-    
-      
-        
-          
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-    
-    
-    
-      
-      
-        
-      
-    
-    
-    <li class="md-nav__item md-nav__item--nested">
-      
-        
-        
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
-        
-          
-          <div class="md-nav__link md-nav__container">
-            <a href="../../building/" class="md-nav__link ">
-              
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Building on Phoenix
-  
-
-    
-  </span>
-  
-  
-
-            </a>
-            
-              
-              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
-                <span class="md-nav__icon md-icon"></span>
-              </label>
-            
-          </div>
-        
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
-  
-    Building on Phoenix
-  
-
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../building/writing-features/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Writing Gameplay Features
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../building/combat-quick-start/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Combat Quick Start
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../building/threading/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Multi-threading Phoenix.Sim
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../building/tower-of-the-dead/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Case Study: Tower of the Dead
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-          </ul>
-        </nav>
-      
-    </li>
-  
-
-    
-      
-      
-  
-  
     
   
   
@@ -1135,32 +963,6 @@
       
         
           
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
-        
-      
         
       
         
@@ -1189,7 +991,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1200,7 +1002,7 @@
   <span class="md-ellipsis">
     
   
-    Phoenix.Sim
+    Building on Phoenix
   
 
     
@@ -1211,18 +1013,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Phoenix.Sim
+    Building on Phoenix
   
 
           </label>
@@ -1237,294 +1039,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../foundation/" class="md-nav__link">
+      <a href="../writing-features/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Foundation Libraries
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../core/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Core (Session/World/Feature)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../write-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../wasm-linear-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    WASM Linear Memory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ecs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ECS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../data-lds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data (LDS)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../physics-and-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physics & Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Navigation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gameplay-rts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RTS Gameplay
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../abilities-and-effects/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Abilities, Effects & Buffs
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../stats/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Stats & Modifiers
+    Writing Gameplay Features
   
 
     
@@ -1561,7 +1083,7 @@
   <span class="md-ellipsis">
     
   
-    Weapons & Auto-Fire
+    Memory: Blocks and the Block Buffer
   
 
     
@@ -1579,7 +1101,7 @@
   <span class="md-ellipsis">
     
   
-    Weapons & Auto-Fire
+    Memory: Blocks and the Block Buffer
   
 
     
@@ -1605,10 +1127,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#autofire-and-weapon" class="md-nav__link">
+  <a href="#what-a-block-is-and-where-it-lives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AutoFire and Weapon
+        What a block is and where it lives
       
     </span>
   </a>
@@ -1616,10 +1138,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-units-loadout" class="md-nav__link">
+  <a href="#which-block-type" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A unit's loadout
+        Which block type
       
     </span>
   </a>
@@ -1627,10 +1149,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#changing-a-loadout" class="md-nav__link">
+  <a href="#declaring-a-block" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Changing a loadout
+        Declaring a block
       
     </span>
   </a>
@@ -1638,10 +1160,88 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#firing" class="md-nav__link">
+  <a href="#sizing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Firing
+        Sizing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sizing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-config-reaches-a-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How config reaches a block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-keys-in-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity keys in Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-worlds-size-is-fixed-for-its-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A world's size is fixed for its life
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Containers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pointers-inside-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointers inside blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-container-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a container fills
       
     </span>
   </a>
@@ -1649,43 +1249,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#formulas" class="md-nav__link">
+  <a href="#measuring-and-trimming-a-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Formulas
+        Measuring and trimming a world
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measuring and trimming a world">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-size-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why size matters
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#host" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-tower-of-the-dead" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Host
+        Worked example: Tower of the Dead
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#determinism-and-rollback" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Determinism and rollback
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#scripts" class="md-nav__link">
+  <a href="#per-entity-cost" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scripts
+        Per-entity cost
       
     </span>
   </a>
@@ -1708,7 +1314,417 @@
   
   
     <li class="md-nav__item">
-      <a href="../tasks-and-blackboard/" class="md-nav__link">
+      <a href="../actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving the Sim from Outside: Actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../threading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-threading Phoenix.Sim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tower-of-the-dead/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Case Study: Tower of the Dead
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
         
   
   
@@ -1736,7 +1752,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../events/" class="md-nav__link">
+      <a href="../../sim/events/" class="md-nav__link">
         
   
   
@@ -1764,7 +1780,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../networking/" class="md-nav__link">
+      <a href="../../sim/networking/" class="md-nav__link">
         
   
   
@@ -1792,7 +1808,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripting/" class="md-nav__link">
+      <a href="../../sim/scripting/" class="md-nav__link">
         
   
   
@@ -1820,7 +1836,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../scripting-wasm-internals/" class="md-nav__link">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
         
   
   
@@ -1848,7 +1864,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../actor-and-utilities/" class="md-nav__link">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
         
   
   
@@ -1899,6 +1915,230 @@
       
         
       
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../rts/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Phoenix.RTS
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Phoenix.RTS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rts/quick-start/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Quick Start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rts/reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RTS Gameplay Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rts/abilities-and-effects/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Abilities, Effects & Buffs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rts/stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rts/weapons-and-auto-fire/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Weapons & Auto-Fire
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
         
       
         
@@ -1954,7 +2194,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1976,14 +2216,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2754,10 +2994,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -2775,8 +3015,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2838,7 +3078,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2860,14 +3100,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3285,10 +3525,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#autofire-and-weapon" class="md-nav__link">
+  <a href="#what-a-block-is-and-where-it-lives" class="md-nav__link">
     <span class="md-ellipsis">
       
-        AutoFire and Weapon
+        What a block is and where it lives
       
     </span>
   </a>
@@ -3296,10 +3536,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#a-units-loadout" class="md-nav__link">
+  <a href="#which-block-type" class="md-nav__link">
     <span class="md-ellipsis">
       
-        A unit's loadout
+        Which block type
       
     </span>
   </a>
@@ -3307,10 +3547,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#changing-a-loadout" class="md-nav__link">
+  <a href="#declaring-a-block" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Changing a loadout
+        Declaring a block
       
     </span>
   </a>
@@ -3318,10 +3558,88 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#firing" class="md-nav__link">
+  <a href="#sizing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Firing
+        Sizing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sizing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-config-reaches-a-block" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How config reaches a block
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#capacity-keys-in-phoenix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Capacity keys in Phoenix
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#a-worlds-size-is-fixed-for-its-life" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A world's size is fixed for its life
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#containers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Containers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#pointers-inside-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pointers inside blocks
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#when-a-container-fills" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        When a container fills
       
     </span>
   </a>
@@ -3329,43 +3647,49 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#formulas" class="md-nav__link">
+  <a href="#measuring-and-trimming-a-world" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Formulas
+        Measuring and trimming a world
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Measuring and trimming a world">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#why-size-matters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why size matters
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#host" class="md-nav__link">
+        
+          <li class="md-nav__item">
+  <a href="#worked-example-tower-of-the-dead" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Host
+        Worked example: Tower of the Dead
       
     </span>
   </a>
   
 </li>
-      
-        <li class="md-nav__item">
-  <a href="#determinism-and-rollback" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Determinism and rollback
-      
-    </span>
-  </a>
+        
+      </ul>
+    </nav>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#scripts" class="md-nav__link">
+  <a href="#per-entity-cost" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scripts
+        Per-entity cost
       
     </span>
   </a>
@@ -3389,293 +3713,416 @@
 
 
 
-<h1 id="weapons-and-auto-fire">Weapons and Auto-Fire<a class="headerlink" href="#weapons-and-auto-fire" title="Permanent link">&para;</a></h1>
-<p><strong>Key files:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Weapons/FeatureWeapons.h</code>, <code>Weapons/FeatureAutoFire.h</code>,
-<code>Data/DataAutoFire.h</code>, <code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Weapons/AutoFire.json</code></p>
-<p>A unit's <strong>weapons</strong> are its data's loadout with the changes made while the game runs applied: an
-entry added, removed, swapped for another object or set to another level. <code>FeatureWeapons</code> keeps
-only those changes. <strong>Auto-fire</strong> entries fire on their own schedule, with no order, several per
-unit: <code>FeatureAutoFire</code> finds each one's target and fires it. A game
-registers both like its other RTS features; a unit with no auto-fire entries has no row and costs
-nothing per tick.</p>
-<p>The design, with what later phases add, is in <a href="../../proposals/weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</p>
-<h2 id="autofire-and-weapon"><code>AutoFire</code> and <code>Weapon</code><a class="headerlink" href="#autofire-and-weapon" title="Permanent link">&para;</a></h2>
-<p><code>AutoFire</code> is the core of anything that fires on its own. <code>Weapon</code> derives from it (<code>"base": "AutoFire"</code>)
-and adds what only the order-driven attack ability reads: <code>range_acquire</code>, the swing timings,
-<code>facing_arc_*</code>, <code>ammo</code>, <code>flags</code> and <code>icon</code>. An <code>ObjectRef#AutoFire</code> takes either.</p>
+<h1 id="memory-blocks-and-the-block-buffer">Memory: Blocks and the Block Buffer<a class="headerlink" href="#memory-blocks-and-the-block-buffer" title="Permanent link">&para;</a></h1>
+<p>Every byte of simulation state lives in a block buffer. This page answers the questions a gameplay
+engineer has when a feature needs memory: where state goes, which kind of block to use, how big to
+make it, what to store in it, and how to find and trim a world that is too large. The reasons
+behind the rules are in <a href="../../architecture/constraints/#no-heap-containers-in-blockbuffer-resident-data">Constraints &amp; Determinism</a>.
+The API reference is <a href="../../sim/core/#block-buffer">Phoenix.Sim Core: Block Buffer</a>.</p>
+<hr />
+<h2 id="what-a-block-is-and-where-it-lives">What a block is and where it lives<a class="headerlink" href="#what-a-block-is-and-where-it-lives" title="Permanent link">&para;</a></h2>
+<p>A <strong>block</strong> is a plain struct a feature registers into a buffer. There are two kinds of buffer:</p>
 <table>
 <thead>
 <tr>
-<th>Field</th>
-<th>Is</th>
-<th>Default</th>
+<th>Buffer</th>
+<th>One per</th>
+<th>Built in</th>
+<th>Laid out from</th>
+<th>Always holds</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>acquire_filter</code></td>
-<td>Which units it picks from. With no <code>alliance</code>, an auto-fire entry picks from every alliance</td>
-<td>none</td>
+<td>Session buffer</td>
+<td>Session</td>
+<td><code>Session::Create</code></td>
+<td>Every feature's session blocks and <code>OnSessionLayout</code>, with the session config</td>
+<td><code>SessionBufferBlock</code> (the tick), <code>PlayersBlock</code></td>
 </tr>
 <tr>
-<td><code>target_filter</code>, <code>validator</code></td>
-<td>What a target must pass to be fired at</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>range_max</code>, <code>range_min</code></td>
-<td>Edge to edge, as the attack measures them</td>
-<td>3, 0</td>
-</tr>
-<tr>
-<td><code>range_slop</code></td>
-<td>Extra range a held target keeps, and an attack mid-swing</td>
-<td>0</td>
-</tr>
-<tr>
-<td><code>period</code></td>
-<td>From one shot to the next, divided by the unit's <code>AttackSpeed</code></td>
-<td>1</td>
-</tr>
-<tr>
-<td><code>effect</code></td>
-<td>What fires</td>
-<td></td>
-</tr>
-<tr>
-<td><code>socket</code></td>
-<td>Presentation: where its shots leave the unit. The sim never reads it; the Unity glue's cue and projectile spawners read the entry's socket through <code>GetAutoFireSocket</code></td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>acquire</code></td>
-<td>How an auto-fire entry of it picks and fires (below)</td>
-<td></td>
+<td>World buffer</td>
+<td>World</td>
+<td><code>WorldManager::NewWorld</code></td>
+<td>Every feature's world blocks and <code>OnWorldLayout</code>, with the world type's config</td>
+<td><code>WorldBufferBlock</code> (time, random stream)</td>
 </tr>
 </tbody>
 </table>
-<p><code>AutoFire</code> declares the <code>AbilityCast</code> scope, so <code>period</code>, <code>range_max</code> and <code>range_min</code> may be formulas:
-an auto-fire entry reads them with its unit as <code>source</code>, its owner as <code>player</code>, the object as <code>data</code>
-and its level as <code>scope.level</code>. The entry's validator reads the same scope (an <code>AutoFireScope</code>:
-an <code>AbilityCastScope</code> that also knows the entry's slot), so <code>scope.level</code>, <code>scope.slot</code> and
-<code>scope.copy</code> work in it too. The attack ability reads a weapon's ranges as literals (its scan
-caches them per unit type), so a formula range reads its default there.</p>
-<p><strong><code>acquire</code>:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Field</th>
-<th>Is</th>
-<th>Default</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>mode</code></td>
-<td><code>Unit</code>: acquire a unit and fire at it. <code>Self</code>: fire at its own unit while a unit passing <code>acquire_filter</code> is within <code>range_max</code>. <code>Always</code>: fire at its own unit every period</td>
-<td><code>Unit</code></td>
-</tr>
-<tr>
-<td><code>order</code></td>
-<td>Which unit <code>Unit</code> picks: <code>Nearest</code>, <code>Farthest</code>, <code>LowestHealth</code>, <code>HighestHealth</code>, <code>Random</code> (the world's stream), <code>Densest</code> or <code>HighestPriority</code> (the top <code>Priority</code> stat, then the nearest in that tier), as <code>EffectSearchArea</code> orders them</td>
-<td><code>Nearest</code></td>
-</tr>
-<tr>
-<td><code>then</code></td>
-<td>With <code>order: HighestPriority</code>, the order inside each priority tier: any <code>order</code> but <code>HighestPriority</code>, as <code>EffectSearchArea</code>'s <code>then</code>. Ignored for any other <code>order</code></td>
-<td><code>Nearest</code></td>
-</tr>
-<tr>
-<td><code>density_radius</code>, <code>max_candidates</code></td>
-<td>For <code>Densest</code></td>
-<td>2, 16</td>
-</tr>
-<tr>
-<td><code>spread</code></td>
-<td>How copies of the object on one unit divide the targets. <code>None</code>: each picks alone. <code>Share</code>: each picks, in its own order, among units no other copy holds or last fired at, and takes one another copy has only when there is no other; fewer targets than copies are shared, so no copy waits. <code>Exclusive</code>: a copy that finds only units other copies have waits instead of sharing, for held beams, one per target</td>
-<td><code>None</code></td>
-</tr>
-<tr>
-<td><code>flags</code></td>
-<td><code>Hold</code>: keep the target until it dies, hides, boards cargo, fails <code>target_filter</code> or the validator, or is farther than <code>range_max + range_slop</code>. <code>Together</code>: copies of the object on one unit fire in one volley, instead of taking turns. <code>FiresStunned</code>: it fires through a stun, and never while its unit is dead, hidden, in cargo or dormant. <code>SkipDoomed</code>: pass over units the shots already flying at them will kill (below)</td>
-<td>none</td>
-</tr>
-<tr>
-<td><code>doomed_margin</code></td>
-<td>With <code>SkipDoomed</code>: how much life a unit must have left beyond the damage flying at it to still be picked. A unit is doomed when its pending damage is at least its life plus its shields plus this. Above 0 tolerates some overkill (regeneration, heals in flight); below 0 also passes over units nearly dead</td>
-<td>0</td>
-</tr>
-</tbody>
-</table>
-<h2 id="a-units-loadout">A unit's loadout<a class="headerlink" href="#a-units-loadout" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unit"</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"weapons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"Bastion_Cannon"</span><span class="w"> </span><span class="p">],</span>
-<span class="w">  </span><span class="nt">"auto_fire"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion_Ballista"</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"sockets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"ballista_l"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ballista_r"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
-<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealingWard_Pulse"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
-<ul>
-<li><code>weapons</code> is the ordered list the attack ability picks from, unchanged.</li>
-<li><code>auto_fire</code> entries name an <code>AutoFire</code> or <code>Weapon</code> with a <code>level</code> (1 or more), a <code>count</code> of copies, each
-  with its own timer, target and level, and <code>sockets</code>, one per copy (copies past the end take the
-  last; without any, the object's <code>socket</code>).</li>
-</ul>
-<p><code>FeatureWeapons::GetWeapons</code> lists the data's entries, <code>weapons</code> then <code>auto_fire</code> with each count
-expanded, then the entries added at runtime in the order they were added. Each has a <strong>slot id</strong>:</p>
-<ul>
-<li>Data entries are 1 to 64, by their place in that list. A loadout past 64 is cut at 64, with a
-  warning.</li>
-<li>Added entries take 65 to 255 from a per-unit counter (<code>UnitComponent::NextWeaponSlot</code>) that counts
-  up, skips ids in use and wraps from 255 to 65. A freed id comes back only once the counter has gone
-  round, so a host anchoring something at (unit, slot) doesn't see it jump to the next weapon added.</li>
-</ul>
-<h2 id="changing-a-loadout">Changing a loadout<a class="headerlink" href="#changing-a-loadout" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">AddWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="s">"BoneSpear"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// 0 when refused</span>
-<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">SetWeaponLevel</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">SwapWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="s">"Impaler"</span><span class="n">_n</span><span class="p">);</span><span class="w">               </span><span class="c1">// keeps id, socket, timer</span>
-<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">RemoveWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
-<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">ResetWeapons</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// back to the data</span>
-<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">Refresh</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">);</span><span class="w">                                      </span><span class="c1">// after editing its data</span>
-</code></pre></div>
-<p>A delta is a 24-byte <code>WeaponDelta</code> in a world block sorted by unit: one per added entry, and one
-<strong>override</strong> per data entry changed, naming the entry by its object and which entry of that object
-it is (the second <code>BoneSpear</code>). So an override follows its entry when the data moves around it.</p>
-<ul>
-<li><strong>Refused</strong>, changing nothing: a unit gone (or dead, for an add), an object that isn't an
-  <code>AutoFire</code> or <code>Weapon</code>, a level of 0, an ordered entry (phase 1 changes auto-fire entries only), all
-  191 added ids in use, or a full list (<code>max_weapon_deltas</code>, default 1024). Lack of room is counted
-  (<code>GetWeaponDeltaRefusals</code>), with a warning the first time.</li>
-<li><strong>Orphaned:</strong> an override whose data entry is gone does nothing. A swapped-in object does not
-  become an add. The unit's next write prunes it and counts it (<code>GetOrphanedWeaponDeltas</code>), with a
-  warning the first time.</li>
-</ul>
-<p>Reads take a const world and return scalars: <code>GetWeaponCount</code>, <code>GetWeaponAt</code>, <code>GetWeaponObject</code>,
-<code>GetWeaponLevel</code>, <code>GetWeaponMode</code>, <code>CountWeapon</code>. Formulas read <code>weapon_count(e, object)</code>.</p>
-<h2 id="firing">Firing<a class="headerlink" href="#firing" title="Permanent link">&para;</a></h2>
-<p>Each auto-fire entry has a 32-byte <code>AutoFireRow</code> (unit, slot, flags, level, object, socket, next fire
-time, target) in <code>FeatureAutoFire</code>'s block, sorted by (unit, slot); hosts can mirror it. Rows are
-made as a unit spawns and matched to its entries on every delta write and <code>Refresh</code>: a new entry
-gets a row, a gone one loses it, a swapped one keeps its timer and drops its target, a re-levelled
-one takes its level. A unit with no auto-fire entries has no row.</p>
-<p>Each tick, in (unit, slot) order on one thread, a due row:</p>
+<p>Put state in the world buffer unless every world of the session shares it. Each world has its own
+copy of every world block.</p>
+<p>A buffer is one contiguous allocation, built in two steps:</p>
 <ol>
-<li>Skips while its unit is dead (dropping its target), hidden, in cargo, dormant, or stunned without
-   <code>FiresStunned</code>.</li>
-<li>Finds its target: a held one that still qualifies, or one <code>EffectSearch::FindUnits</code> from its
-   unit's edge, never the unit itself. Nothing found: it doesn't fire, and asks again next tick, so it
-   fires the tick a target steps in.</li>
-<li>Fires its effect under a scope that is a cast of its object at its level
-   (<code>Cast = { object, level }</code>), with the slot recorded on the scope.</li>
-<li>Schedules its next shot <code>period</code> later, divided by <code>AttackSpeed</code>, a tick at the least. On time,
-   that keeps to the schedule; after waiting for a target, it counts from now.</li>
-<li>Raises <code>WeaponFired</code>, whose <code>Slot</code> is the entry's (0 for the attack ability).</li>
+<li><strong>Layout.</strong> Each feature's layout hook registers its blocks and says how big each one is. No
+   memory exists yet.</li>
+<li><strong>Build.</strong> <code>BlockBuffer</code>'s constructor orders the blocks, computes every offset, allocates the
+   whole buffer once, zeroes each block, and constructs it.</li>
 </ol>
-<p><strong>Copies take turns.</strong> Copies of one object on a unit fire at distinct times: copy k of n fires
-<code>period * k / n</code> after copy 0, so five copies of a 1 s weapon fire every 0.2 s. The turns are set
-again, around the oldest copy, whenever a copy is added or removed; a re-level or swap keeps them. A
-copy that fires after waiting for a target re-spaces its copies around its shot. With
-<code>Together</code> they fire in one volley instead, and a copy added joins their timer.</p>
-<p><strong>Staying cheap while idle.</strong> A unit with due entries holding no target asks once per tick which
-units it could reach, by alliance, and an entry whose <code>range_max</code> reaches none of those its filter
-accepts doesn't search. Copies of one object at one level share a search that found nothing, unless
-their <code>range_max</code>, <code>range_min</code> or validator (or a validator beneath it) reads <code>scope.copy</code> or
-<code>scope.slot</code> (asked of the compiled formulas). <code>target_filter</code> and <code>acquire_filter</code> have no formulas.</p>
-<p><strong>Doomed targets.</strong> Several weapons on one unit (or on several) waste shots when they all fire at a
-unit the first shot in flight will kill. <code>FeatureProjectiles</code> keeps a ledger of the damage flying at
-each unit, and an entry with <code>SkipDoomed</code> passes over a unit whose ledger already covers its life:</p>
-<ul>
-<li>
-<p><strong>Who pays.</strong> A world records nothing until something reads the ledger: the first auto-fire entry
-  with <code>SkipDoomed</code> to acquire turns recording on, and <code>FeatureProjectiles</code>' <code>track_pending_hits</code>
-  config turns it on from the start. A game that never sets <code>SkipDoomed</code> does no work for it and its
-  ledger stays empty.</p>
-</li>
-<li>
-<p><strong>What counts.</strong> A projectile adds a row (target, projectile, amount) as it launches when it is a
-  sure hit: it homes on a unit, doesn't orbit, doesn't fly through its target, touches nothing on the
-  way (no <code>contact</code> effect) and has no <code>lifetime</code>. Its amount is what its impact effect would take
-  from the target's <code>HealthVital</code> now: an <code>EffectDamage</code>'s <code>amount</code> (read through the launch node's
-  formula scope over a const world, so reading it draws nothing from the world's random stream), plus
-  the <code>tag_bonuses</code> the target has, less its armor and the world's <code>damage_reduction</code>
-  (<code>FeatureVitals::GetHit</code>, for the launch's player); an <code>EffectSet</code> adds up its effects. Anything
-  else counts nothing: a switch, a search, a buff, a periodic or persistent effect, damage to another
-  vital, a hit the target could dodge (a <code>DamageRules</code> <code>dodge</code> above 0 for it), and a hit whose
-  <code>amount</code>, <code>armor_multiplier</code> or <code>DamageRules</code> formulas draw (<code>random()</code>, <code>chance()</code>): what it deals
-  is rolled as it lands. Responses and
-  buffs that change the hit after launch are not foreseen; <code>doomed_margin</code> absorbs them.</p>
-</li>
-<li><strong>When it goes.</strong> A row stays until the end of the tick its projectile ends, landed or not, so a
-  hit whose damage is still deferred keeps counting until it has been taken. Rows go at once when
-  their target is lost, and with their target or projectile if anything else releases them. A full
-  ledger (<code>max_pending_hits</code>, default 1024) records no more shots, counted by
-  <code>GetPendingHitOverflows</code>: a unit then looks less doomed than it is, never more.</li>
-<li><strong>How it picks.</strong> The search skips doomed units. When every unit it could pick is doomed, it
-  searches again without skipping, so the entry still fires rather than waits. A <code>Hold</code> entry lets go
-  of a held unit that has become doomed and acquires again, which may give it the same unit back.</li>
-</ul>
-<p><code>FeatureProjectiles::GetPendingDamage(world, unit)</code> (summed wide and saturated) and
-<code>IsDoomed(world, unit, margin)</code> read the ledger; <code>TrackPendingHits(world)</code> turns recording on.</p>
-<h2 id="formulas">Formulas<a class="headerlink" href="#formulas" title="Permanent link">&para;</a></h2>
+<p>Blocks are ordered by type (<code>Static</code>, then <code>Dynamic</code>, then <code>Scratch</code>) and then by the hash of the
+block's type name, so the layout does not depend on the order features registered in. Every block,
+and every block's allocation region, starts on a 16-byte boundary.</p>
+<p>Read a block anywhere you have a world or a session:</p>
+<div class="highlight"><pre><span></span><code><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">world</span><span class="p">.</span><span class="n">GetBlockRef</span><span class="o">&lt;</span><span class="n">MyStateBlock</span><span class="o">&gt;</span><span class="p">();</span><span class="w">    </span><span class="c1">// asserts if the block is not registered</span>
+<span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">maybe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">world</span><span class="p">.</span><span class="n">GetBlock</span><span class="o">&lt;</span><span class="n">MyStateBlock</span><span class="o">&gt;</span><span class="p">();</span><span class="w">       </span><span class="c1">// nullptr if it is not</span>
+</code></pre></div>
+<p>The host reads the same calls on its view of the world, a copy of the world buffer the sim thread
+refreshes after each step (<a href="../threading/">Multi-threading Phoenix.Sim</a>).</p>
+<hr />
+<h2 id="which-block-type">Which block type<a class="headerlink" href="#which-block-type" title="Permanent link">&para;</a></h2>
+<p><code>EBufferBlockType</code> has three values. The type decides what the engine does with the block's bytes
+every tick:</p>
 <table>
 <thead>
 <tr>
-<th>Formula</th>
-<th>Is</th>
+<th></th>
+<th><code>Dynamic</code></th>
+<th><code>Static</code></th>
+<th><code>Scratch</code></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>scope.level</code></td>
-<td>The entry's level, in its own numbers and in its effects</td>
+<td>Hashed for lockstep and recordings</td>
+<td>Yes, every <code>HashEvery</code> ticks (default 1)</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>scope.slot</code></td>
-<td>The entry's slot id. Absent outside an auto-fire entry's scope</td>
+<td>Stored in recording keyframes and deltas</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
 </tr>
 <tr>
-<td><code>scope.copy</code></td>
-<td>Its place among its unit's entries of its object, from 0 by slot</td>
+<td>Copied to the host's view</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>scope.copies</code></td>
-<td>How many entries of its object its unit has</td>
+<td>In <code>CaptureSessionState</code> (rejoin)</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
 </tr>
 <tr>
-<td><code>weapon_count(e, object)</code></td>
-<td>How many entries of <code>object</code> the unit's weapons have</td>
+<td>Use for</td>
+<td>State that changes as the game runs</td>
+<td>Values built when the world is made, never changed by a tick</td>
+<td>Working data a tick rebuilds before it reads it</td>
 </tr>
 </tbody>
 </table>
-<p><code>scope.copy</code> is read when asked, so an orbit's <code>phase</code> of <code>=360 * scope.copy / scope.copies</code> spaces
-skulls as they launch.</p>
-<h2 id="host">Host<a class="headerlink" href="#host" title="Permanent link">&para;</a></h2>
+<p><strong><code>Dynamic</code></strong> costs the most. On Windows the hash rehashes only the 4 KB chunks written since the
+last hash. On every other platform the write-watch backend reports the whole buffer as written, so
+each hash reads every <code>Dynamic</code> byte. Each recording keyframe covers the whole <code>Dynamic</code> span.</p>
+<p><strong><code>Static</code></strong> is written when the block is constructed. Restoring a recording writes only <code>Dynamic</code>
+bytes, so a tick that changed a <code>Static</code> block would leave a replay or a seek with different values
+from the live game. <code>FeatureVitalsStaticBlock</code>, which holds the
+<code>DamageRules</code> object named in the world's <code>FeatureVitals</code> config, is an example.</p>
+<p><strong><code>Scratch</code></strong> is outside the hash and the recording, but it still takes space in the buffer and is
+still copied to the host's view. <strong>Nothing clears a <code>Scratch</code> block between ticks.</strong> A seek in a
+recording restores <code>Dynamic</code> bytes and leaves <code>Scratch</code> as it was, so a feature resets or rebuilds
+its <code>Scratch</code> block before it reads it. Physics contacts and the ECS's sorted entity list are <code>Scratch</code>.</p>
+<p>The session buffer has no host view: <code>World::SyncTo</code> copies world buffers only.</p>
+<hr />
+<h2 id="declaring-a-block">Declaring a block<a class="headerlink" href="#declaring-a-block" title="Permanent link">&para;</a></h2>
+<p>A block with no containers uses <code>PHX_DECLARE_BLOCK</code>. It is default-constructed through
+reflection, over zeroed bytes:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">MyCounterBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferBlock</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_BLOCK</span><span class="p">(</span><span class="n">MyCounterBlock</span><span class="p">)</span>
+
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">Counter</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="c1">// in the feature's PHX_DECLARE_FEATURE_TYPE body:</span>
+<span class="n">FEATURE_WORLD_BLOCK</span><span class="p">(</span><span class="n">MyCounterBlock</span><span class="p">,</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">EBufferBlockType</span><span class="o">::</span><span class="n">Dynamic</span><span class="p">)</span>
+</code></pre></div>
+<p>A block whose size comes from config uses <code>PHX_DECLARE_BLOCK_WITH_ALLOC</code>. The macro declares a
+nested <code>Config</code> struct (the braces after it), a <code>Construct</code> that places the containers, and a
+<code>StaticLayout</code> that reports their size. Register it with <code>RegisterBlockWithAlloc</code> in a layout hook,
+passing the <code>Config</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">struct</span><span class="w"> </span><span class="nc">MyStateBlock</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferBlock</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">PHX_DECLARE_BLOCK_WITH_ALLOC</span><span class="p">(</span><span class="n">MyStateBlock</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">uint32</span><span class="w"> </span><span class="n">MaxEntries</span><span class="p">;</span>
+<span class="w">    </span><span class="p">};</span>
+
+<span class="w">    </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">TFixedArray</span><span class="o">&lt;</span><span class="n">MyState</span><span class="o">&gt;</span><span class="w"> </span><span class="n">States</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferLayout</span><span class="w"> </span><span class="nf">MyStateBlock::StaticLayout</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferLayout</span><span class="o">::</span><span class="n">For</span><span class="o">&lt;</span><span class="n">MyStateBlock</span><span class="o">&gt;</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Container</span><span class="o">&lt;</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">TFixedArray</span><span class="o">&lt;</span><span class="n">MyState</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="s">"States"</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntries</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">MyStateBlock::Construct</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferAllocator</span><span class="o">&amp;</span><span class="w"> </span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Config</span><span class="o">&amp;</span><span class="w"> </span><span class="n">config</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">States</span><span class="p">.</span><span class="n">Construct</span><span class="p">(</span><span class="n">allocator</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntries</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>Construct</code> allocates the same containers as <code>StaticLayout</code>, in the same order and with the same
+capacities. The allocator hands out the region <code>StaticLayout</code> sized from front to back, and asserts
+when <code>Construct</code> asks for more than that. The container names in <code>StaticLayout</code> are what tools and
+capacity reports print.</p>
+<hr />
+<h2 id="sizing">Sizing<a class="headerlink" href="#sizing" title="Permanent link">&para;</a></h2>
+<p>A block's capacity is fixed at layout. Phoenix's features read their capacities from config keys,
+and a game's features do the same.</p>
+<h3 id="how-config-reaches-a-block">How config reaches a block<a class="headerlink" href="#how-config-reaches-a-block" title="Permanent link">&para;</a></h3>
+<p>A world type's config file lists per-feature settings:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Arena"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"features"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"FeatureECS"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_entities"</span><span class="p">:</span><span class="w"> </span><span class="mi">2048</span><span class="w"> </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"MyFeature"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"max_entries"</span><span class="p">:</span><span class="w"> </span><span class="mi">256</span><span class="w"> </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>OnWorldLayout</code> receives that file as <code>context.Config</code> and copies values into the block's
+<code>Config</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">MyFeature::OnWorldLayout</span><span class="p">(</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">WorldLayoutContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">context</span><span class="p">,</span>
+<span class="w">    </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">BlockBufferConfigBuilder</span><span class="o">&amp;</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">IFeature</span><span class="o">::</span><span class="n">OnWorldLayout</span><span class="p">(</span><span class="n">context</span><span class="p">,</span><span class="w"> </span><span class="n">builder</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">MyStateBlock</span><span class="o">::</span><span class="n">Config</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
+<span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1024</span><span class="p">;</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">Phoenix</span><span class="o">::</span><span class="n">FeatureJsonConfig</span><span class="o">*</span><span class="w"> </span><span class="n">featureConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">context</span><span class="p">.</span><span class="n">Config</span><span class="p">.</span><span class="n">GetFeatureConfig</span><span class="p">(</span><span class="n">GetFeatureId</span><span class="p">()))</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">featureConfig</span><span class="o">-&gt;</span><span class="n">GetData</span><span class="p">().</span><span class="n">value</span><span class="p">(</span><span class="s">"max_entries"</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">MaxEntries</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">RegisterBlockWithAlloc</span><span class="o">&lt;</span><span class="n">MyStateBlock</span><span class="o">&gt;</span><span class="p">(</span><span class="n">Phoenix</span><span class="o">::</span><span class="n">EBufferBlockType</span><span class="o">::</span><span class="n">Dynamic</span><span class="p">,</span><span class="w"> </span><span class="n">config</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>OnSessionLayout</code> receives the session config the same way. A block sized per entity reads
+<code>FeatureECS::GetMaxEntities(context)</code>, as physics and steering do.</p>
+<h3 id="capacity-keys-in-phoenix">Capacity keys in Phoenix<a class="headerlink" href="#capacity-keys-in-phoenix" title="Permanent link">&para;</a></h3>
+<p>The keys that cost the most:</p>
+<table>
+<thead>
+<tr>
+<th>Feature, key</th>
+<th>Config</th>
+<th>Sizes</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>FeatureECS</code>, <code>max_entities</code></td>
+<td>World</td>
+<td>Entity tables, and every per-entity array other features size from it</td>
+<td>32768, rounded up to a power of two between 4 and 2^24</td>
+</tr>
+<tr>
+<td><code>FeatureECS</code>, <code>max_archetype_lists</code>, <code>archetype_list_size</code></td>
+<td>World</td>
+<td>The pool all component data is stored in</td>
+<td>1024 lists of 16,000 bytes</td>
+</tr>
+<tr>
+<td><code>FeaturePhysics</code>, <code>max_contacts</code></td>
+<td>World</td>
+<td>Contact and pair arrays (<code>Scratch</code>)</td>
+<td>Entities x candidates per entity x solver iterations; the key can only lower it</td>
+</tr>
+<tr>
+<td><code>FeatureEffects</code>, <code>max_effect_hits</code></td>
+<td>World</td>
+<td>The world's effect hit list (<code>Dynamic</code>)</td>
+<td>4096; values above 2^20 are ignored</td>
+</tr>
+<tr>
+<td><code>FeatureScript</code>, <code>memory_capacity</code></td>
+<td>Session</td>
+<td>Each world's script memory (<code>Dynamic</code>)</td>
+<td>16 MiB + 64 KiB</td>
+</tr>
+</tbody>
+</table>
+<p><code>memory_capacity</code> pairs with the size <code>lua.wasm</code> is built with (<code>MEMORY_BYTES</code>, 16 MiB by default):
+the block must be at least <code>MEMORY_BYTES</code> + 64 KiB, or the script fails to load with an error that
+names the size needed. Most other features have <code>max_*</code> keys of their own; each is read in that
+feature's layout hook.</p>
+<h3 id="a-worlds-size-is-fixed-for-its-life">A world's size is fixed for its life<a class="headerlink" href="#a-worlds-size-is-fixed-for-its-life" title="Permanent link">&para;</a></h3>
+<p>A world's buffer is built once, in the <code>World</code> constructor. Nothing re-lays it out:
+<code>BlockBuffer::AllocateMemory</code> runs only when a buffer is built or copied, and
+<code>WorldManager::ApplyConfig</code> replaces a world's config without touching its layout. A changed
+capacity applies to worlds created after the change. <code>SessionInstance</code> creates a session's worlds
+at startup, so in practice a new capacity takes a new session.</p>
+<p>Every machine must lay a world out with the same capacities. The state hash covers each <code>Dynamic</code>
+block's whole size, used or not, so two peers whose <code>Dynamic</code> capacities differ disagree on the
+first hash. A recording restores only into a buffer laid out the same way, and
+<code>RestoreSessionState</code> requires buffers of the same sizes.</p>
+<hr />
+<h2 id="containers">Containers<a class="headerlink" href="#containers" title="Permanent link">&para;</a></h2>
+<p>Never put <code>std::vector</code>, <code>std::map</code>, <code>std::string</code> or any other heap-allocating type in a block:
+its storage would be outside the buffer, so it is not hashed, copied, recorded or restored, and its
+layout differs between standard libraries
+(<a href="../../architecture/constraints/#no-heap-containers-in-blockbuffer-resident-data">Constraints &amp; Determinism</a>).
+Use the <code>Fixed*</code> containers in <code>modules/Phoenix.Sim/Phoenix.Sim/Containers/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Container</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A list, in insertion order</td>
+<td><code>TFixedArray&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>First in, first out</td>
+<td><code>TFixedQueue&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>The last N items, overwriting the oldest</td>
+<td><code>TFixedCircularBuffer&lt;T&gt;</code></td>
+</tr>
+<tr>
+<td>Lookup by key</td>
+<td><code>TFixedMap&lt;K, V&gt;</code> (open addressing; the default key value marks an empty slot)</td>
+</tr>
+<tr>
+<td>Membership</td>
+<td><code>TFixedSet&lt;K&gt;</code> (key 0 marks an empty slot)</td>
+</tr>
+<tr>
+<td>A list kept sorted by a key</td>
+<td><code>TFixedSortedList&lt;T, GetKey&gt;</code></td>
+</tr>
+<tr>
+<td>Random pick by weight</td>
+<td><code>TFixedWeightedSet&lt;T, TWeight, TRandom&gt;</code></td>
+</tr>
+<tr>
+<td>Top N by rank</td>
+<td><code>TFixedLeaderboard&lt;T, TRank&gt;</code></td>
+</tr>
+<tr>
+<td>Bytes with read and write cursors</td>
+<td><code>TFixedBuffer</code></td>
+</tr>
+<tr>
+<td>Variable-size records with handles</td>
+<td><code>FixedBlockAllocator</code></td>
+</tr>
+</tbody>
+</table>
+<p>Each container is a template over a storage policy. <code>FixedStoragePolicy</code> (the <code>TFixed*</code> aliases)
+takes its storage from the block's allocation region, sized at layout. <code>InlineStoragePolicy&lt;N&gt;</code>
+(<code>TInline*</code>) holds N items inside the struct itself, which suits a small capacity known at compile
+time. <code>HeapStoragePolicy</code> (<code>THeap*</code>) is for host-side code and never belongs in a block. The full
+reference is <a href="../../sim/core/#containers-available-in-blocks">Phoenix.Sim Core: Containers available in blocks</a>.</p>
+<h3 id="pointers-inside-blocks">Pointers inside blocks<a class="headerlink" href="#pointers-inside-blocks" title="Permanent link">&para;</a></h3>
+<p>Do not store a raw pointer in a block. The bytes of a buffer are copied as bytes: into the host's
+view by <code>SyncTo</code>, into the live buffer when a recording is restored, and into another process by
+<code>RestoreSessionState</code>. A pointer copied into the view still points into the sim thread's buffer. A
+pointer restored from a recording or another process points into memory that process owned. And
+a pointer's value is hashed, so two peers with different addresses disagree.</p>
+<p>Store a value that means the same thing in every copy:</p>
 <ul>
-<li><code>ProjectileComponent.SourceObject</code> is the object at the root of the projectile's effect tree (an
-  ability, a weapon, an <code>AutoFire</code>, a buff), and <code>SourceSlot</code> the auto-fire entry that launched it.</li>
-<li><code>FxCue.Slot</code> is set on the cues an auto-fire shot writes: its effects', the buffs they apply as they
-  run, and its projectiles' launch and impact.</li>
-<li><code>FeatureAutoFire::GetAutoFireSocket(world, unit, slot)</code> names where an entry's shots leave its unit.</li>
+<li>An <code>EntityId</code> for an entity, or a derived id such as a unit's.</li>
+<li>An index into a container in the same block.</li>
+<li>A handle from <code>FixedBlockAllocator</code>.</li>
+<li>An offset: <code>TOffsetRef&lt;T&gt;</code> (relative to a base you supply) or <code>TSelfOffsetRef&lt;T&gt;</code> (relative to
+  its own address). The <code>Fixed*</code> containers reach their storage through a <code>TSelfOffsetRef</code>, which
+  is why a copied buffer's containers find their own items.</li>
 </ul>
-<h2 id="determinism-and-rollback">Determinism and rollback<a class="headerlink" href="#determinism-and-rollback" title="Permanent link">&para;</a></h2>
-<p>Deltas and rows live in <code>Dynamic</code> world blocks with fixed capacities set by config
-(<code>FeatureWeapons.max_weapon_deltas</code>, <code>FeatureAutoFire.max_auto_fire</code>, defaults 1024 each), and the
-slot counter on the unit's blackboard, so they are hashed and roll back with the world. Times and
-ranges are fixed point, rows run in a fixed order, searches order by distance then entity id, and
-<code>Random</code> draws from the world's stream in row order. Nothing is evicted: an entry that finds no row
-is in the loadout but doesn't fire, counted by <code>GetAutoFireOverflows</code>. The pending-hit ledger is
-another <code>Dynamic</code> block list (<code>FeatureProjectiles.max_pending_hits</code>), its amounts fixed point and
-written in the order shots launch.</p>
-<h2 id="scripts">Scripts<a class="headerlink" href="#scripts" title="Permanent link">&para;</a></h2>
-<p>Both features register under <code>Phoenix.Weapons</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">AddWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="s2">"BoneSpear"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
-<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SetWeaponLevel</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
-<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SwapWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="s2">"Impaler"</span><span class="p">)</span>
-</code></pre></div>
-<p>The ledger reads register under <code>Phoenix.Projectile</code>:</p>
-<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">GetPendingDamage</span><span class="p">(</span><span class="nv">human</span><span class="p">)</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">doomed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">IsDoomed</span><span class="p">(</span><span class="nv">human</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
-<span class="kd">local</span><span class="w"> </span><span class="nv">dropped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">GetPendingHitOverflows</span><span class="p">()</span>
-</code></pre></div>
+<p>A <code>TSelfOffsetRef</code> is only valid where it was constructed, so do not copy a block's container out
+of the buffer by value. Take a reference.</p>
+<hr />
+<h2 id="when-a-container-fills">When a container fills<a class="headerlink" href="#when-a-container-fills" title="Permanent link">&para;</a></h2>
+<p>A full container refuses the add. <code>PushBack</code>, <code>EmplaceBack</code>, <code>Insert</code> and <code>Enqueue</code> return false,
+and a <code>_GetRef</code> form returns a thread-local stand-in that is not in the container. Nothing asserts, so
+every platform drops the same item.</p>
+<p><code>TFixedArray</code>, <code>TFixedQueue</code>, <code>TFixedMap</code>, <code>TFixedSortedList</code>, <code>FixedBlockAllocator</code>, and the
+containers built on <code>TFixedArray</code>, report the refusal through <code>ReportCapacityDrop</code>
+(<code>Phoenix.Sim/CapacityDrops.h</code>). The first drop per world and block logs an error that names the
+block and container, the capacity and the tick; later drops are counted. <code>GetCapacityDrops()</code>
+lists every world and block that has dropped something, for tests and telemetry. Drops are kept
+outside the simulation and are never hashed.</p>
+<p>Some refusals are not reported:</p>
+<ul>
+<li><code>TFixedSet::Insert</code> returns false without a report.</li>
+<li><code>TFixedMap</code>'s find-or-add calls (<code>FindOrAdd</code>, <code>FindOrAddDefaulted</code>) return null without a report.</li>
+<li><code>TFixedLeaderboard::Add</code> returns false without a report when the board is full and the new
+  entry would go last.</li>
+<li><code>TFixedCircularBuffer</code> never refuses: it overwrites the oldest item.</li>
+<li>A container in the session buffer, or outside any world's buffer, is not reported.</li>
+</ul>
+<p>Treat a drop as a sizing bug. A dropped item is a lost order, effect or contact, and the game
+plays on without it. Some features also log their own warning: <code>FeatureEffects</code> names
+<code>max_effect_hits</code> when a hit is dropped. Physics drops contacts the same way for any worker count,
+but it keeps the pairs of bodies early in its spatial sort and drops the rest of the map's, so set
+<code>max_contacts</code> high enough never to be reached.</p>
+<hr />
+<h2 id="measuring-and-trimming-a-world">Measuring and trimming a world<a class="headerlink" href="#measuring-and-trimming-a-world" title="Permanent link">&para;</a></h2>
+<p>To see a world's block sizes:</p>
+<ul>
+<li><strong>The log.</strong> <code>WorldManager::NewWorld</code> logs each world's size when it is laid out: total bytes,
+  block count, the <code>Static</code>, <code>Dynamic</code> and <code>Scratch</code> totals, and the write-watch backend.</li>
+<li><strong>The harness.</strong> <code>Phoenix.Harness --layout</code> lists every block of the session and world buffers
+  with its type, offset and size, then type totals, and exits. <code>--data</code>, <code>--config</code> and <code>--world</code>
+  (or <code>--map</code>) select the game's data.</li>
+<li><strong>The Phoenix Engine.</strong> The World Memory window (Windows menu, Tools section of a world tab) draws
+  both buffers block by block, with each block's struct and allocation sizes, its layout tree, and
+  the pages written each step.</li>
+<li><strong>In code.</strong> <code>BlockBuffer::GetSize</code>, <code>GetBlocks</code> (each block's offset and layout) and
+  <code>GetTypeRange</code>. Over the C API: <code>Phoenix_World_GetBufferSize</code>, <code>Phoenix_World_GetBufferTypeSize</code>
+  and <code>Phoenix_World_IsWriteWatchPrecise</code>.</li>
+</ul>
+<h3 id="why-size-matters">Why size matters<a class="headerlink" href="#why-size-matters" title="Permanent link">&para;</a></h3>
+<p>Only Windows has precise write tracking. On Linux, Android, Apple platforms and WebAssembly,
+<code>FullCopyWriteWatch</code> reports the whole buffer written every step, so every step copies the whole
+world buffer into the host's view and rehashes every <code>Dynamic</code> byte
+(<a href="../threading/#other-platforms-full-copy">Other platforms: full copy</a>). On a phone or in a browser
+the buffer's size is a per-step cost, whatever the game uses.</p>
+<h3 id="worked-example-tower-of-the-dead">Worked example: Tower of the Dead<a class="headerlink" href="#worked-example-tower-of-the-dead" title="Permanent link">&para;</a></h3>
+<p><a href="../tower-of-the-dead/">Tower of the Dead</a> is a mobile game. Its world buffer spent 16.8 MB on script
+memory of which the game used 0.65 MB, and 9.4 MB on physics contacts it never wrote. Three
+capacity keys were added for it, with their defaults unchanged
+(<a href="https://github.com/triggerforgedev/Phoenix/issues/628">#628</a>,
+<a href="https://github.com/triggerforgedev/Phoenix/issues/629">#629</a>,
+<a href="https://github.com/triggerforgedev/Phoenix/issues/630">#630</a>; shipped in
+<a href="https://github.com/triggerforgedev/Phoenix/pull/634">#634</a>,
+<a href="https://github.com/triggerforgedev/Phoenix/pull/632">#632</a>,
+<a href="https://github.com/triggerforgedev/Phoenix/pull/635">#635</a>): <code>FeatureScript</code>'s
+<code>memory_capacity</code> with a smaller <code>lua.wasm</code>, <code>FeaturePhysics</code>' <code>max_contacts</code> and
+<code>FeatureEffects</code>' <code>max_effect_hits</code>. Setting them took the world buffer from 29,417,552 to
+5,408,848 bytes.</p>
+<p>The method generalizes: list the blocks, find the large ones, compare each capacity with what the
+game reaches in its largest match, and lower the key to that with headroom. A capacity drop after
+trimming means the headroom was too small.</p>
+<hr />
+<h2 id="per-entity-cost">Per-entity cost<a class="headerlink" href="#per-entity-cost" title="Permanent link">&para;</a></h2>
+<p>Memory sized per entity is paid per unit of capacity, not per live entity. A world laid out for
+32,768 entities carries every per-entity array at 32,768 entries from its first tick, with one
+unit on the field or with none. <code>max_entities</code> sizes the ECS's entity tables, its sorted entity
+arrays, and physics' and steering's per-entity scratch. The ECS's tag and group lists have keys of
+their own, <code>max_tags</code> and <code>max_groups</code>, at 65,536 each by default; they do not follow
+<code>max_entities</code>, so a world that lowers <code>max_entities</code> sets them as well.</p>
+<p>Component data is stored in archetype lists, a pool of <code>max_archetype_lists</code> lists of
+<code>archetype_list_size</code> bytes each. A list holds as many entities as fit its bytes at the archetype's
+total component size, so a larger component fits fewer entities in each list and uses more of the
+pool.</p>
+<p>So:</p>
+<ul>
+<li>Set <code>max_entities</code> to what the game reaches, not to the default.</li>
+<li>Keep components small. Every byte is multiplied by the capacity, copied to the view, and, in a
+  <code>Dynamic</code> block, hashed.</li>
+<li>Keep data shared by many entities in one place: a per-feature cache or lookup table, or the
+  data catalog, which entities reference by id. Recompute a derived value when it is needed rather
+  than storing it on every entity.</li>
+</ul>
 
 
 
@@ -3711,7 +4158,7 @@ written in the order shots launch.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../stats/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stats &amp; Modifiers">
+          <a href="../writing-features/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Writing Gameplay Features">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3721,20 +4168,20 @@ written in the order shots launch.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Stats & Modifiers
+                Writing Gameplay Features
               </div>
             </div>
           </a>
         
         
           
-          <a href="../tasks-and-blackboard/" class="md-footer__link md-footer__link--next" aria-label="Next: Tasks &amp; Blackboard">
+          <a href="../actions/" class="md-footer__link md-footer__link--next" aria-label="Next: Driving the Sim from Outside: Actions">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Tasks & Blackboard
+                Driving the Sim from Outside: Actions
               </div>
             </div>
             <div class="md-footer__button md-icon">

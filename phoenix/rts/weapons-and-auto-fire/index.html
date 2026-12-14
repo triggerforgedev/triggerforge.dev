@@ -10,13 +10,13 @@
       
       
       
-        <link rel="canonical" href="https://triggerforge.dev/phoenix/sim/stats/">
+        <link rel="canonical" href="https://triggerforge.dev/phoenix/rts/weapons-and-auto-fire/">
       
       
-        <link rel="prev" href="../abilities-and-effects/">
+        <link rel="prev" href="../stats/">
       
       
-        <link rel="next" href="../weapons-and-auto-fire/">
+        <link rel="next" href="../../proposals/">
       
       
         
@@ -27,7 +27,7 @@
     
     
       
-        <title>Stats & Modifiers - Phoenix</title>
+        <title>Weapons & Auto-Fire - Phoenix</title>
       
     
     
@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#stats-and-modifiers" class="md-skip">
+        <a href="#weapons-and-auto-fire" class="md-skip">
           Skip to content
         </a>
       
@@ -116,7 +116,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Stats & Modifiers
+              Weapons & Auto-Fire
             
           </span>
         </div>
@@ -313,6 +313,28 @@
   
   
   
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../sim/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Modules
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
     
   
   
@@ -325,7 +347,7 @@
   
     
   
-  Phoenix.Sim
+  Phoenix.RTS
 
         </a>
       </li>
@@ -949,6 +971,8 @@
       
         
       
+        
+      
     
     
     
@@ -1038,14 +1062,42 @@
   
   
     <li class="md-nav__item">
-      <a href="../../building/combat-quick-start/" class="md-nav__link">
+      <a href="../../building/memory/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Combat Quick Start
+    Memory: Blocks and the Block Buffer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../building/actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Driving the Sim from Outside: Actions
   
 
     
@@ -1126,8 +1178,6 @@
       
   
   
-    
-  
   
   
     
@@ -1161,6 +1211,476 @@
       
         
       
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../sim/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/foundation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundation Libraries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core (Session/World/Feature)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/write-tracking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Write Tracking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/wasm-linear-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WASM Linear Memory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/ecs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/data-lds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data (LDS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/physics-and-steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Physics & Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/tasks-and-blackboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tasks & Blackboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/networking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Networking (Lockstep)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/scripting-wasm-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scripting Internals (WASM)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sim/actor-and-utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Actor & Utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
         
       
         
@@ -1189,7 +1709,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
         
           
           <div class="md-nav__link md-nav__container">
@@ -1200,7 +1720,7 @@
   <span class="md-ellipsis">
     
   
-    Phoenix.Sim
+    Phoenix.RTS
   
 
     
@@ -1211,18 +1731,18 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="">
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Phoenix.Sim
+    Phoenix.RTS
   
 
           </label>
@@ -1237,14 +1757,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../foundation/" class="md-nav__link">
+      <a href="../quick-start/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Foundation Libraries
+    RTS Quick Start
   
 
     
@@ -1265,210 +1785,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../core/" class="md-nav__link">
+      <a href="../reference/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Core (Session/World/Feature)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../write-tracking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Write Tracking
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../wasm-linear-memory/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    WASM Linear Memory
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../ecs/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    ECS
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../data-lds/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Data (LDS)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../physics-and-steering/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Physics & Steering
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../navigation/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Navigation
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../gameplay-rts/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    RTS Gameplay
+    RTS Gameplay Reference
   
 
     
@@ -1514,6 +1838,34 @@
                 
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../stats/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stats & Modifiers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
     
   
   
@@ -1533,7 +1885,7 @@
   <span class="md-ellipsis">
     
   
-    Stats & Modifiers
+    Weapons & Auto-Fire
   
 
     
@@ -1551,7 +1903,7 @@
   <span class="md-ellipsis">
     
   
-    Stats & Modifiers
+    Weapons & Auto-Fire
   
 
     
@@ -1577,10 +1929,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#stats" class="md-nav__link">
+  <a href="#autofire-and-weapon" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stats
+        AutoFire and Weapon
       
     </span>
   </a>
@@ -1588,10 +1940,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modifiers" class="md-nav__link">
+  <a href="#a-units-loadout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modifiers
+        A unit's loadout
       
     </span>
   </a>
@@ -1599,10 +1951,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#owners" class="md-nav__link">
+  <a href="#changing-a-loadout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Owners
+        Changing a loadout
       
     </span>
   </a>
@@ -1610,32 +1962,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sources" class="md-nav__link">
+  <a href="#firing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sources
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#vitals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Vitals
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#armor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Armor
+        Firing
       
     </span>
   </a>
@@ -1654,10 +1984,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reading" class="md-nav__link">
+  <a href="#host" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reading
+        Host
       
     </span>
   </a>
@@ -1665,10 +1995,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cost" class="md-nav__link">
+  <a href="#determinism-and-rollback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cost
+        Determinism and rollback
       
     </span>
   </a>
@@ -1676,10 +2006,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-not-here-yet" class="md-nav__link">
+  <a href="#scripts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not here yet
+        Scripts
       
     </span>
   </a>
@@ -1690,202 +2020,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../weapons-and-auto-fire/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Weapons & Auto-Fire
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../tasks-and-blackboard/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Tasks & Blackboard
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../events/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Events
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../networking/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Networking (Lockstep)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scripting/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scripting
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../scripting-wasm-internals/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Scripting Internals (WASM)
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../actor-and-utilities/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Actor & Utilities
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -1976,7 +2110,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -1998,14 +2132,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2776,10 +2910,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
             
   
   
@@ -2797,8 +2931,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -2860,7 +2994,7 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
         
           
           <div class="md-nav__link md-nav__container">
@@ -2882,14 +3016,14 @@
             </a>
             
               
-              <label class="md-nav__link " for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+              <label class="md-nav__link " for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
                 <span class="md-nav__icon md-icon"></span>
               </label>
             
           </div>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8_1">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3307,10 +3441,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#stats" class="md-nav__link">
+  <a href="#autofire-and-weapon" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Stats
+        AutoFire and Weapon
       
     </span>
   </a>
@@ -3318,10 +3452,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#modifiers" class="md-nav__link">
+  <a href="#a-units-loadout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Modifiers
+        A unit's loadout
       
     </span>
   </a>
@@ -3329,10 +3463,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#owners" class="md-nav__link">
+  <a href="#changing-a-loadout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Owners
+        Changing a loadout
       
     </span>
   </a>
@@ -3340,32 +3474,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#sources" class="md-nav__link">
+  <a href="#firing" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sources
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#vitals" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Vitals
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#armor" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Armor
+        Firing
       
     </span>
   </a>
@@ -3384,10 +3496,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#reading" class="md-nav__link">
+  <a href="#host" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Reading
+        Host
       
     </span>
   </a>
@@ -3395,10 +3507,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#cost" class="md-nav__link">
+  <a href="#determinism-and-rollback" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Cost
+        Determinism and rollback
       
     </span>
   </a>
@@ -3406,10 +3518,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-is-not-here-yet" class="md-nav__link">
+  <a href="#scripts" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What is not here yet
+        Scripts
       
     </span>
   </a>
@@ -3433,274 +3545,293 @@
 
 
 
-<h1 id="stats-and-modifiers">Stats and Modifiers<a class="headerlink" href="#stats-and-modifiers" title="Permanent link">&para;</a></h1>
-<p><strong>Key file:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Stats/FeatureStats.h</code></p>
-<p>A <strong>stat</strong> is a named value an owner has: a unit's move speed, a player's bounty multiplier, the world's lumber per trip. A <strong>modifier</strong> changes one stat of one owner while something lasts: a buff, a research, a round of a survival game. <code>FeatureStats</code> keeps the modifiers, folds them when they change, and writes the result into the system that reads the stat. Nothing folds when a stat is read, and nothing runs per tick. A game registers <code>FeatureStats</code> like its other RTS features; without it a unit has no armor, attack speed or move speed from stats.</p>
-<p>The model is <code>SmartValue</code> from <a href="https://github.com/jlfarris91/WurstCore">WurstCore</a>: a base, modifiers that set, scale or add to it, a handle to take one back, and units reading their player's modifiers so a player-wide research reaches every unit. The design is in <a href="../../proposals/stats-and-modifiers/">Stats and Modifiers</a>.</p>
-<h2 id="stats">Stats<a class="headerlink" href="#stats" title="Permanent link">&para;</a></h2>
-<p>A stat is a data object:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MoveSpeed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"from"</span><span class="p">:</span><span class="w"> </span><span class="s2">"movement.speed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">}</span>
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AttackSpeed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1</span><span class="w"> </span><span class="p">}</span>
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CritChance"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stat"</span><span class="p">,</span><span class="w"> </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"min"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nt">"max"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
+<h1 id="weapons-and-auto-fire">Weapons and Auto-Fire<a class="headerlink" href="#weapons-and-auto-fire" title="Permanent link">&para;</a></h1>
+<p><strong>Key files:</strong> <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Weapons/FeatureWeapons.h</code>, <code>Weapons/FeatureAutoFire.h</code>,
+<code>Data/DataAutoFire.h</code>, <code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Weapons/AutoFire.json</code></p>
+<p>A unit's <strong>weapons</strong> are its data's loadout with the changes made while the game runs applied: an
+entry added, removed, swapped for another object or set to another level. <code>FeatureWeapons</code> keeps
+only those changes. <strong>Auto-fire</strong> entries fire on their own schedule, with no order, several per
+unit: <code>FeatureAutoFire</code> finds each one's target and fires it. A game
+registers both like its other RTS features; a unit with no auto-fire entries has no row and costs
+nothing per tick.</p>
+<p>The design, with what later phases add, is in <a href="../../proposals/weapons-and-auto-fire/">Weapons and Auto-Fire</a>.</p>
+<h2 id="autofire-and-weapon"><code>AutoFire</code> and <code>Weapon</code><a class="headerlink" href="#autofire-and-weapon" title="Permanent link">&para;</a></h2>
+<p><code>AutoFire</code> is the core of anything that fires on its own. <code>Weapon</code> derives from it (<code>"base": "AutoFire"</code>)
+and adds what only the order-driven attack ability reads: <code>range_acquire</code>, the swing timings,
+<code>facing_arc_*</code>, <code>ammo</code>, <code>flags</code> and <code>icon</code>. An <code>ObjectRef#AutoFire</code> takes either.</p>
 <table>
 <thead>
 <tr>
-<th>Property</th>
+<th>Field</th>
 <th>Is</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>from</code></td>
-<td>The property of a unit's data its base comes from, as a dotted path.</td>
+<td><code>acquire_filter</code></td>
+<td>Which units it picks from. With no <code>alliance</code>, an auto-fire entry picks from every alliance</td>
+<td>none</td>
 </tr>
 <tr>
-<td><code>default</code></td>
-<td>The base without <code>from</code>, and for a player or the world.</td>
+<td><code>target_filter</code>, <code>validator</code></td>
+<td>What a target must pass to be fired at</td>
+<td>none</td>
 </tr>
 <tr>
-<td><code>min</code>, <code>max</code></td>
-<td>Clamp a modified value. Unset: no bound.</td>
-</tr>
-</tbody>
-</table>
-<p>A vital's stats take their base from the unit's data for that vital (<a href="#vitals">below</a>). Phoenix.RTS ships the stats its own systems read; a game declares the rest and reads them in formulas.</p>
-<table>
-<thead>
-<tr>
-<th>Stat</th>
-<th>Base</th>
-<th>Reaches its system</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>MoveSpeed</code></td>
-<td><code>movement.speed</code></td>
-<td>Written into <code>SteeringComponent::MaxSpeed</code> when it changes. At 0 the unit is immobilized: an approach waits rather than failing (<a href="../abilities-and-effects/#stuns">Stuns</a>).</td>
+<td><code>range_max</code>, <code>range_min</code></td>
+<td>Edge to edge, as the attack measures them</td>
+<td>3, 0</td>
 </tr>
 <tr>
-<td><code>AttackSpeed</code></td>
-<td>1</td>
-<td>Divides a weapon's period as its hit starts the cooldown, and the preswing, swing and backswing of an attack as each begins (<code>Weapons::ScaleByAttackSpeed</code>).</td>
-</tr>
-<tr>
-<td><code>Armor</code></td>
-<td><code>armor.value</code></td>
-<td>Read when damage is dealt.</td>
-</tr>
-<tr>
-<td><code>Priority</code></td>
+<td><code>range_slop</code></td>
+<td>Extra range a held target keeps, and an attack mid-swing</td>
 <td>0</td>
-<td>Ranks targets for the <code>HighestPriority</code> search and acquire order (<a href="../abilities-and-effects/#search-shapes-and-orders">Search orders</a>).</td>
 </tr>
 <tr>
-<td><code>HealthMax</code>, <code>HealthRegen</code></td>
-<td>The unit's <code>HealthVital</code> max and regen</td>
-<td>Written into the vital when they change.</td>
+<td><code>period</code></td>
+<td>From one shot to the next, divided by the unit's <code>AttackSpeed</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td>What fires</td>
+<td></td>
+</tr>
+<tr>
+<td><code>socket</code></td>
+<td>Presentation: where its shots leave the unit. The sim never reads it; the Unity glue's cue and projectile spawners read the entry's socket through <code>GetAutoFireSocket</code></td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>acquire</code></td>
+<td>How an auto-fire entry of it picks and fires (below)</td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<h2 id="modifiers">Modifiers<a class="headerlink" href="#modifiers" title="Permanent link">&para;</a></h2>
-<p>A modifier has a stat, an <code>op</code>, an amount and a source.</p>
+<p><code>AutoFire</code> declares the <code>AbilityCast</code> scope, so <code>period</code>, <code>range_max</code> and <code>range_min</code> may be formulas:
+an auto-fire entry reads them with its unit as <code>source</code>, its owner as <code>player</code>, the object as <code>data</code>
+and its level as <code>scope.level</code>. The entry's validator reads the same scope (an <code>AutoFireScope</code>:
+an <code>AbilityCastScope</code> that also knows the entry's slot), so <code>scope.level</code>, <code>scope.slot</code> and
+<code>scope.copy</code> work in it too. The attack ability reads a weapon's ranges as literals (its scan
+caches them per unit type), so a formula range reads its default there.</p>
+<p><strong><code>acquire</code>:</strong></p>
 <table>
 <thead>
 <tr>
-<th>Op</th>
-<th>Means</th>
+<th>Field</th>
+<th>Is</th>
+<th>Default</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Set</code></td>
-<td>Replaces the base. With several, the highest <code>priority</code> wins, then the highest value.</td>
+<td><code>mode</code></td>
+<td><code>Unit</code>: acquire a unit and fire at it. <code>Self</code>: fire at its own unit while a unit passing <code>acquire_filter</code> is within <code>range_max</code>. <code>Always</code>: fire at its own unit every period</td>
+<td><code>Unit</code></td>
 </tr>
 <tr>
-<td><code>Add</code></td>
-<td>Adds to the base.</td>
+<td><code>order</code></td>
+<td>Which unit <code>Unit</code> picks: <code>Nearest</code>, <code>Farthest</code>, <code>LowestHealth</code>, <code>HighestHealth</code>, <code>Random</code> (the world's stream), <code>Densest</code> or <code>HighestPriority</code> (the top <code>Priority</code> stat, then the nearest in that tier), as <code>EffectSearchArea</code> orders them</td>
+<td><code>Nearest</code></td>
 </tr>
 <tr>
-<td><code>AddPercent</code></td>
-<td>Adds to a percentage, summed with the others in its <code>channel</code> and applied once: two +10% are +20%.</td>
+<td><code>then</code></td>
+<td>With <code>order: HighestPriority</code>, the order inside each priority tier: any <code>order</code> but <code>HighestPriority</code>, as <code>EffectSearchArea</code>'s <code>then</code>. Ignored for any other <code>order</code></td>
+<td><code>Nearest</code></td>
 </tr>
 <tr>
-<td><code>Multiply</code></td>
-<td>Multiplies, compounding.</td>
-</tr>
-</tbody>
-</table>
-<div class="highlight"><pre><span></span><code>clamp( ((Set or base) + ΣAdd) × Π over channels (1 + ΣAddPercent in the channel) × ΠMultiply, min, max )
-</code></pre></div>
-<p>Percentages add within a channel and multiply across channels; without a channel every <code>AddPercent</code> is in the same one. Fixed-point multiplication isn't associative, so modifiers fold in a fixed order, by channel, then source, then the order they were added, and every peer computes the same value.</p>
-<h2 id="owners">Owners<a class="headerlink" href="#owners" title="Permanent link">&para;</a></h2>
-<p>A unit's stat folds its own modifiers with its player's and the world's that reach it. A player's or the world's modifier reaches the owner's units its <code>applies_to</code> matches: <code>AppliesToUnit</code> (that type, or one deriving from it) and <code>AppliesToTag</code>, or all of them with neither. Nothing is copied onto the units: Improved Lumber Harvesting is one player modifier of <code>LumberPerTrip</code> for Peasants, and every Peasant the player owns or trains later reads it.</p>
-<p>A player's own stat folds its modifiers that name no units, and the world's. A player with none of its own reads the world's.</p>
-<p><code>AtSpawn</code> makes a player's or the world's modifier reach no unit alive. Each matching unit spawned afterwards gets a copy of its own, which lasts as long as the unit whatever happens to the original: units spawned in round 5 keep round 5's bonus.</p>
-<p>Which inherited modifiers reach a unit is worked out when it spawns, when a tag is added to or removed from it, and when whatever hands it to another player calls <code>FeatureStats::OnUnitOwnerChanged</code>. A buff that tags a unit brings in the modifiers naming the tag at once.</p>
-<h2 id="sources">Sources<a class="headerlink" href="#sources" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Source</th>
-<th>Data</th>
-<th>Goes when</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>A buff</td>
-<td><code>modifiers</code> on the <code>Buff</code></td>
-<td>The buff goes. <code>Add</code> and <code>AddPercent</code> scale with its stacks; <code>Multiply</code> applies once per stack.</td>
+<td><code>density_radius</code>, <code>max_candidates</code></td>
+<td>For <code>Densest</code></td>
+<td>2, 16</td>
 </tr>
 <tr>
-<td>A skill or upgrade</td>
-<td>A <a href="../abilities-and-effects/#skill-trees-and-tech-trees"><code>ModifyStat</code> grant</a>, on its tree's owner</td>
-<td>Its rank is lowered below the grant's <code>from_rank</code>. Its <code>value</code> is worked out again at each rank.</td>
+<td><code>spread</code></td>
+<td>How copies of the object on one unit divide the targets. <code>None</code>: each picks alone. <code>Share</code>: each picks, in its own order, among units no other copy holds or last fired at, and takes one another copy has only when there is no other; fewer targets than copies are shared, so no copy waits. <code>Exclusive</code>: a copy that finds only units other copies have waits instead of sharing, for held beams, one per target</td>
+<td><code>None</code></td>
 </tr>
 <tr>
-<td>Code or script</td>
-<td><code>FeatureStats::AddModifier</code>, which returns a handle</td>
-<td><code>RemoveModifier(handle)</code>, or <code>RemoveModifiersFrom(owner, source)</code></td>
+<td><code>flags</code></td>
+<td><code>Hold</code>: keep the target until it dies, hides, boards cargo, fails <code>target_filter</code> or the validator, or is farther than <code>range_max + range_slop</code>. <code>Together</code>: copies of the object on one unit fire in one volley, instead of taking turns. <code>FiresStunned</code>: it fires through a stun, and never while its unit is dead, hidden, in cargo or dormant. <code>SkipDoomed</code>: pass over units the shots already flying at them will kill (below)</td>
+<td>none</td>
+</tr>
+<tr>
+<td><code>doomed_margin</code></td>
+<td>With <code>SkipDoomed</code>: how much life a unit must have left beyond the damage flying at it to still be picked. A unit is doomed when its pending damage is at least its life plus its shields plus this. Above 0 tolerates some overkill (regeneration, heals in flight); below 0 also passes over units nearly dead</td>
+<td>0</td>
 </tr>
 </tbody>
 </table>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sprint_Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"modifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"stat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MoveSpeed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"AddPercent"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
-
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Frost_Slow"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="nt">"stacking"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stack"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_stacks"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
-<span class="w">  </span><span class="nt">"modifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"stat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MoveSpeed"</span><span class="p">,</span><span class="w"> </span><span class="nt">"op"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Multiply"</span><span class="p">,</span><span class="w"> </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.9</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<h2 id="a-units-loadout">A unit's loadout<a class="headerlink" href="#a-units-loadout" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Unit"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"weapons"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"Bastion_Cannon"</span><span class="w"> </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"auto_fire"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bastion_Ballista"</span><span class="p">,</span><span class="w"> </span><span class="nt">"level"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="nt">"count"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="nt">"sockets"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w"> </span><span class="s2">"ballista_l"</span><span class="p">,</span><span class="w"> </span><span class="s2">"ballista_r"</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"object"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealingWard_Pulse"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
-<p>A buff modifier's <code>value</code> can be a formula, evaluated with the buff's caster as <code>source</code> and its host as <code>target</code> when the buff is applied, and again when its stacks or its cast change. Renewing a buff touches no modifier, so an aura renewing a short buff every period costs nothing here.</p>
-<p>Scripts reach the same through <code>Phoenix.Stats</code>: <code>AddUnitModifier</code>, <code>AddPlayerModifier</code> and <code>AddWorldModifier</code> take a <code>StatModifierArgs</code> and return the modifier's id, which the matching <code>Remove...Modifier</code> takes back; <code>GetUnitStat</code>, <code>GetPlayerStat</code> and <code>GetWorldStat</code> read.</p>
-<h2 id="vitals">Vitals<a class="headerlink" href="#vitals" title="Permanent link">&para;</a></h2>
-<p>A vital's maximum and regeneration can be stats. Its current value never is: damage and heals change it.</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthVital"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Vital"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_stat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthMax"</span><span class="p">,</span><span class="w"> </span><span class="nt">"regen_stat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"HealthRegen"</span><span class="w"> </span><span class="p">}</span>
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManaVital"</span><span class="p">,</span><span class="w">   </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Vital"</span><span class="p">,</span><span class="w"> </span><span class="nt">"max_stat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ManaMax"</span><span class="p">,</span><span class="w"> </span><span class="nt">"on_max_change"</span><span class="p">:</span><span class="w"> </span><span class="s2">"KeepMissing"</span><span class="w"> </span><span class="p">}</span>
+<ul>
+<li><code>weapons</code> is the ordered list the attack ability picks from, unchanged.</li>
+<li><code>auto_fire</code> entries name an <code>AutoFire</code> or <code>Weapon</code> with a <code>level</code> (1 or more), a <code>count</code> of copies, each
+  with its own timer, target and level, and <code>sockets</code>, one per copy (copies past the end take the
+  last; without any, the object's <code>socket</code>).</li>
+</ul>
+<p><code>FeatureWeapons::GetWeapons</code> lists the data's entries, <code>weapons</code> then <code>auto_fire</code> with each count
+expanded, then the entries added at runtime in the order they were added. Each has a <strong>slot id</strong>:</p>
+<ul>
+<li>Data entries are 1 to 64, by their place in that list. A loadout past 64 is cut at 64, with a
+  warning.</li>
+<li>Added entries take 65 to 255 from a per-unit counter (<code>UnitComponent::NextWeaponSlot</code>) that counts
+  up, skips ids in use and wraps from 255 to 65. A freed id comes back only once the counter has gone
+  round, so a host anchoring something at (unit, slot) doesn't see it jump to the next weapon added.</li>
+</ul>
+<h2 id="changing-a-loadout">Changing a loadout<a class="headerlink" href="#changing-a-loadout" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><span class="n">uint8</span><span class="w"> </span><span class="n">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">AddWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="s">"BoneSpear"</span><span class="n">_n</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span><span class="w">   </span><span class="c1">// 0 when refused</span>
+<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">SetWeaponLevel</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">SwapWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">,</span><span class="w"> </span><span class="s">"Impaler"</span><span class="n">_n</span><span class="p">);</span><span class="w">               </span><span class="c1">// keeps id, socket, timer</span>
+<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">RemoveWeapon</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">);</span>
+<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">ResetWeapons</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">);</span><span class="w">                                 </span><span class="c1">// back to the data</span>
+<span class="n">FeatureWeapons</span><span class="o">::</span><span class="n">Refresh</span><span class="p">(</span><span class="n">world</span><span class="p">,</span><span class="w"> </span><span class="n">tower</span><span class="p">);</span><span class="w">                                      </span><span class="c1">// after editing its data</span>
 </code></pre></div>
-<p>The base is the unit's own data for the vital, so a Footman and a Knight each start from theirs. When the stat changes, the vital's <code>Max</code> or <code>Regen</code> takes it, so the regen tick reads nothing new. What <code>Current</code> does as <code>Max</code> changes is <code>on_max_change</code>:</p>
+<p>A delta is a 24-byte <code>WeaponDelta</code> in a world block sorted by unit: one per added entry, and one
+<strong>override</strong> per data entry changed, naming the entry by its object and which entry of that object
+it is (the second <code>BoneSpear</code>). So an override follows its entry when the data moves around it.</p>
+<ul>
+<li><strong>Refused</strong>, changing nothing: a unit gone (or dead, for an add), an object that isn't an
+  <code>AutoFire</code> or <code>Weapon</code>, a level of 0, an ordered entry (phase 1 changes auto-fire entries only), all
+  191 added ids in use, or a full list (<code>max_weapon_deltas</code>, default 1024). Lack of room is counted
+  (<code>GetWeaponDeltaRefusals</code>), with a warning the first time.</li>
+<li><strong>Orphaned:</strong> an override whose data entry is gone does nothing. A swapped-in object does not
+  become an add. The unit's next write prunes it and counts it (<code>GetOrphanedWeaponDeltas</code>), with a
+  warning the first time.</li>
+</ul>
+<p>Reads take a const world and return scalars: <code>GetWeaponCount</code>, <code>GetWeaponAt</code>, <code>GetWeaponObject</code>,
+<code>GetWeaponLevel</code>, <code>GetWeaponMode</code>, <code>CountWeapon</code>. Formulas read <code>weapon_count(e, object)</code>.</p>
+<h2 id="firing">Firing<a class="headerlink" href="#firing" title="Permanent link">&para;</a></h2>
+<p>Each auto-fire entry has a 32-byte <code>AutoFireRow</code> (unit, slot, flags, level, object, socket, next fire
+time, target) in <code>FeatureAutoFire</code>'s block, sorted by (unit, slot); hosts can mirror it. Rows are
+made as a unit spawns and matched to its entries on every delta write and <code>Refresh</code>: a new entry
+gets a row, a gone one loses it, a swapped one keeps its timer and drops its target, a re-levelled
+one takes its level. A unit with no auto-fire entries has no row.</p>
+<p>Each tick, in (unit, slot) order on one thread, a due row:</p>
+<ol>
+<li>Skips while its unit is dead (dropping its target), hidden, in cargo, dormant, or stunned without
+   <code>FiresStunned</code>.</li>
+<li>Finds its target: a held one that still qualifies, or one <code>EffectSearch::FindUnits</code> from its
+   unit's edge, never the unit itself. Nothing found: it doesn't fire, and asks again next tick, so it
+   fires the tick a target steps in.</li>
+<li>Fires its effect under a scope that is a cast of its object at its level
+   (<code>Cast = { object, level }</code>), with the slot recorded on the scope.</li>
+<li>Schedules its next shot <code>period</code> later, divided by <code>AttackSpeed</code>, a tick at the least. On time,
+   that keeps to the schedule; after waiting for a target, it counts from now.</li>
+<li>Raises <code>WeaponFired</code>, whose <code>Slot</code> is the entry's (0 for the attack ability).</li>
+</ol>
+<p><strong>Copies take turns.</strong> Copies of one object on a unit fire at distinct times: copy k of n fires
+<code>period * k / n</code> after copy 0, so five copies of a 1 s weapon fire every 0.2 s. The turns are set
+again, around the oldest copy, whenever a copy is added or removed; a re-level or swap keeps them. A
+copy that fires after waiting for a target re-spaces its copies around its shot. With
+<code>Together</code> they fire in one volley instead, and a copy added joins their timer.</p>
+<p><strong>Staying cheap while idle.</strong> A unit with due entries holding no target asks once per tick which
+units it could reach, by alliance, and an entry whose <code>range_max</code> reaches none of those its filter
+accepts doesn't search. Copies of one object at one level share a search that found nothing, unless
+their <code>range_max</code>, <code>range_min</code> or validator (or a validator beneath it) reads <code>scope.copy</code> or
+<code>scope.slot</code> (asked of the compiled formulas). <code>target_filter</code> and <code>acquire_filter</code> have no formulas.</p>
+<p><strong>Doomed targets.</strong> Several weapons on one unit (or on several) waste shots when they all fire at a
+unit the first shot in flight will kill. <code>FeatureProjectiles</code> keeps a ledger of the damage flying at
+each unit, and an entry with <code>SkipDoomed</code> passes over a unit whose ledger already covers its life:</p>
+<ul>
+<li>
+<p><strong>Who pays.</strong> A world records nothing until something reads the ledger: the first auto-fire entry
+  with <code>SkipDoomed</code> to acquire turns recording on, and <code>FeatureProjectiles</code>' <code>track_pending_hits</code>
+  config turns it on from the start. A game that never sets <code>SkipDoomed</code> does no work for it and its
+  ledger stays empty.</p>
+</li>
+<li>
+<p><strong>What counts.</strong> A projectile adds a row (target, projectile, amount) as it launches when it is a
+  sure hit: it homes on a unit, doesn't orbit, doesn't fly through its target, touches nothing on the
+  way (no <code>contact</code> effect) and has no <code>lifetime</code>. Its amount is what its impact effect would take
+  from the target's <code>HealthVital</code> now: an <code>EffectDamage</code>'s <code>amount</code> (read through the launch node's
+  formula scope over a const world, so reading it draws nothing from the world's random stream), plus
+  the <code>tag_bonuses</code> the target has, less its armor and the world's <code>damage_reduction</code>
+  (<code>FeatureVitals::GetHit</code>, for the launch's player); an <code>EffectSet</code> adds up its effects. Anything
+  else counts nothing: a switch, a search, a buff, a periodic or persistent effect, damage to another
+  vital, a hit the target could dodge (a <code>DamageRules</code> <code>dodge</code> above 0 for it), and a hit whose
+  <code>amount</code>, <code>armor_multiplier</code> or <code>DamageRules</code> formulas draw (<code>random()</code>, <code>chance()</code>): what it deals
+  is rolled as it lands. Responses and
+  buffs that change the hit after launch are not foreseen; <code>doomed_margin</code> absorbs them.</p>
+</li>
+<li><strong>When it goes.</strong> A row stays until the end of the tick its projectile ends, landed or not, so a
+  hit whose damage is still deferred keeps counting until it has been taken. Rows go at once when
+  their target is lost, and with their target or projectile if anything else releases them. A full
+  ledger (<code>max_pending_hits</code>, default 1024) records no more shots, counted by
+  <code>GetPendingHitOverflows</code>: a unit then looks less doomed than it is, never more.</li>
+<li><strong>How it picks.</strong> The search skips doomed units. When every unit it could pick is doomed, it
+  searches again without skipping, so the entry still fires rather than waits. A <code>Hold</code> entry lets go
+  of a held unit that has become doomed and acquires again, which may give it the same unit back.</li>
+</ul>
+<p><code>FeatureProjectiles::GetPendingDamage(world, unit)</code> (summed wide and saturated) and
+<code>IsDoomed(world, unit, margin)</code> read the ledger; <code>TrackPendingHits(world)</code> turns recording on.</p>
+<h2 id="formulas">Formulas<a class="headerlink" href="#formulas" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th><code>on_max_change</code></th>
-<th>Max 100 → 150 at 50 current</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>KeepFraction</code> (default)</td>
-<td>75</td>
-</tr>
-<tr>
-<td><code>KeepMissing</code></td>
-<td>100: still 50 missing</td>
-</tr>
-<tr>
-<td><code>Clamp</code></td>
-<td>50, clamped only when the max drops below it</td>
-</tr>
-</tbody>
-</table>
-<p>A drop in max never kills: a current value above 0 is left at least 1, or the new max if it is smaller. From a max of 0 the current value stays where it is, so a shield gained from nothing starts empty. Only the vitals a unit's data lists follow their stats.</p>
-<h2 id="armor">Armor<a class="headerlink" href="#armor" title="Permanent link">&para;</a></h2>
-<p><code>FeatureVitals::GetArmor</code> is the target's <code>Armor</code> stat. How much damage armor takes off is the game's rule: a world's <code>FeatureVitals</code> config can name a <code>DamageRules</code> object, whose <code>armor_reduction</code> is a formula of the <code>Damage</code> scope.</p>
-<div class="highlight"><pre><span></span><code><span class="nt">"FeatureVitals"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"damage_rules"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Game_DamageRules"</span><span class="w"> </span><span class="p">}</span>
-
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Game_DamageRules"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DamageRules"</span><span class="p">,</span><span class="w"> </span><span class="nt">"armor_reduction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=min(0.02 * armor, 0.6)"</span><span class="w"> </span><span class="p">}</span>
-</code></pre></div>
-<table>
-<thead>
-<tr>
-<th>Slot</th>
+<th>Formula</th>
 <th>Is</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>armor</code></td>
-<td>The target's <code>Armor</code> stat times the damage's armor multiplier</td>
+<td><code>scope.level</code></td>
+<td>The entry's level, in its own numbers and in its effects</td>
 </tr>
 <tr>
-<td><code>source</code>, <code>target</code></td>
-<td>The units the hit is between</td>
+<td><code>scope.slot</code></td>
+<td>The entry's slot id. Absent outside an auto-fire entry's scope</td>
 </tr>
 <tr>
-<td><code>player</code></td>
-<td>The player the hit is dealt for: the dealing effect's (<a href="../abilities-and-effects/#the-effects-player">the effect's player</a>), or the source's owner</td>
+<td><code>scope.copy</code></td>
+<td>Its place among its unit's entries of its object, from 0 by slot</td>
 </tr>
 <tr>
-<td><code>data</code></td>
-<td>The <code>DamageRules</code> object</td>
+<td><code>scope.copies</code></td>
+<td>How many entries of its object its unit has</td>
+</tr>
+<tr>
+<td><code>weapon_count(e, object)</code></td>
+<td>How many entries of <code>object</code> the unit's weapons have</td>
 </tr>
 </tbody>
 </table>
-<p>The hit loses that share of itself. Without rules, or a formula without a value, a hit is divided by <code>1 + 0.06 * armor</code>, and armor at or below 0 takes nothing off.</p>
-<p>The rules can take more off, and let hits miss, over the same scope:</p>
-<table>
-<thead>
-<tr>
-<th>Rule</th>
-<th>Does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>damage_reduction</code></td>
-<td>The share every hit loses after armor, whatever its armor multiplier: <code>"=target.stat('DamageReduction')"</code>.</td>
-</tr>
-<tr>
-<td><code>dodge</code></td>
-<td>The chance a hit an effect deals misses: <code>"=min(target.stat('Dodge'), 0.4)"</code>, rolled from the world's random stream before anything responds to the hit. A miss takes nothing and runs neither <code>Pre</code> nor <code>Post</code> responses, so an on-hit response such as thorns doesn't answer it; it shows <code>dodge_fx</code> on the target and raises <code>UnitDodged</code>, whose <code>Hit</code> is what would have landed. An <code>EffectDamage</code> with <code>"dodgeable": false</code> never misses.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="formulas">Formulas<a class="headerlink" href="#formulas" title="Permanent link">&para;</a></h2>
-<p><code>FeatureStats</code> adds <code>stat</code> to every scope:</p>
-<table>
-<thead>
-<tr>
-<th>Call</th>
-<th>Reads</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>target.stat('CritChance')</code></td>
-<td>A unit's stat</td>
-</tr>
-<tr>
-<td><code>player.stat('BountyMultiplier')</code></td>
-<td>A player's stat</td>
-</tr>
-<tr>
-<td><code>stat('LumberPerTrip')</code></td>
-<td>The world's stat</td>
-</tr>
-</tbody>
-</table>
-<p>A <code>Buff</code> declares the <code>EffectNode</code> scope with its caster as <code>source</code> and its host as <code>target</code>, so its <code>duration</code> is evaluated as it is applied and its <code>period</code> as each pulse is scheduled:</p>
-<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Tower_Volley"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=1.2 / target.stat('AttackSpeed')"</span><span class="w"> </span><span class="p">}</span>
-<span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Stun"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"duration"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=2 * (1 - target.stat('CCResist'))"</span><span class="w"> </span><span class="p">}</span>
+<p><code>scope.copy</code> is read when asked, so an orbit's <code>phase</code> of <code>=360 * scope.copy / scope.copies</code> spaces
+skulls as they launch.</p>
+<h2 id="host">Host<a class="headerlink" href="#host" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>ProjectileComponent.SourceObject</code> is the object at the root of the projectile's effect tree (an
+  ability, a weapon, an <code>AutoFire</code>, a buff), and <code>SourceSlot</code> the auto-fire entry that launched it.</li>
+<li><code>FxCue.Slot</code> is set on the cues an auto-fire shot writes: its effects', the buffs they apply as they
+  run, and its projectiles' launch and impact.</li>
+<li><code>FeatureAutoFire::GetAutoFireSocket(world, unit, slot)</code> names where an entry's shots leave its unit.</li>
+</ul>
+<h2 id="determinism-and-rollback">Determinism and rollback<a class="headerlink" href="#determinism-and-rollback" title="Permanent link">&para;</a></h2>
+<p>Deltas and rows live in <code>Dynamic</code> world blocks with fixed capacities set by config
+(<code>FeatureWeapons.max_weapon_deltas</code>, <code>FeatureAutoFire.max_auto_fire</code>, defaults 1024 each), and the
+slot counter on the unit's blackboard, so they are hashed and roll back with the world. Times and
+ranges are fixed point, rows run in a fixed order, searches order by distance then entity id, and
+<code>Random</code> draws from the world's stream in row order. Nothing is evicted: an entry that finds no row
+is in the loadout but doesn't fire, counted by <code>GetAutoFireOverflows</code>. The pending-hit ledger is
+another <code>Dynamic</code> block list (<code>FeatureProjectiles.max_pending_hits</code>), its amounts fixed point and
+written in the order shots launch.</p>
+<h2 id="scripts">Scripts<a class="headerlink" href="#scripts" title="Permanent link">&para;</a></h2>
+<p>Both features register under <code>Phoenix.Weapons</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">slot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">AddWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="s2">"BoneSpear"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">nil</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SetWeaponLevel</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="nv">Phoenix</span><span class="p">.</span><span class="py">Weapons</span><span class="p">.</span><span class="nf">SwapWeapon</span><span class="p">(</span><span class="nv">tower</span><span class="p">,</span><span class="w"> </span><span class="nv">slot</span><span class="p">,</span><span class="w"> </span><span class="s2">"Impaler"</span><span class="p">)</span>
 </code></pre></div>
-<p>A change to <code>AttackSpeed</code> takes effect from the next pulse. A formula duration of 0 or less applies nothing, so a fully resisted stun never lands; a formula period of 0 or less pulses a tick later. A literal 0 keeps its meaning: a buff that lasts, or one that never pulses. A stage's <code>period</code> is read through its cast's <code>AbilityCast</code> scope, and a persistent effect's <code>period</code> and a bounce's <code>delay</code> through the effect's node, each as its next pulse is scheduled, so they read stats the same way: <code>"=1 / source.stat('AttackSpeed')"</code>.</p>
-<h2 id="reading">Reading<a class="headerlink" href="#reading" title="Permanent link">&para;</a></h2>
-<ul>
-<li><code>GetStat(world, owner, stat)</code> is the owner's value; <code>GetStat(world, unit, stat, base)</code> folds over a base the caller supplies, as vitals do. <code>GetBase</code> is the value without modifiers, and <code>IsModified</code> says whether any reach it. <code>GetBase</code> for a unit reads <code>from</code>, or for a stat without one checks the vitals its data lists, a few LDS reads; the systems that read a stat every hit or attack supply their base instead.</li>
-<li><code>StatChanged</code> (<code>stat_changed</code>) is raised for each owner whose value changed, after the change reached its system, with the value before and after. A change a listener causes is raised after the ones already waiting, so an owner's changes are heard in order.</li>
-</ul>
-<h2 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h2>
-<p>A unit no modifier reaches has no rows: its stats read its data. Modifiers live in one sorted list in a world block keyed by owner, and each (owner, stat) some modifier reaches has one folded row, which reads apply to the base with two multiplications and a clamp.</p>
-<ul>
-<li>Adding or removing a unit's modifier folds that unit's one stat. A new stack rewrites its buff's rows in place. A player's or the world's folds the stat for each of the owner's units, matching each against the modifier's <code>applies_to</code> once.</li>
-<li>Renewing a buff touches nothing.</li>
-<li>Steering and vitals are written only when the value changes.</li>
-</ul>
-<p>Capacity is <code>max_modifiers</code> (default 8192) and <code>max_resolved</code> (default 16384) under <code>"FeatureStats"</code>. A full list adds nothing and logs a warning: <code>AddModifier</code> refuses a modifier whose folds wouldn't fit, and a buff whose modifiers wouldn't all fit changes no stat.</p>
-<h2 id="what-is-not-here-yet">What is not here yet<a class="headerlink" href="#what-is-not-here-yet" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Team owners.</strong> Modifiers on a team, between a player's and the world's.</li>
-<li><strong>Items</strong>, with inventories.</li>
-</ul>
+<p>The ledger reads register under <code>Phoenix.Projectile</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="kd">local</span><span class="w"> </span><span class="nv">pending</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">GetPendingDamage</span><span class="p">(</span><span class="nv">human</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">doomed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">IsDoomed</span><span class="p">(</span><span class="nv">human</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="kd">local</span><span class="w"> </span><span class="nv">dropped</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">Phoenix</span><span class="p">.</span><span class="py">Projectile</span><span class="p">.</span><span class="nf">GetPendingHitOverflows</span><span class="p">()</span>
+</code></pre></div>
 
 
 
@@ -3736,7 +3867,7 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../abilities-and-effects/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Abilities, Effects &amp; Buffs">
+          <a href="../stats/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Stats &amp; Modifiers">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -3746,20 +3877,20 @@
                 Previous
               </span>
               <div class="md-ellipsis">
-                Abilities, Effects & Buffs
+                Stats & Modifiers
               </div>
             </div>
           </a>
         
         
           
-          <a href="../weapons-and-auto-fire/" class="md-footer__link md-footer__link--next" aria-label="Next: Weapons &amp; Auto-Fire">
+          <a href="../../proposals/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Weapons & Auto-Fire
+                Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

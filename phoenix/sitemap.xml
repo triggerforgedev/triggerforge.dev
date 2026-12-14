@@ -29,7 +29,11 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/building/combat-quick-start/</loc>
+         <loc>https://triggerforge.dev/phoenix/building/actions/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/building/memory/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -185,11 +189,31 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/</loc>
+         <loc>https://triggerforge.dev/phoenix/rts/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/abilities-and-effects/</loc>
+         <loc>https://triggerforge.dev/phoenix/rts/abilities-and-effects/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/rts/quick-start/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/rts/reference/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/rts/stats/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/rts/weapons-and-auto-fire/</loc>
+         <lastmod>2026-12-14</lastmod>
+    </url>
+    <url>
+         <loc>https://triggerforge.dev/phoenix/sim/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
@@ -217,10 +241,6 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/gameplay-rts/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://triggerforge.dev/phoenix/sim/navigation/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
@@ -241,19 +261,11 @@
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
-         <loc>https://triggerforge.dev/phoenix/sim/stats/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
          <loc>https://triggerforge.dev/phoenix/sim/tasks-and-blackboard/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
          <loc>https://triggerforge.dev/phoenix/sim/wasm-linear-memory/</loc>
-         <lastmod>2026-12-14</lastmod>
-    </url>
-    <url>
-         <loc>https://triggerforge.dev/phoenix/sim/weapons-and-auto-fire/</loc>
          <lastmod>2026-12-14</lastmod>
     </url>
     <url>
