@@ -4004,10 +4004,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-questions-for-the-ceo" class="md-nav__link">
+  <a href="#open-questions-for-triggerforge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Open questions for the CEO
+        Open questions for Triggerforge
       
     </span>
   </a>
@@ -4580,10 +4580,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#open-questions-for-the-ceo" class="md-nav__link">
+  <a href="#open-questions-for-triggerforge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Open questions for the CEO
+        Open questions for Triggerforge
       
     </span>
   </a>
@@ -4625,16 +4625,16 @@
 Not built: the proxy route and a game online on the web (phase 3), and the WebRTC data channel for unreliable turn copies (phase 4).
 Reference: <a href="../../sim/networking/">Networking</a>.</p>
 </div>
-<p>The CEO, 2026-10-21: "Browser multiplayer is a
+<p>Triggerforge, 2026-10-21: "Browser multiplayer is a
 goal. I want TOTD to run cross-platform multiplayer games." This page is about Unity WebGL players in
 a browser joining Tower of the Dead's match servers in the same matches as Android, iOS and desktop
 players. It weighs three ways to get there, recommends one, and splits it into phases. The
-<a href="#open-questions-for-the-ceo">open questions</a> at the end are in plain language.</p>
+<a href="#open-questions-for-triggerforge">open questions</a> at the end are in plain language.</p>
 <p>Researched 2026-10-21 against Phoenix <code>origin/main</code> <code>8e2d3cbc</code> and Tower of the Dead <code>origin/main</code>
 <code>4651446</code>. Every Phoenix <code>file:line</code> below was read at <code>8e2d3cbc</code>, and every Tower of the Dead one
 (marked <em>TotD</em>) at <code>4651446</code>. Browser support was checked against primary sources on 2026-10-21 (see
 <a href="#sources">Sources</a>). Revised after the first review on #556: the head-of-line estimate now counts
-the whole hold, and WebRTC datagrams became a planned phase. The CEO's answers of 2026-10-21 are in
+the whole hold, and WebRTC datagrams became a planned phase. Triggerforge's answers of 2026-10-21 are in
 <a href="#decided-2026-10-21">Decided</a>. <strong>Phase 0 (a), (b) and (e) were measured on 2026-10-23</strong> against
 Phoenix <code>origin/main</code> <code>302e163a</code>; the numbers replace the estimates below and say where they
 differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
@@ -4678,7 +4678,7 @@ differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
     The rule as written, sized from pings, fails at 0.1% loss (28 stalls a minute at 200 ms), so
     it takes the hold from the shortest round trip instead.</li>
 <li><strong>New: a lossy reliable-only world fell behind the wall clock</strong>, 0.35 ticks a second at
-    0.5% loss unbatched (<a href="https://github.com/triggerforgedev/Phoenix/issues/589">#589</a>; 2.6 s after 4 minutes, about 12 s after 18), because the driver's slack evening
+    0.5% loss unbatched (#589; 2.6 s after 4 minutes, about 12 s after 18), because the driver's slack evening
     read a held burst as a peer running ahead. That would have broken the claim window of
     <a href="#keeping-a-slower-connection-competitive">Keeping a slower connection competitive</a>.
     <strong>Fixed in the driver (#589):</strong> 0-3 ticks behind after 120 s at 0.5-3% loss, as with
@@ -4704,7 +4704,7 @@ differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
       and 2:00 of a bot match (<em>TotD</em> <code>webgl-build.md:142</code>), but never against the Linux match server
       that is the authority. Phase 0 closes that gap.</li>
 <li>
-<p><strong>The CEO's answers (2026-10-21)</strong> are in <a href="#decided-2026-10-21">Decided</a>.</p>
+<p><strong>Triggerforge's answers (2026-10-21)</strong> are in <a href="#decided-2026-10-21">Decided</a>.</p>
 <ul>
 <li><strong>Audience:</strong> browser players are an audience on itch.io, and a Steam PC build comes later.</li>
 <li><strong>Delay:</strong> extra delay for browsers is accepted, and WebTransport waits for measurements.</li>
@@ -4935,7 +4935,7 @@ instead:</p>
     say it suspends a page's scripts and sockets soon after the app or tab leaves the foreground.</li>
 </ul>
 <h2 id="itchio-and-the-steam-pc-build">itch.io and the Steam PC build<a class="headerlink" href="#itchio-and-the-steam-pc-build" title="Permanent link">&para;</a></h2>
-<p>The CEO decided on 2026-10-21 that browser players are an audience: Tower of the Dead
+<p>Triggerforge decided on 2026-10-21 that browser players are an audience: Tower of the Dead
 publishes to itch.io, and a Steam PC build comes later (<a href="#decided-2026-10-21">Decided</a>).</p>
 <h3 id="itchio">itch.io<a class="headerlink" href="#itchio" title="Permanent link">&para;</a></h3>
 <p>Checked 2026-10-21 against itch.io's HTML5 documentation (undated) and its staff announcement of
@@ -5619,7 +5619,7 @@ page's table also gave. The model's own tables are in the PR on #555 with the re
     arrive in a burst, which the slack measure reads as a peer running ahead. In the model run
     the driver held back 39 ticks in 120 s in each peer, which is the whole of the lag (counted
     with a temporary counter in <code>HoldBack</code> that is not committed). The time was never given back.
-    Filed as <a href="https://github.com/triggerforgedev/Phoenix/issues/589">#589</a>.</li>
+    Filed as #589.</li>
 <li><strong>What it costs.</strong> At 0.5% loss, unbatched, the world is about 0.35 ticks a second slow: 2.6
     seconds after four minutes, and about 12 seconds at the end of an 18-minute match. Batching a
     tick's writes shrinks it (over real TCP after a minute: 9.2 ticks behind against 23 at 100 ms
@@ -5781,7 +5781,7 @@ it, or a reliable-only world falls behind the wall clock (above).
 </li>
 </ul>
 <h2 id="keeping-a-slower-connection-competitive">Keeping a slower connection competitive<a class="headerlink" href="#keeping-a-slower-connection-competitive" title="Permanent link">&para;</a></h2>
-<p>The CEO accepted a slower path for older iPhones "as long as they still have a competitive chance"
+<p>Triggerforge accepted a slower path for older iPhones "as long as they still have a competitive chance"
 (<a href="#decided-2026-10-21">Decided</a>). That is this page's fairness test.</p>
 <p><strong>The criterion: no outcome between players is decided by the order in which their messages reach
 the server.</strong></p>
@@ -6006,7 +6006,7 @@ The lag column is what grows.</p>
     219 ms puts a close race past the cap. The page said 406 ms was inside 500 ms, which is true
     of the delay alone.</li>
 <li><strong>The wait.</strong> The mean wait for the decision was 218-307 ms, up to the full 500 ms when a
-    world lags. That is the hold the CEO wants to feel in play.</li>
+    world lags. That is the hold Triggerforge wants to feel in play.</li>
 </ul>
 </li>
 <li><strong>A world that lags past the cap loses its claims, as the page expected.</strong> With a third world
@@ -6027,7 +6027,7 @@ The lag column is what grows.</p>
     coordinator already prints as <code>bm_claim</code> (<em>TotD</em> <code>main.cpp:364</code>). It checks two things:</p>
 <ul>
 <li>no claim was won by arrival against an earlier tap;</li>
-<li>players do not find the 500 ms hold before a result shows unpleasant (the CEO: "don't know
+<li>players do not find the 500 ms hold before a result shows unpleasant (Triggerforge: "don't know
     until we test it").</li>
 </ul>
 </li>
@@ -6085,7 +6085,7 @@ desyncs on the tick it differs. The per-tick hash stops the game there (<code>Lo
 </li>
 </ul>
 <h2 id="devils-advocate-what-browsers-cost-a-cross-platform-match">Devil's advocate: what browsers cost a cross-platform match<a class="headerlink" href="#devils-advocate-what-browsers-cost-a-cross-platform-match" title="Permanent link">&para;</a></h2>
-<p>The CEO's premise is that browsers belong in the same matches as phones. Against it:</p>
+<p>Triggerforge's premise is that browsers belong in the same matches as phones. Against it:</p>
 <ul>
 <li><strong>"The slowest client sets the pace."</strong> True within one lockstep game, and Phoenix's driver
     decides it so: no deadlines, the game waits (<code>networking.md:118</code>, <code>131-134</code>). It is mostly false
@@ -6121,8 +6121,8 @@ desyncs on the tick it differs. The per-tick hash stops the game there (<code>Lo
 <li><strong>Opportunity cost.</strong><ul>
 <li><strong>Calendar time:</strong> the WebSocket is three Phoenix PRs and a few game changes, and the data
     channel one more. They compete with M4's iOS and IPv6 work.</li>
-<li><strong>Is the web worth it?</strong> It was a friends-and-family channel (<em>TotD</em> <code>webgl-build.md:3-4</code>). The
-    CEO has decided it is an audience in its own right on itch.io (<a href="#decided-2026-10-21">Decided</a>,
+<li><strong>Is the web worth it?</strong> It was a friends-and-family channel (<em>TotD</em> <code>webgl-build.md:3-4</code>).
+    Triggerforge has decided it is an audience in its own right on itch.io (<a href="#decided-2026-10-21">Decided</a>,
     1), which is where it pays for itself: players who will never install.</li>
 </ul>
 </li>
@@ -6167,8 +6167,8 @@ planned phase, not an option.</p>
     falling behind the wall clock, phases 2 and 4 ship together, since a link with copies does not
     drift (0-4 ticks after 80 s in the model against 7-52). #589 fixed it in the driver, so that
     trigger does not fire.</li>
-<li><strong>WebSocket alone.</strong> If the CEO is content with WebSocket alone
-    (<a href="#open-questions-for-the-ceo">open question 1</a>), phase 4 waits.</li>
+<li><strong>WebSocket alone.</strong> If Triggerforge is content with WebSocket alone
+    (<a href="#open-questions-for-triggerforge">open question 1</a>), phase 4 waits.</li>
 </ul>
 <h3 id="phases">Phases<a class="headerlink" href="#phases" title="Permanent link">&para;</a></h3>
 <table>
@@ -6555,20 +6555,20 @@ says otherwise, so every transport that exists behaves as before. Over one that 
 no proxy, gives the listener a certificate instead (an option in phase 2, not needed by Tower of
 the Dead).</p>
 <h2 id="decided-2026-10-21">Decided (2026-10-21)<a class="headerlink" href="#decided-2026-10-21" title="Permanent link">&para;</a></h2>
-<p>The CEO answered the first version's open questions on #556:</p>
+<p>Triggerforge answered the first version's open questions on #556:</p>
 <ol>
 <li><strong>Browser players are an audience.</strong> Tower of the Dead publishes to itch.io, and a Steam PC
     build comes later. Both are covered in <a href="#itchio-and-the-steam-pc-build">itch.io and the Steam PC build</a>.</li>
 <li><strong>Extra delay for browser players: "Sure. Let's feel it out before investing in WebTransport."</strong>
     WebTransport stays a later decision, taken on measurements. Whether to build the WebRTC data
-    channel, and when, is still open (<a href="#open-questions-for-the-ceo">question 1</a>), now with the
+    channel, and when, is still open (<a href="#open-questions-for-triggerforge">question 1</a>), now with the
     numbers counted in full.</li>
 <li><strong>The 500 ms claim window is acceptable in principle</strong>, but "don't know until we test it". It is a
     phase-3 playtest item.</li>
 <li><strong>iOS 18.2 to 26.3 on the slower path is fine "as long as they still have a competitive
     chance".</strong> That is the test in
     <a href="#keeping-a-slower-connection-competitive">Keeping a slower connection competitive</a>.</li>
-<li><strong>Blood Pact.</strong> The CEO asked what it is. It is Tower of the Dead's teams-of-two mode, "Conclave
+<li><strong>Blood Pact.</strong> Triggerforge asked what it is. It is Tower of the Dead's teams-of-two mode, "Conclave
     plus a partner".<ul>
 <li><strong>Each partner keeps a world of their own</strong> (<em>TotD</em> <code>docs/tech/scripting-split.md:470-473</code>).
     Partners share a Corpse pool, may gift one card a rotation, commit Corpses together to pact
@@ -6583,7 +6583,7 @@ the Dead).</p>
 </ul>
 </li>
 </ol>
-<h2 id="open-questions-for-the-ceo">Open questions for the CEO<a class="headerlink" href="#open-questions-for-the-ceo" title="Permanent link">&para;</a></h2>
+<h2 id="open-questions-for-triggerforge">Open questions for Triggerforge<a class="headerlink" href="#open-questions-for-triggerforge" title="Permanent link">&para;</a></h2>
 <p>Some terms first:</p>
 <ul>
 <li><em>Lockstep</em> means every device runs the same simulation and only players' orders are sent.</li>

@@ -5195,12 +5195,12 @@
 
 <h1 id="open-divergences">Open divergences<a class="headerlink" href="#open-divergences" title="Permanent link">&para;</a></h1>
 <p>Places where LDS's behaviour on <code>main</code> at the v1 commit looks accidental, or where two code paths
-disagree. The specification does not make rules of them. Each is an open question for the CEO:
+disagree. The specification does not make rules of them. Each is an open question for Triggerforge:
 <strong>intended</strong> (it becomes a rule in the next version, with a test) or <strong>bug</strong> (it is fixed, and the
 rule follows the fix).</p>
 <p>Paths are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> unless they say otherwise. Line numbers are
 at the v1 commit. The chapters cite these as <code>D-n</code>.</p>
-<p>A divergence the CEO has ruled on is marked <strong>Resolved (#n)</strong> in the table and carries a
+<p>A divergence Triggerforge has ruled on is marked <strong>Resolved (#n)</strong> in the table and carries a
 <strong>Resolved (#n):</strong> paragraph at the end of its entry stating the rule it now follows, below its
 original <code>Question:</code>, which stays as the record of what was open before the ruling. D-13, D-17,
 D-30, D-32 and D-49 are marked this way.</p>
@@ -5676,7 +5676,7 @@ start, and build their views and query contexts on that catalog (<code>:237-240<
 <p>Question: is a failed load meant to stop the session or the world, or to leave a partial catalog?</p>
 <p><strong>Resolved (#650):</strong> a failed catalog load stops the session or the world from starting, rather
 than running it on the partial catalog registered before the failure. <code>FeatureLDS::Initialize</code> and
-<code>OnWorldInitialize</code> now throw <code>std::runtime_error</code> when <code>LoadCatalog</code> answers false. CEO decision:
+<code>OnWorldInitialize</code> now throw <code>std::runtime_error</code> when <code>LoadCatalog</code> answers false. Triggerforge decision:
 flagged for explicit sign-off since it changes a path every session and world load goes through -
 see the PR for #650.</p>
 <h2 id="d-18">D-18<a class="headerlink" href="#d-18" title="Permanent link">&para;</a></h2>

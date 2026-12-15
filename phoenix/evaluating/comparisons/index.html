@@ -4231,24 +4231,24 @@ write, prove and maintain.</p>
   compares every platform's trace with Windows' (<code>.github/workflows/full-matrix.yml</code>,
   <code>.github/workflows/determinism.yml</code>).</li>
 </ul>
-<p>What a game on it found. Tower of the Dead, built by agents on Phoenix in eight weeks, hit these
+<p>What a game on it found. Tower of the Dead, built by agents on Phoenix, hit these
 engine bugs, each fixed in Phoenix
 (<a href="../../building/tower-of-the-dead/#what-went-wrong-and-what-it-cost">case study</a>):</p>
 <ul>
 <li>Game data that differed only in line endings desynced peers at tick 1
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/392">#392</a>).</li>
+  (#392).</li>
 <li>An unlocked type registry raced between worlds
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/405">#405</a>,
-  <a href="https://github.com/triggerforgedev/Phoenix/issues/675">#675</a>).</li>
+  (#405,
+  #675).</li>
 <li>A queue used relaxed loads where ARM needs acquire
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/408">#408</a>).</li>
+  (#408).</li>
 <li>The lockstep driver trusted peers' turn data
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/399">#399</a>).</li>
+  (#399).</li>
 <li>An indexed insert into <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/692">#692</a>).</li>
+  (#692).</li>
 </ul>
 <p>One is still open: <code>lua.wasm</code> built on different hosts differs byte for byte, and its bytes reach
-hashed state (<a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>).</p>
+hashed state (#475).</p>
 <p>These surfaced while a game ran on phones, browsers, a Linux server and several worlds at once.
 A studio building its own simulation builds the checks that find them too: the
 cross-platform harness, the peer tests and the trace comparison. The game itself was about 14,300

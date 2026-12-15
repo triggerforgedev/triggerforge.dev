@@ -5079,9 +5079,9 @@
 Not built: the sealed-datagram patch to ENet (M5), <code>phxrejoin2</code> and the Android network watcher.
 Reference: <a href="../../sim/networking/">Networking</a>. Code: <code>modules/Phoenix.Net/Phoenix.Net.Core/</code>, <code>modules/Phoenix.Net/Phoenix.Net.ENet/</code>.</p>
 </div>
-<p>It covers FR-44, FR-50, FR-156, and new FRs for seat tickets with packet security and for driver hardening. On 2026-10-12 the CEO approved Tower of the Dead's hosted-multiplayer plan.
+<p>It covers FR-44, FR-50, FR-156, and new FRs for seat tickets with packet security and for driver hardening. On 2026-10-12 Triggerforge approved Tower of the Dead's hosted-multiplayer plan.
 That approval included "approve the phase A Phoenix FRs; FR-44 today" and "signed seat tickets +
-packet authentication required before outside testers". The CEO then handed this page's open
+packet authentication required before outside testers". Triggerforge then handed this page's open
 questions to the studio with "whatever is safest". The answers are in
 <a href="#decided-2026-10-12">Decided</a> below, and the design follows them. This page is the Phoenix design
 for ENet lockstep that a hosted, authoritative match server and phones on cellular networks can use
@@ -5912,7 +5912,7 @@ versions" below); Phoenix reads no files and needs no session. The backend can t
 <h3 id="what-it-does-not-catch-and-how-a-licensee-should-stamp-versions">What it does not catch, and how a licensee should stamp versions<a class="headerlink" href="#what-it-does-not-catch-and-how-a-licensee-should-stamp-versions" title="Permanent link">&para;</a></h3>
 <p>Two builds of one commit made on different hosts can differ in bytes while carrying the same
 <code>appBuild</code> and <code>dataVersion</code>: a Linux-built <code>lua.wasm</code> against a Windows- or Unity-built one
-(<code>FeatureScriptDynamicBlock::WasmMemory</code> differs at tick 1; <a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>), CRLF staging
+(<code>FeatureScriptDynamicBlock::WasmMemory</code> differs at tick 1; #475), CRLF staging
 (#241), or a stale script or a different <code>Data/</code> staging. These pass the door and desync at tick 1.
 The server and a phone are necessarily different builds of one commit, so "one pipeline" does not
 rule this out for <code>lua.wasm</code>. (In Phoenix's harness two <code>lua.wasm</code> builds of one commit, a Windows
@@ -6537,7 +6537,7 @@ the allocator carrying the server's public key, the match server wired to <code>
 S20 run. Tower of the Dead's phones are Unity, so they cannot join without PR 5, which needs the
 rest. The ENet datagram patch comes at M5. IPv6 (FR-156) is built (#401).</p>
 <h2 id="decided-2026-10-12">Decided (2026-10-12)<a class="headerlink" href="#decided-2026-10-12" title="Permanent link">&para;</a></h2>
-<p>The CEO delegated this page's open questions to the studio with "whatever is safest". The studio
+<p>Triggerforge delegated this page's open questions to the studio with "whatever is safest". The studio
 decided:</p>
 <ol>
 <li><strong>Tickets are signed.</strong> The backend signs them with Ed25519. Each server makes an X25519 key pair
@@ -6570,7 +6570,7 @@ decided:</p>
    twice to know it before tick 1, and tied the fingerprint to per-match config such as a seed.
    <em>The trade:</em> a byte difference under equal versions (<code>lua.wasm</code> built on different hosts,
    staging slips like #241) is no longer refused at the door and surfaces as a tick-1 desync,
-   which the per-tick hash catches but does not explain. <a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>'s proposal to hash
+   which the per-tick hash catches but does not explain. #475's proposal to hash
    <code>lua.wasm</code> in Phoenix's fingerprint is declined. <em>The guard:</em> the game's build pipeline stamps
    <code>dataVersion</code> as a content hash of the staged data and <code>lua.wasm</code>, so those cases are refused
    again, with no Phoenix change (see "What it does not catch").</li>

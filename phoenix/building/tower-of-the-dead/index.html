@@ -4277,12 +4277,12 @@
 <h1 id="case-study-tower-of-the-dead">Case Study: Tower of the Dead<a class="headerlink" href="#case-study-tower-of-the-dead" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: paused</p>
-<p>Tower of the Dead is on hold. The CEO put the project on ice on 2026-11-30. Its last build is
+<p>Tower of the Dead is on hold. Triggerforge put the project on ice on 2026-11-30. Its last build is
 0.2.53 (build 54). Nothing on this page describes work in progress.</p>
 </div>
 <p>Tower of the Dead (TotD) is a 2 to 8 player mobile survival game in Unity. Each player is a tower
 in a graveyard arena, and waves of crusaders march on it. A team of AI agents built it on Phoenix in
-eight weeks, from 2026-10-04 to 2026-11-30, directed by one human, the CEO. It shipped to Android
+eight weeks, from 2026-10-04 to 2026-11-30, directed by one person. It shipped to Android
 phones, to the browser and to a hosted match server that runs the same Phoenix simulation as the
 clients.</p>
 <p>Play the browser build at <a href="https://triggerforge.itch.io/tower-of-the-dead">triggerforge.itch.io/tower-of-the-dead</a>
@@ -4325,7 +4325,7 @@ clients.</p>
 </ul>
 </div>
 <p>TotD is Triggerforge's own game. It is a friendly licensee, not an arm's-length customer: the same
-CEO decides for the game and merges every Phoenix pull request. It still consumed Phoenix through
+people decide for the game and merges every Phoenix pull request. It still consumed Phoenix through
 the licensee path an outside studio would use, and this page describes that path and what it cost.</p>
 <h2 id="eight-weeks-day-by-day">Eight weeks, day by day<a class="headerlink" href="#eight-weeks-day-by-day" title="Permanent link">&para;</a></h2>
 <p>Each line is dated from the game's devblog, decision log or git history.</p>
@@ -4379,7 +4379,7 @@ the licensee path an outside studio would use, and this page describes that path
 </tr>
 <tr>
 <td>2026-11-22</td>
-<td>A browser seat on build 0.2.44 plays a hosted match to tick 3,142 with no desync. The CEO fights the final boss, the Grand Paladin, and halves his health.</td>
+<td>A browser seat on build 0.2.44 plays a hosted match to tick 3,142 with no desync. A player fights the final boss, the Grand Paladin, and halves his health.</td>
 </tr>
 <tr>
 <td>2026-11-30</td>
@@ -4419,14 +4419,14 @@ repo) is:</p>
 </ol>
 <p>The pin moved 64 times in eight weeks, about once a day. Most moves pinned a <code>main</code> commit; a
 few pinned the head of an open Phoenix pull request the game needed before it merged. The final
-pin, <code>c0aa1bd4</code> (<a href="https://github.com/triggerforgedev/Phoenix/pull/694">#694</a>), is on
+pin, <code>c0aa1bd4</code> (#694), is on
 triggerforgedev/Phoenix <code>main</code>, and the game carries no fork patch.</p>
 <p>For your studio: taking a new engine build daily is safe when a deterministic replay of your own
 matches gates every bump.</p>
 <h3 id="what-the-game-links-and-where-its-code-lives">What the game links, and where its code lives<a class="headerlink" href="#what-the-game-links-and-where-its-code-lives" title="Permanent link">&para;</a></h3>
 <p>The game's own code is a module outside the Phoenix tree, built beside Phoenix's modules through
 the Unity manifest's <code>moduleDirs</code>. Out-of-tree modules were the game's first request
-(<a href="https://github.com/triggerforgedev/Phoenix/issues/507">#507</a>): without them the game's code
+(#507): without them the game's code
 would have had to live inside the fork.</p>
 <table>
 <thead>
@@ -4497,32 +4497,32 @@ several requests (for example "FR-71 to FR-80"); the game's FR numbers run to FR
 <tbody>
 <tr>
 <td>The final boss changes phase at 66% and 33% health; the game polled health from Lua every 4 ticks</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/417">#417</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/582">#582</a></td>
+<td>#417</td>
+<td>#582</td>
 <td>Vital thresholds: a unit's <code>vitals</code> entry lists thresholds with a value, direction and once flags, and an effect, raising <code>UnitVitalThreshold</code></td>
 </tr>
 <tr>
 <td>A tower carries up to five copies of one weapon, each on its own timer; the game generated 788 objects to fake it</td>
-<td>FR-143, <a href="https://github.com/triggerforgedev/Phoenix/issues/513">#513</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/222">#222</a></td>
+<td>FR-143, #513</td>
+<td>#222</td>
 <td>Weapon slots: <code>FeatureWeapons</code> and <code>FeatureAutoFire</code>, several auto-firing entries per unit, from data</td>
 </tr>
 <tr>
 <td>Bodies stay on the field, then decay</td>
-<td>FR-114, <a href="https://github.com/triggerforgedev/Phoenix/issues/455">#455</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/211">#211</a></td>
+<td>FR-114, #455</td>
+<td>#211</td>
 <td>A sim-driven life state (dead, decaying, removed) that hosts read to drive presentation; revival works on a decaying body</td>
 </tr>
 <tr>
 <td>A world spent 16.8 MB on Lua memory it used 0.65 MB of, and 9.4 MB on physics contacts it never wrote</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/628">#628</a>, <a href="https://github.com/triggerforgedev/Phoenix/issues/629">#629</a>, <a href="https://github.com/triggerforgedev/Phoenix/issues/630">#630</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/634">#634</a>, <a href="https://github.com/triggerforgedev/Phoenix/pull/632">#632</a>, <a href="https://github.com/triggerforgedev/Phoenix/pull/635">#635</a></td>
+<td>#628, #629, #630</td>
+<td>#634, #632, #635</td>
 <td>Config keys for Lua memory, <code>max_contacts</code> and <code>max_effect_hits</code>, defaults unchanged</td>
 </tr>
 <tr>
 <td>Statuses applied by a summon scale with the summoning tower's stats</td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/issues/664">#664</a></td>
-<td><a href="https://github.com/triggerforgedev/Phoenix/pull/665">#665</a></td>
+<td>#664</td>
+<td>#665</td>
 <td>Expressions can read a created unit's creator, <code>creator(e)</code></td>
 </tr>
 </tbody>
@@ -4532,15 +4532,15 @@ several requests (for example "FR-71 to FR-80"); the game's FR numbers run to FR
 0.48 to 0.35 ms.</p>
 <p>Core also declined or narrowed requests:</p>
 <ul>
-<li>FR-98 (<a href="https://github.com/triggerforgedev/Phoenix/issues/482">#482</a>) asked for sockets on a root
+<li>FR-98 (#482) asked for sockets on a root
   the game placed itself. It was withdrawn: the gap was in the game, which loaded tower skins
   outside Phoenix's actor glue. The one core piece left was a filter on <code>UnitActorMapper</code>
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/479">#479</a>).</li>
-<li>FR-140 (<a href="https://github.com/triggerforgedev/Phoenix/issues/511">#511</a>) asked for several instances
+  (#479).</li>
+<li>FR-140 (#511) asked for several instances
   of one ability on a unit. Weapon slots (FR-143) replaced it.</li>
-<li>FR-149 (<a href="https://github.com/triggerforgedev/Phoenix/issues/388">#388</a>) asked the lobby to hand
+<li>FR-149 (#388) asked the lobby to hand
   joiners a match seed. It closed as not planned in favour of a general match-setup design,
-  FR-150 (<a href="https://github.com/triggerforgedev/Phoenix/issues/390">#390</a>), which is open.</li>
+  FR-150 (#390), which is open.</li>
 </ul>
 <p>For your studio: every request in that table now ships to every Phoenix licensee, and your fork
 stays free of patches you would have to carry.</p>
@@ -4616,8 +4616,8 @@ stays free of patches you would have to carry.</p>
 shared build machine and are an upper bound.</p>
 <h2 id="how-the-agent-team-worked">How the agent team worked<a class="headerlink" href="#how-the-agent-team-worked" title="Permanent link">&para;</a></h2>
 <p>The studio ran as long-lived agent sessions, one per role: Studio Head, Engineer, Game Designer,
-Art Director, VFX Artist, Release Manager and Community Manager. The CEO decided scope and
-approved releases. The Studio Head merged game pull requests. Only the CEO merges Phoenix pull
+Art Director, VFX Artist, Release Manager and Community Manager. Triggerforge decided scope and
+approved releases. The Studio Head merged game pull requests. Only Triggerforge merges Phoenix pull
 requests.</p>
 <p>The process is one a human team would use:</p>
 <ul>
@@ -4636,7 +4636,7 @@ requests.</p>
   and web build, then deployed.</li>
 </ul>
 <p>The game repo's <code>main</code> holds 1,809 commits from 2026-10-04 to 2026-12-01 and 947 merged pull
-requests. All commits are authored under the CEO's git identity or a generic agent identity; 1,651
+requests. All commits are authored under one person's git identity or a generic agent identity; 1,651
 carry a <code>Co-Authored-By</code> trailer that names the model that wrote them.</p>
 <p>For your studio: Phoenix's determinism gives every change, human or agent, the same pass/fail
 test. Replay the matches; the hashes agree or they do not.</p>
@@ -4646,7 +4646,7 @@ test. Replay the matches; the hashes agree or they do not.</p>
   off on the upstream repo, there was no LICENSE file, and the Unity pipeline saw only in-tree
   modules. The out-of-tree fix merged. There is still no LICENSE file and no release after
   <code>v1.1.0</code>; the onboarding request
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/309">#309</a>) is open. The full list of
+  (#309) is open. The full list of
   first-day gaps is in <a href="../../proposals/licensee-gaps/">Licensee Gaps</a>.</li>
 <li><strong>Branch pins.</strong> In the first ten days the game shipped on fork branches and open pull request
   heads, so each upstream merge meant another bump and another hash check.</li>
@@ -4654,28 +4654,28 @@ test. Replay the matches; the hashes agree or they do not.</p>
   S20 the step took 0.3 to 0.4 ms and the copies about 20 ms. One view sync per step, scratch sized
   by <code>max_entities</code> and the game's own capacity caps fixed it (the 2026-10-05 rows above).</li>
 <li><strong>Engine bugs a licensee hit.</strong> Among them: game data that differed only in line endings
-  desynced peers at tick 1 (<a href="https://github.com/triggerforgedev/Phoenix/issues/392">#392</a>); an
+  desynced peers at tick 1 (#392); an
   unlocked type registry raced between worlds
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/405">#405</a>,
-  <a href="https://github.com/triggerforgedev/Phoenix/issues/675">#675</a>); a queue used relaxed loads where
-  ARM needs acquire (<a href="https://github.com/triggerforgedev/Phoenix/issues/408">#408</a>); the lockstep
-  driver trusted peers' turn data (<a href="https://github.com/triggerforgedev/Phoenix/issues/399">#399</a>);
+  (#405,
+  #675); a queue used relaxed loads where
+  ARM needs acquire (#408); the lockstep
+  driver trusted peers' turn data (#399);
   the web build leaked about 60 MB per match
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/426">#426</a>); and an indexed insert into
+  (#426); and an indexed insert into
   <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server on an assert
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/692">#692</a>). All are closed.</li>
+  (#692). All are closed.</li>
 <li><strong><code>lua.wasm</code> is part of the state.</strong> A Linux server desynced from Windows clients at tick 1
   because <code>lua.wasm</code> built on Linux differs byte for byte from the Windows one, and the Lua VM's
   memory is hashed. The server now ships the same <code>lua.wasm</code> as the clients. The underlying issue
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>) is open, and a rebuild of a
+  (#475) is open, and a rebuild of a
   release commit does not reproduce the released plugin binary.</li>
 <li><strong>A desync no replay reproduced.</strong> A hosted match on build 0.2.47 desynced once at 4:42. Exact
   replays on Windows, Linux and the released phone binary stayed in sync. Peers exchanged one
   combined hash per tick, so the report could not name the block that differed. Phoenix now keeps
   per-block hashes for the last 64 ticks
-  (<a href="https://github.com/triggerforgedev/Phoenix/pull/694">#694</a>, the game's final pin), so the next
+  (#694, the game's final pin), so the next
   report can name the block. Adding them to the desync report itself
-  (<a href="https://github.com/triggerforgedev/Phoenix/issues/689">#689</a>) is open.</li>
+  (#689) is open.</li>
 </ul>
 <h2 id="takeaways-for-a-licensee">Takeaways for a licensee<a class="headerlink" href="#takeaways-for-a-licensee" title="Permanent link">&para;</a></h2>
 <ul>

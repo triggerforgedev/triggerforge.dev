@@ -4765,7 +4765,7 @@
 <p class="admonition-title">Status: not started</p>
 <p>Nothing on this page is built. <code>modules/Phoenix.LDS/Phoenix.LDS.Unity/</code> holds only <code>LDSPath.cs</code> and <code>LDSRecord.cs</code>.</p>
 </div>
-<p>The design is #609, with the CEO's decisions of 2026-10-27 recorded in section 8. Tower of the Dead
+<p>The design is #609, with Triggerforge's decisions of 2026-10-27 recorded in section 8. Tower of the Dead
 asked for five things in Unity, to finish its weapons and effects: an LDS catalog, type and object
 editor built on a property editor; a node graph editor; node-graph editors for weapons, abilities,
 buffs and anything else with effects; a small simulation in the editor that previews them in real
@@ -5041,7 +5041,7 @@ canvas.</strong></p>
 <li><strong>The canvas.</strong> The graph's model is ours (section 3.6), so the canvas only draws it and reports
   gestures. GraphView draws any model. Graph Toolkit stores its own graph asset, which its window
   edits and undoes itself (inferred), so using it would mean keeping that asset in step with the LDS
-  files both ways: two copies of one fact. The CEO ruled that out. A custom canvas would cost pan,
+  files both ways: two copies of one fact. Triggerforge ruled that out. A custom canvas would cost pan,
   zoom, wires, selection and a minimap for no gain over GraphView.</li>
 <li><strong>Risk: GraphView's future.</strong> It is in an <code>Experimental</code> namespace and Unity has built Graph
   Toolkit since. Its XML docs in 6000.5.8f1 mark nothing obsolete, but a later Unity may remove it.
@@ -5399,7 +5399,7 @@ the LDS editor or another tool wrote them.</p>
   ignores it, because a change on one peer desyncs it, as Lua's reload warns.</li>
 <li><strong>A player build</strong> never reloads. The data ships inside it.</li>
 </ul>
-<p><strong>In place, the last phase.</strong> The CEO decided to build it, after restart-from-files reload has
+<p><strong>In place, the last phase.</strong> Triggerforge decided to build it, after restart-from-files reload has
 been measured. Swapping a running session's static catalog keeps the units on the field, which a
 restart loses. It is not small:</p>
 <ul>
@@ -5441,7 +5441,7 @@ Phases 1 to 5 change no rule of how LDS loads or reads; only phase 6 does.</p>
   the reservation, so that no later core key named <code>attributes</code> ever collides with them. Without
   it nothing breaks now, but a later LDS version would be free to give the key a meaning that
   every tool's hints then contradict.</p>
-<p><em>Numbering.</em> FR-154 (<a href="https://github.com/triggerforgedev/Phoenix/issues/395">#395</a>,
+<p><em>Numbering.</em> FR-154 (#395,
   <a href="../lds-polymorphic-inline-objects/">polymorphic inline objects</a>) is another pending chapter 2
   diff. Whichever lands first takes LDS-2.4.18, and the other the next number.
 - <strong>Changes LDS-8.1.1.</strong> Its sentence "No other value reports a load: not an error code, not a
@@ -5551,7 +5551,7 @@ Tower of the Dead confirms each phase on its own catalogs, as a game-side check.
   stress loop of reload under load, 30 or more times.</li>
 </ul>
 <h2 id="6-proposed-issues">6. Proposed issues<a class="headerlink" href="#6-proposed-issues" title="Permanent link">&para;</a></h2>
-<p>Not filed: the CEO decides. Each would be claimed on its own, <code>Part of #609</code>. Every acceptance is
+<p>Not filed: Triggerforge decides. Each would be claimed on its own, <code>Part of #609</code>. Every acceptance is
 met on Phoenix's own data; Tower of the Dead's catalogs are a manual, game-side confirmation.</p>
 <table>
 <thead>
@@ -5590,7 +5590,7 @@ met on Phoenix's own data; Tower of the Dead's catalogs are a manual, game-side 
 <td><code>feat(lds): load diagnostics as data (proposed LDS-2.4.18, LDS-8.1.5)</code></td>
 <td>The spec diff in its own pull request; the sink at the 68 call sites; the log-text fallback</td>
 <td>The new rules' tests pass; the log is byte-identical with and without a sink</td>
-<td>the CEO's approval of the diff</td>
+<td>Triggerforge's approval of the diff</td>
 </tr>
 <tr>
 <td>E</td>
@@ -5672,7 +5672,7 @@ testable with no Unity editor.</p>
   share this machine, so a test run needs the project closed or its own slot.</li>
 </ul>
 <h2 id="8-decisions">8. Decisions<a class="headerlink" href="#8-decisions" title="Permanent link">&para;</a></h2>
-<p>The CEO decided these on 2026-10-27.</p>
+<p>Triggerforge decided these on 2026-10-27.</p>
 <ol>
 <li><strong>Phase order: preview before graph.</strong> Property editor, validation and reload events, preview,
    graph, effect editors, in-place reload. #609 listed the graph second; in that order the graph
@@ -5682,14 +5682,14 @@ testable with no Unity editor.</p>
 <li><strong>Save each edit on commit</strong>, with the undo stack in memory and git as the backstop.</li>
 <li><strong>No second copy of the data: GraphView behind an adapter.</strong> Graph Toolkit's own graph asset is
    ruled out. GraphView's future in Unity is a risk the adapter contains (section 3.2).</li>
-<li><strong>The spec diff stays proposed.</strong> The CEO is not sure of it. It would land with phase 2 in its
+<li><strong>The spec diff stays proposed.</strong> Triggerforge is not sure of it. It would land with phase 2 in its
    own pull request; nothing in the specification changes with #610. Section 4 says what each rule
    buys and what happens without it.</li>
 <li><strong>In-place reload: build it, as the last phase</strong>, after restart-from-files reload is measured.
    Never under lockstep.</li>
 <li><strong>Layout sidecars are committed.</strong> Automatic layout covers a graph with no sidecar.</li>
 <li><strong>Phoenix's data is read-only from a game's editor by default</strong>, a setting the game can turn
-   off. The CEO asked what the restriction serves; section 3.3 answers: core data is shared by
+   off. Triggerforge asked what the restriction serves; section 3.3 answers: core data is shared by
    every licensee and replaced at each pin bump, so an in-place edit is lost or conflicts, and the
    supported route is an override in the game's own data.</li>
 </ol>

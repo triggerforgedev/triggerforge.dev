@@ -4710,7 +4710,7 @@
 <p>Building it is not scheduled. <code>ObjectRef#X</code> takes an object id only, and the loader refuses an inline literal.
 Reference: <a href="../../sim/data-lds/">LDS and data</a>.</p>
 </div>
-<p>The design is FR-154, revised to two property kinds at the CEO's direction and checked in as the design on record on 2026-10-22. Its open questions are answered before it is built. It proposes that <code>ObjectRef#X</code> hold either a <strong>reference</strong> to a standalone
+<p>The design is FR-154, revised to two property kinds at Triggerforge's direction and checked in as the design on record on 2026-10-22. Its open questions are answered before it is built. It proposes that <code>ObjectRef#X</code> hold either a <strong>reference</strong> to a standalone
 object, as today, or, new, an <strong>inline literal</strong>. X may be abstract, and each value names the
 concrete kind it is. <code>Object#X</code> does not change.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="nt">"BigRing"</span>
@@ -4748,7 +4748,7 @@ load-time bases), option B (kind-gated fields) and a single-kind model.</p>
   today, and today's loader refuses one.</li>
 </ul>
 <h2 id="why-two-property-kinds">Why two property kinds<a class="headerlink" href="#why-two-property-kinds" title="Permanent link">&para;</a></h2>
-<p>The CEO's reasons:</p>
+<p>Triggerforge's reasons:</p>
 <ul>
 <li><strong>Small value types stay forced inline.</strong> A <code>Vector2</code>, a <code>Color</code> or a set of flags is a value. It
   has no identity, no kinds and no reason to be shared, so it should never go through a reference
@@ -5825,7 +5825,7 @@ objects. That is a licensee change, and this page only flags it.</p>
 </table>
 <p><strong>Recommendation: two kinds, with literals in <code>ObjectRef#X</code>.</strong></p>
 <ul>
-<li>It keeps <code>Object#X</code> exactly as it is, as the CEO wants.</li>
+<li>It keeps <code>Object#X</code> exactly as it is, as Triggerforge wants.</li>
 <li>It drops every rule the single-kind model needed only to merge the two kinds, along with the
   findings those rules drew.</li>
 <li>The data fits: no existing reference value is a literal, every reference obeys the derive-or-

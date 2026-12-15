@@ -1324,17 +1324,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#per-entity-cost" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-entity cost
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4380,17 +4369,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#per-entity-cost" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Per-entity cost
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -4903,13 +4881,13 @@ the buffer's size is a per-step cost, whatever the game uses.</p>
 <p><a href="../tower-of-the-dead/">Tower of the Dead</a> is a mobile game. Its world buffer spent 16.8 MB on script
 memory of which the game used 0.65 MB, and 9.4 MB on physics contacts it never wrote. Three
 capacity keys were added for it, with their defaults unchanged
-(<a href="https://github.com/triggerforgedev/Phoenix/issues/628">#628</a>,
-<a href="https://github.com/triggerforgedev/Phoenix/issues/629">#629</a>,
-<a href="https://github.com/triggerforgedev/Phoenix/issues/630">#630</a>; shipped in
-<a href="https://github.com/triggerforgedev/Phoenix/pull/634">#634</a>,
-<a href="https://github.com/triggerforgedev/Phoenix/pull/632">#632</a>,
-<a href="https://github.com/triggerforgedev/Phoenix/pull/635">#635</a>): <code>FeatureScript</code>'s
-<code>memory_capacity</code> with a smaller <code>lua.wasm</code>, <code>FeaturePhysics</code>' <code>max_contacts</code> and
+(#628,</p>
+<h1 id="629">629,<a class="headerlink" href="#629" title="Permanent link">&para;</a></h1>
+<h1 id="630-shipped-in">630; shipped in<a class="headerlink" href="#630-shipped-in" title="Permanent link">&para;</a></h1>
+<h1 id="634">634,<a class="headerlink" href="#634" title="Permanent link">&para;</a></h1>
+<h1 id="632">632,<a class="headerlink" href="#632" title="Permanent link">&para;</a></h1>
+<h1 id="635-featurescripts">635): <code>FeatureScript</code>'s<a class="headerlink" href="#635-featurescripts" title="Permanent link">&para;</a></h1>
+<p><code>memory_capacity</code> with a smaller <code>lua.wasm</code>, <code>FeaturePhysics</code>' <code>max_contacts</code> and
 <code>FeatureEffects</code>' <code>max_effect_hits</code>. Setting them took the world buffer from 29,417,552 to
 5,408,848 bytes.</p>
 <p>The method generalizes: list the blocks, find the large ones, compare each capacity with what the

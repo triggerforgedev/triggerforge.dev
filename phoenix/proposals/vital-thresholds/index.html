@@ -4962,7 +4962,7 @@ one data field, two component fields and one event.</p>
 </tr>
 <tr>
 <td>A <code>direction</code> enum and a <code>once</code> field, as the first draft had</td>
-<td>Three fields for what one flags field says, and no room for <code>Fraction</code> or <code>AtSpawn</code> without more. The CEO chose flags</td>
+<td>Three fields for what one flags field says, and no room for <code>Fraction</code> or <code>AtSpawn</code> without more. Triggerforge chose flags</td>
 </tr>
 </tbody>
 </table>
@@ -4988,10 +4988,10 @@ one data field, two component fields and one event.</p>
 <li><strong>If asked:</strong> thresholds granted by buffs.</li>
 </ol>
 <h2 id="13-decisions">13. Decisions<a class="headerlink" href="#13-decisions" title="Permanent link">&para;</a></h2>
-<p>The CEO, 2026-10-20. The rule: keep it simple, and add nothing that complicates the API.</p>
+<p>Triggerforge, 2026-10-20. The rule: keep it simple, and add nothing that complicates the API.</p>
 <ol>
 <li><strong>Spawn and revive fire a threshold only with <code>AtSpawn</code>.</strong> The first decision was that they
-   always fire it. The CEO's later inline comment made it a flag: with <code>AtSpawn</code>, a birth counts as
+   always fire it. Triggerforge's later inline comment made it a flag: with <code>AtSpawn</code>, a birth counts as
    a fall from full (section 4), so a unit that starts its life hurt is in the right phase from its
    first tick. Without it, a birth sets the baseline.</li>
 <li><strong>A killing change fires nothing, with no opt-in.</strong> A field to opt in would be one flag in the
@@ -5005,7 +5005,7 @@ one data field, two component fields and one event.</p>
    the existing padding (section 7).</li>
 <li><strong><code>value</code> may be a formula,</strong> because every LDS value already may be one. It has no unit
    scope: a scope type of its own would complicate the API for little (section 3).</li>
-<li><strong><code>value</code> and <code>flags</code>, not <code>fraction</code> and <code>direction</code></strong> (the CEO, inline on #539). A threshold
+<li><strong><code>value</code> and <code>flags</code>, not <code>fraction</code> and <code>direction</code></strong> (Triggerforge, inline on #539). A threshold
    is an amount by default, and a share of the maximum with <code>Fraction</code>. <code>Falling</code>, <code>Rising</code>, <code>Once</code>
    and <code>AtSpawn</code> replace the direction and the <code>once</code> field (section 3).</li>
 </ol>

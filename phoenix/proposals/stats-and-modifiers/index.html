@@ -4353,7 +4353,7 @@ Reference: <a href="../../rts/stats/">Stats and Modifiers</a>. Code: <code>modul
 <p>Fixed-point multiplication isn't exactly associative, so modifiers are applied in a fixed order (by channel, by source, then by id), never in the order they arrived. Every peer computes the same value.</p>
 <p>A modifier's <code>value</code> can be a formula, <code>"=5 * rank"</code>. It is evaluated when the modifier is applied, and again when its source changes: a buff gaining a stack, a skill gaining a rank. A stat never re-runs formulas when it is read.</p>
 <h2 id="owners">Owners<a class="headerlink" href="#owners" title="Permanent link">&para;</a></h2>
-<p>Stats belong to an owner: a unit, a player, a team, or the world, the same owner key the skill and tech trees (<a href="https://github.com/triggerforgedev/Phoenix/pull/132">PR #132</a>) use. A unit's stat folds in modifiers from the owners above it:</p>
+<p>Stats belong to an owner: a unit, a player, a team, or the world, the same owner key the skill and tech trees (PR #132) use. A unit's stat folds in modifiers from the owners above it:</p>
 <div class="highlight"><pre><span></span><code>unit's MoveSpeed = its data's base, with the unit's own modifiers,
                    and its player's, its team's and the world's that apply to it
 </code></pre></div>
@@ -4448,7 +4448,7 @@ Reference: <a href="../../rts/stats/">Stats and Modifiers</a>. Code: <code>modul
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"TotD_DamageRules"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DamageRules"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"armor_reduction"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=min(0.02 * armor, 0.6)"</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div>
-<p>Its default is the curve <a href="https://github.com/triggerforgedev/Phoenix/pull/133">PR #133</a> applies in <code>ApplyDamage</code>, <code>armor * 0.06 / (1 + armor * 0.06)</code>, so a game that sets nothing gets that.</p>
+<p>Its default is the curve PR #133 applies in <code>ApplyDamage</code>, <code>armor * 0.06 / (1 + armor * 0.06)</code>, so a game that sets nothing gets that.</p>
 <h2 id="timings">Timings<a class="headerlink" href="#timings" title="Permanent link">&para;</a></h2>
 <p><code>AttackSpeed</code> reaches an attack when the attack starts its cooldown. Units that attack through a buff's periodic effect (a tower firing eight weapons at once, each a staged ability granting a periodic buff) need the same, so a buff's <code>period</code>, a stage's <code>period</code> and an effect's <code>delay</code> can be formulas. Each is evaluated when the next pulse is scheduled:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"BoneTower_Volley"</span><span class="p">,</span><span class="w"> </span><span class="nt">"base"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Buff"</span><span class="p">,</span><span class="w"> </span><span class="nt">"period"</span><span class="p">:</span><span class="w"> </span><span class="s2">"=1.2 / target.stat('AttackSpeed')"</span><span class="w"> </span><span class="p">}</span>
@@ -4497,7 +4497,7 @@ Reference: <a href="../../rts/stats/">Stats and Modifiers</a>. Code: <code>modul
 <h2 id="phasing">Phasing<a class="headerlink" href="#phasing" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Stats on units, players and the world.</strong> The <code>Stat</code> type, <code>FeatureStats</code> with unit, player and world owners, <code>applies_to</code> with <code>at_spawn</code>, refreshing matches when tags or owners change, <code>modifiers</code> on buffs with stacks, channels, <code>GetStat</code>, <code>StatChanged</code>; <code>MoveSpeed</code>, <code>AttackSpeed</code>, <code>Armor</code> with <code>DamageRules.armor_reduction</code>, and vital max and regen stats with <code>on_max_change</code>, wired into their systems. A benchmark of hundreds of units refreshing an aura every tick under a stacking slow.</li>
-<li><strong>Formulas.</strong> <code>stat()</code> reads, formula-valued modifiers, and formula periods and delays, on expressions phase 4 (<a href="https://github.com/triggerforgedev/Phoenix/pull/127">PR #127</a>). Lands with phase 1 if #127 has merged by then.</li>
+<li><strong>Formulas.</strong> <code>stat()</code> reads, formula-valued modifiers, and formula periods and delays, on expressions phase 4 (PR #127). Lands with phase 1 if #127 has merged by then.</li>
 <li><strong>Team owners.</strong></li>
 <li><strong>Grants.</strong> The <code>ModifyStat</code> grant for skill and tech trees, once those exist.</li>
 <li><strong>Items</strong>, with inventories.</li>

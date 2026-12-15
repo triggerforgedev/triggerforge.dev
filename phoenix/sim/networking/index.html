@@ -5190,7 +5190,7 @@ Dead played Android phones and Windows players over ENet and browsers through th
 in one match against a Linux server, with no desync. Three conditions:</p>
 <ul>
 <li><strong>One <code>lua.wasm</code></strong> on every peer: one built on another host can differ in bytes and desync at
-  tick 1 (<a href="https://github.com/triggerforgedev/Phoenix/issues/475">#475</a>).</li>
+  tick 1 (#475).</li>
 <li><strong>Data bytes equal</strong>, not only versions, including line endings in any text copied into hashed
   state (<a href="../../building/desyncs/#common-causes">Desyncs</a>).</li>
 <li><strong>Transports meet.</strong> A browser reaches only a match server's WebSocket door; a mesh or Steam peer
@@ -5281,7 +5281,7 @@ protect, and what they do not:</p>
 </tr>
 <tr>
 <td><strong>Verbs any player may send</strong></td>
-<td>Not filtered. The tool verbs <code>spawn_entity</code>, <code>release_entities_in_range</code>, <code>push_entities_in_range</code> and the <code>nav_*</code> obstacles check no sender, and a Feature cannot veto an action, so a modified client can send them and every peer applies them (<a href="../../building/actions/#debug-actions-for-tools-and-cheats">Actions</a>). An allow switch for dev actions is requested (<a href="https://github.com/triggerforgedev/Phoenix/issues/270">#270</a>)</td>
+<td>Not filtered. The tool verbs <code>spawn_entity</code>, <code>release_entities_in_range</code>, <code>push_entities_in_range</code> and the <code>nav_*</code> obstacles check no sender, and a Feature cannot veto an action, so a modified client can send them and every peer applies them (<a href="../../building/actions/#debug-actions-for-tools-and-cheats">Actions</a>). An allow switch for dev actions is requested (#270)</td>
 </tr>
 <tr>
 <td><strong>Map hacks</strong> (reading hidden state)</td>

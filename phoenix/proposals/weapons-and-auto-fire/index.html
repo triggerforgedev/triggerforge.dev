@@ -3665,10 +3665,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-ceos-decisions-on-spread-and-turns" class="md-nav__link">
+  <a href="#triggerforges-decisions-on-spread-and-turns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The CEO's decisions on spread and turns
+        Triggerforge's decisions on spread and turns
       
     </span>
   </a>
@@ -4080,10 +4080,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-risks-and-open-questions-for-the-ceo" class="md-nav__link">
+  <a href="#12-risks-and-open-questions-for-triggerforge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. Risks and open questions for the CEO
+        12. Risks and open questions for Triggerforge
       
     </span>
   </a>
@@ -4597,10 +4597,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-ceos-decisions-on-spread-and-turns" class="md-nav__link">
+  <a href="#triggerforges-decisions-on-spread-and-turns" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The CEO's decisions on spread and turns
+        Triggerforge's decisions on spread and turns
       
     </span>
   </a>
@@ -5012,10 +5012,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#12-risks-and-open-questions-for-the-ceo" class="md-nav__link">
+  <a href="#12-risks-and-open-questions-for-triggerforge" class="md-nav__link">
     <span class="md-ellipsis">
       
-        12. Risks and open questions for the CEO
+        12. Risks and open questions for Triggerforge
       
     </span>
   </a>
@@ -5064,7 +5064,7 @@ Reference: <a href="../../rts/weapons-and-auto-fire/">Weapons and Auto-Fire</a>.
 </ul>
 <p>Researched 2026-10-09 against Phoenix <code>origin/main</code> <code>346b60de</code> and Tower of the Dead <code>totd/ranks</code>
 <code>824f432</code> (<code>docs/design/ossuary-arsenal.md</code>, "How a beam is built" and "As built (weapon lines)").
-It supersedes FR-140 (an instance key on the ability API), which the CEO withdrew as too much
+It supersedes FR-140 (an instance key on the ability API), which Triggerforge withdrew as too much
 complexity for an uncommon need, and it replaces the dummy-unit-per-weapon workaround.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5226,7 +5226,7 @@ a hidden unit except as a modding workaround.</p>
 <p><strong>Autocast is auto-ordering:</strong> a unit decides to issue itself an order (WC3's Heal, SC2's Medivac
 Heal), and the order then goes through the order and cast pipeline: approach, face, cost, cooldown,
 interruption. <strong>Auto-fire is a payload firing on its own schedule:</strong> no order, no approach, no
-cost. They stay separate, by the CEO's call.</p>
+cost. They stay separate, by Triggerforge's call.</p>
 <ul>
 <li><code>FeatureAutoFire</code> never issues orders, and nothing here changes abilities.</li>
 <li>An autocast system, when Phoenix wants one, belongs with <code>FeatureOrders</code> and the abilities.</li>
@@ -5332,7 +5332,7 @@ unit both orders (in <code>weapons</code>) and auto-fires (in <code>auto_fire</c
 </tbody>
 </table>
 <p>A new entry can fire on its first tick if it has a target.</p>
-<h3 id="the-ceos-decisions-on-spread-and-turns">The CEO's decisions on spread and turns<a class="headerlink" href="#the-ceos-decisions-on-spread-and-turns" title="Permanent link">&para;</a></h3>
+<h3 id="triggerforges-decisions-on-spread-and-turns">Triggerforge's decisions on spread and turns<a class="headerlink" href="#triggerforges-decisions-on-spread-and-turns" title="Permanent link">&para;</a></h3>
 <p>Two decisions came after the review, and phase 1 builds them:</p>
 <ul>
 <li><strong><code>spread: Share</code> distributes and falls back; it never waits.</strong> Within its own <code>order</code>, a copy prefers
@@ -6219,7 +6219,7 @@ registers neither pays nothing.</p>
 <li><strong>The attack ability could fire several weapons.</strong> It is an order: it moves, faces and swings one
   weapon at one target. Making it fire several weapons at several targets, while moving, without an
   order, would rewrite it into <code>FeatureAutoFire</code> with order baggage.</li>
-<li><strong>Dummy units, one per weapon (the CEO rejected this).</strong> Each would be a whole entity
+<li><strong>Dummy units, one per weapon (Triggerforge rejected this).</strong> Each would be a whole entity
   (transform, unit, steering) kept in step with its host. That is far more than 32 bytes, and it
   leaks into selection, scans and kills.</li>
 <li><strong>Instance keys (FR-140, rejected).</strong> These would change the ability and buff APIs that every game
@@ -6262,7 +6262,7 @@ registers neither pays nothing.</p>
 </tr>
 </tbody>
 </table>
-<h2 id="12-risks-and-open-questions-for-the-ceo">12. Risks and open questions for the CEO<a class="headerlink" href="#12-risks-and-open-questions-for-the-ceo" title="Permanent link">&para;</a></h2>
+<h2 id="12-risks-and-open-questions-for-triggerforge">12. Risks and open questions for Triggerforge<a class="headerlink" href="#12-risks-and-open-questions-for-triggerforge" title="Permanent link">&para;</a></h2>
 <p><strong>Decisions:</strong></p>
 <ol>
 <li><strong><code>AutoFire</code> as a base type that <code>Weapon</code> derives from.</strong> Recommend it.</li>
@@ -6320,7 +6320,7 @@ registers neither pays nothing.</p>
   phase 3 parallel acquisition.</li>
 <li><strong>A runtime-added entry costs 56 bytes</strong> (delta and row), because the loadout and the firing
   cache are separate features. Merging them would save 24 bytes per added entry, at the cost of the
-  split the CEO asked for.</li>
+  split Triggerforge asked for.</li>
 <li><strong>Padding in hashed state and payloads.</strong> Every new field on <code>ProjectileComponent</code> and in event
   payloads is 32 bits, and the rows have explicit zeroed spare bytes. The build <code>static_assert</code>s the
   sizes.</li>

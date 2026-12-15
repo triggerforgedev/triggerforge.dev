@@ -4609,7 +4609,7 @@ flight, and launch and impact sockets. What is missing falls into five groups:</
   end when its channel does.</li>
 <li><code>Projectile.health</code> is declared and never read.</li>
 </ul>
-<p>The CEO's lead candidate, a <strong>beam movement mode</strong>, is the right first FR. It folds in: channelled
+<p>Triggerforge's lead candidate, a <strong>beam movement mode</strong>, is the right first FR. It folds in: channelled
 projectiles (wiring up the dead flag), segment contact (it reuses <code>EffectSearch</code>'s <code>Line</code> shape),
 break range, a point or sweeping far end (it reuses the orbit's fixed-point angle code), and the
 target hold (the projectile keeps its target, which also settles TotD's FR-112 for beams).</p>
@@ -5750,7 +5750,7 @@ along the chosen axis.</p>
 <tr>
 <td>1</td>
 <td><strong>FR-131</strong> beam mode (with <strong>FR-1a</strong> channelled projectiles)</td>
-<td>The CEO's lead. Every game has channelled or sweeping beams. It collapses TotD's six-record beam to two, and settles FR-112 for beams. It reuses <code>Line</code> search and orbit math.</td>
+<td>Triggerforge's lead. Every game has channelled or sweeping beams. It collapses TotD's six-record beam to two, and settles FR-112 for beams. It reuses <code>Line</code> search and orbit math.</td>
 </tr>
 <tr>
 <td>2</td>

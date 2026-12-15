@@ -4843,7 +4843,7 @@
 <p class="admonition-title">Status: not started</p>
 <p>Nothing on this page is built. There is no <code>Phoenix.LDS.Authoring</code> library in the tree.</p>
 </div>
-<p>The design is #609, with the CEO's decisions of 2026-10-28 recorded in section 8. The CEO asked whether the
+<p>The design is #609, with Triggerforge's decisions of 2026-10-28 recorded in section 8. Triggerforge asked whether the
 editor suite should stand on an LDS library made for authoring rather than for the game. It would
 be separate from the runtime library, conform to the same specification, and add specified
 authoring behaviour: catalogs, types and objects as classes; a tree of catalogs flattened by scope;
@@ -4875,7 +4875,7 @@ Rule ids are LDS v1.1 draft. Where a statement is inferred rather than read, it 
   projected, read or checked, and the rules for it are informative until something can check them.</li>
 <li><strong>It checks itself.</strong> Whenever the runtime loads a catalog that conforms to LDS, every read
   through the library must equal the same read through the runtime. Tests enforce this after every
-  edit. A duplicate or missing id inside one catalog is a hard error, as LDS says and the CEO
+  edit. A duplicate or missing id inside one catalog is a hard error, as LDS says and Triggerforge
   ruled; the runtime's leniency there (D-13) is a divergence to fix (issue R1).</li>
 <li><strong>Format-neutral by design (decided).</strong> LDS today is JSON on a file system in its loader and
   its specification, though its records, views and contexts are neutral (section 2.5). The
@@ -4891,7 +4891,7 @@ Rule ids are LDS v1.1 draft. Where a statement is inferred rather than read, it 
 <li><strong>Two spikes first.</strong> S1 drives the reference builders from in-memory text and reads the result
   (C++). S2 loads an editor-only native library in Unity beside the sim plugin, survives a script
   compile and a redeploy, and times reads across P/Invoke. Phase L1 starts only after both pass. If
-  either fails, the choice of implementation goes back to the CEO.</li>
+  either fails, the choice of implementation goes back to Triggerforge.</li>
 <li><strong>The editor suite moves onto it.</strong> The C# document model, resolver, structural checks and undo
   stack of <code>lds-editor.md</code> phase 1 become this library. Its UI, graph, preview and hot reload stay
   as written, over the C# mirror. Section 5.3 lists the change for each section.</li>
@@ -4899,7 +4899,7 @@ Rule ids are LDS v1.1 draft. Where a statement is inferred rather than read, it 
 <h2 id="1-the-question">1. The question<a class="headerlink" href="#1-the-question" title="Permanent link">&para;</a></h2>
 <p><code>lds-editor.md</code> already proposes an authoring model: a C# tree of the files that loses nothing,
 with its own resolver following chapter 1. It sits inside <code>Phoenix.LDS.Unity.Editor</code>, unspecified
-and Unity-only. The CEO's idea goes further in three ways:</p>
+and Unity-only. Triggerforge's idea goes further in three ways:</p>
 <ol>
 <li><strong>Specified.</strong> The authoring behaviour (object model, provenance, transactions, events) is a
    specification, as LDS is, so that every tool agrees on it.</li>
@@ -4993,7 +4993,7 @@ model but where its meaning comes from. In #610 the C# model resolves values its
 implementation of part of the specification, which is a drift risk" (its section 3.3). Here the
 model resolves nothing itself: it hands its declarations to the reference code.</p>
 <h3 id="24-610-as-written-against-this-library">2.4 #610 as written, against this library<a class="headerlink" href="#24-610-as-written-against-this-library" title="Permanent link">&para;</a></h3>
-<p>The CEO decided on 2026-10-28 to build the library (section 8). For the record, the two are
+<p>Triggerforge decided on 2026-10-28 to build the library (section 8). For the record, the two are
 compared here on the same terms.</p>
 <table>
 <thead>
@@ -5030,13 +5030,13 @@ compared here on the same terms.</p>
 value in Unity. What it buys:</p>
 <ul>
 <li>no second reading of chapters 1 and 2 to keep in step with the runtime;</li>
-<li>a specified, engine-neutral API that the CEO wants;</li>
+<li>a specified, engine-neutral API that Triggerforge wants;</li>
 <li>an undo history that survives script compiles.</li>
 </ul>
-<p>What would have settled the decision without the CEO's preference: an Unreal editor consumer, or
+<p>What would have settled the decision without Triggerforge's preference: an Unreal editor consumer, or
 a measured drift bug that #610's tests missed. Neither exists today.</p>
 <h3 id="25-is-lds-storage-agnostic-today">2.5 Is LDS storage-agnostic today?<a class="headerlink" href="#25-is-lds-storage-agnostic-today" title="Permanent link">&para;</a></h3>
-<p>The CEO asked whether LDS data could be written in any format, not only JSON. Today it cannot.
+<p>Triggerforge asked whether LDS data could be written in any format, not only JSON. Today it cannot.
 The core of LDS is neutral, but the code that loads it, and the specification of that loading, are
 JSON on a file system.</p>
 <p><strong>Already neutral.</strong> <code>HeapLDSCatalog</code>, <code>LDSRecord</code>, <code>LDSValue</code>, the resolved views and the query
@@ -5149,7 +5149,7 @@ declaration-source refactor exists. That conversion is in the adapter only, neve
   generation, never pointers. This keeps the FFI generator out of it.</li>
 <li><strong>What that makes the C# side.</strong> The interface is in effect option (e)'s protocol run in
   process: an encoding of every class and answer. The C# side is a mirror of <code>Catalog</code>, <code>Type</code>,
-  <code>Object</code>, <code>ResolvedValue</code> and <code>ChangeSet</code> that reads on demand. The CEO's "observable" classes
+  <code>Object</code>, <code>ResolvedValue</code> and <code>ChangeSet</code> that reads on demand. Triggerforge's "observable" classes
   become, in C#, an event per change set followed by re-reads, not live objects that change under
   the reader. L4 sizes the encoding and the mirror. Option (e) stays open, since the same messages
   could later go over a pipe.</li>
@@ -5233,7 +5233,7 @@ loaded from there beside the sim plugin in the RTS demo's Unity project. Pass:</
 <p><strong>Gate.</strong> L1 starts only when both pass. L0 can run at any time.</p>
 <p><strong>If one fails.</strong> If S1 shows the builders need a rewrite to be driven from memory, or a whole-scope
 projection is too slow, or S2 shows the editor-only native library cannot be made safe, the
-implementation question goes back to the CEO with the spike's findings: (b), (c) and (d)
+implementation question goes back to Triggerforge with the spike's findings: (b), (c) and (d)
 re-decided. A C++ projection of the library's own, checked against the runtime, is then one of the
 options. It is not a quiet continuation of this plan, because it is a second reading of chapters 1
 and 2, which is what this plan exists to avoid.</p>
@@ -5487,7 +5487,7 @@ answers for. The workspace indexes references both ways, by the strings in the v
 </tr>
 <tr>
 <td>A catalog declares one id twice in one store, or has a declaration with no <code>id</code> (a type or object file, in the JSON file binding)</td>
-<td>an error (LDS-2.3.1, 2.3.3). The runtime logs it and loads anyway, the first file the file system returns winning (D-13). The CEO ruled on 2026-10-28 that a catalog contains only unique ids, so the rule stands and the runtime's leniency is the divergence.</td>
+<td>an error (LDS-2.3.1, 2.3.3). The runtime logs it and loads anyway, the first file the file system returns winning (D-13). Triggerforge ruled on 2026-10-28 that a catalog contains only unique ids, so the rule stands and the runtime's leniency is the divergence.</td>
 <td>a hard error (code <code>duplicate-id</code> or <code>missing-id</code>) on each source involved. The workspace shows every declaration, and the catalog is marked invalid. Neither declaration of a duplicated id is projected, and a file with no <code>id</code> declares nothing.</td>
 </tr>
 </tbody>
@@ -5873,7 +5873,7 @@ binding cannot run them yet (section 4.6).</p>
 </tr>
 <tr>
 <td>6 Issues A and B</td>
-<td><strong>Superseded</strong> by S1, S2 and L1 to L4. <strong>C</strong> depends on L4. <strong>D</strong> is unchanged and still waits on the CEO. <strong>E</strong> and <strong>F</strong> are refined as above. G to L are unchanged.</td>
+<td><strong>Superseded</strong> by S1, S2 and L1 to L4. <strong>C</strong> depends on L4. <strong>D</strong> is unchanged and still waits on Triggerforge. <strong>E</strong> and <strong>F</strong> are refined as above. G to L are unchanged.</td>
 </tr>
 <tr>
 <td>3.4, "Where the loader's behaviour is an open divergence, the tier warns and cites it", for a duplicate id in one catalog (D-13)</td>
@@ -5924,7 +5924,7 @@ rename across catalogs is one entry; change sets list the right ids, in narrower
 outside changes drop the right undo entries; re-entrant transactions are refused. <strong>The
 edit-sequence test:</strong> randomised sequences of operations (set, create, delete, rename, manifest
 edits, undo, redo, outside reloads), seeded and repeatable. After each step, every read equals a
-fresh open of the same files and, where the files load, <code>LoadCatalog</code>. This is the CEO's
+fresh open of the same files and, where the files load, <code>LoadCatalog</code>. This is Triggerforge's
 requirement that tooling shows the correct flattened value at any time.</p>
 <p><strong>L4. The C interface and the C# mirror (M).</strong> Section 4.13. It sizes the encoding and the mirror
 first, from S2's timings. Tests: a <code>dotnet test</code> project that loads the native library, opens the
@@ -5937,7 +5937,7 @@ game rules.</p>
 <p>Order: S1 and S2 first, in parallel; L0 and G1 at any time; then L1, L2, L3 and L4 in a strict
 chain. The Unity windows (<code>lds-editor.md</code> phase 1, now UI only) follow L4.</p>
 <h2 id="7-proposed-issues">7. Proposed issues<a class="headerlink" href="#7-proposed-issues" title="Permanent link">&para;</a></h2>
-<p>Not filed: the CEO decides. Each would be <code>Part of #609</code>.</p>
+<p>Not filed: Triggerforge decides. Each would be <code>Part of #609</code>.</p>
 <table>
 <thead>
 <tr>
@@ -6078,9 +6078,9 @@ on every edit.</p>
 <p>waits on #610's decision 4. Nothing above depends on it. If it lands, L2's log-text fallback is
 removed.</p>
 <h2 id="8-decisions">8. Decisions<a class="headerlink" href="#8-decisions" title="Permanent link">&para;</a></h2>
-<p><strong>Decided by the CEO on 2026-10-28.</strong></p>
+<p><strong>Decided by Triggerforge on 2026-10-28.</strong></p>
 <ul>
-<li><strong>1. Build the authoring library.</strong> Yes. The CEO wants a specified, engine-neutral API, and its
+<li><strong>1. Build the authoring library.</strong> Yes. Triggerforge wants a specified, engine-neutral API, and its
   reads must come from the runtime's own code. Section 2.4 states the cost against #610.</li>
 <li><strong>2. One implementation: option (d).</strong> A C++ core reusing the runtime's builders and query
   contexts, a hand-written data-only C interface and a C# mirror. Engines then agree because they
@@ -6116,7 +6116,7 @@ removed.</p>
   a value-model chapter comes with R2.</p>
 </li>
 </ul>
-<p><strong>Decided by the CEO on 2026-10-30.</strong></p>
+<p><strong>Decided by Triggerforge on 2026-10-30.</strong></p>
 <ul>
 <li><strong>5. No spec citations in user-facing messages.</strong> Diagnostics the library and the editor show
   carry no <code>LDS-</code> or <code>LDSA-</code> rule id and no divergence id. Whether the implementation matches the
