@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -4632,6 +4632,7 @@ MountedScout, Paladin, Peasant, Priest, Scout, Settler,
 Spearman, Swordsman, Tower
 </code></pre></div>
 <p>It is a medieval-fantasy roster: worker units (<code>Peasant</code>, <code>Settler</code>), a static defensive structure (<code>Tower</code>), a leader unit with a mounted variant (<code>King</code>/<code>MountedKing</code>), and light and heavy infantry, cavalry, ranged and caster lines. Each unit is a small LDS object inheriting from <code>Unit</code> with <code>armor</code>, <code>movement</code>, <code>placement</code>, a <code>vitals</code> entry (<code>starting</code>/<code>max</code>/<code>regen</code>), a <code>weapons</code> list, and a <code>commands</code> array binding abilities to HUD grid slots. For example <code>Peasant.json</code> is 50 HP and <code>King.json</code> is 250 HP with 20 armor, each with the same move, stop, hold, attack and patrol commands. The shipped units' weapons use <code>EffectDamage</code> and <code>EffectLaunchProjectile</code> objects (for example <code>Archer_Weapon_EffectDamage.json</code> and <code>Archer_Weapon_EffectLaunchProjectile.json</code>) that run every time a unit attacks. The shipped content has no per-unit ability kits, resources or level data.</p>
+<p><strong>The art</strong> is a licensed pack, <code>ToonyTinyPeople</code>, committed at <code>PhoenixEngine/Data/Content/ToonyTinyPeople</code> (about 100 MB of FBX models and clips and TGA textures), so a clone runs with it. The actors and animation sets under <code>PhoenixEngine/Data/Content/</code> name its files.</p>
 <p><code>RTSDemo::RegisterFeatures</code> registers more than the shipped content uses: the buff, stats, weapons, auto-fire, resources, unlocks, events and expression features, and the staged-ability, research and effect handlers (<code>EffectApplyBuff</code>, <code>EffectSearchArea</code>, <code>EffectHeal</code>, <code>EffectPersistent</code>, <code>EffectSwitch</code>, ...) described in <a href="../../rts/reference/">RTS Gameplay</a> and <a href="../../rts/abilities-and-effects/">Abilities and Effects</a>. A game authors content against them as data.</p>
 <hr />
 <h2 id="what-it-exercises">What it exercises<a class="headerlink" href="#what-it-exercises" title="Permanent link">&para;</a></h2>
@@ -4657,8 +4658,8 @@ Unity doing the rendering, input and UI through the <a href="../unity/">Unity gl
 <ol>
 <li><strong>Deploy the plugin.</strong> It isn't committed (it's built, not authored):
    <code>dotnet run --project src/Phoenix.Build.Orchestrator -- build unity --manifest demos/RTS/Unity/phoenix-manifest.json --deploy demos/RTS/Unity</code>.</li>
-<li><strong>Link the art.</strong> The models and animations are a licensed pack (<code>ToonyTinyPeople</code>), never
-   committed. The Unity host needs the pack as the old Unity demo project (<code>PhoenixTestProject</code>)
+<li><strong>Link the art.</strong> The Unity host can't use the committed Phoenix Engine copy of the art pack
+   (<code>ToonyTinyPeople</code>). It needs the pack as the old Unity demo project (<code>PhoenixTestProject</code>)
    edited it - stripped prefabs, cavalry root-motion fixes, generated animator controllers - so
    link that project's <code>Assets/ToonyTinyPeople</code> in at <code>Assets/ToonyTinyPeople</code> (<code>mklink /J</code>). A
    fresh import from the Asset Store lacks those edits, and the Phoenix Engine host's copy has no
@@ -4737,8 +4738,8 @@ degrees up, showing the map as the Phoenix Engine host does, north up and east o
 glue maps the sim's x and y to Unreal's unflipped, and both are left-handed. Unity shows it
 mirrored, east on the right.</p>
 <p><strong>The art.</strong> <code>Scripts/ImportToony.py</code> imports the licensed pack from the Phoenix Engine host's
-copy (<code>demos/RTS/PhoenixEngine/Data/Content/ToonyTinyPeople</code>) into <code>Content/</code>, never committed,
-as the Phoenix Engine host's content uses it: each <code>Actors/*.asset</code> becomes a
+copy (<code>demos/RTS/PhoenixEngine/Data/Content/ToonyTinyPeople</code>) into <code>Content/</code> (the imported
+assets are not committed), as the Phoenix Engine host's content uses it: each <code>Actors/*.asset</code> becomes a
 <code>URTSDemoActorVisual</code> at <code>/Game/Actors/&lt;name&gt;</code> (its mesh, team-colored material and clips),
 each model a skeletal mesh of its submeshes on one skeleton per FBX, or a static mesh. Clips
 have their travel taken out, so they play in place, and walks play at the pace the unit moves. Run it
@@ -4861,7 +4862,7 @@ it goes, its walk clip at its pace, drawn between ticks and never ahead of the s
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
