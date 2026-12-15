@@ -5080,7 +5080,7 @@ Not built: the sealed-datagram patch to ENet (M5), <code>phxrejoin2</code> and t
 Reference: <a href="../../sim/networking/">Networking</a>. Code: <code>modules/Phoenix.Net/Phoenix.Net.Core/</code>, <code>modules/Phoenix.Net/Phoenix.Net.ENet/</code>.</p>
 </div>
 <p>It covers server mode, the fingerprint, IPv6, seat tickets with packet security, and driver hardening. On 2026-10-12 Triggerforge approved Tower of the Dead's hosted-multiplayer plan.
-That approval included "approve the phase A Phoenix FRs; server mode today" and "signed seat tickets +
+That approval included the phase A Phoenix requests, server mode first, and "signed seat tickets +
 packet authentication required before outside testers". Triggerforge then handed this page's open
 questions to the studio with "whatever is safest". The answers are in
 <a href="#decided-2026-10-12">Decided</a> below, and the design follows them. This page is the Phoenix design
@@ -5839,7 +5839,7 @@ planned with the other M5 ENet work, true migration. IPv6 came first, by moving 
     (<code>ENetLobby.cpp:295-296</code>). <code>SeedConnectIds</code> (<code>ENetSetup.h:41-45</code>) seeds ENet's connect ids,
     which are not secret, so changing it there is tidiness, not a fix.</li>
 <li>Windows, Linux and <code>arm64-android</code> (Phoenix's <code>triplets/</code>) build the port in PR 2's first
-    build. The iOS triplets are expected to build it, which no Mac has run yet. On
+    build. The iOS triplets are expected to build it; no Mac has built them yet. On
     Android and iOS the port is an autotools build
     (<code>vcpkg_configure_make</code>). On the Windows host Tower of the Dead builds from, that runs through
     vcpkg's MSYS2, which usually works but is slow. The first build proves it. If either port fails, libsodium's own
@@ -5916,8 +5916,8 @@ versions" below); Phoenix reads no files and needs no session. The backend can t
 The server and a phone are necessarily different builds of one commit, so "one pipeline" does not
 rule this out for <code>lua.wasm</code>. (In Phoenix's harness two <code>lua.wasm</code> builds of one commit, a Windows
 and a Linux one with different bytes, give identical world hashes at tick 1 and 300; what moves the
-hash is the text the script generators write, which is checked across hosts. The cause of the <code>lua.wasm</code> report is not
-reproduced there.)</p>
+hash is the text the script generators write, which is checked across hosts. The cause of the reported tick-1 desync with
+different <code>lua.wasm</code> builds is not reproduced there.)</p>
 <p><strong>The guard is the game's pipeline, with no Phoenix change.</strong> It stamps <code>dataVersion</code> as a content
 hash (for example the low 64 bits of SHA-256 over the staged <code>Data/</code> tree in path order, then the
 bytes of <code>lua.wasm</code>) rather than a counter, and the backend records the same stamp for the data it
@@ -6569,7 +6569,7 @@ decided:</p>
    twice to know it before tick 1, and tied the fingerprint to per-match config such as a seed.
    <em>The trade:</em> a byte difference under equal versions (<code>lua.wasm</code> built on different hosts,
    staging slips like the line-ending bug above) is no longer refused at the door and surfaces as a tick-1 desync,
-   which the per-tick hash catches but does not explain. The proposal to hash
+   which the per-tick hash catches but does not explain. Hashing
    <code>lua.wasm</code> in Phoenix's fingerprint is declined. <em>The guard:</em> the game's build pipeline stamps
    <code>dataVersion</code> as a content hash of the staged data and <code>lua.wasm</code>, so those cases are refused
    again, with no Phoenix change (see "What it does not catch").</li>
