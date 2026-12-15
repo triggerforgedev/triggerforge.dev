@@ -4453,7 +4453,7 @@
 <h1 id="vital-thresholds">Vital Thresholds<a class="headerlink" href="#vital-thresholds" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: built</p>
-<p>Shipped on main (#417): a unit's <code>vitals</code> entry lists thresholds, and a crossing raises <code>UnitVitalThreshold</code> and runs the threshold's effect.
+<p>Shipped on main: a unit's <code>vitals</code> entry lists thresholds, and a crossing raises <code>UnitVitalThreshold</code> and runs the threshold's effect.
 Reference: <a href="../../rts/reference/#vital-thresholds">Vital thresholds</a>. Code: <code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Vitals/</code>.</p>
 </div>
 <p>Researched 2026-10-20 against Phoenix <code>origin/main</code> <code>4569a276</code> and Tower of the Dead <code>main</code>
@@ -4464,7 +4464,7 @@ Reference: <a href="../../rts/reference/#vital-thresholds">Vital thresholds</a>.
   <code>effect</code>. The value is an amount of the vital (500 health), or with the <code>Fraction</code> flag a share
   of its maximum (0.66). <code>Falling</code> and <code>Rising</code> say which way it fires, both for either way, and
   <code>Falling</code> when neither is set. <code>Once</code> fires it once a life, and <code>AtSpawn</code> lets a unit's birth
-  fire it. The entry is the per-unit-type place for a vital's rules, where FR-84 (#258, open)
+  fire it. The entry is the per-unit-type place for a vital's rules, where an open request
   proposes <code>on_max_change</code> too.</li>
 <li><strong>A crossing compares the vital before and after a change</strong>, with exact integer arithmetic:
   <code>Current</code> against the value, or <code>Current / Max</code> against the fraction. A falling crossing goes
@@ -4573,10 +4573,10 @@ hit at a time.</p>
 <p><strong>Validators run.</strong> Responses, buffs, effects, staged abilities, unlocks and weapons all call
 <code>Validators::Check</code>. Tower of the Dead's boss design lists them under "What is not here
 yet"; they are built.</p>
-<p><strong>FR-84 (#258), an open issue,</strong> proposes <code>on_max_change</code> on a unit's <code>vitals</code> entry, over the
+<p><strong>An open request</strong> proposes <code>on_max_change</code> on a unit's <code>vitals</code> entry, over the
 <code>Vital</code> object's own. It isn't built: on <code>main</code>, <code>VitalStatsPair</code> has only <code>vital</code> and <code>stats</code>, and
 <code>OnStatChanged</code> reads <code>OnMaxChange()</code> from the <code>Vital</code> object. <code>thresholds</code> would be the entry's
-first rule that differs per unit type, with FR-84's to follow in the same place.</p>
+first rule that differs per unit type, with that request's <code>on_max_change</code> to follow in the same place.</p>
 <p><strong>Tower of the Dead's need.</strong> The Grand Paladin's phases change at 66% and 33% of his health
 (<code>final-boss.md</code> 2.3). "A phase is a pure function of his health at the moment (a Lua poll every
 4 ticks), not an edge trigger. So a killing Last Rites that skips straight from phase I to dead,
@@ -4833,8 +4833,8 @@ A game that sees a threshold flicker has data that heals and hurts across it.</p
 <code>FeatureBuffs.cpp</code>), through <code>ExecuteEffectArgs</code>, so it adds nothing to the API:</p>
 <ul>
 <li><strong><code>SourceId</code></strong> is the unit, and <strong><code>SourcePlayer</code></strong> its owner. The effect acts for the unit's
-  side. Its searches and target filters judge alliance by the unit's player (FR-100), a kill it
-  makes pays the unit's player (FR-102), and a buff it applies has the unit as its caster.</li>
+  side. Its searches and target filters judge alliance by the unit's player, a kill it
+  makes pays the unit's player, and a buff it applies has the unit as its caster.</li>
 <li><strong><code>TargetId</code></strong> is the change's cause while that entity is still valid: the attacker or the
   healer, and the unit itself for negative regeneration. When there is no cause (positive
   regeneration, a maximum change, a cost, spawn, revive), or the cause is gone, it is the unit.</li>
@@ -4950,7 +4950,7 @@ one data field, two component fields and one event.</p>
 </tr>
 <tr>
 <td>Thresholds on the <code>Vital</code> object, for every unit with that vital</td>
-<td>Too broad: <code>HealthVital</code> is every unit's. The entry is per unit type, where FR-84 proposes <code>on_max_change</code></td>
+<td>Too broad: <code>HealthVital</code> is every unit's. The entry is per unit type, where an open request proposes <code>on_max_change</code></td>
 </tr>
 <tr>
 <td>Thresholds granted by buffs ("while Enraged, at 20%...")</td>
@@ -5005,7 +5005,7 @@ one data field, two component fields and one event.</p>
    the existing padding (section 7).</li>
 <li><strong><code>value</code> may be a formula,</strong> because every LDS value already may be one. It has no unit
    scope: a scope type of its own would complicate the API for little (section 3).</li>
-<li><strong><code>value</code> and <code>flags</code>, not <code>fraction</code> and <code>direction</code></strong> (Triggerforge, inline on #539). A threshold
+<li><strong><code>value</code> and <code>flags</code>, not <code>fraction</code> and <code>direction</code></strong> (Triggerforge, inline in review). A threshold
    is an amount by default, and a share of the maximum with <code>Fraction</code>. <code>Falling</code>, <code>Rising</code>, <code>Once</code>
    and <code>AtSpawn</code> replace the direction and the <code>once</code> field (section 3).</li>
 </ol>
@@ -5015,9 +5015,6 @@ one data field, two component fields and one event.</p>
 <li>Tower of the Dead <code>main</code>: <code>docs/design/final-boss.md</code> sections 2.3 and 4 (the phase poll and the
   FR candidate), and <code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp</code> and
   <code>Crusade/FeatureCrusade.cpp</code> (direct vital writes).</li>
-<li>
-<h1 id="258-fr-84-on_max_change-on-a-units-vitals-entry">258 (FR-84): <code>on_max_change</code> on a unit's vitals entry.<a class="headerlink" href="#258-fr-84-on_max_change-on-a-units-vitals-entry" title="Permanent link">&para;</a></h1>
-</li>
 </ul>
 
 

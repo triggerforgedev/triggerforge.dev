@@ -4036,10 +4036,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fr-112-and-fr-142" class="md-nav__link">
+  <a href="#two-related-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FR-112 and FR-142
+        Two related requests
       
     </span>
   </a>
@@ -4968,10 +4968,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#fr-112-and-fr-142" class="md-nav__link">
+  <a href="#two-related-requests" class="md-nav__link">
     <span class="md-ellipsis">
       
-        FR-112 and FR-142
+        Two related requests
       
     </span>
   </a>
@@ -5064,7 +5064,7 @@ Reference: <a href="../../rts/weapons-and-auto-fire/">Weapons and Auto-Fire</a>.
 </ul>
 <p>Researched 2026-10-09 against Phoenix <code>origin/main</code> <code>346b60de</code> and Tower of the Dead <code>totd/ranks</code>
 <code>824f432</code> (<code>docs/design/ossuary-arsenal.md</code>, "How a beam is built" and "As built (weapon lines)").
-It supersedes FR-140 (an instance key on the ability API), which Triggerforge withdrew as too much
+It supersedes an instance key on the ability API, which Triggerforge withdrew as too much
 complexity for an uncommon need, and it replaces the dummy-unit-per-weapon workaround.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <ul>
@@ -5094,10 +5094,10 @@ complexity for an uncommon need, and it replaces the dummy-unit-per-weapon worka
 - <strong>Duplicates and levels.</strong> One weapon can be in a loadout several times, each copy with its own
   timer, target and level. A level reaches formulas as <code>scope.level</code>. Tower of the Dead's stars
   become levels, its weapon lines become copies, and an evolution is a swap.
-- <strong>Host.</strong> Projectiles and fx cues carry the slot that fired them (FR-142), and each slot can have
+- <strong>Host.</strong> Projectiles and fx cues carry the slot that fired them, and each slot can have
   its own launch socket.
 - <strong>Tower of the Dead deletes about 920 catalog objects,</strong> its instance generator and its
-  instance code. FR-112 and FR-142 become unnecessary.
+  instance code. The search hold request and the which-instance-fired request become unnecessary.
 - <strong>Auto-fire is not autocast</strong> (section 3). This design adds no autocast.</p>
 <h2 id="1-phoenix-today">1. Phoenix today<a class="headerlink" href="#1-phoenix-today" title="Permanent link">&para;</a></h2>
 <p><strong>Key files:</strong> <code>Phoenix.RTS.Sim/Abilities/Attack/</code>, <code>Weapons/Weapons.{h,cpp}</code>,
@@ -5133,7 +5133,7 @@ complexity for an uncommon need, and it replaces the dummy-unit-per-weapon worka
 <li><strong>Tower of the Dead fires its weapons without the attack ability.</strong> Each weapon is a
   <code>StagedAbility</code> with no stages, granting one buff whose <code>RetryOnEmpty</code> periodic effect searches
   and fires. Phoenix keeps one buff instance per (host, buff), with one <code>NextPeriodTime</code>, so two
-  copies of a weapon fire as one. Hence FR-140, and the generated <code>_I2</code> to <code>_I5</code> copies
+  copies of a weapon fire as one. Hence the instance key proposal, and the generated <code>_I2</code> to <code>_I5</code> copies
   (section 10).</li>
 </ul>
 <p>The pieces auto-fire needs mostly exist already:</p>
@@ -5220,7 +5220,7 @@ complexity for an uncommon need, and it replaces the dummy-unit-per-weapon worka
 <li><strong>Loadouts change at runtime.</strong> WC3 research enables an attack, and survivors-likes buy and merge
   weapons. In every case it is the unit type's loadout plus what the match changed.</li>
 </ul>
-<p>Nobody makes a weapon an instance of an ability, which FR-140 would have done, and nobody makes it
+<p>Nobody makes a weapon an instance of an ability, which an instance key would have done, and nobody makes it
 a hidden unit except as a modding workaround.</p>
 <h2 id="3-auto-fire-is-not-autocast">3. Auto-fire is not autocast<a class="headerlink" href="#3-auto-fire-is-not-autocast" title="Permanent link">&para;</a></h2>
 <p><strong>Autocast is auto-ordering:</strong> a unit decides to issue itself an order (WC3's Heal, SC2's Medivac
@@ -5326,7 +5326,7 @@ unit both orders (in <code>weapons</code>) and auto-fires (in <code>auto_fire</c
 </tr>
 <tr>
 <td><code>flags</code></td>
-<td><code>Hold</code>: keep the target until it dies, is released, hides or boards cargo, fails <code>target_filter</code> or <code>validator</code>, or is farther than <code>range_max + range_slop</code>; then pick again (Dota and LoL towers hold; FR-112). <code>Together</code>: copies of this object on one unit fire on the same tick, in one volley, and a copy added joins their timer (orbits spaced by <code>scope.copy</code>); without it they take turns (below). <code>FiresStunned</code>: it fires through a stun (an autonomous turret, a ward); it fires whether its unit moves or stands, and never while the unit is dead, hidden, in cargo or dormant</td>
+<td><code>Hold</code>: keep the target until it dies, is released, hides or boards cargo, fails <code>target_filter</code> or <code>validator</code>, or is farther than <code>range_max + range_slop</code>; then pick again (Dota and LoL towers hold). <code>Together</code>: copies of this object on one unit fire on the same tick, in one volley, and a copy added joins their timer (orbits spaced by <code>scope.copy</code>); without it they take turns (below). <code>FiresStunned</code>: it fires through a stun (an autonomous turret, a ward); it fires whether its unit moves or stands, and never while the unit is dead, hidden, in cargo or dormant</td>
 <td>none</td>
 </tr>
 </tbody>
@@ -6040,9 +6040,9 @@ inside <code>GetWeapons</code> (section 5), so they store nothing:</p>
 spawned later get them.</p>
 <h2 id="9-host">9. Host<a class="headerlink" href="#9-host" title="Permanent link">&para;</a></h2>
 <ul>
-<li><strong>Which slot fired (FR-142).</strong></li>
+<li><strong>Which slot fired.</strong></li>
 <li>The effect scope records its slot beside its object id.</li>
-<li><code>ProjectileComponent</code> gains FR-142's <code>FName SourceObject</code> (the root scope's object, here the
+<li><code>ProjectileComponent</code> gains an <code>FName SourceObject</code> (the root scope's object, here the
     <code>AutoFire</code> or <code>Weapon</code>) and a <code>uint32 SourceSlot</code>, both filled as the projectile spawns.</li>
 <li>The component lives in hashed archetype storage and is 36 bytes today. The two 32-bit fields
     make it 44 with no padding. A <code>uint8</code> slot would leave three padding bytes in hashed state,
@@ -6057,7 +6057,7 @@ spawned later get them.</p>
 <li>A row's <code>Socket</code> names the point on the unit its shots leave from. It comes from the entry's
     <code>sockets</code>, <code>AddWeapon</code>'s argument, or the object's <code>socket</code>.</li>
 <li><code>ProjectileSyncSystem</code> uses it in place of the projectile's <code>launch.socket</code> when the projectile
-    came from a slot that has one. <code>launch.offset</code> applies in the socket's frame, as #195 does.</li>
+    came from a slot that has one. <code>launch.offset</code> applies in the socket's frame, as the Unity glue's sockets do.</li>
 <li><code>FxSpawner</code> does the same for fx at the source.</li>
 <li>A tower with five spears names five sockets (<code>spear_1</code> to <code>spear_5</code>) on its prefab, and each
     weapon is a visible thing on it.</li>
@@ -6067,11 +6067,11 @@ spawned later get them.</p>
 <li>Through FFI reads (section 8).</li>
 <li>Or, for no per-frame calls, the Unity glue maps the <code>FeatureAutoFire</code> block, as <code>FxCueReader</code>
     maps the cue ring (<code>AutoFireReader</code>). The row layout is <code>static_assert</code>ed for that.</li>
-<li><strong>Beams (FR-131).</strong></li>
-<li><strong>Before FR-131,</strong> Withering Gaze is an <code>AutoFire</code> with period 0.25, the <code>Hold</code> flag and <code>spread: Exclusive</code>, whose
+<li><strong>Beams.</strong></li>
+<li><strong>Before the beam movement mode,</strong> Withering Gaze is an <code>AutoFire</code> with period 0.25, the <code>Hold</code> flag and <code>spread: Exclusive</code>, whose
     effect is the tick plus the renewed tether buff it applies today. The hold buffs, the switch,
     the seek and the tags go.</li>
-<li><strong>With FR-131,</strong> its effect launches a <code>movement.beam</code> projectile anchored at the source unit.
+<li><strong>With the beam movement mode,</strong> its effect launches a <code>movement.beam</code> projectile anchored at the source unit.
     The host anchors it at the slot's socket, because the projectile carries <code>SourceSlot</code>.</li>
 <li>A phase 2 <code>acquire.wait_for_effect</code> keeps the entry from firing again while its beam lives: the
     row's <code>Active</code> holds the scope, and the entry fires once the tree has ended and the period is
@@ -6136,7 +6136,7 @@ spawned later get them.</p>
 <td>Unchanged, or <code>source.weapon_count('BoneSpear') + source.weapon_count('Impaler') &gt;= 3</code></td>
 </tr>
 <tr>
-<td>The presentation table walking <code>EffectParent</code> to a buff to a weapon (FR-142's interim)</td>
+<td>The presentation table walking <code>EffectParent</code> to a buff to a weapon (the interim approach)</td>
 <td><code>ProjectileComponent.SourceSlot</code>, <code>SourceObject</code> and <code>FxCue.Slot</code></td>
 </tr>
 </tbody>
@@ -6187,19 +6187,19 @@ spawned later get them.</p>
 <li>the "run the generator after changing a star" step.</li>
 </ul>
 <p>The Weapons catalog goes from 1,716 objects (932 hand-written and 784 generated) to about 800, or
-about 540 with level formulas. Eye A's beam sets and the two tether effects stay until FR-131, as
+about 540 with level formulas. Eye A's beam sets and the two tether effects stay until the beam movement mode, as
 the tick and the renewed tether buff.</p>
-<h3 id="fr-112-and-fr-142">FR-112 and FR-142<a class="headerlink" href="#fr-112-and-fr-142" title="Permanent link">&para;</a></h3>
+<h3 id="two-related-requests">Two related requests<a class="headerlink" href="#two-related-requests" title="Permanent link">&para;</a></h3>
 <ul>
-<li><strong>FR-112 (a search that holds its unit) is not needed.</strong> Its one user, Withering Gaze, is
-  auto-fire, and the <code>Hold</code> flag holds per entry. FR-131 holds a beam's target too. A hold on
-  <code>EffectSearchArea</code> for casts that aren't weapons has no customer. Recommend closing FR-112 as
-  covered by FR-143 and FR-131.</li>
-<li><strong>FR-142 (which instance fired) folds into phase 1.</strong> That covers the slot on the scope,
+<li><strong>A search that holds its unit is not needed.</strong> Its one user, Withering Gaze, is
+  auto-fire, and the <code>Hold</code> flag holds per entry. The beam movement mode holds a beam's target too. A hold on
+  <code>EffectSearchArea</code> for casts that aren't weapons has no customer. Recommend closing that request as
+  covered by this design and the beam movement mode.</li>
+<li><strong>Which instance fired folds into phase 1.</strong> That covers the slot on the scope,
   <code>ProjectileComponent.SourceSlot</code> and <code>SourceObject</code>, and <code>FxCue.Slot</code>. Its general form, an
   ability's or buff's object id on projectiles, comes free with <code>SourceObject</code>. Recommend closing
-  FR-142 into FR-143.</li>
-<li><strong>FR-140 stays withdrawn.</strong></li>
+  that request into this design.</li>
+<li><strong>The instance key proposal stays withdrawn.</strong></li>
 </ul>
 <h2 id="11-core-fit">11. Core fit<a class="headerlink" href="#11-core-fit" title="Permanent link">&para;</a></h2>
 <p><strong>Does it belong in Phoenix? Yes, in Phoenix.RTS, as two features</strong> next to <code>Weapons/</code>,
@@ -6213,7 +6213,7 @@ registers neither pays nothing.</p>
 <p>The cases against, and why they don't hold:</p>
 <ul>
 <li><strong>Tower of the Dead could build it in its own sim.</strong> It could: a game feature that searches and
-  fires per mount. But the slot on scopes, projectiles and cues (FR-142), the formula functions,
+  fires per mount. But the slot on scopes, projectiles and cues, the formula functions,
   and the Lua and FFI surface all touch Phoenix anyway. The next game with turrets would build it
   again. Phoenix-first applies.</li>
 <li><strong>The attack ability could fire several weapons.</strong> It is an order: it moves, faces and swings one
@@ -6222,7 +6222,7 @@ registers neither pays nothing.</p>
 <li><strong>Dummy units, one per weapon (Triggerforge rejected this).</strong> Each would be a whole entity
   (transform, unit, steering) kept in step with its host. That is far more than 32 bytes, and it
   leaks into selection, scans and kills.</li>
-<li><strong>Instance keys (FR-140, rejected).</strong> These would change the ability and buff APIs that every game
+<li><strong>Instance keys (rejected).</strong> These would change the ability and buff APIs that every game
   uses, to serve this one need.</li>
 </ul>
 <p><strong>Who else wants it:</strong></p>
@@ -6248,12 +6248,12 @@ registers neither pays nothing.</p>
 <tr>
 <td><strong>1</strong></td>
 <td><strong>Data:</strong> the <code>AutoFire</code> type with <code>Weapon</code> deriving from it, <code>acquire</code> (<code>mode</code>, <code>order</code> with <code>density_radius</code>/<code>max_candidates</code>, <code>flags</code> of <code>Hold</code>, <code>Together</code> and <code>FiresStunned</code>, <code>spread</code>), and the unit's <code>auto_fire</code> loadout with duplicates and levels. Formula <code>period</code>/<code>range_*</code>; <code>scope.level</code>, <code>scope.slot</code>, <code>scope.copy</code>, <code>scope.copies</code> and <code>weapon_count</code>. <strong><code>FeatureWeapons</code>:</strong> <code>GetWeapons</code> (data plus deltas); add, remove, swap and re-level deltas on auto-fire entries; the data-change rules and orphans; <code>ResetWeapons</code>, <code>Refresh</code>; slot ids. <strong><code>FeatureAutoFire</code>:</strong> rows, reconcile, the scheduler with its per-unit query and shared failed searches. The API in Lua and FFI. <code>WeaponFired.Slot</code>. The scope's slot, <code>ProjectileComponent.SourceSlot</code>/<code>SourceObject</code> and <code>FxCue.Slot</code>. The per-slot socket in <code>ProjectileSyncSystem</code> and <code>FxSpawner</code>. <strong>Tests:</strong> a harness world with a loadout from data, duplicates, levels, each delta, a delta orphaned by a data edit, hold, spread, together, an ally-targeting ward, stun, death and revive, overflow, id wrap, and rollback through <code>determinism.py</code></td>
-<td>Its tower's loadout from data, its lines as deltas. Deletes the ~920 objects, the generator and the instance code. FR-112 and FR-142 close</td>
+<td>Its tower's loadout from data, its lines as deltas. Deletes the ~920 objects, the generator and the instance code. The search hold and which-instance-fired requests close</td>
 </tr>
 <tr>
 <td><strong>2</strong></td>
-<td>Ordered-weapon deltas (the attack ability and scan read <code>GetWeapons</code> for units with deltas or grants); <code>GrantWeapon</code>, <code>RemoveWeapon</code> and <code>ReplaceWeapon</code> grants; <code>Buff.weapons</code>; the <code>WeaponsChanged</code> event; <code>flags</code> of <code>FiresDead</code>, <code>acquire.stationary</code> and <code>acquire.initial_delay</code>; <code>acquire.priority</code> (an ordered list of target filters: the LoL and Dota lists); <code>AutoFire.attack_speed_stat</code>; <code>acquire.wait_for_effect</code> (with FR-131); the Unity <code>AutoFireReader</code></td>
-<td>Beams become one FR-131 projectile per eye</td>
+<td>Ordered-weapon deltas (the attack ability and scan read <code>GetWeapons</code> for units with deltas or grants); <code>GrantWeapon</code>, <code>RemoveWeapon</code> and <code>ReplaceWeapon</code> grants; <code>Buff.weapons</code>; the <code>WeaponsChanged</code> event; <code>flags</code> of <code>FiresDead</code>, <code>acquire.stationary</code> and <code>acquire.initial_delay</code>; <code>acquire.priority</code> (an ordered list of target filters: the LoL and Dota lists); <code>AutoFire.attack_speed_stat</code>; <code>acquire.wait_for_effect</code> (with the beam movement mode); the Unity <code>AutoFireReader</code></td>
+<td>Beams become one beam movement mode projectile per eye</td>
 </tr>
 <tr>
 <td><strong>3</strong></td>
@@ -6305,7 +6305,7 @@ registers neither pays nothing.</p>
      <code>Weapon.json</code> (<code>Passive</code> is the last bit, so no other flag moves);</li>
 <li>keeping <code>ScanForNewTargets</code>, described as unread, rather than stripping it from 51 data files,
      the determinism harness's among them.</li>
-<li><strong>Close FR-112 and FR-142</strong> as covered (section 10).</li>
+<li><strong>Close the search hold and which-instance-fired requests</strong> as covered (section 10).</li>
 </ol>
 <p><strong>Risks:</strong></p>
 <ul>
@@ -6361,9 +6361,8 @@ registers neither pays nothing.</p>
 <p><strong>Phoenix and Tower of the Dead (read at the commits above)</strong></p>
 <ul>
 <li>Phoenix: <code>Abilities/FeatureAbilities.cpp</code> (<code>GetAbilities</code>), <code>Abilities/Attack/AttackAbilityHandler.cpp</code>, <code>AttackAbilityStates.{h,cpp}</code>, <code>AttackAbilityTask.cpp</code>, <code>Abilities/States/WeaponAbilityStates.cpp</code>, <code>Weapons/Weapons.{h,cpp}</code>, <code>Data/DataWeapon.h</code>, <code>Phoenix.RTS.Data/Types/Weapons/Weapon.json</code>, <code>Types/Units/Unit.json</code>, <code>Types/Unlocks/UnlockGrant.json</code>, <code>TargetFiltering/TargetScanner.{h,cpp}</code>, <code>Units/UnitSystem.cpp</code>, <code>Buffs/FeatureBuffs.{h,cpp}</code>, <code>Abilities/AbilityCastState.h</code>, <code>Effects/Effects.h</code>, <code>Effects/FxCue.h</code>, <code>Projectiles/ProjectileComponent.h</code>, <code>Events/RTSEvents.h</code>, <code>Unlocks/FeatureUnlocks.h</code>.</li>
-<li>Phoenix docs: <a href="../../rts/abilities-and-effects/">Abilities, Effects and Buffs</a>, <a href="../../rts/stats/">Stats and Modifiers</a>, <a href="../projectile-motion/">Projectile Motion</a> (FR-131), and PR #195 (sockets in the Unity glue).</li>
+<li>Phoenix docs: <a href="../../rts/abilities-and-effects/">Abilities, Effects and Buffs</a>, <a href="../../rts/stats/">Stats and Modifiers</a>, <a href="../projectile-motion/">Projectile Motion</a>, and the sockets in the Unity glue.</li>
 <li>Tower of the Dead: <code>docs/design/ossuary-arsenal.md</code> ("How a beam is built", "As built (weapon lines)"), <code>tools/gen-weapon-instances.py</code>, <code>sim/TowerOfTheDead.Sim/Tower/FeatureTower.cpp</code>, and <code>sim/Data/Catalog/Weapons/Objects/</code>.</li>
-<li>Phoenix board: FR-140 (withdrawn), FR-112, FR-131, FR-142, FR-143.</li>
 </ul>
 
 

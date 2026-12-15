@@ -4320,7 +4320,7 @@
 <li><code>PostStep</code>: each world ends write tracking, and <code>SessionInstance</code> syncs its view.</li>
 </ol>
 <p>Every world steps on the session's tick. A world cannot run ahead of or behind another. <code>WorldStepArgs::WorldName</code> steps a single world, but <code>Session::Step</code> always steps all of them.</p>
-<p>A system is one object per session, shared by its worlds, so a system keeps per-world state, such as its jobs and schedulers, keyed by world id. Phoenix's own systems do; #118 and #337 were systems that did not.</p>
+<p>A system is one object per session, shared by its worlds, so a system keeps per-world state, such as its jobs and schedulers, keyed by world id. Phoenix's own systems do.</p>
 <h3 id="input-to-one-world">Input to one world<a class="headerlink" href="#input-to-one-world" title="Permanent link">&para;</a></h3>
 <p><code>SessionInstance::EnqueueAction(action, targetWorld)</code> and <code>Session::EnqueueActionAt(tick, action, targetWorld)</code> send an action to one world. <code>FName::None</code>, the default, sends it to every world. The target travels with the action: <code>LockstepDriver::Submit(seat, action, targetWorld)</code> puts it in the turn, and a recording stores it with the action (<code>Recording.h</code>). The session's own action handlers see every action, whichever world it targets.</p>
 <h3 id="views-and-recordings">Views and recordings<a class="headerlink" href="#views-and-recordings" title="Permanent link">&para;</a></h3>
@@ -4338,7 +4338,7 @@
 </thead>
 <tbody>
 <tr>
-<td><strong>A host, data or script API to create a world mid-session</strong> (#296)</td>
+<td><strong>A host, data or script API to create a world mid-session</strong></td>
 <td><code>WorldManager::NewWorld</code> on the stepping thread, with initialization on the next step and recordings that note the new world. No action, Lua call, FFI or Unity call wraps it.</td>
 <td>Write a session-level feature whose action handler calls <code>NewWorld</code>, so every peer creates the world on the same tick.</td>
 </tr>
@@ -4353,7 +4353,7 @@
 <td>Create worlds at startup, or accept that <code>NewWorld</code> and the world's first initialization run on the sim thread and stall that tick.</td>
 </tr>
 <tr>
-<td><strong>Actions from one world to another</strong> (#371, #297)</td>
+<td><strong>Actions from one world to another</strong></td>
 <td>Designed in <a href="../../proposals/cross-world-actions/">Cross-World Actions</a>: an outbox ring in each world's buffer, routed by the session or by the host.</td>
 <td>Keep an outbox block in the sending world. The host reads it from the view after each step and submits actions for the target world, as Tower of the Dead's <code>FeatureMatchLink</code> and match server do. Submit them from one seat only, or every peer sends a copy.</td>
 </tr>
@@ -4363,12 +4363,12 @@
 <td>Use a session per world and step the sessions in parallel.</td>
 </tr>
 <tr>
-<td><strong>Peers that simulate only some worlds</strong> (#381)</td>
+<td><strong>Peers that simulate only some worlds</strong></td>
 <td>Designed, with a recommendation not to build it yet, in <a href="../../proposals/world-subsets/">Simulating a Subset of Worlds</a>. Every peer simulates every world.</td>
 <td>Use a session per world, so each peer runs only the sessions it plays in.</td>
 </tr>
 <tr>
-<td><strong>Per-world input authority</strong> (#302)</td>
+<td><strong>Per-world input authority</strong></td>
 <td>None. A session's lockstep driver waits on every seat, so a slow peer stalls every world.</td>
 <td>Use a session per world, each with its own driver and peers.</td>
 </tr>

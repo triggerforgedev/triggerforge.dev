@@ -5200,8 +5200,8 @@ disagree. The specification does not make rules of them. Each is an open questio
 rule follows the fix).</p>
 <p>Paths are under <code>modules/Phoenix.LDS/Phoenix.LDS.Sim/</code> unless they say otherwise. Line numbers are
 at the v1 commit. The chapters cite these as <code>D-n</code>.</p>
-<p>A divergence Triggerforge has ruled on is marked <strong>Resolved (#n)</strong> in the table and carries a
-<strong>Resolved (#n):</strong> paragraph at the end of its entry stating the rule it now follows, below its
+<p>A divergence Triggerforge has ruled on is marked <strong>Resolved</strong> in the table and carries a
+<strong>Resolved:</strong> paragraph at the end of its entry stating the rule it now follows, below its
 original <code>Question:</code>, which stays as the record of what was open before the ruling. D-13, D-17,
 D-30, D-32 and D-49 are marked this way.</p>
 <table>
@@ -5276,7 +5276,7 @@ D-30, D-32 and D-49 are marked this way.</p>
 <tr>
 <td><a href="#d-13">D-13</a></td>
 <td>A duplicate id or a missing id inside one catalog does not fail the load</td>
-<td><strong>Resolved (#650).</strong> LDS-2.3.1, 2.3.3</td>
+<td><strong>Resolved.</strong> LDS-2.3.1, 2.3.3</td>
 </tr>
 <tr>
 <td><a href="#d-14">D-14</a></td>
@@ -5296,7 +5296,7 @@ D-30, D-32 and D-49 are marked this way.</p>
 <tr>
 <td><a href="#d-17">D-17</a></td>
 <td><code>FeatureLDS</code> ignores a failed catalog load</td>
-<td><strong>Resolved (#650).</strong> LDS-2.6.1</td>
+<td><strong>Resolved.</strong> LDS-2.6.1</td>
 </tr>
 <tr>
 <td><a href="#d-18">D-18</a></td>
@@ -5361,7 +5361,7 @@ D-30, D-32 and D-49 are marked this way.</p>
 <tr>
 <td><a href="#d-30">D-30</a></td>
 <td>Ids that hash alike are one id, and the duplicate checks compare strings</td>
-<td><strong>Resolved (#650).</strong> LDS-4.1.3, 4.5.3</td>
+<td><strong>Resolved.</strong> LDS-4.1.3, 4.5.3</td>
 </tr>
 <tr>
 <td><a href="#d-31">D-31</a></td>
@@ -5371,7 +5371,7 @@ D-30, D-32 and D-49 are marked this way.</p>
 <tr>
 <td><a href="#d-32">D-32</a></td>
 <td>An empty <code>id</code> is accepted by a type file and fails an object file with a misleading message</td>
-<td><strong>Resolved (#650).</strong> LDS-4.1.2, 4.2.3</td>
+<td><strong>Resolved.</strong> LDS-4.1.2, 4.2.3</td>
 </tr>
 <tr>
 <td><a href="#d-33">D-33</a></td>
@@ -5456,7 +5456,7 @@ D-30, D-32 and D-49 are marked this way.</p>
 <tr>
 <td><a href="#d-49">D-49</a></td>
 <td>A type that embeds itself recurses without a bound</td>
-<td><strong>Resolved (#652).</strong> LDS-2.4.11</td>
+<td><strong>Resolved.</strong> LDS-2.4.11</td>
 </tr>
 <tr>
 <td><a href="#d-50">D-50</a></td>
@@ -5622,7 +5622,7 @@ fail the load (LDS-2.2.6).</p>
 <p>No test goes through a load.</p>
 <p>Question: is a duplicate inside one catalog meant to fail the load, as one across unordered
 catalogs does? If not, which file wins?</p>
-<p><strong>Resolved (#650):</strong> a duplicate id, or a file with no <code>id</code>, inside one catalog fails the load, the
+<p><strong>Resolved:</strong> a duplicate id, or a file with no <code>id</code>, inside one catalog fails the load, the
 same as an unordered duplicate across catalogs already did. <code>JsonDataSource::LoadFromCatalog</code> now
 propagates <code>RegisterType</code>'s and <code>RegisterObject</code>'s result instead of discarding it, so the checks
 those already had (<code>Json/JsonDataSource.cpp:159-165, 306-312</code>) reach the load's own result.</p>
@@ -5674,11 +5674,10 @@ the failure and is not sorted (<code>:528</code> is reached only on success). Th
 start, and build their views and query contexts on that catalog (<code>:237-240</code>, <code>:316-327</code>).</p>
 <p>No test covers it.</p>
 <p>Question: is a failed load meant to stop the session or the world, or to leave a partial catalog?</p>
-<p><strong>Resolved (#650):</strong> a failed catalog load stops the session or the world from starting, rather
+<p><strong>Resolved:</strong> a failed catalog load stops the session or the world from starting, rather
 than running it on the partial catalog registered before the failure. <code>FeatureLDS::Initialize</code> and
-<code>OnWorldInitialize</code> now throw <code>std::runtime_error</code> when <code>LoadCatalog</code> answers false. Triggerforge decision:
-flagged for explicit sign-off since it changes a path every session and world load goes through -
-see the PR for #650.</p>
+<code>OnWorldInitialize</code> now throw <code>std::runtime_error</code> when <code>LoadCatalog</code> answers false. Triggerforge signed this off explicitly, since it changes a path every session and world load goes
+through.</p>
 <h2 id="d-18">D-18<a class="headerlink" href="#d-18" title="Permanent link">&para;</a></h2>
 <p><strong>A property named <code>id</code> or <code>base</code> can never be set on an object.</strong></p>
 <p><code>JsonCatalogObjectBuilder::ProcessObjectProperties</code> skips the keys <code>id</code> and <code>base</code> at every depth
@@ -5806,7 +5805,7 @@ hash of <code>Phoenix/Hashing.h</code> outside LDS, and was not run through a lo
 of one, and the paths of its properties add to the count.</p>
 <p>Question: should a load refuse two strings of one hash (the data source keeping the hash of each id it
 registers), or is a collision an accepted risk of the id type?</p>
-<p><strong>Resolved (#650):</strong> a load refuses a second id string that hashes the same as one already
+<p><strong>Resolved:</strong> a load refuses a second id string that hashes the same as one already
 registered, citing both strings. <code>JsonDataSource::RegisterType</code>/<code>RegisterObject</code> and
 <code>JsonCatalogTypeBuilder::RegisterType</code>/<code>JsonCatalogObjectBuilder::RegisterObject</code> each keep a
 hash-to-string map of the ids they have registered and check a new id's hash against it before
@@ -5838,7 +5837,7 @@ data source refuses an empty <code>id</code> (<code>Json/JsonDataSource.cpp:150-
 </ul>
 <p>No test covers it.</p>
 <p>Question: should an empty <code>id</code> be an error that names it, in a type file as in an object file?</p>
-<p><strong>Resolved (#650):</strong> an empty <code>id</code> is an error naming it as empty, in a type file as in an object
+<p><strong>Resolved:</strong> an empty <code>id</code> is an error naming it as empty, in a type file as in an object
 file. <code>JsonDataSource::RegisterType</code> and <code>RegisterObject</code> now refuse an empty id before the
 duplicate-id check, instead of a type registering it with no message and an object failing later
 with a message naming the base rather than the empty id.</p>
@@ -6039,7 +6038,7 @@ not established.</p>
 the property's path. A type <code>A</code> with a property of type <code>Object#A</code>, or <code>A</code> and <code>B</code> embedding each
 other, therefore recursed until the process's stack ended. The loader's other cycle guards (a
 dependency cycle, a chain of bases) did not apply to it.</p>
-<p><strong>Resolved (#652):</strong> the loader refuses a type that embeds itself, directly or through other types,
+<p><strong>Resolved:</strong> the loader refuses a type that embeds itself, directly or through other types,
 with an error that names the cycle, as it refuses a dependency cycle (LDS-2.2.4). <code>RegisterType</code> and
 <code>ProcessEmbeddedObject</code> track the types open for embedding (<code>OpenEmbeddedTypes</code>,
 <code>OpenEmbeddedTypeStack</code>, <code>Json/JsonCatalogTypeBuilder.cpp:131-139, 389-397</code>), and a type reached

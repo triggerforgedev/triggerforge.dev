@@ -3917,10 +3917,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-610-as-written-against-this-library" class="md-nav__link">
+  <a href="#24-the-editor-proposal-as-written-against-this-library" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.4 #610 as written, against this library
+        2.4 The editor proposal as written, against this library
       
     </span>
   </a>
@@ -4241,6 +4241,28 @@
     <span class="md-ellipsis">
       
         7. Proposed issues
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-verified-and-inferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Verified and inferred
       
     </span>
   </a>
@@ -4491,10 +4513,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#24-610-as-written-against-this-library" class="md-nav__link">
+  <a href="#24-the-editor-proposal-as-written-against-this-library" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2.4 #610 as written, against this library
+        2.4 The editor proposal as written, against this library
       
     </span>
   </a>
@@ -4821,6 +4843,28 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#8-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-verified-and-inferred" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Verified and inferred
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -4843,14 +4887,14 @@
 <p class="admonition-title">Status: not started</p>
 <p>Nothing on this page is built. There is no <code>Phoenix.LDS.Authoring</code> library in the tree.</p>
 </div>
-<p>The design is #609, with Triggerforge's decisions of 2026-10-28 recorded in section 8. Triggerforge asked whether the
+<p>This page is the design, with Triggerforge's decisions of 2026-10-28 recorded in section 8. Triggerforge asked whether the
 editor suite should stand on an LDS library made for authoring rather than for the game. It would
 be separate from the runtime library, conform to the same specification, and add specified
 authoring behaviour: catalogs, types and objects as classes; a tree of catalogs flattened by scope;
 changes made through transactions that tooling can observe; and the source of every value. This
 page tests that idea, answers whether there should be one implementation or two, and specifies
 what the library is. It also lists what it changes in
-<a href="../lds-editor/">LDS Authoring in Unity</a> (<code>lds-editor.md</code>, PR #610).</p>
+<a href="../lds-editor/">LDS Authoring in Unity</a> (<code>lds-editor.md</code>).</p>
 <p>Researched 2026-10-28 against Phoenix <code>origin/main</code> <code>8b9633f0</code>, <code>lds-editor.md</code> at <code>96bb8afc</code>
 (merged unchanged as <code>687c16a3</code>) and Tower of the Dead's reference checkout at <code>dcc4ee3b</code>.
 Rule ids are LDS v1.1 draft. Where a statement is inferred rather than read, it says so; section
@@ -4989,17 +5033,17 @@ for every game that ships it. The runtime should stay read-only.</p>
 <h3 id="23-doesnt-the-editor-proposals-model-already-do-this">2.3 Doesn't the editor proposal's model already do this?<a class="headerlink" href="#23-doesnt-the-editor-proposals-model-already-do-this" title="Permanent link">&para;</a></h3>
 <p>Mostly, yes. <code>lds-editor.md</code> section 3.3 already concludes that the native catalog cannot be the
 editing model, and builds a separate one. The difference is not whether there is an authoring
-model but where its meaning comes from. In #610 the C# model resolves values itself, "a second
+model but where its meaning comes from. In the editor proposal the C# model resolves values itself, "a second
 implementation of part of the specification, which is a drift risk" (its section 3.3). Here the
 model resolves nothing itself: it hands its declarations to the reference code.</p>
-<h3 id="24-610-as-written-against-this-library">2.4 #610 as written, against this library<a class="headerlink" href="#24-610-as-written-against-this-library" title="Permanent link">&para;</a></h3>
+<h3 id="24-the-editor-proposal-as-written-against-this-library">2.4 The editor proposal as written, against this library<a class="headerlink" href="#24-the-editor-proposal-as-written-against-this-library" title="Permanent link">&para;</a></h3>
 <p>Triggerforge decided on 2026-10-28 to build the library (section 8). For the record, the two are
 compared here on the same terms.</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>#610 as written</th>
+<th>The editor proposal as written</th>
 <th>This library</th>
 </tr>
 </thead>
@@ -5026,7 +5070,7 @@ compared here on the same terms.</p>
 </tr>
 </tbody>
 </table>
-<p>Summed, the library costs about twice #610's route before Tower of the Dead edits a
+<p>Summed, the library costs about twice the editor proposal's route before Tower of the Dead edits a
 value in Unity. What it buys:</p>
 <ul>
 <li>no second reading of chapters 1 and 2 to keep in step with the runtime;</li>
@@ -5034,7 +5078,7 @@ value in Unity. What it buys:</p>
 <li>an undo history that survives script compiles.</li>
 </ul>
 <p>What would have settled the decision without Triggerforge's preference: an Unreal editor consumer, or
-a measured drift bug that #610's tests missed. Neither exists today.</p>
+a measured drift bug that the editor proposal's tests missed. Neither exists today.</p>
 <h3 id="25-is-lds-storage-agnostic-today">2.5 Is LDS storage-agnostic today?<a class="headerlink" href="#25-is-lds-storage-agnostic-today" title="Permanent link">&para;</a></h3>
 <p>Triggerforge asked whether LDS data could be written in any format, not only JSON. Today it cannot.
 The core of LDS is neutral, but the code that loads it, and the specification of that loading, are
@@ -5583,7 +5627,7 @@ answers for. The workspace indexes references both ways, by the strings in the v
   Records with no text of their own (<code>/size</code>, <code>/id</code>, <code>/type</code>, <code>/default</code> suffixes, enum
   <code>/items/i/key</code>) map to the nearest enclosing value. This is the one place the library re-derives
   an LDS rule. A test checks that every record the builders make maps to a location.</li>
-<li>An inline literal of <a href="../lds-polymorphic-inline-objects/">FR-154</a>, if built, loads as an
+<li>An inline literal of <a href="../lds-polymorphic-inline-objects/">the inline-objects proposal</a>, if built, loads as an
   anonymous object <code>&lt;owner&gt;$&lt;path&gt;</code>. Its records map to the literal's location by the same rule.</li>
 </ul>
 <h3 id="48-transactions-and-undo">4.8 Transactions and undo<a class="headerlink" href="#48-transactions-and-undo" title="Permanent link">&para;</a></h3>
@@ -5665,14 +5709,14 @@ answers for. The workspace indexes references both ways, by the strings in the v
 <li><strong>Getting the loader's messages.</strong> The library's copy of Phoenix has its own logger (section
   3.3), so it captures every message of a projection cleanly. Without the proposed diagnostics
   sink (LDS-8.1.5, <code>lds-editor.md</code> section 4), it reads the file from the message's trailing
-  <code>in &lt;file&gt;</code>, as #610's fallback does. That fallback names files, so it serves only the JSON
+  <code>in &lt;file&gt;</code>, as the editor proposal's fallback does. That fallback names files, so it serves only the JSON
   file binding until R2. It maps the id and path it can find to a location. With the sink, each
   message arrives as fields.</li>
 <li><strong>Does the sink still earn its place without rule ids?</strong> Yes, but less than before, and it is not
   needed first. What it buys is the file, id and path of every message as fields: the fallback loses
   messages whose text names no file (such as a missing <code>id</code>), and it breaks when a message's wording
   changes. The library's own logger already captures messages cleanly, so the sink is an improvement
-  to locating, not a prerequisite. It stays proposed, as #610's issue D, in its smaller form: level,
+  to locating, not a prerequisite. It stays proposed, as the editor proposal's issue D, in its smaller form: level,
   message, file, id and path, with no rule id and no per-call-site code. The 68 call sites move to
   one reporting helper, as <code>lds-editor.md</code> section 3.4 proposes. It is worth building once the
   log-text fallback misplaces messages in practice.</li>
@@ -5794,7 +5838,7 @@ would let a session run data that is not on disk. It can be reconsidered if read
 too slow. Until R2, a session can load only JSON files, so a game whose catalogs live in another
 binding cannot run them yet (section 4.6).</p>
 <h3 id="53-what-this-changes-in-lds-editormd">5.3 What this changes in <code>lds-editor.md</code><a class="headerlink" href="#53-what-this-changes-in-lds-editormd" title="Permanent link">&para;</a></h3>
-<p>Each item is a change for the follow-up edit to #610.</p>
+<p>Each item is a change for the follow-up edit to the editor proposal.</p>
 <table>
 <thead>
 <tr>
@@ -5937,7 +5981,7 @@ game rules.</p>
 <p>Order: S1 and S2 first, in parallel; L0 and G1 at any time; then L1, L2, L3 and L4 in a strict
 chain. The Unity windows (<code>lds-editor.md</code> phase 1, now UI only) follow L4.</p>
 <h2 id="7-proposed-issues">7. Proposed issues<a class="headerlink" href="#7-proposed-issues" title="Permanent link">&para;</a></h2>
-<p>Not filed: Triggerforge decides. Each would be <code>Part of #609</code>.</p>
+<p>Not filed: Triggerforge decides. Each would be part of the editor suite.</p>
 <table>
 <thead>
 <tr>
@@ -6074,14 +6118,14 @@ binding hands over its double. The second keeps one conversion and is recommende
 acceptance compares each binding's number path with today's <code>nlohmann</code>/<code>strtod</code> raw values, and
 compares records, not only reads. The authoring library's self-check then covers the same ground
 on every edit.</p>
-<h1 id="610s-issue-d-the-diagnostics-sink-stays-its-own-issue-without-rule-ids-decision-5-and">610's issue D (the diagnostics sink) stays its own issue, without rule ids (decision 5), and<a class="headerlink" href="#610s-issue-d-the-diagnostics-sink-stays-its-own-issue-without-rule-ids-decision-5-and" title="Permanent link">&para;</a></h1>
-<p>waits on #610's decision 4. Nothing above depends on it. If it lands, L2's log-text fallback is
+<p>The editor proposal's issue D (the diagnostics sink) stays its own issue, without rule ids
+(decision 5), and waits on its decision 4. Nothing above depends on it. If it lands, L2's log-text fallback is
 removed.</p>
 <h2 id="8-decisions">8. Decisions<a class="headerlink" href="#8-decisions" title="Permanent link">&para;</a></h2>
 <p><strong>Decided by Triggerforge on 2026-10-28.</strong></p>
 <ul>
 <li><strong>1. Build the authoring library.</strong> Yes. Triggerforge wants a specified, engine-neutral API, and its
-  reads must come from the runtime's own code. Section 2.4 states the cost against #610.</li>
+  reads must come from the runtime's own code. Section 2.4 states the cost against the editor proposal.</li>
 <li><strong>2. One implementation: option (d).</strong> A C++ core reusing the runtime's builders and query
   contexts, a hand-written data-only C interface and a C# mirror. Engines then agree because they
   run the same code, and it is the code the game runs.</li>
@@ -6122,7 +6166,7 @@ removed.</p>
   carry no <code>LDS-</code> or <code>LDSA-</code> rule id and no divergence id. Whether the implementation matches the
   specification is a matter for the conformance suite and its ledger, not for message text. A
   diagnostic keeps a stable, machine-readable code for tools (section 4.11). The proposed loader
-  sink (LDS-8.1.5, #610's issue D) stays proposed in its smaller form, without rule ids: it still
+  sink (LDS-8.1.5, the editor proposal's issue D) stays proposed in its smaller form, without rule ids: it still
   helps locate messages, but nothing waits on it.</li>
 <li><strong>10. LDS states its scopes generically.</strong> Session and world are not special to LDS; they are the
   layers the runtime configures and the runtime adapter supplies. A later spec edit restates

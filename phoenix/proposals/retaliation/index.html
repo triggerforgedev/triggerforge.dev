@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#retaliation-fr-163" class="md-skip">
+        <a href="#retaliation" class="md-skip">
           Skip to content
         </a>
       
@@ -4362,7 +4362,7 @@
 
 
 
-<h1 id="retaliation-fr-163">Retaliation (FR-163)<a class="headerlink" href="#retaliation-fr-163" title="Permanent link">&para;</a></h1>
+<h1 id="retaliation">Retaliation<a class="headerlink" href="#retaliation" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: not started</p>
 <p>No code implements it. Nothing in <code>modules/Phoenix.RTS/</code> acquires an attacker on a hit.</p>
@@ -4396,7 +4396,7 @@
 </ol>
 <p>Only a player's order is protected: a wave unit whose <code>Attack</code> on a tower came from <code>IssueCommand</code> is preempted, and resumes it.</p>
 <p>Then it requests <code>AcquireRequest{ Verb = "Attack", TargetEntity = Source, Kind = RetaliationKind }</code>. A unit with no attack ability, or whose weapons cannot take the attacker, gets no order.</p>
-<p>The chase shares the global <code>assist_leash</code> (<a href="../call-for-help/">FR-164</a>: the <code>FeatureOrders</code> world config). A retaliation is refused when the attacker is already farther than <code>assist_leash</code> from the victim, and an acquired order that came from retaliation (<code>Kind = RetaliationKind</code>) ends when its target is farther than that from the unit, checked at the unit's scan slot in <code>UnitSystem</code>, after which the previous order resumes. The check reads the two positions, so no origin point is stored per unit.</p>
+<p>The chase shares the global <code>assist_leash</code> (see <a href="../call-for-help/">Call for Help</a>; the <code>FeatureOrders</code> world config). A retaliation is refused when the attacker is already farther than <code>assist_leash</code> from the victim, and an acquired order that came from retaliation (<code>Kind = RetaliationKind</code>) ends when its target is farther than that from the unit, checked at the unit's scan slot in <code>UnitSystem</code>, after which the previous order resumes. The check reads the two positions, so no origin point is stored per unit.</p>
 <h3 id="when-it-runs">When it runs<a class="headerlink" href="#when-it-runs" title="Permanent link">&para;</a></h3>
 <p><code>UnitDamaged</code> is raised from inside effect execution, and <code>AcquireOrder</code> interrupts orders, which raises events and can release entities (<code>FeatureOrders.cpp:555</code> handles the same hazard). So the listener does not call into orders at once. It appends <code>{ victim, attacker }</code> to a per-world scratch list sized by feature config <code>max_retaliations</code> (a <code>Fixed*</code> container; a full list refuses the add and counts it), and the system drains the list at a fixed point in <code>UnitSystem</code> after effects, in append order. Effect order is deterministic, so the list order is. The drain re-tests tests 1 to 5, since a victim may have died or acquired meanwhile, then calls <code>RequestAcquireOrder</code>.</p>
 <h3 id="determinism">Determinism<a class="headerlink" href="#determinism" title="Permanent link">&para;</a></h3>
@@ -4418,8 +4418,8 @@
 </ul>
 <h2 id="interactions">Interactions<a class="headerlink" href="#interactions" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Scanner priority (FR-157, taunt) changes which target a scan picks. Retaliation does not scan, so a taunt does not redirect it; the two compose.</li>
-<li><a href="../call-for-help/">Call for help</a> (FR-164) listens to acquires, so a retaliating unit's allies are called. <code>Kind</code> marks an order's origin so the two do not loop.</li>
+<li>Scanner priority (taunt) changes which target a scan picks. Retaliation does not scan, so a taunt does not redirect it; the two compose.</li>
+<li><a href="../call-for-help/">Call for help</a> listens to acquires, so a retaliating unit's allies are called. <code>Kind</code> marks an order's origin so the two do not loop.</li>
 <li>Exclusion tags such as <code>no_auto_target</code> belong to scans; retaliation ignores them, since the attacker chose to hit.</li>
 </ul>
 <h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>

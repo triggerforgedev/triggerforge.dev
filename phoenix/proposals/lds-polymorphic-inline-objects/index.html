@@ -3938,10 +3938,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#shape-fr-153" class="md-nav__link">
+  <a href="#shape" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shape (FR-153)
+        Shape
       
     </span>
   </a>
@@ -4501,10 +4501,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#shape-fr-153" class="md-nav__link">
+  <a href="#shape" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Shape (FR-153)
+        Shape
       
     </span>
   </a>
@@ -4710,7 +4710,7 @@
 <p>Building it is not scheduled. <code>ObjectRef#X</code> takes an object id only, and the loader refuses an inline literal.
 Reference: <a href="../../sim/data-lds/">LDS and data</a>.</p>
 </div>
-<p>The design is FR-154, revised to two property kinds at Triggerforge's direction and checked in as the design on record on 2026-10-22. Its open questions are answered before it is built. It proposes that <code>ObjectRef#X</code> hold either a <strong>reference</strong> to a standalone
+<p>This page is the design, revised to two property kinds at Triggerforge's direction and checked in as the design on record on 2026-10-22. Its open questions are answered before it is built. It proposes that <code>ObjectRef#X</code> hold either a <strong>reference</strong> to a standalone
 object, as today, or, new, an <strong>inline literal</strong>. X may be abstract, and each value names the
 concrete kind it is. <code>Object#X</code> does not change.</p>
 <div class="highlight"><pre><span></span><code><span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="nt">"BigRing"</span>
@@ -4888,7 +4888,7 @@ hash gives the hash of the joined string (<code>FeatureLDS.h:183-187</code>). Tw
 on it (<code>Json/JsonCatalogTypeBuilder.cpp:114-203</code>). Every property writes its value type to
 <code>&lt;path&gt;/type</code> in the type store: an inline object at :211-212, a reference at :310-312, an array at
 :379, a value at :482 and an enum at :537.</p>
-<p>FR-153 chose <code>kind</code> because "the catalog keeps a property's value type at its type path"
+<p>An earlier design chose <code>kind</code> because "the catalog keeps a property's value type at its type path"
 (<code>modules/Phoenix.RTS/Phoenix.RTS.Data/Types/Shapes/Shape.json:5-13</code>). Read against the code,
 that clash does not happen:</p>
 <ul>
@@ -4992,7 +4992,7 @@ proposal, a literal's <code>type</code> key names its kind, and a kind may not d
 <li><code>LDSCatalog::IsType</code> never advances <code>currBaseId</code>, so it never returns when the first base does
   not match (<code>LDSCatalog.h:387-399</code>). It has no callers.</li>
 </ul>
-<h3 id="shape-fr-153">Shape (FR-153)<a class="headerlink" href="#shape-fr-153" title="Permanent link">&para;</a></h3>
+<h3 id="shape">Shape<a class="headerlink" href="#shape" title="Permanent link">&para;</a></h3>
 <ul>
 <li><code>EShapeKind { Circle }</code> and a <code>ShapePtr</code> with <code>Kind()</code> plus all five fields
   (<code>modules/Phoenix.RTS/Phoenix.RTS.Sim/Data/DataShape.h:8-30</code>).</li>
@@ -5644,7 +5644,7 @@ objects. That is a licensee change, and this page only flags it.</p>
    <code>type</code>. <code>RP_Sector.json:4</code> is unchanged, because <code>default_type</code> covers it. Tower of the
    Dead's <code>BlightBulbs_Scatter.json:5</code> changes in the licensee's own commit when it bumps the
    pin.</li>
-<li>FR-151 adds <code>Box</code> and <code>Line</code> as kinds.</li>
+<li>A separate request adds <code>Box</code> and <code>Line</code> as kinds.</li>
 </ol>
 </li>
 <li><strong>Later candidates</strong>, each its own change once a need appears:<ul>
@@ -5832,7 +5832,7 @@ objects. That is a licensee change, and this page only flags it.</p>
   implement rule, and the partial overrides in shipped data are all on <code>Object#X</code> types this
   design does not touch.</li>
 <li>Its risk sits in one template, <code>BaseOf</code>, and the oracle test covers it.</li>
-<li>B remains the smallest change if FR-151 must ship before this is built.</li>
+<li>B remains the smallest change if the <code>Box</code> and <code>Line</code> kinds must ship before this is built.</li>
 </ul>
 <h2 id="open-questions">Open questions<a class="headerlink" href="#open-questions" title="Permanent link">&para;</a></h2>
 <ol>

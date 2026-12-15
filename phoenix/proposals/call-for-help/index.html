@@ -80,7 +80,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#call-for-help-fr-164" class="md-skip">
+        <a href="#call-for-help" class="md-skip">
           Skip to content
         </a>
       
@@ -4340,7 +4340,7 @@
 
 
 
-<h1 id="call-for-help-fr-164">Call for Help (FR-164)<a class="headerlink" href="#call-for-help-fr-164" title="Permanent link">&para;</a></h1>
+<h1 id="call-for-help">Call for Help<a class="headerlink" href="#call-for-help" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: not started</p>
 <p>No code implements it. Nothing in <code>modules/Phoenix.RTS/</code> calls allies to an acquired attack.</p>
@@ -4379,7 +4379,7 @@
 </tr>
 </tbody>
 </table>
-<p>Two bits in the <code>uint8</code> <code>UnitComponent::Flags</code> (bits 1, 2 and 4 used; <code>no_retaliate</code> (<a href="../retaliation/">FR-163</a>) takes 8; padding after it already hashed): zero bytes per unit, six of eight bits used across both proposals.</p>
+<p>Two bits in the <code>uint8</code> <code>UnitComponent::Flags</code> (bits 1, 2 and 4 used; <code>no_retaliate</code> (<a href="../retaliation/">Retaliation</a>) takes 8; padding after it already hashed): zero bytes per unit, six of eight bits used across both proposals.</p>
 <p>Global settings, in <code>FeatureOrders</code>'s world config beside <code>max_orders</code> (<code>FeatureOrders.cpp:450</code>), read in <code>OnWorldLayout</code> into the dynamic block's config, so they are part of the world's layout and the same on every peer:</p>
 <table>
 <thead>
@@ -4408,7 +4408,7 @@
 </tbody>
 </table>
 <h3 id="the-call">The call<a class="headerlink" href="#the-call" title="Permanent link">&para;</a></h3>
-<p>A call is made when a unit starts an acquired attack order whose <code>Kind</code> is not <code>AssistKind</code>. The check is in <code>FeatureOrders::AcquireOrder</code> after <code>ExecuteHeadOrder</code> succeeds, so scan acquires, retaliation (<a href="../retaliation/">FR-163</a>) and a game's own acquires all count with no extra wiring. If the caller's <code>NoCallForHelp</code> bit is clear, <code>{ caller, enemy }</code> is appended to a per-world scratch list sized by feature config <code>max_calls</code> (a <code>Fixed*</code> container; a full list refuses the add and counts it). A responder's own acquire carries <code>AssistKind</code> and never calls, so a call is one hop: no cascade across a blob, no feedback loop.</p>
+<p>A call is made when a unit starts an acquired attack order whose <code>Kind</code> is not <code>AssistKind</code>. The check is in <code>FeatureOrders::AcquireOrder</code> after <code>ExecuteHeadOrder</code> succeeds, so scan acquires, retaliation (<a href="../retaliation/">Retaliation</a>) and a game's own acquires all count with no extra wiring. If the caller's <code>NoCallForHelp</code> bit is clear, <code>{ caller, enemy }</code> is appended to a per-world scratch list sized by feature config <code>max_calls</code> (a <code>Fixed*</code> container; a full list refuses the add and counts it). A responder's own acquire carries <code>AssistKind</code> and never calls, so a call is one hop: no cascade across a blob, no feedback loop.</p>
 <p>Throttles:</p>
 <ul>
 <li>one answered call per enemy per tick;</li>
@@ -4433,8 +4433,8 @@
 <p>Per unit: zero bytes. Per world: the call list and the per-tick answered-enemy set, both <code>Fixed*</code> and sized by config. Per call: one Morton range search per allied team (a scan's cost) plus at most 16 candidate tests and <code>assist_max_responders</code> acquires. Per tick: at most <code>max_calls_per_tick</code> calls, so a blob of 10,000 adds a bounded number of scans per tick instead of one per acquire. The cooldown bounds repeat calls by a unit that kills quickly and re-acquires.</p>
 <h2 id="interactions">Interactions<a class="headerlink" href="#interactions" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Retaliation (FR-163): a unit hit and retaliating calls its allies, so hitting one pack member brings the pack. A game wanting one without the other sets <code>no_retaliate</code> or <code>no_call_for_help</code>.</li>
-<li>Scanner priority (FR-157): a taunt changes which target a scan picks, not whom a call names; the call names what the caller attacks.</li>
+<li>Retaliation: a unit hit and retaliating calls its allies, so hitting one pack member brings the pack. A game wanting one without the other sets <code>no_retaliate</code> or <code>no_call_for_help</code>.</li>
+<li>Scanner priority: a taunt changes which target a scan picks, not whom a call names; the call names what the caller attacks.</li>
 <li>A responder on an engine-issued order is interrupted and resumes it afterwards.</li>
 </ul>
 <h2 id="default-on-what-moves">Default on: what moves<a class="headerlink" href="#default-on-what-moves" title="Permanent link">&para;</a></h2>

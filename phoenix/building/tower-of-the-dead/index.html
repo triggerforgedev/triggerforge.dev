@@ -4419,14 +4419,13 @@ repo) is:</p>
 </ol>
 <p>The pin moved 64 times in eight weeks, about once a day. Most moves pinned a <code>main</code> commit; a
 few pinned the head of an open Phoenix pull request the game needed before it merged. The final
-pin, <code>c0aa1bd4</code> (#694), is on
+pin, <code>c0aa1bd4</code>, is on
 triggerforgedev/Phoenix <code>main</code>, and the game carries no fork patch.</p>
 <p>For your studio: taking a new engine build daily is safe when a deterministic replay of your own
 matches gates every bump.</p>
 <h3 id="what-the-game-links-and-where-its-code-lives">What the game links, and where its code lives<a class="headerlink" href="#what-the-game-links-and-where-its-code-lives" title="Permanent link">&para;</a></h3>
 <p>The game's own code is a module outside the Phoenix tree, built beside Phoenix's modules through
-the Unity manifest's <code>moduleDirs</code>. Out-of-tree modules were the game's first request
-(#507): without them the game's code
+the Unity manifest's <code>moduleDirs</code>. Out-of-tree modules were the game's first request: without them the game's code
 would have had to live inside the fork.</p>
 <table>
 <thead>
@@ -4482,47 +4481,35 @@ stay in the game repo.</p>
 <p>The query <code>gh issue list -R triggerforgedev/Phoenix --state all --search 'in:title "[TotD]"'</code>
 returns 173 issues filed between 2026-10-21 and 2026-11-29. The earliest date is the import of an
 older Trello board: 129 of the 173 carry the <code>trello-import</code> label. Some imported issues bundle
-several requests (for example "FR-71 to FR-80"); the game's FR numbers run to FR-161. Of the 173,
+several requests, so the game asked for more than 173 things. Of the 173,
 94 are closed as completed, 4 are closed as not planned, and 75 are open.</p>
 <p>Five requests show a game need turned into a general mechanism:</p>
 <table>
 <thead>
 <tr>
 <th>Game need</th>
-<th>Request</th>
-<th>Shipped</th>
 <th>General shape</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>The final boss changes phase at 66% and 33% health; the game polled health from Lua every 4 ticks</td>
-<td>#417</td>
-<td>#582</td>
 <td>Vital thresholds: a unit's <code>vitals</code> entry lists thresholds with a value, direction and once flags, and an effect, raising <code>UnitVitalThreshold</code></td>
 </tr>
 <tr>
 <td>A tower carries up to five copies of one weapon, each on its own timer; the game generated 788 objects to fake it</td>
-<td>FR-143, #513</td>
-<td>#222</td>
 <td>Weapon slots: <code>FeatureWeapons</code> and <code>FeatureAutoFire</code>, several auto-firing entries per unit, from data</td>
 </tr>
 <tr>
 <td>Bodies stay on the field, then decay</td>
-<td>FR-114, #455</td>
-<td>#211</td>
 <td>A sim-driven life state (dead, decaying, removed) that hosts read to drive presentation; revival works on a decaying body</td>
 </tr>
 <tr>
 <td>A world spent 16.8 MB on Lua memory it used 0.65 MB of, and 9.4 MB on physics contacts it never wrote</td>
-<td>#628, #629, #630</td>
-<td>#634, #632, #635</td>
 <td>Config keys for Lua memory, <code>max_contacts</code> and <code>max_effect_hits</code>, defaults unchanged</td>
 </tr>
 <tr>
 <td>Statuses applied by a summon scale with the summoning tower's stats</td>
-<td>#664</td>
-<td>#665</td>
 <td>Expressions can read a created unit's creator, <code>creator(e)</code></td>
 </tr>
 </tbody>
@@ -4532,15 +4519,14 @@ several requests (for example "FR-71 to FR-80"); the game's FR numbers run to FR
 0.48 to 0.35 ms.</p>
 <p>Core also declined or narrowed requests:</p>
 <ul>
-<li>FR-98 (#482) asked for sockets on a root
+<li>The game asked for sockets on a root
   the game placed itself. It was withdrawn: the gap was in the game, which loaded tower skins
-  outside Phoenix's actor glue. The one core piece left was a filter on <code>UnitActorMapper</code>
-  (#479).</li>
-<li>FR-140 (#511) asked for several instances
-  of one ability on a unit. Weapon slots (FR-143) replaced it.</li>
-<li>FR-149 (#388) asked the lobby to hand
+  outside Phoenix's actor glue. The one core piece left was a filter on <code>UnitActorMapper</code>.</li>
+<li>The game asked for several instances
+  of one ability on a unit. Weapon slots replaced it.</li>
+<li>The game asked the lobby to hand
   joiners a match seed. It closed as not planned in favour of a general match-setup design,
-  FR-150 (#390), which is open.</li>
+  which is open.</li>
 </ul>
 <p>For your studio: every request in that table now ships to every Phoenix licensee, and your fork
 stays free of patches you would have to carry.</p>
@@ -4645,8 +4631,7 @@ test. Replay the matches; the hashes agree or they do not.</p>
 <li><strong>Day one.</strong> Phoenix's newest release predated the modules the docs describe, forking was turned
   off on the upstream repo, there was no LICENSE file, and the Unity pipeline saw only in-tree
   modules. The out-of-tree fix merged. There is still no LICENSE file and no release after
-  <code>v1.1.0</code>; the onboarding request
-  (#309) is open. The full list of
+  <code>v1.1.0</code>; the onboarding request is open. The full list of
   first-day gaps is in <a href="../../proposals/licensee-gaps/">Licensee Gaps</a>.</li>
 <li><strong>Branch pins.</strong> In the first ten days the game shipped on fork branches and open pull request
   heads, so each upstream merge meant another bump and another hash check.</li>
@@ -4654,28 +4639,22 @@ test. Replay the matches; the hashes agree or they do not.</p>
   S20 the step took 0.3 to 0.4 ms and the copies about 20 ms. One view sync per step, scratch sized
   by <code>max_entities</code> and the game's own capacity caps fixed it (the 2026-10-05 rows above).</li>
 <li><strong>Engine bugs a licensee hit.</strong> Among them: game data that differed only in line endings
-  desynced peers at tick 1 (#392); an
-  unlocked type registry raced between worlds
-  (#405,
-  #675); a queue used relaxed loads where
-  ARM needs acquire (#408); the lockstep
-  driver trusted peers' turn data (#399);
-  the web build leaked about 60 MB per match
-  (#426); and an indexed insert into
-  <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server on an assert
-  (#692). All are closed.</li>
+  desynced peers at tick 1; an
+  unlocked type registry raced between worlds; a queue used relaxed loads where
+  ARM needs acquire; the lockstep
+  driver trusted peers' turn data;
+  the web build leaked about 60 MB per match; and an indexed insert into
+  <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server on an assert. All are closed.</li>
 <li><strong><code>lua.wasm</code> is part of the state.</strong> A Linux server desynced from Windows clients at tick 1
   because <code>lua.wasm</code> built on Linux differs byte for byte from the Windows one, and the Lua VM's
-  memory is hashed. The server now ships the same <code>lua.wasm</code> as the clients. The underlying issue
-  (#475) is open, and a rebuild of a
+  memory is hashed. The server now ships the same <code>lua.wasm</code> as the clients. The underlying issue is open, and a rebuild of a
   release commit does not reproduce the released plugin binary.</li>
 <li><strong>A desync no replay reproduced.</strong> A hosted match on build 0.2.47 desynced once at 4:42. Exact
   replays on Windows, Linux and the released phone binary stayed in sync. Peers exchanged one
   combined hash per tick, so the report could not name the block that differed. Phoenix now keeps
-  per-block hashes for the last 64 ticks
-  (#694, the game's final pin), so the next
-  report can name the block. Adding them to the desync report itself
-  (#689) is open.</li>
+  per-block hashes for the last 64 ticks,
+  in the game's final pin, so the next
+  report can name the block. Adding them to the desync report itself is open.</li>
 </ul>
 <h2 id="takeaways-for-a-licensee">Takeaways for a licensee<a class="headerlink" href="#takeaways-for-a-licensee" title="Permanent link">&para;</a></h2>
 <ul>

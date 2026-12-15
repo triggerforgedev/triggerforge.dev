@@ -4272,7 +4272,7 @@
 <li><strong>A script or data file that differs between peers.</strong> Nothing compares file contents. The match fingerprint compares the app build and the data version the game sets (<a href="../sim/networking/">Networking</a>), and a difference that passes it shows as a state hash mismatch on the first tick it changes state, which halts the match. The sim detects it and does not prevent it.</li>
 <li><strong>Iteration order of Lua tables with string keys.</strong> The order depends on a per-state hash seed, and the build does not override Lua's seed function. Whether that seed is the same on every machine is not established, and no test covers it. A script that acts in <code>pairs</code> order over string keys is outside what the determinism checks cover; iterate over an array.</li>
 <li><strong>Reload.</strong> A script reload on one lockstep peer and not the others desyncs them (<a href="#reloading-scripts">Reloading scripts</a>).</li>
-<li><strong>A <code>lua.wasm</code> that differs between peers.</strong> Builds on different hosts can produce different bytes, and the fingerprint does not cover the file; issue #475 is open (<a href="lua/#reproducibility-across-build-hosts">Phoenix.Lua: reproducibility</a>).</li>
+<li><strong>A <code>lua.wasm</code> that differs between peers.</strong> Builds on different hosts can produce different bytes, and the fingerprint does not cover the file (<a href="lua/#reproducibility-across-build-hosts">Phoenix.Lua: reproducibility</a>).</li>
 </ul>
 <h3 id="what-is-not-built">What is not built<a class="headerlink" href="#what-is-not-built" title="Permanent link">&para;</a></h3>
 <ul>

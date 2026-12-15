@@ -3679,10 +3679,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#relationship-to-pr-97" class="md-nav__link">
+  <a href="#relationship-to-the-earlier-script-events-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relationship to PR #97
+        Relationship to the earlier script-events change
       
     </span>
   </a>
@@ -4624,10 +4624,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#relationship-to-pr-97" class="md-nav__link">
+  <a href="#relationship-to-the-earlier-script-events-change" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Relationship to PR #97
+        Relationship to the earlier script-events change
       
     </span>
   </a>
@@ -4717,7 +4717,7 @@ per call (<code>Post</code>). It is not a property of the event.</strong></p>
    like a stack" describes synchronous, nested dispatch. A deferred queue drains in FIFO order.
    The nesting is lost, and with it any notion of "the event currently being handled", which is
    what trigger event responses ("triggering unit") read.</li>
-<li><strong>Listeners must see the world as the raiser left it.</strong> PR #97 delivers on the tick after the
+<li><strong>Listeners must see the world as the raiser left it.</strong> The earlier script-events change delivers on the tick after the
    raise. A <code>unit_died</code> handler running on tick N+1 can find the unit already released. A chain
    A → B → C takes three ticks, and each hop's side effects land a tick later than the code
    reads.</li>
@@ -5149,12 +5149,12 @@ without a hand-written table per event.</p>
   everywhere.</li>
 <li>Lua handler tables live in WASM linear memory, which is already in the world buffer.</li>
 </ul>
-<h2 id="relationship-to-pr-97">Relationship to PR #97<a class="headerlink" href="#relationship-to-pr-97" title="Permanent link">&para;</a></h2>
-<p>PR #97 bundles four changes. This design replaces one of them: host-to-script events
+<h2 id="relationship-to-the-earlier-script-events-change">Relationship to the earlier script-events change<a class="headerlink" href="#relationship-to-the-earlier-script-events-change" title="Permanent link">&para;</a></h2>
+<p>That change bundles four changes. This design replaces one of them: host-to-script events
 (<code>FeatureScript::RaiseEvent</code>, its per-world queue, delivery at <code>OnPreWorldUpdate</code> the next tick).
 The other three are independent and stay as they are: game modules in <code>lua.wasm</code>, <code>lua.wasm</code>
 from host bytes, and script lists and reload.</p>
-<p>PR #97's tagged 16-byte argument survives as <code>EventArg</code>, now used only for script-declared
+<p>Its tagged 16-byte argument survives as <code>EventArg</code>, now used only for script-declared
 events. So do the shape of the Lua prelude (<code>On</code>/<code>Off</code>, copy the handler list before dispatch)
 and the event-buffer export. What changes:</p>
 <ul>
@@ -5166,9 +5166,9 @@ and the event-buffer export. What changes:</p>
 <li>The prelude extends <code>Phoenix.Events</code> instead of replacing it (<code>Phoenix.Events = {}</code> would wipe
   generated bindings registered under that namespace).</li>
 </ul>
-<p>PR #97 also adds <code>PHX_EXTRA_SCRIPT_MODULES</code> so out-of-tree modules reach LuaGen. That is what
+<p>It also adds <code>PHX_EXTRA_SCRIPT_MODULES</code> so out-of-tree modules reach LuaGen. That is what
 lets a licensee's own event types get generated bindings, so this design wants it to land. The
-two PRs touch the same lines in <code>lua_wasm.c</code> and <code>FeatureScript</code>, so whichever merges second
+two changes touch the same lines in <code>lua_wasm.c</code> and <code>FeatureScript</code>, so whichever merges second
 rebases.</p>
 <h2 id="out-of-scope">Out of scope<a class="headerlink" href="#out-of-scope" title="Permanent link">&para;</a></h2>
 <ul>

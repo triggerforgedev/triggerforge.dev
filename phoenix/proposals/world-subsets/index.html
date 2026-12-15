@@ -3814,8 +3814,63 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-verdict-re-weighed-for-instanced-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 Verdict, re-weighed for instanced areas
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-phases-if-it-is-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phases, if it is built
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4296,8 +4351,63 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#210-verdict-re-weighed-for-instanced-areas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.10 Verdict, re-weighed for instanced areas
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-phases-if-it-is-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Phases, if it is built
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-decisions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Decisions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-open-questions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Open questions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sources
+      
+    </span>
+  </a>
   
 </li>
       
@@ -4321,7 +4431,7 @@
 <h1 id="simulating-a-subset-of-worlds">Simulating a Subset of Worlds<a class="headerlink" href="#simulating-a-subset-of-worlds" title="Permanent link">&para;</a></h1>
 <div class="admonition info">
 <p class="admonition-title">Status: not started</p>
-<p>Design only (#381), with a recommendation not to build it yet. Every peer simulates every world of its session.</p>
+<p>Design only, with a recommendation not to build it yet. Every peer simulates every world of its session.</p>
 </div>
 <p>Researched 2026-10-20 against Phoenix <code>origin/main</code> <code>4569a276</code> and Tower of the Dead <code>main</code>
 <code>82c5b66</code> (<code>docs/tech/m3-plan.md</code>, <code>docs/tech/hosted-multiplayer.md</code>, <code>docs/tech/linux-server.md</code>).</p>
@@ -4330,8 +4440,8 @@
 <li><strong>A new page, not a section of <a href="../async-world-lifecycle/">Asynchronous World Lifecycle</a>.</strong> That
   page is about when a world comes into existence and starts stepping, the same on every machine.
   This one is about which machines step it, which is a lockstep-driver question. It depends on that
-  page for a world a peer starts simulating mid-session. It also depends on #296 (hosts creating N
-  worlds), and does not design it. #337 (a session with two worlds crashed) is fixed, by PR #666.</li>
+  page for a world a peer starts simulating mid-session. It also depends on hosts creating N
+  worlds, and does not design it. The crash of a session with two worlds is fixed.</li>
 <li><strong>A world a peer doesn't simulate is address-only.</strong> It has an id, a type and its config, but no
   buffer, no layout and no initialization. It isn't stepped, is sent no actions, and is not hashed,
   recorded or captured. Creating a world stays session-scope, so world ids match on every peer.</li>
@@ -4350,7 +4460,7 @@
   initialization and shutdown, which run only on the peers whose set changes, write nothing in the
   session.</li>
 <li><strong>Cross-world events are inputs everywhere.</strong> A peer can't derive an event from a world it
-  doesn't simulate, so FR-47's <code>session</code> delivery mode is unusable in a subset session.</li>
+  doesn't simulate, so the cross-world actions <code>session</code> delivery mode is unusable in a subset session.</li>
 <li><strong>The finding that decides it: one session has one clock.</strong> A peer that simulates several
   worlds steps a tick only when all their turns are in, and closes its own turns only as it steps
   (<code>CloseTurns</code> runs after <code>HasAllTurns</code> in <code>LockstepDriver::Step</code>). So a server, or a keeper,
@@ -4377,10 +4487,9 @@
   initializes. For example, <code>FeatureECS::WorldData</code> holds job schedulers, and <code>FeatureLDS</code> holds
   <code>WorldViews</code>, <code>StaticWorldCatalogs</code> and <code>WorldQueryContexts</code>. <code>FeatureScript</code> creates a wasm3
   runtime per world, with its own linear memory.</li>
-<li><strong><code>SessionInstance</code> creates exactly one world,</strong> from the session config's <code>initialWorld</code>
-  (#296). Worlds are shut down only when the session shuts down.</li>
+<li><strong><code>SessionInstance</code> creates exactly one world,</strong> from the session config's <code>initialWorld</code>. Worlds are shut down only when the session shuts down.</li>
 <li><strong>Two worlds in one session step as each would alone.</strong> <code>SteeringSystem</code> and <code>PhysicsSystem</code>
-  once kept per-world jobs as members, which a second world replaced (#118, #337). Both are fixed;
+  once kept per-world jobs as members, which a second world replaced. Both are fixed;
   <code>test_multi_world_session.cpp</code> checks it, serially and with the job pool.</li>
 </ul>
 <p><strong>A step</strong> (<code>Session::Step</code>):</p>
@@ -4421,8 +4530,8 @@ never reads it: every step steps every world at the session's one tick.</p>
 under its id. <code>WorldCreated</code>, <code>WorldActivated</code> and <code>WorldDestroyed</code> are records, and hashes,
 keyframes and deltas each name their stream (<code>Recording.h</code>). <code>TryGetHash(stream, tick)</code> reads one
 stream's hash, and <code>TryGetCombinedHash</code> folds them all.</p>
-<p><strong>Cross-world actions</strong> (FR-47, #371, claimed by studio; the design is
-<a href="../cross-world-actions/">Cross-World Actions</a>, merged in #232). A world posts a record into an
+<p><strong>Cross-world actions</strong> (the design is
+<a href="../cross-world-actions/">Cross-World Actions</a>). A world posts a record into an
 outbox ring in its own buffer. In <code>session</code> mode, the session delivers it at the start of the next
 tick. In <code>host</code> mode, a host reads the ring up to its confirmed tick and routes it, as TotD's
 match server does.</p>
@@ -4437,13 +4546,13 @@ match server does.</p>
   thread on a 2-vCPU host.</li>
 <li>"<strong>Each world keeps its own clock.</strong> A stall in world A delays A's 18:00 and A's rotations, not
   B's."</li>
-<li>This is #302's per-world input authority, met with the existing driver: the plan found no
+<li>This is the per-world input authority, met with the existing driver: the plan found no
   second driver was needed.</li>
 <li>A world costs the server 4.5 ms a tick on average over an 18-minute match, 14% of a core at 32 Hz.
   A phone drops after <code>--phone-timeout-ms</code> without a word: 5 s by default, and 15 s on the hosted
   image (<code>hosted-ops.md</code>).</li>
 <li>A phone holds one session: its own world. A TotD world buffer is about 12 MB (12,361,696 bytes,
-  <code>world-buffer.md</code>). The web build runs at about 370 MB of a 1 GB cap with one world (#381).</li>
+  <code>world-buffer.md</code>). The web build runs at about 370 MB of a 1 GB cap with one world.</li>
 </ul>
 <h2 id="2-the-design">2. The design<a class="headerlink" href="#2-the-design" title="Permanent link">&para;</a></h2>
 <h3 id="21-worlds-a-peer-doesnt-simulate">2.1 Worlds a peer doesn't simulate<a class="headerlink" href="#21-worlds-a-peer-doesnt-simulate" title="Permanent link">&para;</a></h3>
@@ -4669,11 +4778,11 @@ instanced areas, and it is the strongest general use of the whole idea.</p>
 </ul>
 <p><strong>A peer losing a world.</strong> After stepping E, it shuts the world down: each feature's
 <code>OnWorldShutdown</code>, the views released, the buffer freed. The world becomes address-only again.
-This needs a real mid-session <code>ShutdownWorld</code>, which is #296's destroy path. The turns of the
+This needs a real mid-session <code>ShutdownWorld</code>, which is the host's destroy path for worlds. The turns of the
 world's seats stop coming after E.</p>
 <p><strong>A world nobody's seat reaches.</strong> The two-simulator rule still holds while the world exists. So
 either its keepers keep stepping it (a dungeon that persists for a party to return to), or the game
-destroys it (#296).</p>
+destroys it.</p>
 <p><strong>Recordings</strong> follow: a peer gaining a world keyframes it at E, as a newly activated world is
 keyframed today. A peer losing one writes a record saying so (2.8).</p>
 <h3 id="26-at-least-two-simulators-per-world">2.6 At least two simulators per world<a class="headerlink" href="#26-at-least-two-simulators-per-world" title="Permanent link">&para;</a></h3>
@@ -4708,7 +4817,7 @@ isn't in it. That peer pays:</p>
   same tick, the sender's own copy included. With a server, the server sends it. Without one, a
   simulator of the sending world sends it, and the receiver's simulators have only that peer's
   word for it (open question 2).</li>
-<li><strong>FR-47's <code>session</code> mode is unusable</strong> in a subset session, even on the server. If the server's
+<li><strong>The cross-world actions <code>session</code> mode is unusable</strong> in a subset session, even on the server. If the server's
   copy of world B took a delivery from the ring at T + 1, while phone B took the same event as an
   input at <code>T + delay</code>, the two copies of B would part. A subset session is a <code>host</code>-mode session
   on every peer. That is TotD's mode already.</li>
@@ -4734,7 +4843,7 @@ isn't in it. That peer pays:</p>
 <table>
 <thead>
 <tr>
-<th>The idea's gain (#381)</th>
+<th>The idea's gain</th>
 <th>TotD today</th>
 <th>With subsets</th>
 </tr>
@@ -4769,8 +4878,7 @@ isn't in it. That peer pays:</p>
 </table>
 <p><strong>What it would cost:</strong></p>
 <ol>
-<li>
-<h1 id="296s-host-api-and-mid-session-destroy-built-and-worlds-stepping-in-parallel">296's host API and mid-session destroy built, and worlds stepping in parallel<a class="headerlink" href="#296s-host-api-and-mid-session-destroy-built-and-worlds-stepping-in-parallel" title="Permanent link">&para;</a></h1>
+<li>The host API for creating and destroying worlds, with a mid-session destroy, built, and worlds stepping in parallel
    inside a session (2.4). TotD's model needs none of them.</li>
 <li>Address-only worlds through <code>WorldManager</code>, <code>World</code>, <code>SessionInstance</code> and every tool that walks
    worlds.</li>
@@ -4837,7 +4945,7 @@ instancing, but how. There are two paths:</p>
 <tr>
 <td>Cross-instance events</td>
 <td>Inputs, injected by a simulator of the sender</td>
-<td>Inputs into the other session, through a host that is in both, or a server (FR-47 <code>host</code> mode)</td>
+<td>Inputs into the other session, through a host that is in both, or a server (cross-world actions <code>host</code> mode)</td>
 </tr>
 <tr>
 <td>Roster, ids, recording</td>
@@ -4859,7 +4967,7 @@ needs instancing, build late join and multi-session hosting first. Reconsider su
 game's instances trade events so densely that a shared tick, and one roster, are worth the clock
 and delay coupling. That would be a mode where cross-instance timing is the gameplay, not a
 dungeon door.</p>
-<p><strong>Worth doing now regardless, because both paths want them:</strong> #307 (small worlds), and removing <code>SessionStepArgs::WorldName</code>. Nothing reads it, and the obvious
+<p><strong>Worth doing now regardless, because both paths want them:</strong> small worlds, and removing <code>SessionStepArgs::WorldName</code>. Nothing reads it, and the obvious
 way to "implement" it is to forward it from <code>Session::Step</code> to <code>WorldManager</code>, which already honours
 <code>WorldStepArgs::WorldName</code>. That would step one world while the session still advances its tick,
 runs its update and sends that tick's actions to every world: a world taking actions on a tick it
@@ -4867,7 +4975,7 @@ never steps, and falling behind the session's tick. That is the clock per world 
 that 2.4 (b) rejects. Removing the field keeps anyone from relying on it.</p>
 <h2 id="3-phases-if-it-is-built">3. Phases, if it is built<a class="headerlink" href="#3-phases-if-it-is-built" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Prerequisites:</strong> #296's create and destroy; a real mid-session <code>ShutdownWorld</code>; worlds
+<li><strong>Prerequisites:</strong> the host's create and destroy for worlds; a real mid-session <code>ShutdownWorld</code>; worlds
    stepping in parallel within a session.</li>
 <li><strong>Address-only worlds,</strong> with no driver change: a session whose host simulates a subset and is
    fed only its worlds' inputs by hand, as a test. <code>ForEachSimulatedWorld</code> everywhere; recordings
@@ -4923,9 +5031,6 @@ that 2.4 (b) rejects. Removing the field keeps anyone from relying on it.</p>
   <code>Session.h</code>; <code>WorldManager::Step</code> in <code>Worlds.cpp</code>; <code>HasAllTurns</code>, <code>CloseTurns</code>, <code>Step</code>,
   <code>SendTurn</code> and <code>HashTick</code> in <code>LockstepDriver.cpp</code>, and the seat moves and returns described in
   <code>LockstepDriver.h</code>.</li>
-<li>
-<h1 id="381-the-idea-296-302-307-337-371-pr-232">381 (the idea), #296, #302, #307, #337, #371, PR #232.<a class="headerlink" href="#381-the-idea-296-302-307-337-371-pr-232" title="Permanent link">&para;</a></h1>
-</li>
 <li>Tower of the Dead <code>main</code> <code>82c5b66</code>: <code>docs/tech/m3-plan.md</code> ("The finding that shapes the plan",
   "1. The match model", "What a drop does now"), <code>docs/tech/hosted-multiplayer.md</code> (section 1),
   <code>docs/tech/linux-server.md</code> (step cost per world, <code>TOTD_WORLD_WORKERS</code>),

@@ -4765,7 +4765,7 @@
 <p class="admonition-title">Status: not started</p>
 <p>Nothing on this page is built. <code>modules/Phoenix.LDS/Phoenix.LDS.Unity/</code> holds only <code>LDSPath.cs</code> and <code>LDSRecord.cs</code>.</p>
 </div>
-<p>The design is #609, with Triggerforge's decisions of 2026-10-27 recorded in section 8. Tower of the Dead
+<p>This page is the design, with Triggerforge's decisions of 2026-10-27 recorded in section 8. Tower of the Dead
 asked for five things in Unity, to finish its weapons and effects: an LDS catalog, type and object
 editor built on a property editor; a node graph editor; node-graph editors for weapons, abilities,
 buffs and anything else with effects; a small simulation in the editor that previews them in real
@@ -5423,8 +5423,7 @@ checks); its node editors; its preview visuals, prefabs and HUD; its scenarios; 
 restart a match. Core provides the hooks for each: <code>ILDSCatalogRule</code>, <code>[LDSTypeEditor]</code>,
 <code>IPreviewPresentation</code>, the scenario setup hook and <code>LDSDataChanged</code>.</p>
 <h2 id="4-proposed-spec-diff">4. Proposed spec diff<a class="headerlink" href="#4-proposed-spec-diff" title="Permanent link">&para;</a></h2>
-<p><strong>Proposed, not decided. Nothing in the specification changes with this page or its pull request
-(#610).</strong> The diff below would land with phase 2, in a pull request of its own that carries the
+<p><strong>Proposed, not decided. Nothing in the specification changes with this page or its pull request.</strong> The diff below would land with phase 2, in a pull request of its own that carries the
 spec change and its tests together, as "Changing LDS" in the specification's index requires.
 Phases 1 to 5 change no rule of how LDS loads or reads; only phase 6 does.</p>
 <ul>
@@ -5441,8 +5440,7 @@ Phases 1 to 5 change no rule of how LDS loads or reads; only phase 6 does.</p>
   the reservation, so that no later core key named <code>attributes</code> ever collides with them. Without
   it nothing breaks now, but a later LDS version would be free to give the key a meaning that
   every tool's hints then contradict.</p>
-<p><em>Numbering.</em> FR-154 (#395,
-  <a href="../lds-polymorphic-inline-objects/">polymorphic inline objects</a>) is another pending chapter 2
+<p><em>Numbering.</em> <a href="../lds-polymorphic-inline-objects/">Polymorphic inline objects</a> is another pending chapter 2
   diff. Whichever lands first takes LDS-2.4.18, and the other the next number.
 - <strong>Changes LDS-8.1.1.</strong> Its sentence "No other value reports a load: not an error code, not a
   count, not a list of messages" ends instead "... not a list of messages, except the diagnostics
@@ -5551,7 +5549,7 @@ Tower of the Dead confirms each phase on its own catalogs, as a game-side check.
   stress loop of reload under load, 30 or more times.</li>
 </ul>
 <h2 id="6-proposed-issues">6. Proposed issues<a class="headerlink" href="#6-proposed-issues" title="Permanent link">&para;</a></h2>
-<p>Not filed: Triggerforge decides. Each would be claimed on its own, <code>Part of #609</code>. Every acceptance is
+<p>Not filed: Triggerforge decides. Each would be claimed on its own as part of the editor suite. Every acceptance is
 met on Phoenix's own data; Tower of the Dead's catalogs are a manual, game-side confirmation.</p>
 <table>
 <thead>
@@ -5675,7 +5673,7 @@ testable with no Unity editor.</p>
 <p>Triggerforge decided these on 2026-10-27.</p>
 <ol>
 <li><strong>Phase order: preview before graph.</strong> Property editor, validation and reload events, preview,
-   graph, effect editors, in-place reload. #609 listed the graph second; in that order the graph
+   graph, effect editors, in-place reload. The original request listed the graph second; in that order the graph
    arrives one phase sooner, but the preview and hot reload come two phases later, so the studio
    would rearrange effect trees for weeks without seeing them play, and the effect editors' "what
    ran" view would wait for the preview anyway.</li>
@@ -5683,7 +5681,7 @@ testable with no Unity editor.</p>
 <li><strong>No second copy of the data: GraphView behind an adapter.</strong> Graph Toolkit's own graph asset is
    ruled out. GraphView's future in Unity is a risk the adapter contains (section 3.2).</li>
 <li><strong>The spec diff stays proposed.</strong> Triggerforge is not sure of it. It would land with phase 2 in its
-   own pull request; nothing in the specification changes with #610. Section 4 says what each rule
+   own pull request; nothing in the specification changes with this page. Section 4 says what each rule
    buys and what happens without it.</li>
 <li><strong>In-place reload: build it, as the last phase</strong>, after restart-from-files reload is measured.
    Never under lockstep.</li>
@@ -5697,7 +5695,7 @@ testable with no Unity editor.</p>
 <ul>
 <li><strong>Should the graph also edit inline objects as nodes?</strong> No. Inline objects (<code>stages[]</code>,
   <code>cases[]</code>, filters) belong to their owner's node. Polymorphic inline objects
-  (<a href="../lds-polymorphic-inline-objects/">FR-154</a>), if built, would add a node kind for an inline
+  (<a href="../lds-polymorphic-inline-objects/">the inline-objects proposal</a>), if built, would add a node kind for an inline
   <code>ObjectRef</code> literal; the mapping by record path already names it.</li>
 <li><strong>Who supplies the service builder in edit mode?</strong> The game, through the same hook the preview
   and validation share. Tower of the Dead factors its builder out of its match code.</li>

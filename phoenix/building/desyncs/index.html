@@ -4213,8 +4213,7 @@ holds:</p>
 <li>A recording of the game, if the host started one (<a href="../testing-and-replays/#recording-a-session">Testing and Replays</a>).
   A recording at the <code>Keyframes</code> or <code>Scrubbable</code> level carries state, so a replay can name the field.</li>
 </ul>
-<p>Putting the block hashes into the desync report itself is not built
-(#689 is open).</p>
+<p>Putting the block hashes into the desync report itself is not built.</p>
 <h2 id="narrowing-it-down-with-the-harness">Narrowing it down with the harness<a class="headerlink" href="#narrowing-it-down-with-the-harness" title="Permanent link">&para;</a></h2>
 <p><code>tests/Phoenix.Harness</code> runs a session of every standard module with no window and prints one line
 per tick, <code>&lt;tick&gt; &lt;world hash&gt;</code>. Every printed value is a function of the simulation, so two traces
@@ -4287,12 +4286,12 @@ own Features and data with its own runner.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>Data that differs in bytes.</strong> A server staged with LF line endings and a phone with CRLF (#392). Lua sources are copied into the script runtime's memory, which is hashed.</td>
+<td><strong>Data that differs in bytes.</strong> A server staged with LF line endings and a phone with CRLF. Lua sources are copied into the script runtime's memory, which is hashed.</td>
 <td>Desync at tick 1 in <code>FeatureScriptDynamicBlock</code></td>
-<td><code>LuaWasmEnvironment</code> turns every line break into one LF before loading a script (#241). Phoenix's <code>.gitattributes</code> checks files out with CRLF on Windows, so any other text a game copies into hashed state needs the same treatment. Stamp the data version as a content hash, so mismatched data is refused at the match server's door as <code>BuildDiffers</code> (<a href="../../proposals/internet-safe-networking/#what-it-does-not-catch-and-how-a-licensee-should-stamp-versions">Internet-safe lockstep</a>)</td>
+<td><code>LuaWasmEnvironment</code> turns every line break into one LF before loading a script. Phoenix's <code>.gitattributes</code> checks files out with CRLF on Windows, so any other text a game copies into hashed state needs the same treatment. Stamp the data version as a content hash, so mismatched data is refused at the match server's door as <code>BuildDiffers</code> (<a href="../../proposals/internet-safe-networking/#what-it-does-not-catch-and-how-a-licensee-should-stamp-versions">Internet-safe lockstep</a>)</td>
 </tr>
 <tr>
-<td><strong>A different <code>lua.wasm</code>.</strong> A Linux-built <code>lua.wasm</code> differs in bytes from the Windows one, and the script runtime's memory is hashed (#475, open)</td>
+<td><strong>A different <code>lua.wasm</code>.</strong> A Linux-built <code>lua.wasm</code> differs in bytes from the Windows one, and the script runtime's memory is hashed</td>
 <td>Desync at tick 1 in <code>FeatureScriptDynamicBlock::WasmMemory</code></td>
 <td>Ship one <code>lua.wasm</code> to every peer, the server included. A change to the script generators' output moves every script-driven hash (<a href="../../architecture/constraints/#a-scripts-memory-is-hashed-so-the-script-generators-output-is-part-of-the-pin">Constraints</a>)</td>
 </tr>

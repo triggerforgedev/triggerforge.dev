@@ -3687,15 +3687,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#server-mode-fr-44" class="md-nav__link">
+  <a href="#server-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Server mode (FR-44)
+        Server mode
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Server mode (FR-44)">
+    <nav class="md-nav" aria-label="Server mode">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3909,15 +3909,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-fingerprint-fr-50" class="md-nav__link">
+  <a href="#the-fingerprint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The fingerprint (FR-50)
+        The fingerprint
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The fingerprint (FR-50)">
+    <nav class="md-nav" aria-label="The fingerprint">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4004,10 +4004,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ipv6-fr-156-built" class="md-nav__link">
+  <a href="#ipv6-built" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IPv6 (FR-156, built)
+        IPv6 (built)
       
     </span>
   </a>
@@ -4574,15 +4574,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#server-mode-fr-44" class="md-nav__link">
+  <a href="#server-mode" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Server mode (FR-44)
+        Server mode
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Server mode (FR-44)">
+    <nav class="md-nav" aria-label="Server mode">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4796,15 +4796,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#the-fingerprint-fr-50" class="md-nav__link">
+  <a href="#the-fingerprint" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The fingerprint (FR-50)
+        The fingerprint
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="The fingerprint (FR-50)">
+    <nav class="md-nav" aria-label="The fingerprint">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -4891,10 +4891,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#ipv6-fr-156-built" class="md-nav__link">
+  <a href="#ipv6-built" class="md-nav__link">
     <span class="md-ellipsis">
       
-        IPv6 (FR-156, built)
+        IPv6 (built)
       
     </span>
   </a>
@@ -5079,8 +5079,8 @@
 Not built: the sealed-datagram patch to ENet (M5), <code>phxrejoin2</code> and the Android network watcher.
 Reference: <a href="../../sim/networking/">Networking</a>. Code: <code>modules/Phoenix.Net/Phoenix.Net.Core/</code>, <code>modules/Phoenix.Net/Phoenix.Net.ENet/</code>.</p>
 </div>
-<p>It covers FR-44, FR-50, FR-156, and new FRs for seat tickets with packet security and for driver hardening. On 2026-10-12 Triggerforge approved Tower of the Dead's hosted-multiplayer plan.
-That approval included "approve the phase A Phoenix FRs; FR-44 today" and "signed seat tickets +
+<p>It covers server mode, the fingerprint, IPv6, seat tickets with packet security, and driver hardening. On 2026-10-12 Triggerforge approved Tower of the Dead's hosted-multiplayer plan.
+That approval included "approve the phase A Phoenix FRs; server mode today" and "signed seat tickets +
 packet authentication required before outside testers". Triggerforge then handed this page's open
 questions to the studio with "whatever is safest". The answers are in
 <a href="#decided-2026-10-12">Decided</a> below, and the design follows them. This page is the Phoenix design
@@ -5089,10 +5089,10 @@ on the public internet.</p>
 <p>Researched 2026-10-11 against Phoenix <code>origin/main</code> <code>f9c5a6b7</code> and Tower of the Dead <code>origin/main</code>
 <code>98b6eb8</code> (<code>docs/tech/hosted-multiplayer.md</code>, <code>docs/tech/m3-plan.md</code>, <code>docs/studio/decision-log.md</code>).
 ENet references are to ENet 1.3.18, the version vcpkg builds. Every <code>file:line</code> below was read at
-those commits. Revised after two rounds of review on #245.</p>
+those commits. Revised after two rounds of review.</p>
 <h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
 <ol>
-<li><strong>Server mode (FR-44).</strong> A match server listens on one UDP port and hosts its games there. Each
+<li><strong>Server mode.</strong> A match server listens on one UDP port and hosts its games there. Each
    game is one lockstep session (one Tower of the Dead world) with <strong>one phone</strong>. Phones never
    listen. A phone is identified by its ticket and the keys it proves it holds, not by its address,
    so a phone that moves from Wi-Fi to 4G keeps its seat. Games with several phones relayed through
@@ -5112,7 +5112,7 @@ those commits. Revised after two rounds of review on #245.</p>
    (<code>protocol.c:1043-1049</code>). So a phone that changes network reconnects, proves its keys, and both
    sides resend what the other has not delivered. The driver sees a stall. Past a 20 s window that
    the game can set, the seat departs: a bot holds it, and the phone comes back by state transfer.</li>
-<li><strong>Refusals at the door instead of desyncs (FR-50).</strong> The hello carries a fingerprint of the
+<li><strong>Refusals at the door instead of desyncs.</strong> The hello carries a fingerprint of the
    app build and the version of the data the match loads. A phone on another build or data version
    is refused as <code>BuildDiffers</code> instead of desyncing on tick 1. Two builds of one commit whose
    bytes differ under equal versions are not caught by this; decision 9 says what guards them.</li>
@@ -5138,7 +5138,7 @@ those commits. Revised after two rounds of review on #245.</p>
 <tr>
 <td>Who a connection is</td>
 <td>The <code>data</code> field of ENet's connect claims a peer id (<code>ENetTransport.cpp:136</code>), and the claim is accepted only from that peer's listed address (<code>ENetTransport.cpp:324-337</code>)</td>
-<td>Phones behind carrier NAT have no stable address. A phone that changes network is refused. This is FR-44's gap</td>
+<td>Phones behind carrier NAT have no stable address. A phone that changes network is refused. This is the gap server mode closes</td>
 </tr>
 <tr>
 <td>Listening</td>
@@ -5167,8 +5167,8 @@ those commits. Revised after two rounds of review on #245.</p>
 </tr>
 <tr>
 <td>Fingerprint</td>
-<td><code>ENetLobby</code> refuses a joiner whose fingerprint differs (<code>ENetLobby.cpp:244-246</code>), but the app has to compute that fingerprint itself (<code>ENetLobby.h:27-29</code>; FFI <code>LockstepDriver.h:52-57</code>). FR-50 adds <code>ComputeFingerprint(appBuild, dataVersion)</code> for the server path (see <a href="#the-fingerprint-fr-50">The fingerprint</a>); the lobby still takes the app's own</td>
-<td>Tower of the Dead's server and phones met with different data and desynced on tick 1 (Phoenix #241). Versions refuse a mismatched build or data set, not a byte difference under equal versions</td>
+<td><code>ENetLobby</code> refuses a joiner whose fingerprint differs (<code>ENetLobby.cpp:244-246</code>), but the app has to compute that fingerprint itself (<code>ENetLobby.h:27-29</code>; FFI <code>LockstepDriver.h:52-57</code>). The server path adds <code>ComputeFingerprint(appBuild, dataVersion)</code> (see <a href="#the-fingerprint">The fingerprint</a>); the lobby still takes the app's own</td>
+<td>Tower of the Dead's server and phones met with different data and desynced on tick 1. Versions refuse a mismatched build or data set, not a byte difference under equal versions</td>
 </tr>
 <tr>
 <td>Seat authority</td>
@@ -5210,7 +5210,7 @@ puts transport security in Phoenix (<code>hosted-multiplayer.md:428</code>, <cod
 <p>Out of scope: a compromised match server. It is the authority already, and it holds keys for its
 own match only and cannot mint tickets. Volumetric DDoS is also out of scope: only the network
 provider can absorb it.</p>
-<h2 id="server-mode-fr-44">Server mode (FR-44)<a class="headerlink" href="#server-mode-fr-44" title="Permanent link">&para;</a></h2>
+<h2 id="server-mode">Server mode<a class="headerlink" href="#server-mode" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>  phone  --ENet, one connection--&gt;  match server: one UDP port, X25519 key pair made at boot
                                       |- game (match M, game 0): LockstepDriver + session, one phone
                                       '- game (match M, game 1): ...
@@ -5271,7 +5271,7 @@ tickets or the fingerprint. What differs from the design above:</p>
 <li><strong><code>PHX_NET_LAN=OFF</code></strong> leaves <code>ENetTransport</code>, <code>ENetLobby</code> and <code>ENetProbe</code> out of the library (and
   the FFI, the harness and the RTS demo that use them). The server refuses their connects either
   way: the connect's <code>data</code> must be the server's protocol id.</li>
-<li><strong><code>OpenGame(matchId, game, client)</code></strong> takes no fingerprint (FR-50 added one; see <a href="#built-the-fingerprint">Built: the fingerprint</a>). It cannot check that
+<li><strong><code>OpenGame(matchId, game, client)</code></strong> takes no fingerprint (a later change added one; see <a href="#built-the-fingerprint">Built: the fingerprint</a>). It cannot check that
   the server's driver holds a seat, since a transport does not know the seats: the driver's
   config does.</li>
 <li><strong><code>ENetClientOptions</code></strong> has <code>Local</code>, the phone's peer, which PR 2 reads from the ticket. There is
@@ -5321,7 +5321,7 @@ holds. What differs, and what was added:</p>
   server takes its verifier's pair, <code>ITicketVerifier::GetServerKeys</code>, else makes one, and refuses
   to start if the two differ), <code>ENetServer::GetPublicKey()</code> is what "ready" publishes, and
   <code>ENetClientOptions</code> has <code>SeatKey</code> and <code>Server</code>.</li>
-<li><strong>The wire version was 2.</strong> Its hello had no fingerprint; FR-50 added it and made it 3 (see
+<li><strong>The wire version was 2.</strong> Its hello had no fingerprint; the fingerprint work added it and made it 3 (see
   <a href="#built-the-fingerprint">Built: the fingerprint</a>).</li>
 <li><strong>The KDF binds <code>BLAKE2b-256("phx/ticket/1" || ticket)</code> where the doc has the ticket id.</strong> A phone
   holds the ticket as opaque bytes and cannot read an id out of a backend's format, and the digest
@@ -5339,8 +5339,8 @@ holds. What differs, and what was added:</p>
   hello and the confirmation, the server's message 1 is a one-byte sealed refusal instead.</li>
 <li><strong>The seat changes hands at the confirmation and nowhere else.</strong> A valid hello touches nothing:
   not the live connection, not the seat's first-join flag, not its generation. <code>Join</code> and <code>Rejoin</code>
-  both wait for <code>Confirm</code>, and the replay cache covers both. This replaces #247's replacement of an
-  unheard connection at the hello, which a lost welcome no longer needs: the seat was never taken.
+  both wait for <code>Confirm</code>, and the replay cache covers both. An earlier design replaced an
+  unheard connection at the hello. A lost welcome no longer needs that: the seat was never taken.
   An unreliable message before the confirmation is dropped (it can overtake a lost one).</li>
 <li><strong>Generations.</strong> The server keeps the highest generation it has confirmed for each seat. A lower
   one is refused as <code>Superseded</code>. A seat is joined once: a <code>Join</code> is refused (<code>Full</code> while a phone is
@@ -5366,7 +5366,7 @@ holds. What differs, and what was added:</p>
   <code>PHX_NET_DEV_TICKETS</code> off and makes <code>DevTicketVerifier.cpp</code> an error and <code>ENetServer::Create</code>
   refuse a development verifier, whether or not <code>PHX_NET_LAN</code> is on: a game server that keeps the
   lobby (<code>PHX_NET_LAN=ON</code>) sets it. <code>NDEBUG</code> with <code>PHX_NET_LAN=OFF</code> is still an error.</li>
-<li><strong>#247's review.</strong> A refusal's grace is now 1,800 ms (<code>RefusalGraceMillis</code>). The multi-game tests
+<li><strong>Review follow-up.</strong> A refusal's grace is now 1,800 ms (<code>RefusalGraceMillis</code>). The multi-game tests
   default to a 30 s deadline, and only the large-state rejoin has 60 s.</li>
 <li><strong>Resume</strong> was not built here: a reliable message sent while a connection was being replaced was
   lost with it. <a href="#built-resume">Built: resume</a> numbers and resends them.</li>
@@ -5814,8 +5814,8 @@ the AEAD, because ENet has no hook on its send path:</p>
 <li>In both cases the phone resumes.</li>
 </ul>
 <p>Protecting whole datagrams, which would cover ENet's commands, needs a patched ENet. That patch is
-planned with the other M5 ENet work, true migration. IPv6 (FR-156) came first, by moving to ENet6
-(see <a href="#ipv6-fr-156-built">IPv6</a>), so the patch would go on top of ENet6, as an overlay-port patch.</p>
+planned with the other M5 ENet work, true migration. IPv6 came first, by moving to ENet6
+(see <a href="#ipv6-built">IPv6</a>), so the patch would go on top of ENet6, as an overlay-port patch.</p>
 <h3 id="cost">Cost<a class="headerlink" href="#cost" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>Bytes:</strong> 17 for each reliable message and 25 for each unreliable one. Encryption adds nothing,
@@ -5839,7 +5839,7 @@ planned with the other M5 ENet work, true migration. IPv6 (FR-156) came first, b
     (<code>ENetLobby.cpp:295-296</code>). <code>SeedConnectIds</code> (<code>ENetSetup.h:41-45</code>) seeds ENet's connect ids,
     which are not secret, so changing it there is tidiness, not a fix.</li>
 <li>Windows, Linux and <code>arm64-android</code> (Phoenix's <code>triplets/</code>) build the port in PR 2's first
-    build. The iOS triplets are expected to build it from #280, which no Mac has run yet. On
+    build. The iOS triplets are expected to build it, which no Mac has run yet. On
     Android and iOS the port is an autotools build
     (<code>vcpkg_configure_make</code>). On the Windows host Tower of the Dead builds from, that runs through
     vcpkg's MSYS2, which usually works but is slow. The first build proves it. If either port fails, libsodium's own
@@ -5869,16 +5869,16 @@ before that allocation. So:</p>
 <li><strong><code>intercept</code> drops fragment commands</strong> (<code>SEND_FRAGMENT</code>, <code>SEND_UNRELIABLE_FRAGMENT</code>) from any ENet
   peer id that has not confirmed yet.</li>
 </ul>
-<h2 id="the-fingerprint-fr-50">The fingerprint (FR-50)<a class="headerlink" href="#the-fingerprint-fr-50" title="Permanent link">&para;</a></h2>
+<h2 id="the-fingerprint">The fingerprint<a class="headerlink" href="#the-fingerprint" title="Permanent link">&para;</a></h2>
 <h3 id="what-went-wrong">What went wrong<a class="headerlink" href="#what-went-wrong" title="Permanent link">&para;</a></h3>
-<p>Phoenix #241: a Linux-staged server with LF data and a phone with CRLF data started from the same
+<p>An earlier match: a Linux-staged server with LF data and a phone with CRLF data started from the same
 seeds and desynced at tick 1. Lua scripts were copied byte for byte into the hashed
 <code>FeatureScriptDynamicBlock</code>. The decision log records it as D-124
 (<code>docs/studio/decision-log.md:86-92</code>). The cause was found by bisecting per-block hashes. A data
 mismatch looked like a determinism bug.</p>
-<p>That is the experience FR-50 was first written to prevent, and the versions fingerprint <strong>does not
+<p>That is the experience the fingerprint was first written to prevent, and the versions fingerprint <strong>does not
 prevent it</strong>. Both sides stamped the same versions, so they would have been admitted, and the
-desync would still come at tick 1. #241 itself is fixed at the source (line endings are
+desync would still come at tick 1. That bug is fixed at the source (line endings are
 normalised), and decision 9 below says what guards the next such slip.</p>
 <h3 id="what-is-compared">What is compared<a class="headerlink" href="#what-is-compared" title="Permanent link">&para;</a></h3>
 <p>That mismatch was a packaging bug. A game's app and its data come from one pipeline, so two
@@ -5912,12 +5912,11 @@ versions" below); Phoenix reads no files and needs no session. The backend can t
 <h3 id="what-it-does-not-catch-and-how-a-licensee-should-stamp-versions">What it does not catch, and how a licensee should stamp versions<a class="headerlink" href="#what-it-does-not-catch-and-how-a-licensee-should-stamp-versions" title="Permanent link">&para;</a></h3>
 <p>Two builds of one commit made on different hosts can differ in bytes while carrying the same
 <code>appBuild</code> and <code>dataVersion</code>: a Linux-built <code>lua.wasm</code> against a Windows- or Unity-built one
-(<code>FeatureScriptDynamicBlock::WasmMemory</code> differs at tick 1; #475), CRLF staging
-(#241), or a stale script or a different <code>Data/</code> staging. These pass the door and desync at tick 1.
+(<code>FeatureScriptDynamicBlock::WasmMemory</code> differs at tick 1), CRLF staging, or a stale script or a different <code>Data/</code> staging. These pass the door and desync at tick 1.
 The server and a phone are necessarily different builds of one commit, so "one pipeline" does not
 rule this out for <code>lua.wasm</code>. (In Phoenix's harness two <code>lua.wasm</code> builds of one commit, a Windows
 and a Linux one with different bytes, give identical world hashes at tick 1 and 300; what moves the
-hash is the text the script generators write, which is checked across hosts. #475's cause is not
+hash is the text the script generators write, which is checked across hosts. The cause of the <code>lua.wasm</code> report is not
 reproduced there.)</p>
 <p><strong>The guard is the game's pipeline, with no Phoenix change.</strong> It stamps <code>dataVersion</code> as a content
 hash (for example the low 64 bits of SHA-256 over the staged <code>Data/</code> tree in path order, then the
@@ -5929,7 +5928,7 @@ should at least stage the client build's <code>lua.wasm</code> on the server (To
 measure, <code>-DTOTD_LUA_WASM</code>) and compare staged bytes in CI.</p>
 <p>A plain counter is fine for what a counter means: a change a person made on purpose. The content
 hash is for catching what nobody meant to change.</p>
-<p>A follow-up, separate from FR-50: on a desync, log the per-block hashes, so a tick-1 desync names
+<p>A follow-up, separate from the fingerprint: on a desync, log the per-block hashes, so a tick-1 desync names
 <code>FeatureScriptDynamicBlock</code> and needs no bisect.</p>
 <h3 id="the-recipe-for-a-backend">The recipe, for a backend<a class="headerlink" href="#the-recipe-for-a-backend" title="Permanent link">&para;</a></h3>
 <p><code>ComputeFingerprint(appBuild, dataVersion)</code> is, with all values <code>uint64</code> and wrapping arithmetic:</p>
@@ -6040,7 +6039,7 @@ fields below; <code>phxrejoin2</code> is dropped: the game's backend returns the
   <code>TimedOut</code>.</li>
 </ul>
 <h2 id="built-the-fingerprint">Built: the fingerprint<a class="headerlink" href="#built-the-fingerprint" title="Permanent link">&para;</a></h2>
-<p>FR-50 is in <code>Phoenix.Net.Sim</code> and <code>Phoenix.Net.ENet</code>.</p>
+<p>The fingerprint is in <code>Phoenix.Net.Sim</code> and <code>Phoenix.Net.ENet</code>.</p>
 <ul>
 <li><strong><code>Phoenix::ComputeFingerprint(appBuild, dataVersion)</code></strong> (<code>Phoenix.Net.Sim/Fingerprint.h</code>) folds
   <code>FingerprintVersion</code>, <code>LockstepProtocolVersion</code> (new in <code>LockstepWire.h</code>; raise it with any change
@@ -6099,7 +6098,7 @@ fires when a peer is reset.
 - <strong>On the server</strong>, a client's link that goes quiet is <em>suspended</em> for <code>ResumeWindowMillis</code> (20 s,
   set by the game) before the transport reports it gone. The driver waits on its turns meanwhile.
   In Tower of the Dead only that world waits. After the window, the departure runs: the bot holds
-  the seat (FR-45), and the phone rejoins by state transfer.
+  the seat, and the phone rejoins by state transfer.
 - <strong>NAT rebinding</strong> looks like a network change. ENet drops packets from the new port
   (<code>protocol.c:1043-1049</code>), so the client hears nothing and reconnects. True migration, which QUIC
   does by validating the new path (<a href="https://www.rfc-editor.org/rfc/rfc9000.txt">RFC 9000 §9</a>),
@@ -6107,14 +6106,14 @@ fires when a peer is reset.
 - <strong>Keepalive.</strong> ENet pings every 500 ms when nothing else goes out (<code>enet.h:233</code>). That is well
   inside RFC 4787's minimum UDP mapping lifetime of 2 minutes (REQ-5), and inside the shorter
   timers some carriers use. The phone connects only when the match is about to start.
-- <strong>IPv6 (FR-156).</strong> Built; see <a href="#ipv6-fr-156-built">IPv6</a>. ENet 1.3 opens <code>AF_INET</code> sockets and
+- <strong>IPv6.</strong> Built; see <a href="#ipv6-built">IPv6</a>. ENet 1.3 opens <code>AF_INET</code> sockets and
   resolves only A records (its <code>ENetAddress</code> holds a <code>uint32</code>)
   (<a href="https://bugs.dolphin-emu.org/issues/12018">Dolphin #12018</a>), so on an IPv6-only network without
   a CLAT a phone could not connect at all. Android's 464XLAT covers most IPv6-only carriers; iOS App
   Review tests on IPv6-only networks (<a href="https://developer.apple.com/support/ipv6/">Apple</a>).</p>
 </li>
 </ul>
-<h3 id="ipv6-fr-156-built">IPv6 (FR-156, built)<a class="headerlink" href="#ipv6-fr-156-built" title="Permanent link">&para;</a></h3>
+<h3 id="ipv6-built">IPv6 (built)<a class="headerlink" href="#ipv6-built" title="Permanent link">&para;</a></h3>
 <p>The ENet transports use <a href="https://github.com/SirLynix/enet6">ENet6</a> in place of ENet 1.3.18: ENet with
 dual-stack sockets and an address of either family, by the author of ENet's own (unmerged) IPv6
 pull request, MIT, kept up to date with ENet's fixes. vcpkg has no port of it, so Phoenix carries
@@ -6122,7 +6121,7 @@ one, <code>ports/enet6</code> (an overlay port, static, pinned to a release and 
 <p><strong>Chosen over:</strong></p>
 <ul>
 <li><strong>A patch of ENet 1.3.18 of our own</strong> (dual-stack sockets, <code>getaddrinfo</code> for AAAA and A, a 128-bit
-  <code>ENetAddress</code>): that patch is ENet6, which upstream has left unmerged since 2019 (ENet #109,
+  <code>ENetAddress</code>): that patch is ENet6, which upstream has left unmerged since 2019 (upstream's open IPv6 pull request,
   about 1,100 lines over the address, socket and protocol code). Carried as an overlay-port patch, it
   would be ours to rebase on every ENet release and to fix on every platform.</li>
 <li><strong><a href="https://github.com/zpl-c/enet">zpl-c/enet</a></strong> (MIT, maintained, IPv6): a single-header rewrite
@@ -6174,7 +6173,7 @@ host and a name lookup take an address family, and a peer that times out raises
 <li>The mesh checks that a peer connects from the address listed for it. A LAN where peers reach one
   another over different families is refused, as it would be for any address that does not match.</li>
 </ul>
-<p><strong>If the natives move off ENet</strong> (a browser transport is weighed in #555), nearly all of this goes
+<p><strong>If the natives move off ENet</strong> (a browser transport is weighed in <a href="../browser-multiplayer/">Browser multiplayer</a>), nearly all of this goes
 with it: the port, the ENet6 calls and the address helpers in <code>ENetSetup.h</code>, and the tests. What
 carries over is the design: dual-stack listeners, hostnames from the backend, the per-/64 rate
 limit and the text addresses in the lobby. It is a small change to drop, a few hundred lines in
@@ -6262,7 +6261,7 @@ protect against a cheating player is in <a href="../../sim/networking/#cheating"
 </tr>
 <tr>
 <td>Driver hardening and the hostile-peer test</td>
-<td>The bot that holds a departed seat (FR-45)</td>
+<td>The bot that holds a departed seat</td>
 </tr>
 <tr>
 <td>C# <code>SeatTicket</code>, <code>LockstepGame.JoinServer</code>, <code>Reconnect</code>, <code>phxrejoin2</code>, <code>NetworkChangeWatcher</code></td>
@@ -6486,7 +6485,7 @@ writes its own <code>ITicketVerifier</code>.</p>
   sealed box.</li>
 </ul>
 <h2 id="order-of-work">Order of work<a class="headerlink" href="#order-of-work" title="Permanent link">&para;</a></h2>
-<p>Each item is its own FR and card. FR-44, FR-50 and FR-156 exist. The new cards are "Driver
+<p>Each item is its own card. Server mode, the fingerprint and IPv6 exist. The new cards are "Driver
 hardening against a hostile peer", "Signed seat tickets and sealed messages" and "Resume after a
 network change".</p>
 <table>
@@ -6504,7 +6503,7 @@ network change".</p>
 <td>-</td>
 </tr>
 <tr>
-<td>1. FR-44 server mode (built)</td>
+<td>1. Server mode (built)</td>
 <td><code>ENetServer</code>, <code>ENetClientTransport</code>, one phone per game, the service thread, message splitting and 64 KB packets, the <code>intercept</code> filter, half-open and per-IP limits, <code>duplicatePeers</code>, the LAN-only build switch; a development verifier taking a plain token. No resume, no relay</td>
 <td>0</td>
 </tr>
@@ -6514,7 +6513,7 @@ network change".</p>
 <td>1</td>
 </tr>
 <tr>
-<td>3. FR-50 (built)</td>
+<td>3. The fingerprint (built)</td>
 <td><code>ComputeFingerprint</code> of app build and data version, per-game fingerprint in <code>OpenGame</code>, the ticket and hello checks, <code>BuildDiffers</code></td>
 <td>- (parallel)</td>
 </tr>
@@ -6530,12 +6529,12 @@ network change".</p>
 </tr>
 </tbody>
 </table>
-<p>Moving <code>ENetLobby</code> and the demo to <code>ComputeFingerprint</code> is not part of FR-50: a lobby forms before
+<p>Moving <code>ENetLobby</code> and the demo to <code>ComputeFingerprint</code> is not part of the fingerprint work: a lobby forms before
 the session loads, so it needs its own card.</p>
 <p><strong>Outside testers wait for all six PRs.</strong> They also wait for the game's Nakama issuer and reissue,
 the allocator carrying the server's public key, the match server wired to <code>ENetServer</code>, and the
 S20 run. Tower of the Dead's phones are Unity, so they cannot join without PR 5, which needs the
-rest. The ENet datagram patch comes at M5. IPv6 (FR-156) is built (#401).</p>
+rest. The ENet datagram patch comes at M5. IPv6 is built.</p>
 <h2 id="decided-2026-10-12">Decided (2026-10-12)<a class="headerlink" href="#decided-2026-10-12" title="Permanent link">&para;</a></h2>
 <p>Triggerforge delegated this page's open questions to the studio with "whatever is safest". The studio
 decided:</p>
@@ -6555,22 +6554,22 @@ decided:</p>
    the phone rejoins by state transfer.</li>
 <li><strong>Multi-client relay is out of M4</strong>, with one phone per game. The mesh, the old lobby and probes
    are LAN-only, compiled out of server builds, and refused by them.</li>
-<li><strong>IPv6 (FR-156) is required before iOS (M5)</strong>, planned with the M5 ENet work. Backends give out
-   hostnames from day one. <em>Built early</em> (#401), on ENet6: see <a href="#ipv6-fr-156-built">IPv6</a>.</li>
+<li><strong>IPv6 is required before iOS (M5)</strong>, planned with the M5 ENet work. Backends give out
+   hostnames from day one. <em>Built early</em>, on ENet6: see <a href="#ipv6-built">IPv6</a>.</li>
 <li><strong>Tickets carry the Nakama account UUID only</strong>, never a platform id
    (<code>hosted-multiplayer.md:514-515</code>).</li>
 <li><strong>Seat keys never persist.</strong> They are held in memory, never in PlayerPrefs or anything Android
    Auto Backup copies. A rejoin after an app restart asks the backend for a reissued ticket, so the
    platform keystore is not needed. The credential that does persist is the Nakama session, so the
    backend rate-limits reissues per seat and logs each generation bump.</li>
-<li><strong>The fingerprint is versions, with no start hash</strong> (in review of #250). FR-50 compares the app
+<li><strong>The fingerprint is versions, with no start hash</strong> (decided in review). The fingerprint compares the app
    build and the version of the data the match loads, both stamped by the game's pipeline, and
    not hashes of what the loaders read or of the state before tick 1. <em>Why:</em> it needs no session,
    so the backend can work it out at assignment; content hashing had to read each world's content
    twice to know it before tick 1, and tied the fingerprint to per-match config such as a seed.
    <em>The trade:</em> a byte difference under equal versions (<code>lua.wasm</code> built on different hosts,
-   staging slips like #241) is no longer refused at the door and surfaces as a tick-1 desync,
-   which the per-tick hash catches but does not explain. #475's proposal to hash
+   staging slips like the line-ending bug above) is no longer refused at the door and surfaces as a tick-1 desync,
+   which the per-tick hash catches but does not explain. The proposal to hash
    <code>lua.wasm</code> in Phoenix's fingerprint is declined. <em>The guard:</em> the game's build pipeline stamps
    <code>dataVersion</code> as a content hash of the staged data and <code>lua.wasm</code>, so those cases are refused
    again, with no Phoenix change (see "What it does not catch").</li>

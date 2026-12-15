@@ -4633,7 +4633,7 @@ players. It weighs three ways to get there, recommends one, and splits it into p
 <p>Researched 2026-10-21 against Phoenix <code>origin/main</code> <code>8e2d3cbc</code> and Tower of the Dead <code>origin/main</code>
 <code>4651446</code>. Every Phoenix <code>file:line</code> below was read at <code>8e2d3cbc</code>, and every Tower of the Dead one
 (marked <em>TotD</em>) at <code>4651446</code>. Browser support was checked against primary sources on 2026-10-21 (see
-<a href="#sources">Sources</a>). Revised after the first review on #556: the head-of-line estimate now counts
+<a href="#sources">Sources</a>). Revised after the first review: the head-of-line estimate now counts
 the whole hold, and WebRTC datagrams became a planned phase. Triggerforge's answers of 2026-10-21 are in
 <a href="#decided-2026-10-21">Decided</a>. <strong>Phase 0 (a), (b) and (e) were measured on 2026-10-23</strong> against
 Phoenix <code>origin/main</code> <code>302e163a</code>; the numbers replace the estimates below and say where they
@@ -4664,7 +4664,7 @@ differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
     already-authenticated WebSocket, so it needs no extra signalling service. It carries only the
     unreliable turn copies and pings, as ENet's unreliable channel does, and if it fails nothing
     breaks.</li>
-<li><strong>IPv6.</strong> The IPv6 work for ENet (#401) stays needed.</li>
+<li><strong>IPv6.</strong> The IPv6 work for ENet stays needed.</li>
 </ul>
 </li>
 <li><strong>What WebSocket alone costs, measured.</strong> TCP holds every later message back behind a lost one
@@ -4678,10 +4678,10 @@ differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
     The rule as written, sized from pings, fails at 0.1% loss (28 stalls a minute at 200 ms), so
     it takes the hold from the shortest round trip instead.</li>
 <li><strong>New: a lossy reliable-only world fell behind the wall clock</strong>, 0.35 ticks a second at
-    0.5% loss unbatched (#589; 2.6 s after 4 minutes, about 12 s after 18), because the driver's slack evening
+    0.5% loss unbatched (2.6 s after 4 minutes, about 12 s after 18), because the driver's slack evening
     read a held burst as a peer running ahead. That would have broken the claim window of
     <a href="#keeping-a-slower-connection-competitive">Keeping a slower connection competitive</a>.
-    <strong>Fixed in the driver (#589):</strong> 0-3 ticks behind after 120 s at 0.5-3% loss, as with
+    <strong>Fixed in the driver:</strong> 0-3 ticks behind after 120 s at 0.5-3% loss, as with
     copies, except after outages longer than the delay (see the fix's table).</li>
 <li><strong>With the data channel:</strong> browsers get a phone's delay, 94-188 ms, no stalls and no
     drift.</li>
@@ -4770,27 +4770,27 @@ differ. (c) and (d) are Tower of the Dead's and not yet run.</p>
 <td>The case without copies is WebSocket's case, measured under a harsher resend delay than TCP's. <code>SimulatedNetwork</code> already models a reliable transport's hold-up: "everything sent after it waits" (<code>SimulatedNetwork.h:17-21</code>)</td>
 </tr>
 <tr>
-<td>Server mode (#247)</td>
+<td>Server mode</td>
 <td><code>ENetServer</code>: one UDP port, a service thread, one game per world with one client. The server drops a client's <code>Report</code>, <code>Settlement</code>, <code>GameState</code> and <code>Forwarded</code> messages. ENet channel 0 is reliable and channel 1 unsequenced (<code>ENetSetup.h:22-26</code>; <code>ENetServer.cpp:1115-1127</code>, <code>1295-1303</code>). Multi-client relay is out of M4 (<code>internet-safe-networking.md:128-144</code>)</td>
 <td>A browser player is one more single-client game. Nothing has to be relayed between transports</td>
 </tr>
 <tr>
-<td>Seat tickets and sealing (#249)</td>
+<td>Seat tickets and sealing</td>
 <td>Ed25519 tickets, a hello boxed to the server's X25519 key with an ephemeral exchange, and XChaCha20-Poly1305 on every message with 17 bytes of overhead (reliable) or 25 (unreliable), all through libsodium (<code>Crypto.h</code>; <code>SealedChannel.h:3-14</code>, <code>47-48</code>; <code>HelloCodec.h:6-29</code>). None of <code>Crypto</code>, <code>Keys</code>, <code>SealedChannel</code>, <code>HelloCodec</code>, <code>SignedTicket</code>, <code>TicketVerifier</code>, <code>ResendBuffer</code>, <code>ServerFraming</code> or <code>ServerProtocol</code> includes ENet: 1,828 lines of transport-neutral code</td>
 <td>Reusable over any byte stream as written. libsodium has never been built for WebAssembly (<code>internet-safe-networking.md:252-253</code>)</td>
 </tr>
 <tr>
-<td>Resume (#253)</td>
+<td>Resume</td>
 <td>Each side numbers reliable frames across connections and keeps them in a <code>ResendBuffer</code> until acknowledged. A <code>Resume</code> hello trades cursors and an epoch, and the server holds a seat for 20 s (<code>ResendBuffer.h</code>; <code>ENetServer.cpp:658-683</code>, <code>1017-1113</code>). The client makes a new connection after 1.5 s of silence (<code>ENetClientTransport.cpp:359-372</code>)</td>
 <td>The protocol is transport-neutral. The code that runs it is interleaved with <code>ENetPeer*</code> in <code>ENetServer.cpp</code> (1,794 lines) and <code>ENetClientTransport.cpp</code> (740), and has to be pulled out to be shared</td>
 </tr>
 <tr>
-<td>FFI and Unity (#252)</td>
+<td>FFI and Unity</td>
 <td><code>Phoenix_Net_JoinServer(host, port, ticket, ...)</code> builds an <code>ENetClientTransport</code> and a driver over it (<code>Phoenix.Net.FFI/LockstepDriver.cpp:342-409</code>). <code>NetNative.cs</code> binds <code>__Internal</code> on iOS and WebGL (<code>Phoenix.Net.Unity/NetNative.cs:53-71</code>)</td>
 <td>The transport is fixed to ENet. A browser needs another constructor beside this one</td>
 </tr>
 <tr>
-<td>WebGL plugin (FR-124)</td>
+<td>WebGL plugin</td>
 <td>One merged object, <code>libPhoenixUnity.a</code>, linked by Unity's Emscripten 4.0.20 (<code>build/PhoenixWebGL.cmake:7-24</code>). It is single-threaded, so the sim steps on the main thread inside <code>Tick</code>, owing at most 4 steps (<code>SessionInstance.cpp:179-191</code>, <code>340-345</code>; <code>docs/integration/unity.md:829-835</code>). It needs Safari 18.2+ (iOS 18.2+), Chrome or Edge 112+, or Firefox 121+, for wasm3's tail calls (<code>unity.md:853-856</code>). Lua is wasm3 interpreting <code>lua.wasm</code> inside the player's own WebAssembly (<code>Phoenix.Script.Sim/CMakeLists.txt:86-103</code>)</td>
 <td>The browser floor is already Safari 18.2, so any browser transport only has to work from there. The transport is polled once a frame on the main thread</td>
 </tr>
@@ -4961,7 +4961,7 @@ SharedArrayBuffer support (2022-04-02, with later updates in the thread).</p>
     shows whether anything blocks an outside connection.</li>
 </ul>
 </li>
-<li><strong>SharedArrayBuffer, for a threaded build (#355).</strong><ul>
+<li><strong>SharedArrayBuffer, for a threaded build.</strong><ul>
 <li><strong>The option.</strong> itch offers SharedArrayBuffer support as an option. It serves the game frame
     with <code>Cross-Origin-Opener-Policy: same-origin</code>, <code>Cross-Origin-Embedder-Policy: require-corp</code>
     and <code>Cross-Origin-Resource-Policy: cross-origin</code>, and the page around it with
@@ -4983,7 +4983,7 @@ SharedArrayBuffer support (2022-04-02, with later updates in the thread).</p>
 <li><strong>It joins the same match servers, with what exists.</strong> A Windows player uses the Windows plugin.
     Its <code>Phoenix.Net.Bridge</code> carries ENet and <code>ENetClientTransport</code>, and joins through
     <code>LockstepGame.JoinServer</code> as a phone does. A Windows player has already played a match against
-    a C++ match server with every hash identical (#227).</li>
+    a C++ match server with every hash identical.</li>
 <li><strong>Steam networking is not needed.</strong> Phoenix's Steam transport (<code>Phoenix.Net.Steam</code>) is for
     peer-to-peer games over Steam's relays. A dedicated server with a public address needs none of
     it. Steam enters only as the account: Nakama has a Steam sign-in, which is the game's side.</li>
@@ -5191,7 +5191,7 @@ until phase 0 measures it.</p>
 </ul>
 </li>
 <li><strong>IPv6.</strong> Browsers resolve and connect over IPv6 themselves, and Caddy listens on both. Phones
-    keep ENet, so #401's IPv6 ENet patch is still needed for iOS App Review's IPv6-only test
+    keep ENet, so the IPv6 ENet patch is still needed for iOS App Review's IPv6-only test
     (<code>docs/integration/unity.md:771-777</code>). It is not thrown away.</li>
 <li>
 <p><strong>Work in PRs (A1, then A2 beside it):</strong></p>
@@ -5222,7 +5222,7 @@ data channels.</p>
 <li>Every connection needs the signalling exchange, and every resume needs it again (or an ICE
     restart).</li>
 <li>Phoenix's resume would have to be rebuilt on top of whatever WebRTC reconnection gives.</li>
-<li>The ENet server, <code>ENetClientTransport</code> and the IPv6 ENet patch (#401) become throwaway.</li>
+<li>The ENet server, <code>ENetClientTransport</code> and the IPv6 ENet patch become throwaway.</li>
 </ul>
 </li>
 <li><strong>It buys:</strong> one code path on every platform, and NAT traversal Tower of the Dead does not need,
@@ -5260,7 +5260,7 @@ data channels.</p>
 <li>One transport.</li>
 <li>IPv6 from the operating system's resolver.</li>
 <li>Port 443, which almost every network passes.</li>
-<li>No ENet on iOS, an issue being worked on now (#536 built ENet for iOS, unverified on a device).</li>
+<li>No ENet on iOS, a gap being worked on now (ENet is built for iOS, unverified on a device).</li>
 </ul>
 </li>
 <li><strong>Cost:</strong><ul>
@@ -5368,7 +5368,7 @@ compares the WebSocket alone with the WebSocket plus each datagram path.</p>
 <td>TLS + WebSocket</td>
 </tr>
 <tr>
-<td>ENet IPv6 patch (#401)</td>
+<td>ENet IPv6 patch</td>
 <td>Still needed</td>
 <td>Still needed</td>
 <td>Still needed</td>
@@ -5421,7 +5421,7 @@ followed are under them, and where they differ the measurements stand.</p>
 </ul>
 </li>
 </ul>
-<p><strong>Measured in phase 0 (2026-10-23, #555).</strong> Three runs, the same driver in each:</p>
+<p><strong>Measured in phase 0 (2026-10-23).</strong> Three runs, the same driver in each:</p>
 <ul>
 <li><strong>The model (a).</strong> <code>SimulatedNetwork</code> as the page describes it: two peers at 32 Hz, five packets
     a tick each way (a turn, a hash, a copy and filler, as Tower of the Dead sends), the resend a
@@ -5564,7 +5564,7 @@ settled delay (median over the run) and the longest stall; the range is over see
 </table>
 <p>With the unreliable copies (ENet, or a data channel) the model gives no stalls at any cell, and
 the delays 3, 4, 5 and 6 ticks at 50, 100, 150 and 200 ms (94, 125, 156 and 188 ms), which the
-page's table also gave. The model's own tables are in the PR on #555 with the real-TCP ones.</p>
+page's table also gave. The model's own tables are in the phase 0 pull request with the real-TCP ones.</p>
 <ul>
 <li><strong>Today's driver over a reliable-only link stalls far less than estimated, and still stalls.</strong><ul>
 <li><strong>Fewer stalls than the page's.</strong> It estimated up to 93 a minute at 0.5% loss. Measured: 0.3,
@@ -5618,8 +5618,7 @@ page's table also gave. The model's own tables are in the PR on #555 with the re
     seem further ahead (<code>HoldBack</code>, <code>LockstepDriver.cpp</code>). A hold on a reliable link makes turns
     arrive in a burst, which the slack measure reads as a peer running ahead. In the model run
     the driver held back 39 ticks in 120 s in each peer, which is the whole of the lag (counted
-    with a temporary counter in <code>HoldBack</code> that is not committed). The time was never given back.
-    Filed as #589.</li>
+    with a temporary counter in <code>HoldBack</code> that is not committed). The time was never given back.</li>
 <li><strong>What it costs.</strong> At 0.5% loss, unbatched, the world is about 0.35 ticks a second slow: 2.6
     seconds after four minutes, and about 12 seconds at the end of an 18-minute match. Batching a
     tick's writes shrinks it (over real TCP after a minute: 9.2 ticks behind against 23 at 100 ms
@@ -5627,7 +5626,7 @@ page's table also gave. The model's own tables are in the PR on #555 with the re
     claim window cannot cover that (see <a href="#keeping-a-slower-connection-competitive">Keeping a slower connection
     competitive</a>).</li>
 <li><strong>Not a stall,</strong> so the stall counts above do not show it.</li>
-<li><strong>The fix (#589).</strong> A loss starves one direction for a round trip or so, which the slack
+<li><strong>The fix.</strong> A loss starves one direction for a round trip or so, which the slack
     measure cannot tell from the other peer running ahead, and it held back for it. A real
     offset between two clocks is in every reading and a loss is in a few, so a peer now keeps
     its last eight readings (two seconds of pings), holds back for the third lowest of them, and
@@ -6014,7 +6013,7 @@ The lag column is what grows.</p>
     and the window won only 85% of the contests. At 1 s and beyond it is no better than arrival
     order. A freeze up to 0.5 s costs nothing.</li>
 <li>
-<p><strong>A browser world lagged without being frozen (fixed by #589).</strong> This is the clock drift measured under
+<p><strong>A browser world lagged without being frozen (fixed).</strong> This is the clock drift measured under
     <a href="#head-of-line-blocking-in-numbers">Head-of-line blocking, in numbers</a>: at 0.5% loss the browser's
     world is 2.6 s behind its tick after 4 minutes and 10 s after 16. Its claims land after every
     decision, and the window is no better than arrival order (52%). The page's remedy is only as good
@@ -6048,19 +6047,19 @@ desyncs on the tick it differs. The per-tick hash stops the game there (<code>Lo
     browser's own WebAssembly engine (<code>Phoenix.Script.Sim/CMakeLists.txt:86-103</code>). wasm3's
     instructions are the same code on every platform, so the risk is the compiler that built it, as
     above.</li>
-<li><strong>#351 would change that.</strong> It proposes running <code>lua.wasm</code> on the browser's engine directly,
-    which is faster and drops the iOS 18.2 floor. It makes the browser's Lua a different
-    implementation from everyone else's. #351 argues WebAssembly is deterministic apart from NaN bit
+<li><strong>Running <code>lua.wasm</code> on the browser's engine would change that.</strong> One proposal runs it there
+    directly, which is faster and drops the iOS 18.2 floor. It makes the browser's Lua a different
+    implementation from everyone else's. That proposal argues WebAssembly is deterministic apart from NaN bit
     patterns. Script memory is hashed world state (<code>docs/proposals/licensee-gaps.md:52</code>), so a
-    difference shows at once. Wherever #351 lands, mixed matches need its cross-check first.</li>
+    difference shows at once. Wherever that lands, mixed matches need its cross-check first.</li>
 </ul>
 </li>
-<li><strong>The <code>lua.wasm</code> bytes (#475).</strong> A Linux server and Windows clients desynced on tick 1 because
+<li><strong>The <code>lua.wasm</code> bytes.</strong> A Linux server and Windows clients desynced on tick 1 because
     emcc on each host built different <code>lua.wasm</code> bytes, and Unity's copy differed again. The guard is
     Tower of the Dead's: stamp the data version as a content hash of the staged data and <code>lua.wasm</code>
     (<code>internet-safe-networking.md:1208-1215</code>). A web build has to ship the same <code>lua.wasm</code> as the
     server, and be stamped from it.</li>
-<li><strong>The main thread (#355).</strong><ul>
+<li><strong>The main thread.</strong><ul>
 <li><strong>How busy it is:</strong> on a desktop the sim takes a quarter of the page's main thread with a
     400-unit crowd (<em>TotD</em> <code>webgl-build.md:140</code>). A phone's browser is slower and has not been
     measured.</li>
@@ -6165,7 +6164,7 @@ planned phase, not an option.</p>
     delays were the page's. It did find the clock drift, which is not a stall or a delay but breaks
     the fairness test. The trigger now also reads: if phase 1 cannot stop a reliable-only world
     falling behind the wall clock, phases 2 and 4 ship together, since a link with copies does not
-    drift (0-4 ticks after 80 s in the model against 7-52). #589 fixed it in the driver, so that
+    drift (0-4 ticks after 80 s in the model against 7-52). The driver now fixes it, so that
     trigger does not fire.</li>
 <li><strong>WebSocket alone.</strong> If Triggerforge is content with WebSocket alone
     (<a href="#open-questions-for-triggerforge">open question 1</a>), phase 4 waits.</li>
@@ -6182,25 +6181,25 @@ planned phase, not an option.</p>
 </thead>
 <tbody>
 <tr>
-<td>0. Measure (a, b and e done 2026-10-23, #555; c and d are Tower of the Dead's)</td>
+<td>0. Measure (a, b and e done 2026-10-23; c and d are Tower of the Dead's)</td>
 <td><strong>(a) The model.</strong> The lockstep loss test with a reliable-only transport at Tower of the Dead's shape: two peers, 32 Hz, delay 2-16, round trips of 50-200 ms, 0.1-3% loss, resend after one round trip plus a tick. It reports <strong>stalls a minute</strong>, the longest stall and the settled delay. It runs today's delay rule, the phase-1 rule, and the run with copies. <strong>(b) Real TCP.</strong> The same driver over a loopback TCP (WebSocket) link through a Linux <code>tc netem</code> delay and loss profile (WSL is enough). This puts RACK, tail-loss probes and the minimum retransmit timeout in the numbers instead of a model of them. It is run with and without per-tick batching. <strong>(c) Determinism.</strong> A bot match hash-compared between the WebGL player in a browser and the Linux match server. <strong>(d) A real iPhone.</strong> The web build in Safari: frame time, heap, and the sim's share of the main thread. <strong>(e) Fairness.</strong> A contested Black Market claim in the model of (a): two worlds submit taps on one card at a phone's and a browser's delay, under arrival order and under the window ordered by submitted tick (applied tick minus the delay its turn was closed under), reporting how often the earlier submitted tap wins. A third world lagging past the cap shows how often a claim lands after the decision</td>
 <td>Phoenix (a, b, e); Tower of the Dead (c, d)</td>
 <td>Numbers that confirm or overturn this page's estimates. No code shipped</td>
 </tr>
 <tr>
-<td>1. A transport-neutral core (built: #595 and #597)</td>
-<td><strong>A new target.</strong> The hello, confirm, sealing, framing, numbering, resume and per-game queues move out of <code>ENetServer.cpp</code> and <code>ENetClientTransport.cpp</code> into a target of their own, which links libsodium and not ENet. The files are <code>Crypto</code>, <code>Keys</code>, <code>SealedChannel</code>, <code>HelloCodec</code>, <code>SignedTicket</code>, <code>TicketVerifier</code>, <code>ResendBuffer</code>, <code>ServerFraming</code> and <code>ServerProtocol</code>, plus what is pulled out of the two <code>.cpp</code>s. That target builds on every preset, WebGL included, unlike <code>Phoenix.Net.ENet</code>, which needs <code>unofficial-enet</code> and is never built for Emscripten (<code>CMakeLists.txt:225-228</code>). libsodium moves from the <code>net</code> vcpkg feature into one the WebAssembly presets also take. <strong>ENet becomes one link</strong> over that core. No behaviour change: <code>Phoenix.Net.ENet.Tests</code> and the resume relay tests pass as they are. <strong>The driver</strong> learns that a transport is reliable-only. It then skips its unreliable copies and sizes the delay as the larger of a one-way trip plus a hold of a round trip and a tick, from the shortest round trip timed, and the delay today's rule gives from the hold measured in pings (phase 0 found the pings alone miss rare losses). <strong>The slack evening</strong> stops reading a held burst as a peer ahead, so a reliable-only world stays on the wall clock (done in #589, ahead of this phase). Tests: the delay rule over <code>SimulatedNetwork</code> in reliable-only mode, with no stall from a single loss up to 1% and no world more than a few ticks behind the wall clock after ten minutes</td>
+<td>1. A transport-neutral core (built)</td>
+<td><strong>A new target.</strong> The hello, confirm, sealing, framing, numbering, resume and per-game queues move out of <code>ENetServer.cpp</code> and <code>ENetClientTransport.cpp</code> into a target of their own, which links libsodium and not ENet. The files are <code>Crypto</code>, <code>Keys</code>, <code>SealedChannel</code>, <code>HelloCodec</code>, <code>SignedTicket</code>, <code>TicketVerifier</code>, <code>ResendBuffer</code>, <code>ServerFraming</code> and <code>ServerProtocol</code>, plus what is pulled out of the two <code>.cpp</code>s. That target builds on every preset, WebGL included, unlike <code>Phoenix.Net.ENet</code>, which needs <code>unofficial-enet</code> and is never built for Emscripten (<code>CMakeLists.txt:225-228</code>). libsodium moves from the <code>net</code> vcpkg feature into one the WebAssembly presets also take. <strong>ENet becomes one link</strong> over that core. No behaviour change: <code>Phoenix.Net.ENet.Tests</code> and the resume relay tests pass as they are. <strong>The driver</strong> learns that a transport is reliable-only. It then skips its unreliable copies and sizes the delay as the larger of a one-way trip plus a hold of a round trip and a tick, from the shortest round trip timed, and the delay today's rule gives from the hold measured in pings (phase 0 found the pings alone miss rare losses). <strong>The slack evening</strong> stops reading a held burst as a peer ahead, so a reliable-only world stays on the wall clock (done ahead of this phase). Tests: the delay rule over <code>SimulatedNetwork</code> in reliable-only mode, with no stall from a single loss up to 1% and no world more than a few ticks behind the wall clock after ten minutes</td>
 <td>Phoenix</td>
 <td>Nothing visible. Every later transport builds on it</td>
 </tr>
 <tr>
-<td>2. WebSocket (2a, the server and the native client, built: #602; 2c, the browser client and the URL join in the FFI and C#, built)</td>
+<td>2. WebSocket (2a, the server and the native client, built; 2c, the browser client and the URL join in the FFI and C#, built)</td>
 <td><strong>Server.</strong> A listener for plain WebSocket behind a TLS proxy, giving each game an <code>ITransport</code> with the same ticket and resume as ENet. <strong>Clients.</strong> A browser client transport through a <code>.jslib</code>, and a native client for tests. <strong>FFI and C#:</strong> <code>Phoenix_Net_JoinServerUrl</code> and <code>SeatTicket.Url</code>. <strong>Tests:</strong> the server and resume suites over WebSocket on loopback, the test vectors under Node, and the WebGL link check linking the <code>.jslib</code> path</td>
 <td>Phoenix</td>
 <td>Browsers can join a Phoenix match server</td>
 </tr>
 <tr>
-<td>2b. libsodium for <code>wasm32-webgl</code> (built, #555)</td>
+<td>2b. libsodium for <code>wasm32-webgl</code> (built)</td>
 <td><strong>The build.</strong> <code>Phoenix.Net.Core</code> is in the WebGL plugin: the <code>webgl</code> preset takes the <code>sodium</code> vcpkg feature and builds the core, which <code>Phoenix.Unity.WebGL</code> merges into <code>libPhoenixUnity.a</code> as a root of its own, and libsodium ships beside the archive as <code>libsodium.a</code>. <strong>Risk 1, the random source.</strong> libsodium 1.0.21 compiles <code>randombytes_stir</code>, <code>randombytes_random</code> and <code>randombytes_buf</code> to <code>EM_ASM</code> calls under <code>__EMSCRIPTEN__</code>, and ignores <code>randombytes_set_implementation</code> there, so the <code>.jslib</code> fallback above would not have worked. It is not needed: the <code>EM_ASM</code> code survives a link that takes the merged object from a plain archive. The WebGL link check (<code>Phoenix.Unity.WebGL.LinkCheck</code>, and <code>.Web</code> in a headless Chrome or Edge through <code>build/webgl-browser-check.py</code>) draws random bytes, makes key pairs, seals and opens a message, and signs and verifies, in Node and in Edge, and in a Node link with <code>--closure 1</code> run by hand. What no test here reaches is Unity's own link flags. <strong>Risk 2, the port.</strong> The vcpkg port's Emscripten branch builds for <code>wasm32-webgl</code> under vcpkg's MSYS on a Windows host with no change, with Emscripten 4.0.18; the <code>webgl</code> pin is 4.0.20, the version of Unity 6000.5.8f1, and has yet to be run. <strong>Sizes.</strong> <code>libsodium.a</code> is 460 KB. A program that creates a <code>MatchClientTransport</code> and sends and polls it, linked against the merged archive the way Unity links it, adds 111 KB of WebAssembly (64 KB gzip, 52 KB brotli), so the linker drops the server half and what libsodium does not use; with nothing dropped (<code>--no-gc-sections</code>) the core and libsodium add 1.45 MB (326 KB gzip). The <code>webgl</code> preset builds with <code>PHX_NET_DEV_TICKETS=OFF</code>: the development ticket verifier is not in a shipped player. <strong>Tests.</strong> <code>Phoenix.Net.Core.Tests</code> builds for Node under the <code>emscripten</code> preset and passes, the published ticket, hello and sealing vectors and the whole-exchange transcript digest included: its fixed random stream is installed as <code>Module.getRandomValue</code> there</td>
 <td>Phoenix</td>
 <td>The WebGL plugin holds the phone side of the match protocol</td>
@@ -6414,7 +6413,7 @@ names no host, path or proxy itself.</p>
   <code>Phoenix.Unity.Tests</code> the C# half. The WebGL link check links the <code>.jslib</code> as Unity does and makes
   a transport from the archive. <strong>Not run:</strong> a Unity WebGL player (no Unity WebGL support is
   installed here), a real browser's <code>WebSocket</code> against a <code>wss://</code> proxy, and Safari.</li>
-<li><strong>Threaded WebAssembly (#355).</strong> In a pthreads build (<code>emscripten-mt</code>, a threaded WebGL target) a
+<li><strong>Threaded WebAssembly.</strong> In a pthreads build (<code>emscripten-mt</code>, a threaded WebGL target) a
   <code>SessionInstance</code> steps the session on its sim thread, a worker, while the page's sockets stay on
   the main thread, whose events arrive only when it yields. The inbox carries them across without
   the sim thread waiting on the main thread; only a dial waits for it. <code>browser-join-check.py
@@ -6535,7 +6534,7 @@ says otherwise, so every transport that exists behaves as before. Over one that 
     (phase 0 shows Nagle costing several times the stalls) and whether it batches writes. Phoenix
     can only set the server's end.</li>
 </ul>
-<p>The IPv6 ENet patch (#401) and ENet on iOS (#536) go on in parallel and are not affected.</p>
+<p>The IPv6 ENet patch and ENet on iOS go on in parallel and are not affected.</p>
 <h3 id="what-lives-where">What lives where<a class="headerlink" href="#what-lives-where" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -6555,7 +6554,7 @@ says otherwise, so every transport that exists behaves as before. Over one that 
 no proxy, gives the listener a certificate instead (an option in phase 2, not needed by Tower of
 the Dead).</p>
 <h2 id="decided-2026-10-21">Decided (2026-10-21)<a class="headerlink" href="#decided-2026-10-21" title="Permanent link">&para;</a></h2>
-<p>Triggerforge answered the first version's open questions on #556:</p>
+<p>Triggerforge answered the first version's open questions:</p>
 <ol>
 <li><strong>Browser players are an audience.</strong> Tower of the Dead publishes to itch.io, and a Steam PC
     build comes later. Both are covered in <a href="#itchio-and-the-steam-pc-build">itch.io and the Steam PC build</a>.</li>
@@ -6619,7 +6618,7 @@ the Dead).</p>
 </li>
 <li>
 <p><strong>A threaded web build later?</strong> The browser runs the game on a single thread today, and a busy
-      match uses a quarter of it on a desktop (#355). A multi-threaded web build would be smoother on
+      match uses a quarter of it on a desktop. A multi-threaded web build would be smoother on
       phones. On itch.io it needs a setting that makes iPhone players open the game in a separate
       window, and makes the backend send extra headers. Is that trade worth exploring after online
       play works?</p>

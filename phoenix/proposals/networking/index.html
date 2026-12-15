@@ -4911,7 +4911,7 @@ as an <code>ISessionController</code> (<code>Phoenix.Sim/Sessions/SessionControl
   versions, not bytes, so a byte difference under equal versions (a <code>lua.wasm</code> built on another
   host) is not refused; a game guards that by stamping the data version as a content hash of its
   staged data and <code>lua.wasm</code>. See
-  <a href="../internet-safe-networking/#the-fingerprint-fr-50">internet-safe-networking.md</a>.</li>
+  <a href="../internet-safe-networking/#the-fingerprint">internet-safe-networking.md</a>.</li>
 <li><strong>Worlds</strong>: every peer creates the same worlds, in the same order, before tick 1. World ids seed
   their generators, so the order matters. Creating worlds mid-game waits on
   <a href="../async-world-lifecycle/">Asynchronous World Lifecycle</a> - whose "ready, then activate on tick
@@ -5145,7 +5145,7 @@ game again.</p>
 <h2 id="order-of-work">Order of work<a class="headerlink" href="#order-of-work" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Simulation side.</strong> Done: players, checked senders, same-tick order, <code>EnqueueActionAt</code>,
-   starting players (PRs #52, #53).</li>
+   starting players.</li>
 <li><strong><code>Phoenix.Net.Sim</code>.</strong> Done: the lockstep driver, <code>ITransport</code> and the simulated network.
    The <code>SessionInstance</code> hook and the driver's pacing too.</li>
 <li><strong>The multi-peer harness test</strong> and its CI job. Done: <code>Phoenix.Harness --peers</code>, run by

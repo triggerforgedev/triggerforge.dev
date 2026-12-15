@@ -4267,8 +4267,8 @@
 <p class="admonition-title">Status: historical gap analysis</p>
 <p>Not a proposal and not kept current. Its row statuses date from October 2026; several rows describe gaps that have since closed.</p>
 </div>
-<p>Rows marked <em>open PR</em> or <em>merged</em> link to
-the change; <em>on a fork branch</em> means the change exists but isn't proposed yet; <em>open</em> means
+<p>Rows marked <em>open PR</em> or <em>merged</em> say
+whether the change is under review or has landed; <em>on a fork branch</em> means the change exists but isn't proposed yet; <em>open</em> means
 nobody has started it.</p>
 <p>The first licensee building a game on Phoenix, Tower of the Dead (a mobile tower-survival game in
 Unity, Android first), recorded every place Phoenix fell short in its first day of real use. Each
@@ -4319,35 +4319,35 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td>Only the fixed lifecycle exports; a feature cannot tell a script a unit died</td>
 <td><code>FeatureScript::RaiseEvent(world, FName, args)</code> queued per tick, delivered in order to an <code>OnEvent(name, ...)</code> export at a fixed point; Lua prelude <code>Phoenix.Events.On(name, fn)</code></td>
 <td>M</td>
-<td>merged, #99 (Phoenix.Events, in place of #97's)</td>
+<td>merged (Phoenix.Events)</td>
 </tr>
 <tr>
 <td>Game modules in <code>lua.wasm</code></td>
 <td>The Lua bindings (<code>lua_bridge.c</code>) are generated from a hardcoded module list; an out-of-tree game module can never be called from Lua</td>
 <td>An extra-modules hook in the reflection generators and a documented way for a game to build its own <code>lua.wasm</code></td>
 <td>M</td>
-<td>open PR #108</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Several script files</td>
 <td>One <code>script</code> file per world, no <code>require</code>, 128 KB buffer</td>
 <td><code>script</code> accepts a list, each file its own chunk behind the prelude, file and line kept in errors</td>
 <td>S</td>
-<td>open PR #108</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Public reload</td>
 <td><code>ReloadLuaScript</code> exists but nothing exposes it</td>
 <td><code>FeatureLua::Reload</code>, bridged for hosts</td>
 <td>S</td>
-<td>open PR #97, stacked on #108; #99 clears a reloaded state's event subscriptions</td>
+<td>open PR, stacked on the script-files change; Phoenix.Events clears a reloaded state's event subscriptions</td>
 </tr>
 <tr>
 <td>Idle script cost</td>
 <td>~95 µs a tick for six lifecycle exports even when undefined; the cost was <code>lua.wasm</code> printing "not a function" through WASI for each</td>
 <td>Stop printing; re-measure</td>
 <td>S</td>
-<td>open PR #108</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td><code>pcall</code> in <code>lua.wasm</code></td>
@@ -4361,14 +4361,14 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td><code>Phoenix.Hash</code> hashes in the bridge, but with <code>LUA_32BITS</code> a hash at or above 2^31 comes back negative, and widened to the 64-bit blackboard key it sign-extends; blackboard keys built in Lua match C++ only below 2^31</td>
 <td>Zero-extend where a binding widens a Lua integer to a key, with a test on a hash above 2^31</td>
 <td>S</td>
-<td>not reproduced: <code>LUA_32BITS</code> never took effect (Lua 5.4.7's <code>luaconf.h</code> defines it to 0), so Lua's integers are 64-bit and a hash stays positive; open PR #152 drops the flag</td>
+<td>not reproduced: <code>LUA_32BITS</code> never took effect (Lua 5.4.7's <code>luaconf.h</code> defines it to 0), so Lua's integers are 64-bit and a hash stays positive; an open PR drops the flag</td>
 </tr>
 <tr>
 <td>Blackboard from Lua</td>
 <td><code>SetBlackboardValue_bool</code> takes 0/1, not a Lua boolean; a <code>Vec2</code> written from Lua didn't read back in C# under the same key. In C++ too: a <code>Vec2</code> or <code>Color</code> set on a blackboard reports success and is then neither found nor read, in the same tick. <code>Vec2</code>'s accessor takes a key where the complex-value concepts pass a query, so only its setter is used; <code>Color</code>'s writes its channels under no type and reads them under <code>Color</code>'s</td>
 <td>Accept booleans; investigate the <code>Vec2</code> round trip</td>
 <td>S</td>
-<td>booleans: open PR #148; <code>Vec2</code> open</td>
+<td>booleans: open PR; <code>Vec2</code> open</td>
 </tr>
 <tr>
 <td>Script state and determinism</td>
@@ -4389,7 +4389,7 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td>Resolved next to the executable; inside an APK that's unreadable</td>
 <td><code>FeatureLua::SetRuntimeBytes/SetRuntimePath</code> set by the host before session creation; Unity side reads StreamingAssets; orchestrator stages it</td>
 <td>S</td>
-<td>open PR #108</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Script loading in players</td>
@@ -4544,14 +4544,14 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td>Steering's collision pass resolves a freshly spawned pile in one tick (one body pushed 4.6 m); the solver's separation also moves a body 1.7 m in a tick; crowds visibly jump apart</td>
 <td>Cap steering's push and the solver's separation per tick</td>
 <td>S</td>
-<td>open PR #95</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Immovable body</td>
 <td><code>InvMass = {}</code> divides by zero (<code>InvValue</code> stores a mass), no assert</td>
 <td>A <code>Static</code> flag or <code>InvMass == InvValue{}</code> is never moved by the solver and pushes the other body the whole way</td>
 <td>S</td>
-<td>open PR #95</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Crowd pressed on one body</td>
@@ -4579,7 +4579,7 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td>Hard 1/64 s</td>
 <td><code>SessionConfig.TickRate</code>, see the top five</td>
 <td>M</td>
-<td>open PR #123</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Step latency on Android</td>
@@ -4691,14 +4691,14 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td>Scanner, root CMake, FFIGen assume <code>modules/</code></td>
 <td><code>PHX_EXTRA_MODULE_DIRS</code>, manifest <code>moduleDirs</code>, FFIGen <code>--module-dir</code></td>
 <td>M</td>
-<td>open PR #93</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Android packaging and loader</td>
 <td>Windows DLLs via <code>kernel32</code></td>
 <td>One <code>libPhoenixUnity.so</code>, <code>UnityPluginLoad</code>, dlsym binding, IL2CPP-safe callbacks</td>
 <td>M</td>
-<td>open PR #93</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>iOS</td>
@@ -4803,14 +4803,14 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 <td><code>NOT EMSCRIPTEN</code> meant "host build"; a GCC-only flag passed to Clang; the NDK's 8.3 short path dropped <code>++</code></td>
 <td><code>CMAKE_CROSSCOMPILING</code>, <code>--driver-mode=g++</code></td>
 <td>S</td>
-<td>merged, #91</td>
+<td>merged</td>
 </tr>
 <tr>
 <td>Determinism on devices</td>
 <td>No Android or iOS in the matrix; <code>determinism.py</code> can't drive adb</td>
 <td><code>determinism-android.py</code> (emulator or phone, survives adb restarts) and an emulator job</td>
 <td>S</td>
-<td>open PR #94</td>
+<td>open PR</td>
 </tr>
 <tr>
 <td>Cross builds need <code>lua.wasm</code> from a native build</td>
@@ -4850,7 +4850,7 @@ inside each section is by value to Phoenix, not by when it was hit.</p>
 </tbody>
 </table>
 <h2 id="keeping-this-page-current">Keeping this page current<a class="headerlink" href="#keeping-this-page-current" title="Permanent link">&para;</a></h2>
-<p>When a change lands, its row's status becomes <em>merged</em> with the PR link, or the row goes once
+<p>When a change lands, its row's status becomes <em>merged</em>, or the row goes once
 nothing about it is left to say. New gaps from the licensee arrive as rows here and as small PRs
 from its fork.</p>
 

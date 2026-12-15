@@ -4395,9 +4395,8 @@ were merges, on pull requests labelled <code>ci:full</code>, and by hand
   server for 3,124 ticks. No native iOS build has been run against another platform.</li>
 <li><strong>Little-endian only.</strong> Values go on the wire and into recordings as they lie in memory.</li>
 <li><strong><code>lua.wasm</code> must be one binary.</strong> A Linux-built <code>lua.wasm</code> has differed in bytes from a Windows
-  one, and the script runtime's memory is hashed, so the two desync at tick 1
-  (#475, open). Every peer ships the same
-  file.</li>
+  one, and the script runtime's memory is hashed, so the two desync at tick 1.
+  Every peer ships the same file.</li>
 </ul>
 <h3 id="what-fixed-point-costs-and-where-floats-are-allowed">What fixed point costs, and where floats are allowed<a class="headerlink" href="#what-fixed-point-costs-and-where-floats-are-allowed" title="Permanent link">&para;</a></h3>
 <p>The types and their limits follow from a 32-bit integer and a fixed number of fractional bits:</p>

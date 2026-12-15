@@ -4235,20 +4235,14 @@ write, prove and maintain.</p>
 engine bugs, each fixed in Phoenix
 (<a href="../../building/tower-of-the-dead/#what-went-wrong-and-what-it-cost">case study</a>):</p>
 <ul>
-<li>Game data that differed only in line endings desynced peers at tick 1
-  (#392).</li>
-<li>An unlocked type registry raced between worlds
-  (#405,
-  #675).</li>
-<li>A queue used relaxed loads where ARM needs acquire
-  (#408).</li>
-<li>The lockstep driver trusted peers' turn data
-  (#399).</li>
-<li>An indexed insert into <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server
-  (#692).</li>
+<li>Game data that differed only in line endings desynced peers at tick 1.</li>
+<li>An unlocked type registry raced between worlds.</li>
+<li>A queue used relaxed loads where ARM needs acquire.</li>
+<li>The lockstep driver trusted peers' turn data.</li>
+<li>An indexed insert into <code>FixedSortedList</code> could overrun its sorted prefix and stop a match server.</li>
 </ul>
 <p>One is still open: <code>lua.wasm</code> built on different hosts differs byte for byte, and its bytes reach
-hashed state (#475).</p>
+hashed state.</p>
 <p>These surfaced while a game ran on phones, browsers, a Linux server and several worlds at once.
 A studio building its own simulation builds the checks that find them too: the
 cross-platform harness, the peer tests and the trace comparison. The game itself was about 14,300
