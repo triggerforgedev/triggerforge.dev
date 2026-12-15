@@ -391,7 +391,7 @@
   
     
   
-  Proposals & Roadmap Detail
+  Proposals
 
         </a>
       </li>
@@ -3177,7 +3177,7 @@
   <span class="md-ellipsis">
     
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
     
@@ -3199,7 +3199,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
           </label>
@@ -4279,7 +4279,7 @@
 <p><strong>Writes are actions.</strong> <code>spawn_units</code>, <code>order</code> and <code>nav_obstacles</code> enqueue the same actions a player's input or a tool would (<code>spawn_entity</code>, <code>player_selection_add</code>, <code>nav_add_box</code>, ...). The sim applies them at a tick boundary, a recording keeps them, and a replay repeats them. An agent's change is never a hidden write to memory. <code>systems</code> is the exception: a system's settings are tunables and draw switches that no recording keeps. No tool writes an arbitrary component field.</p>
 <p><strong>Stepping back needs a recording.</strong> A live session only moves forward. To step back, record the session first with <code>replay</code> (the default <code>scrubbable</code> level keeps what playback needs to step backwards), then play, step and seek through the recording. <code>live</code> drops the recording and continues from the current tick, so an agent can rewind to a moment and try something different from there.</p>
 <p><strong>Reading uses reflection.</strong> <code>inspect</code> shows every reflected field of every component, with no code written per component. A component a game adds is readable as soon as it is reflected.</p>
-<p><strong>A typical loop:</strong> pause the session, spawn units, order them, step a number of ticks, inspect the result, take a screenshot, and check the world's hash against an expected run.</p>
+<p><strong>A typical loop:</strong> pause the session, spawn units, order them, step a number of ticks, inspect the result, and take a screenshot. To compare a run with an expected one, record it and check it with the <a href="#without-a-window-the-harness">headless harness</a>'s <code>--verify</code> and <code>--blocks</code>.</p>
 <h2 id="adding-tools-for-your-game">Adding tools for your game<a class="headerlink" href="#adding-tools-for-your-game" title="Permanent link">&para;</a></h2>
 <p>A module or game adds tools by deriving from <code>IAutomationTools</code> (<code>engine/src/Phoenix.Engine/Automation/AutomationTools.h</code>) and registering them in <code>Register</code>. Every linked class that derives from it is created when the server starts, and only then. <a href="../../integration/phoenix-engine/#module-glue">Phoenix Engine: module glue</a> shows a full example. A tool that changes the game should enqueue an action, as the shipped tools do, so the change is recorded.</p>
 <h2 id="without-a-window-the-harness">Without a window: the harness<a class="headerlink" href="#without-a-window-the-harness" title="Permanent link">&para;</a></h2>

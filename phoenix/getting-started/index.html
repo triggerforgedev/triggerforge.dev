@@ -391,7 +391,7 @@
   
     
   
-  Proposals & Roadmap Detail
+  Proposals
 
         </a>
       </li>
@@ -3322,7 +3322,7 @@
   <span class="md-ellipsis">
     
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
     
@@ -3344,7 +3344,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
           </label>
@@ -4650,7 +4650,7 @@ leaves Steam out even where the SDK is.</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span>
 <span class="p">..\..\..\.</span><span class="n">build</span><span class="p">\</span><span class="n">windows</span><span class="p">\</span><span class="n">demos</span><span class="p">\</span><span class="n">RTS</span><span class="p">\</span><span class="n">PhoenixEngine</span><span class="p">\</span><span class="n">Release</span><span class="p">\</span><span class="n">RTSDemo</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div>
-<p>From Visual Studio, set <code>RTSDemo</code> as the startup project and press F5. The project already sets its debugging working directory to <code>demos\RTS\PhoenixEngine</code>.</p>
+<p>To debug it in Visual Studio, set the debugger's working directory to <code>demos\RTS\PhoenixEngine</code> before pressing F5. The <code>windows</code> preset uses the Ninja generator, which ignores the working directory the CMake project sets for Visual Studio solutions.</p>
 <p><code>RTSDemo</code> is a playable RTS sandbox that exercises the full stack: the
 Sim layer (ECS, LDS, abilities, effects, physics, steering, Lua scripting) and the
 <a href="../integration/phoenix-engine/">Phoenix Engine</a> it runs on (the sim/game thread bridge,

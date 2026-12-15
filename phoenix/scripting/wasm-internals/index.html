@@ -391,7 +391,7 @@
   
     
   
-  Proposals & Roadmap Detail
+  Proposals
 
         </a>
       </li>
@@ -3238,7 +3238,7 @@
   <span class="md-ellipsis">
     
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
     
@@ -3260,7 +3260,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-    Proposals & Roadmap Detail
+    Proposals
   
 
           </label>
@@ -4355,7 +4355,7 @@ emcc(lua_wasm.c + lua_bridge.c + Lua 5.4 sources) →  lua.wasm
 <span class="w">    </span><span class="s">LINK_LIBRARIES</span><span class="w"> </span><span class="s">pantor::inja</span>
 <span class="p">)</span>
 </code></pre></div>
-<p>The <strong>same requirement applies to any executable that needs the full reflection surface at runtime</strong>, not just the generators — <code>demos/RTS/PhoenixEngine/CMakeLists.txt</code> whole-archives <code>Phoenix.Sim</code>, <code>Phoenix.Actor.Sim</code>, <code>Phoenix.RTS.Sim</code>, and <code>Phoenix.Engine</code> for exactly this reason (self-registering component factories and reflected types otherwise get dead-stripped by a normal link, which only pulls in object files that satisfy an unresolved symbol). This is a project-wide convention, not a scripting-specific hack — see <code>docs/projects/rts-demo.md</code> for the general statement.</p>
+<p>The <strong>same requirement applies to any executable that needs the full reflection surface at runtime</strong>, not just the generators — <code>demos/RTS/PhoenixEngine/CMakeLists.txt</code> whole-archives <code>Phoenix.Sim</code>, <code>Phoenix.Actor.Sim</code>, <code>Phoenix.RTS.Sim</code>, and <code>Phoenix.Engine</code> for exactly this reason (self-registering component factories and reflected types otherwise get dead-stripped by a normal link, which only pulls in object files that satisfy an unresolved symbol). This is a project-wide convention, not a scripting-specific hack — see <a href="../../integration/rts-demo/">The RTS Demo</a> for the general statement.</p>
 <p>Both generators, and <code>WasmRuntime::LoadFile</code> at actual runtime, independently: walk <code>TypeRegistry::GetAll()</code> for script-visible static methods, then separately walk <code>TypeRegistry::GetAllDerivedFrom&lt;IScriptBindings&gt;()</code>, default-construct each binding type, call <code>Describe()</code>, and flatten the result. All three code paths must reach the same conclusion about what's registered and what its WASM signature is — that agreement is exactly what the signature-generation logic below has to get right.</p>
 <h2 id="wasm3-raw-function-stack-convention">wasm3 Raw-Function Stack Convention<a class="headerlink" href="#wasm3-raw-function-stack-convention" title="Permanent link">&para;</a></h2>
 <p>The most non-obvious thing in the whole system. Reading arguments at the wrong offset gives an ACCESS_VIOLATION or corrupt state.</p>
