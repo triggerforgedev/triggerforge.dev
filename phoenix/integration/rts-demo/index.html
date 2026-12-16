@@ -4406,11 +4406,14 @@ Phoenix.RTS.Engine
 <span class="c1">// with ENet: RejoinPromptService;  with Steam: SteamService</span>
 <span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">Engine</span><span class="o">::</span><span class="n">Logger</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"./Phoenix.log"</span><span class="p">).</span><span class="n">As</span><span class="o">&lt;</span><span class="n">ILogger</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
 <span class="cp">#ifndef __EMSCRIPTEN__</span>
-<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">TaskPoolExecutorService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
-<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">AppProfilerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">TaskPoolExecutorService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">As</span><span class="o">&lt;</span><span class="n">IParallelExecutor</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Engine</span><span class="o">::</span><span class="n">CommandLine</span><span class="o">::</span><span class="n">HasFlag</span><span class="p">(</span><span class="s">"profile"</span><span class="p">))</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">builder</span><span class="p">.</span><span class="n">Register</span><span class="o">&lt;</span><span class="n">AppProfilerService</span><span class="o">&gt;</span><span class="p">().</span><span class="n">As</span><span class="o">&lt;</span><span class="n">Profiling</span><span class="o">::</span><span class="n">IProfiler</span><span class="o">&gt;</span><span class="p">().</span><span class="n">AsInterfaces</span><span class="p">();</span>
+<span class="p">}</span>
 <span class="cp">#endif</span>
 </code></pre></div>
-<p><code>SDLAppServiceModule</code> (from the <a href="../phoenix-engine/">Phoenix Engine</a>) pulls in windowing, SDL_GPU rendering, Cinder, and the Dear ImGui editor; everything after it is game-specific: the <code>RTSGame</code> (<code>Phoenix::Engine::SDLGame</code> subclass) driving the console/HUD/minimap/portrait wiring, player and selection tracking, order markers, refusal messages, the minimap render service, and the startup loading screen. <code>TaskPoolExecutorService</code>/<code>AppProfilerService</code> are registered - and destroyed - around the sim thread's lifetime deliberately: a code comment on the registration calls out that <code>PhoenixMain</code> resolves <code>IParallelExecutor</code>/<code>IProfiler</code> before <code>Application</code> specifically so the reverse-resolution-order teardown in <code>ServiceContainer</code> tears them down <em>after</em> every session's sim thread has stopped submitting work or emitting profiling zones - a lifetime hazard the app has to get right.</p>
+<p><code>SDLAppServiceModule</code> (from the <a href="../phoenix-engine/">Phoenix Engine</a>) pulls in windowing, SDL_GPU rendering, Cinder, and the Dear ImGui editor; everything after it is game-specific: the <code>RTSGame</code> (<code>Phoenix::Engine::SDLGame</code> subclass) driving the console/HUD/minimap/portrait wiring, player and selection tracking, order markers, refusal messages, the minimap render service, and the startup loading screen. <code>TaskPoolExecutorService</code>/<code>AppProfilerService</code> are registered - and destroyed - around the sim thread's lifetime deliberately: a code comment on the registration calls out that <code>PhoenixMain</code> resolves <code>IParallelExecutor</code>/<code>IProfiler</code> before <code>Application</code> specifically so the reverse-resolution-order teardown in <code>ServiceContainer</code> tears them down <em>after</em> every session's sim thread has stopped submitting work or emitting profiling zones - a lifetime hazard the app has to get right. Neither interface is a reflected type, so <code>AsInterfaces()</code> alone doesn't register them: each needs its <code>As&lt;&gt;()</code>, or <code>PhoenixMain</code> finds no executor and the sim runs every ECS job on its own thread.</p>
 <p>A second <code>IAppModule</code>, <code>SessionModule</code> (<code>src/Sessions/SessionModule.cpp</code>), sets <code>SessionDriverService::SetSessionArgsFactory</code> so every session the game makes is built the same way: <code>RTSDemo::RegisterFeatures</code> (<code>demos/RTS/RTSDemo.Sim/RTSDemoFeatures.cpp</code>, the one place the game's Features, ability handlers, effect handlers and response handlers are registered, shared by every host of the demo) and the session config and map the command line names (see <a href="#launch-options">Launch options</a>). Unless a network game or a rejoin offer comes first, it then starts a local game: one human seat (player 1), started on its sim thread, and plays the <code>--replay</code> recording if one is given. A third module, <code>SceneModule</code>, registers <code>SDLSceneManager</code> and the game's <code>WorldInstanceSceneFactory</code>, which gives each world's <code>Phoenix::Engine::SDLScene</code> its systems - the modules' sync systems, the engine's actor/scene-graph/animation systems, and the game's own presentation and selection systems (the order is in <a href="../phoenix-engine/#the-scene-factory">Phoenix Engine</a>).</p>
 <h3 id="launch-options">Launch options<a class="headerlink" href="#launch-options" title="Permanent link">&para;</a></h3>
 <p><code>PhoenixMain</code> keeps the command line (<code>Phoenix::Engine::CommandLine</code>). The game reads its options once, into <code>LaunchOptions</code> (<code>src/Launch/</code>), which <code>SessionModule</code> and <code>NetworkGameService</code> start from; the engine reads its own:</p>
@@ -4462,8 +4465,25 @@ Phoenix.RTS.Engine
 <td><code>--input-delay &lt;ticks&gt;</code></td>
 <td>In a network game, the ticks from a click to the tick it applies on to start with (default 8, an eighth of a second); the game then fits it to the players' round trips.</td>
 </tr>
+<tr>
+<td><code>--max-units &lt;n&gt;</code></td>
+<td>Sets the HUD's Max units cap (at most 1,000) as soon as the session takes input.</td>
+</tr>
+<tr>
+<td><code>--perf-log</code></td>
+<td>Logs the HUD's rates - frames a second, sim ticks a second, live units - to <code>Phoenix.log</code> every half second.</td>
+</tr>
+<tr>
+<td><code>--profile</code></td>
+<td>Installs <code>AppProfilerService</code>: Tracy, for a live view, and <code>capture.phxcap</code> in the working directory. Off by default: the zones cost frame time, and with a battle on screen the capture grows by gigabytes a minute.</td>
+</tr>
+<tr>
+<td><code>--gpu-debug</code></td>
+<td>Turns on the SDL_GPU driver's debug layer, which Debug builds always have. It validates every call, so a skinned unit costs many times its draw.</td>
+</tr>
 </tbody>
 </table>
+<p>To measure the host at a unit count, from <code>demos/RTS/PhoenixEngine</code> with a Release or ReleaseWithSymbols build: <code>RTSDemo.exe --max-units 1000 --perf-log</code>, then read the <code>Rates:</code> lines once the count reaches the cap. Add <code>--profile</code> and connect Tracy (or <code>tracy-capture</code>) for where the time goes.</p>
 <h3 id="network-games">Network games<a class="headerlink" href="#network-games" title="Permanent link">&para;</a></h3>
 <p>With <code>--host</code> or <code>--join</code>, the game doesn't start alone: <code>NetworkGameService</code> (<code>src/Sessions/NetworkGameService.cpp</code>) opens an <code>ENetLobby</code>, and the loading screen counts the players in. Once all are, every peer makes the same session - a human seat per player, in the order they joined, the host's first - and hands it to a <code>LockstepDriver</code> over an <code>ENetTransport</code> on the port it used for the lobby, before the session takes a step. Each plays the seat the lobby gave it. The game's tools need nothing new: they queue input through <code>SessionInstance::EnqueueAction</code>, which hands it to the driver. Only builds with the ENet transport and its LAN parts (<code>PHX_BUILD_ENET</code> with <code>PHX_NET_LAN</code>, both on in the native presets) have these direct games, and rejoining them.</p>
 <p>Two on one machine, each from <code>demos/RTS/PhoenixEngine</code>, on the map made for it - a squad each, player 1 in the west and player 2 in the east:</p>
@@ -4642,7 +4662,7 @@ Spearman, Swordsman, Tower
 <li><strong>A full HUD</strong>, built on Cinder, reading live vitals and selection state off the sim and issuing orders back into it (<code>FeatureOrders</code>) via UI clicks.</li>
 <li><strong>Lua scripting end to end</strong>: <code>FeatureLua</code> and <code>FeatureScript</code> are registered on the session, and the build compiles Lua content to WASM (<code>add_lua_wasm_script</code>) as part of the app's own CMake target.</li>
 <li><strong>Dev tooling in the same binary</strong>: the <code>Cinder/</code> view-models (<code>EntityVM</code>, <code>LDSObjectVM</code>, <code>LDSRecordVM</code>) browse live ECS entities and LDS catalog objects and records by path while the game runs, and the editor's panels and the <code>--automation</code> MCP server run against the same app.</li>
-<li><strong>Tracy profiling compiled in</strong> (<code>TRACY_ENABLE</code>, <code>AppProfilerService</code>), with a lifetime ordering around sim-thread shutdown that only an app tearing down a sim thread exercises.</li>
+<li><strong>Tracy profiling compiled in</strong> (<code>TRACY_ENABLE</code>, <code>AppProfilerService</code>, installed with <code>--profile</code>), with a lifetime ordering around sim-thread shutdown that only an app tearing down a sim thread exercises.</li>
 </ul>
 <hr />
 <h2 id="building-and-running-it">Building and running it<a class="headerlink" href="#building-and-running-it" title="Permanent link">&para;</a></h2>
